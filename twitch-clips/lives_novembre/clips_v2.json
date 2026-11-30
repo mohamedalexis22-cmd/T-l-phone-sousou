@@ -94,7 +94,7 @@
   "slug": "brahim_mendy_savait",
   "start": 700,
   "end": 770,
-  "kind": null,
+  "kind": "screen",
   "title": [
    "LA PANENKA DE BRAHIM DÍAZ",
    "MENDY SAVAIT DÉJÀ ?"
@@ -105,7 +105,7 @@
   "slug": "brahim_balle_leve_pas",
   "start": 782,
   "end": 880,
-  "kind": null,
+  "kind": "screen",
   "title": [
    "LA PANENKA RATÉE",
    "ANALYSÉE IMAGE PAR IMAGE"
@@ -116,7 +116,7 @@
   "slug": "brahim_celebre",
   "start": 1322,
   "end": 1370,
-  "kind": null,
+  "kind": "screen",
   "title": [
    "UNE SEMAINE APRÈS",
    "IL CÉLÈBRE COMME SI DE RIEN N'ÉTAIT"

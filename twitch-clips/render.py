@@ -131,7 +131,7 @@ def render_segment(vod, a, b, kind, variant, out):
     top, bot = panel_filters(kind, variant)
     fc = (f"[0:v]fps={FPS},split[a][b];[a]{top}[t];[b]{bot}[u];[t][u]vstack,format=yuv420p[v];"
           f"[0:a]aresample=48000,aformat=channel_layouts=stereo[au]")
-    run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', vod,
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-i', vod, '-t', f'{b - a:.3f}',
          '-filter_complex', fc, '-map', '[v]', '-map', '[au]',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-c:a', 'aac', '-b:a', '192k', out])
 
@@ -418,7 +418,7 @@ def main(spec_path):
               '-loop', '1', '-i', pop2, '-i', outro]
     for f, _, _ in sfx:
         inputs += ['-i', f]
-    afc = f"[0:a]apad=pad_dur={OUT_D},loudnorm=I=-15:TP=-1.5[sp];"
+    afc = f"[0:a]apad=pad_dur={OUT_D},loudnorm=I=-15:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[sp];"
     labels = ['[sp]']
     for k, (_, t0, vol) in enumerate(sfx):
         ms = int(t0 * 1000)
