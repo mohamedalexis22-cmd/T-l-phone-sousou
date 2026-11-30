@@ -95,7 +95,7 @@ def scene_kind(vod, t):
 
 CFG = {'pill': ['EN LIVE TOUS LES SOIRS À PARTIR DE 21H', 'twitch.tv/teekkaa_'],
        'outro': ['EN LIVE TOUS LES SOIRS', 'À PARTIR DE 21H', 'twitch.tv/teekkaa_'],
-       'kind': None, 'cam_top': [690, 620], 'cam_bot': [1300, 1380], 'cam_cy': 600}
+       'pop2': '♥ ENREGISTRE ET LIKE', 'kind': None, 'cam_top': [690, 620], 'cam_bot': [1300, 1380], 'cam_cy': 600}
 
 
 def panel_filters(kind, variant):
@@ -205,6 +205,25 @@ def make_popup(text, path, color=(255, 59, 92)):
     d.text(((im.width - 8) / 2, (im.height - 12) / 2), text, font=f, fill=WHITE, anchor='mm')
     im.save(path)
     return im.size
+
+
+def make_hook_png(lines, path):
+    """Big tilted hook text for the first seconds."""
+    im = Image.new('RGBA', (W, 520), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    y = 80
+    for k, ln in enumerate(lines):
+        ln = ln.upper()
+        f = fit_font(FONT_BLACK, ln, W - 140, 104 if k == 0 else 84)
+        tw = f.getlength(ln)
+        if k == 0:
+            rounded(d, (W / 2 - tw / 2 - 34, y - 12, W / 2 + tw / 2 + 34, y + f.size + 22), 26, PURPLE + (255,), outline=WHITE + (255,), width=6)
+            d.text((W / 2, y + f.size / 2 + 6), ln, font=f, fill=WHITE, anchor='mm')
+        else:
+            d.text((W / 2, y + f.size / 2 + 6), ln, font=f, fill=WHITE, anchor='mm', stroke_width=9, stroke_fill=PURPLE_D + (255,))
+        y += f.size + 60
+    im = im.rotate(-3, resample=Image.BICUBIC, expand=False)
+    im.save(path)
 
 
 def make_outro(path):
@@ -327,7 +346,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
@@ -339,7 +358,9 @@ def main(spec_path):
     # 1. segments (jump cuts + alternating framing)
     parts, variant, prev_screen = [], 0, None
     for i, (a, b) in enumerate(segs):
-        scr = CFG['kind'] or scene_kind(vod, (a + b) / 2)
+        scr = scene_kind(vod, (a + b) / 2) if CFG['kind'] in (None, 'auto_room') else CFG['kind']
+        if CFG['kind'] == 'auto_room' and scr == 'match':
+            scr = 'room'
         variant = variant + 1 if scr == prev_screen else 0
         prev_screen = scr
         p = os.path.join(tmp, f'seg{i:03d}.mp4')
@@ -361,7 +382,7 @@ def main(spec_path):
     tx0, tx1, ty = make_overlay(spec['title'], ov); make_dot(dot)
     pop1 = os.path.join(tmp, 'pop1.png'); pop2 = os.path.join(tmp, 'pop2.png')
     p1 = make_popup('ABONNE-TOI !', pop1)
-    p2 = make_popup('♥ ENREGISTRE ET LIKE', pop2, PURPLE)
+    p2 = make_popup(CFG['pop2'], pop2, PURPLE)
     outro = os.path.join(tmp, 'outro.png'); make_outro(outro)
     ass = os.path.join(tmp, 'caps.ass')
     gfix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixes_global.json')))
@@ -409,6 +430,34 @@ def main(spec_path):
          '-map', '[v]', '-map', '[a]', '-t', f'{total:.3f}', '-r', str(FPS),
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
          '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', spec['out']])
+    if spec.get('hook'):
+        h = spec['hook']
+        hp = os.path.join(tmp, 'hook_raw.mp4')
+        kind = scene_kind(vod, (h['start'] + h['end']) / 2) if CFG['kind'] in (None, 'auto_room') else CFG['kind']
+        if CFG['kind'] == 'auto_room' and kind == 'match':
+            kind = 'room'
+        render_segment(vod, h['start'], h['end'], kind, 1, hp)
+        hd = probe_dur(hp)
+        hw = [w for w in words if w['s'] >= h['start'] and w['e'] <= h['end']]
+        hass = os.path.join(tmp, 'hook.ass')
+        make_ass(hw, [(h['start'], h['end'], hd)], hass, gfix + spec.get('fixes', []))
+        hpng = os.path.join(tmp, 'hook.png'); make_hook_png(h['text'], hpng)
+        mainp = os.path.join(tmp, 'main.mp4'); os.replace(spec['out'], mainp)
+        hfc = (f"[0:v]scale=iw*1.1:-1,crop={W}:{H},ass={hass}:fontsdir=/usr/share/fonts/opentype/inter[hv0];"
+               f"[1:v]format=rgba[hp];[hv0][hp]overlay=x='(W-w)/2+8*sin(t*40)*exp(-t*6)':y=640:shortest=1,"
+               f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.85:t=fill:enable='gte(t,{hd - 0.12:.2f})',"
+               f"trim=duration={hd:.3f},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[hv];"
+               f"[0:a]loudnorm=I=-15:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[ha0];"
+               f"[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.8[hs1];"
+               f"[4:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7,adelay={int(max(0, hd - 0.9) * 1000)}|{int(max(0, hd - 0.9) * 1000)}[hs2];"
+               f"[ha0][hs1][hs2]amix=inputs=3:normalize=0:duration=first[ha];"
+               f"[2:v]fps={FPS},format=yuv420p,setsar=1[mv];[2:a]aresample=48000,aformat=channel_layouts=stereo[ma];"
+               f"[hv][ha][mv][ma]concat=n=2:v=1:a=1[v][a]")
+        run(['ffmpeg', '-loglevel', 'error', '-y', '-i', hp, '-loop', '1', '-i', hpng, '-i', mainp,
+             '-i', A('sfx_impact.wav'), '-i', A('sfx_scratch.wav'), '-filter_complex', hfc,
+             '-map', '[v]', '-map', '[a]', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
+             '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', spec['out']])
+        total += hd
     print(f"{spec['out']}: {total:.1f}s, {len(segs)} cuts (source {end - start:.1f}s)")
     return spec['out']
 
