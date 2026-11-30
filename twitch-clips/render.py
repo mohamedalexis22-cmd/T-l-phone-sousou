@@ -291,6 +291,50 @@ def apply_fixes(words, fixes):
     return words
 
 
+SWEAR = re.compile(r"^(putain|put1|ptn|merde|merdes|encul[ée]e?s?|enculer|pute|putes|salope|salopes|niqu?e|niquer|niqué|ntm|fdp|b[âa]tard|b[âa]tards|connard|connards|connasse|conne|connes|con|cons|chier|foutre|couilles|bordel|bite|gueule)$", re.I)
+
+
+def swear(txt):
+    core = re.sub(r"^[^\w]+|[^\w]+$", "", txt.lower())
+    core = core.split("'")[-1]
+    return bool(SWEAR.match(core))
+
+
+def mask(txt):
+    m = re.match(r"^(\W*)(\w)(\w*)(.*)$", txt, re.U)
+    if not m:
+        return txt
+    pre, first, rest, post = m.groups()
+    if "'" in txt:
+        a, b = txt.rsplit("'", 1)
+        return a + "'" + mask(b)
+    return pre + first + '*' * len(rest) + post
+
+
+def make_beep(bleeps, total, path, sr=48000):
+    import numpy as np, wave
+    n = int((total + 0.5) * sr)
+    out = np.zeros(n, dtype=np.float32)
+    for a, b in bleeps:
+        i0, i1 = int(a * sr), min(n, int(b * sr))
+        if i1 <= i0:
+            continue
+        t = np.arange(i1 - i0) / sr
+        env = np.minimum(1, np.minimum(t, t[::-1]) / 0.01)
+        out[i0:i1] += 0.16 * np.sin(2 * np.pi * 1000 * t) * env
+    pcm = (np.clip(out, -1, 1) * 32767).astype(np.int16)
+    st = np.repeat(pcm[:, None], 2, axis=1)
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(st.tobytes())
+
+
+def mute_expr(bleeps):
+    if not bleeps:
+        return ''
+    cond = '+'.join(f'between(t,{a:.3f},{b:.3f})' for a, b in bleeps)
+    return f"volume=0:enable='{cond}',"
+
+
 def make_ass(words, segs, path, fixes=()):
     hdr = f"""[Script Info]
 ScriptType: v4.00+
@@ -307,6 +351,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     hl = '{\\3c&HFF2C7B&\\bord11\\fscx114\\fscy114}'
     ws = []
+    bleeps = []
     merged = []
     for w in words:
         raw = w['w']
@@ -322,11 +367,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         s, e = remap(w['s'], segs), remap(w['e'], segs)
         if e - s < 0.05:
             continue
+        if swear(txt):
+            bleeps.append((max(0, s - 0.03), e + 0.03))
+            txt = '{\\c&H3B3BFF&}' + mask(txt) + '{\\c&HFFFFFF&}'
         ws.append((s, e, txt))
     groups, cur = [], []
     for wd in ws:
         cur.append(wd)
-        if len(cur) == 3 or wd[2][-1:] in '.?!,':
+        if len(cur) == 3 or re.sub(r'\{[^}]*\}', '', wd[2])[-1:] in '.?!,':
             groups.append(cur); cur = []
     if cur:
         groups.append(cur)
@@ -341,6 +389,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             pop = '{\\fad(0,0)\\t(0,80,\\fscx104\\fscy104)\\t(80,160,\\fscx100\\fscy100)}' if i == 0 else ''
             lines.append(f"Dialogue: 0,{ass_time(s)},{ass_time(end)},Cap,,0,0,0,,{{\\pos({W // 2},{CAP_Y})}}{pop}{' '.join(parts)}")
     open(path, 'w').write(hdr + '\n'.join(lines) + '\n')
+    return bleeps
 
 
 # ---------------------------------------------------------------- main
@@ -386,12 +435,13 @@ def main(spec_path):
     outro = os.path.join(tmp, 'outro.png'); make_outro(outro)
     ass = os.path.join(tmp, 'caps.ass')
     gfix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixes_global.json')))
-    make_ass(ws, segs, ass, gfix + spec.get('fixes', []))
+    bleeps = make_ass(ws, segs, ass, gfix + spec.get('fixes', []))
     t_pop1, t_pop2 = dur * 0.22, dur * 0.62
     OUT_D = 1.6
 
     # 3. compose: banner slides in, captions, progress dot, popups, flash on hard cuts
     flash = ''.join(f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.35:t=fill:enable='between(t,{c:.2f},{c + 0.05:.2f})'," for c in cut_times[2::5])
+    flash += ''.join(f"drawbox=x=0:y=0:w=iw:h=ih:color=0x7B2CFF@0.30:t=fill:enable='between(t,{a:.2f},{a + 0.08:.2f})'," for a, b in bleeps)
     pop_in = lambda t0: f"if(lt(t,{t0}+0.12),(t-{t0})/0.12,1)"
     fc = (
         f"[0:v]{flash}null[v0];"
@@ -406,23 +456,23 @@ def main(spec_path):
         f"[v5][o]concat=n=2:v=1:a=0,format=yuv420p[v]"
     )
     # audio: speech + sfx
-    sfx = [(A('sfx_whoosh.wav'), 0.0, 0.9), (A('sfx_impact.wav'), 0.05, 0.55)]
+    sfx = [(A('sfx_whoosh.wav'), 0.0, 0.45), (A('sfx_impact.wav'), 0.05, 0.3)]
     for k, c in enumerate(cut_times):
-        if k % 2 == 0:
-            sfx.append((A('sfx_whoosh.wav'), max(0, c - 0.12), 0.35))
-    for c in cut_times[2::5]:
-        sfx.append((A('sfx_click.wav'), c, 0.4))
-    sfx += [(A('sfx_pop.wav'), t_pop1, 1.0), (A('sfx_pop.wav'), t_pop2, 1.0),
-            (A('sfx_riser.wav'), max(0, dur - 2.3), 0.5), (A('sfx_impact.wav'), dur, 0.9)]
+        if k % 3 == 1:
+            sfx.append((A('sfx_whoosh.wav'), max(0, c - 0.12), 0.16))
+    sfx += [(A('sfx_pop.wav'), t_pop1, 0.6), (A('sfx_pop.wav'), t_pop2, 0.6), (A('sfx_impact.wav'), dur, 0.35)]
+    beep = os.path.join(tmp, 'beep.wav'); make_beep(bleeps, dur + OUT_D, beep)
+    sfx.append((beep, 0.0, 1.0))
     inputs = ['-i', base, '-loop', '1', '-i', ov, '-loop', '1', '-i', dot, '-loop', '1', '-i', pop1,
               '-loop', '1', '-i', pop2, '-i', outro]
     for f, _, _ in sfx:
         inputs += ['-i', f]
-    afc = f"[0:a]apad=pad_dur={OUT_D},loudnorm=I=-15:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[sp];"
+    afc = f"[0:a]{mute_expr(bleeps)}apad=pad_dur={OUT_D},acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-15:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[sp];"
     labels = ['[sp]']
     for k, (_, t0, vol) in enumerate(sfx):
         ms = int(t0 * 1000)
-        afc += f"[{6 + k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[s{k}];"
+        lp = '' if k == len(sfx) - 1 else 'lowpass=f=7000,'
+        afc += f"[{6 + k}:a]aresample=48000,aformat=channel_layouts=stereo,{lp}volume={vol},adelay={ms}|{ms}[s{k}];"
         labels.append(f'[s{k}]')
     afc += f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.95[a]"
     total = dur + OUT_D
@@ -440,21 +490,23 @@ def main(spec_path):
         hd = probe_dur(hp)
         hw = [w for w in words if w['s'] >= h['start'] and w['e'] <= h['end']]
         hass = os.path.join(tmp, 'hook.ass')
-        make_ass(hw, [(h['start'], h['end'], hd)], hass, gfix + spec.get('fixes', []))
+        hb = make_ass(hw, [(h['start'], h['end'], hd)], hass, gfix + spec.get('fixes', []))
+        hbeep = os.path.join(tmp, 'hbeep.wav'); make_beep(hb, hd, hbeep)
         hpng = os.path.join(tmp, 'hook.png'); make_hook_png(h['text'], hpng)
         mainp = os.path.join(tmp, 'main.mp4'); os.replace(spec['out'], mainp)
         hfc = (f"[0:v]scale=iw*1.1:-1,crop={W}:{H},ass={hass}:fontsdir=/usr/share/fonts/opentype/inter[hv0];"
                f"[1:v]format=rgba[hp];[hv0][hp]overlay=x='(W-w)/2+8*sin(t*40)*exp(-t*6)':y=640:shortest=1,"
                f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.85:t=fill:enable='gte(t,{hd - 0.12:.2f})',"
                f"trim=duration={hd:.3f},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[hv];"
-               f"[0:a]loudnorm=I=-15:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[ha0];"
-               f"[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.8[hs1];"
-               f"[4:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7,adelay={int(max(0, hd - 0.9) * 1000)}|{int(max(0, hd - 0.9) * 1000)}[hs2];"
-               f"[ha0][hs1][hs2]amix=inputs=3:normalize=0:duration=first[ha];"
+               f"[0:a]{mute_expr(hb)}acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-15:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[ha0];"
+               f"[3:a]aresample=48000,aformat=channel_layouts=stereo,lowpass=f=6000,volume=0.3[hs1];"
+               f"[4:a]aresample=48000,aformat=channel_layouts=stereo,lowpass=f=7000,volume=0.25,adelay={int(max(0, hd - 0.35) * 1000)}|{int(max(0, hd - 0.35) * 1000)}[hs2];"
+               f"[5:a]aresample=48000,aformat=channel_layouts=stereo[hs3];"
+               f"[ha0][hs1][hs2][hs3]amix=inputs=4:normalize=0:duration=first[ha];"
                f"[2:v]fps={FPS},format=yuv420p,setsar=1[mv];[2:a]aresample=48000,aformat=channel_layouts=stereo[ma];"
                f"[hv][ha][mv][ma]concat=n=2:v=1:a=1[v][a]")
         run(['ffmpeg', '-loglevel', 'error', '-y', '-i', hp, '-loop', '1', '-i', hpng, '-i', mainp,
-             '-i', A('sfx_impact.wav'), '-i', A('sfx_scratch.wav'), '-filter_complex', hfc,
+             '-i', A('sfx_impact.wav'), '-i', A('sfx_whoosh.wav'), '-i', hbeep, '-filter_complex', hfc,
              '-map', '[v]', '-map', '[a]', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
              '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', spec['out']])
         total += hd
