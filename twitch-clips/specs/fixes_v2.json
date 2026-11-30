@@ -1,0 +1,934 @@
+{
+ "c10_pizza_bruits": {
+  "start_at": "C'est une 10, mais n'a jamais regardé un film en entier.",
+  "end_after": "Après, c'est que des bruits de bouche.",
+  "hook_at": "Elle perd deux points, donc on va vite.",
+  "hook_text": [
+   "ELLE PERD 2 POINTS",
+   "POUR ÇA ?!"
+  ],
+  "fixes": [
+   [
+    "mais n'a jamais regardé",
+    "mais elle a jamais regardé"
+   ],
+   [
+    "N'a jamais regardé un film",
+    "Elle a jamais regardé un film"
+   ],
+   [
+    "Je t'en fous de tout en fait.",
+    "Je m'en fous de tout en fait."
+   ],
+   [
+    "Ça aussi, je pense que je t'en fous aussi.",
+    "Ça aussi, je m'en fous aussi."
+   ],
+   [
+    "Mais il en fait, donc...",
+    ""
+   ]
+  ]
+ },
+ "c10_telephone": {
+  "start_at": "C'est une 10 mais à peur du noir.",
+  "end_after": "C'est les divorces directes en fait.",
+  "hook_at": "C'est une 0 parce que j'ai trop de choses à cacher.",
+  "hook_text": [
+   "« J'AI TROP DE CHOSES",
+   "À CACHER »"
+  ],
+  "title": [
+   "C'EST UNE 10 MAIS...",
+   "ELLE LIT TON TÉLÉPHONE"
+  ],
+  "fixes": [
+   [
+    "C'est une 10 mais à peur du noir.",
+    "C'est une 10 mais elle a peur du noir."
+   ],
+   [
+    "Elle vient sur toi Brahim Díaz.",
+    ""
+   ],
+   [
+    "C'est une 10 et...",
+    ""
+   ],
+   [
+    "C'est un être humain Brahim Díaz.",
+    "C'est un être humain."
+   ],
+   [
+    "C'est une 10 mais elle est tombée des potes par dessus.",
+    "C'est une 10 mais elle lit ton téléphone par-dessus."
+   ],
+   [
+    "C'est les divorces directes en fait.",
+    "C'est le divorce direct en fait."
+   ]
+  ]
+ },
+ "c10_nager_lac": {
+  "start_at": "C'est une 10 mais elle ne sait pas nager",
+  "end_after": "J'ai pas prié.",
+  "hook_at": "J'avais trop d'égo pour lui dire, viens me sauver.",
+  "hook_text": [
+   "IL A FAILLI MOURIR",
+   "PAR FIERTÉ..."
+  ],
+  "title": [
+   "IL A FAILLI MOURIR",
+   "DANS LE LAC D'ORIENT"
+  ],
+  "pop2": "♥ ENREGISTRE ET LIKE",
+  "fixes": [
+   [
+    "je t'en fous.",
+    "je m'en fous."
+   ],
+   [
+    "T'es un écriteur de ski, elle comprends pas.",
+    ""
+   ],
+   [
+    "T'en fous là ?",
+    "Tu t'en fous là ?"
+   ],
+   [
+    "Tu vas faire l'approvisionnement ?",
+    ""
+   ],
+   [
+    "Je t'en raconte comment j'ai fait mourir ?",
+    "Je vous raconte comment j'ai failli mourir ?"
+   ],
+   [
+    "J'étais avec un pote à main.",
+    "J'étais avec un pote à moi."
+   ],
+   [
+    "bouillées jaunes",
+    "bouées jaunes"
+   ],
+   [
+    "Je me dis que t'es chaud,",
+    "Il me dit t'es chaud,"
+   ],
+   [
+    "À l'automne, c'était le meilleur.",
+    ""
+   ],
+   [
+    "Parce que c'était con de vivre ce moment-là.",
+    ""
+   ],
+   [
+    "je commençais à faire les toiles",
+    "je commençais à faire l'étoile"
+   ],
+   [
+    "j'ai plus de souple,",
+    "j'ai plus de souffle,"
+   ],
+   [
+    "Mon chien.",
+    ""
+   ],
+   [
+    "J'ai voulu lui faire puer.",
+    ""
+   ],
+   [
+    "J'aime pas.",
+    ""
+   ],
+   [
+    "La gueule.",
+    ""
+   ],
+   [
+    "Je me rendais en étoile de merde",
+    "Je me retrouvais en étoile de mer"
+   ],
+   [
+    "Et à Allah, par pitié,",
+    "Et Allah, par pitié,"
+   ]
+  ]
+ },
+ "c10_emoji": {
+  "start_at": "C'est une 10 mais elle met des emojis",
+  "end_after": "Oh le con!",
+  "hook_at": "C'est une 10, elle pète à côté de toi.",
+  "hook_text": [
+   "C'EST UNE 10 MAIS...",
+   "ELLE PÈTE À CÔTÉ DE TOI"
+  ],
+  "fixes": [
+   [
+    "Vous allez lui enlever 1.1 pour des emojis en truc virtual.",
+    "Vous allez lui enlever un point pour des emojis en virtuel ?"
+   ],
+   [
+    "Sanji?",
+    "Sandy ?"
+   ]
+  ]
+ },
+ "c10_karaoke": {
+  "start_at": "Ok, c'est une 10. Bah ça je pense",
+  "end_after": "C'est une 2, frérot.",
+  "hook_at": "C'est une 2, frérot.",
+  "hook_text": [
+   "DE 10 À 2",
+   "POUR UN KARAOKÉ ?!"
+  ],
+  "fixes": [
+   [
+    "karaoke",
+    "karaoké"
+   ],
+   [
+    "c'est les vaqués d'où, je sais pas.",
+    ""
+   ],
+   [
+    "Et elle meuf, genre c'est à moi comme son frère.",
+    ""
+   ],
+   [
+    "Bah ça je pense que tu aurais kiffé, toi, tous les sons.",
+    "Bah ça je pense que t'aurais kiffé, toi."
+   ]
+  ]
+ },
+ "c10_3_jours": {
+  "start_at": "C'est une 10 mais elle répond au message",
+  "end_after": "En raison, c'est pas des messages importants.",
+  "hook_at": "Moi tu m'as dit quoi depuis 3 jours ?",
+  "hook_text": [
+   "IL SE FAIT AFFICHER",
+   "EN DIRECT"
+  ],
+  "fixes": [
+   [
+    "il m'a laissé 24 heures de remise bâtard.",
+    "il m'a laissé 24 heures en vu, bâtard."
+   ],
+   [
+    "je sais pas exprès",
+    "je fais pas exprès"
+   ],
+   [
+    "En raison, c'est pas des messages importants.",
+    "Heureusement, c'est pas des messages importants."
+   ]
+  ]
+ },
+ "c10_vocaux": {
+  "start_at": "là c'est très controversé",
+  "end_after": "de 5 secondes 10 secondes",
+  "hook_at": "8 minutes vous vous rendez compte",
+  "hook_text": [
+   "UN VOCAL DE 8 MINUTES",
+   "C'EST UN RED FLAG ?"
+  ],
+  "fixes": [
+   [
+    "c'est un 10 mais",
+    "c'est une 10 mais"
+   ],
+   [
+    "alors que c'est individu là",
+    ""
+   ],
+   [
+    "non mais moi c'était le trait là",
+    ""
+   ],
+   [
+    "vous vous rendez compte tout ce que t'as à dire en 8 minutes",
+    "vous vous rendez compte ? Tout ce que t'as à dire en 8 minutes ?"
+   ]
+  ]
+ },
+ "c10_reveils": {
+  "start_at": "C'est une 10 mais 14 à l'heure.",
+  "end_after": "Tu te rends compte ? C'est fou.",
+  "hook_at": "14, c'est-à-dire que moi je vais me réveiller",
+  "hook_text": [
+   "14 ALARMES",
+   "TOUS LES MATINS ?!"
+  ],
+  "fixes": [
+   [
+    "C'est une 10 mais 14 à l'heure.",
+    "C'est une 10 mais elle met 14 alarmes le matin."
+   ],
+   [
+    "C'est ma gueule, j'ai mis 14 à l'heure pour prier le matin, ça me dérange pas.",
+    "Ma gueule, si c'est 14 alarmes pour prier le matin, ça me dérange pas."
+   ],
+   [
+    "Mais c'est pour se réveiller, c'est tellement les chaos, c'est pas se réveiller tout seul.",
+    "Mais c'est parce qu'elle arrive pas à se réveiller toute seule."
+   ],
+   [
+    "1 ou 2 à l'heure,",
+    "1 ou 2 alarmes,"
+   ],
+   [
+    "au bout de la 5ème à l'heure,",
+    "au bout de la 5ème alarme,"
+   ]
+  ]
+ },
+ "c10_tenue_serveur": {
+  "start_at": "C'est une 10 mais elle porte la même tenue",
+  "end_after": "c'est porte la même tenue depuis 2015.",
+  "hook_at": "Les jean-gautiques, wesh,",
+  "hook_text": [
+   "C'EST UNE 10 MAIS...",
+   "TU LA GARDES OU PAS ?"
+  ],
+  "title": [
+   "C'EST UNE 10 MAIS...",
+   "ELLE A LA MÊME TENUE DEPUIS 2015"
+  ],
+  "fixes": [
+   [
+    "du jean-gautique.",
+    "du gothique."
+   ],
+   [
+    "Les jean-gautiques, wesh, les jean-gautiques,",
+    "Les gothiques, wesh, les gothiques,"
+   ],
+   [
+    "c'est vraiment le même style de PS.",
+    "c'est vraiment le même style."
+   ],
+   [
+    "Alors, Monsar, Monsar, Monsar, il a pas beaucoup changé depuis...",
+    ""
+   ]
+  ]
+ },
+ "brahim_mendy_savait": {
+  "start_at": "Edouard Mendy, c'est un grand gardien.",
+  "end_after": "Il s'est pas dit à un moment.",
+  "hook_at": "En fait, comment on a pu laisser tirer ce mec-là ?",
+  "hook_text": [
+   "COMMENT ON A PU",
+   "LE LAISSER TIRER ?!"
+  ],
+  "fixes": [
+   [
+    "savait déjà que Stanky et de Brahim Díaz, ils allaient faire une panique là.",
+    "savait déjà que Brahim Díaz allait faire une panenka là."
+   ],
+   [
+    "C'est pour ça qu'il tapait là-bas avec Tessé là-bas.",
+    ""
+   ],
+   [
+    "Déjà que moi, je suis recontre...",
+    ""
+   ],
+   [
+    "Edouard Mendy, je me dis non.",
+    ""
+   ],
+   [
+    "il a le chétan dans lui.",
+    "il a le sheitan en lui."
+   ],
+   [
+    "il fait là le chétan dans lui.",
+    "il a le sheitan en lui."
+   ],
+   [
+    "Il me frappe !",
+    ""
+   ],
+   [
+    "Je me suis dit...",
+    ""
+   ],
+   [
+    "Il encule la cage, germe moi.",
+    ""
+   ],
+   [
+    "Il y a un trou dans le punaire.",
+    ""
+   ],
+   [
+    "Là, il part sur en plus.",
+    ""
+   ],
+   [
+    "c'est dit...",
+    "il s'est dit..."
+   ]
+  ]
+ },
+ "brahim_balle_leve_pas": {
+  "start_at": "Je crois que c'est lui, il devait voir la barre.",
+  "end_after": "comme il a mal coupé, il savait pas.",
+  "hook_at": "Regarde, la balle, elle se lève même pas.",
+  "hook_text": [
+   "LA BALLE",
+   "SE LÈVE MÊME PAS"
+  ],
+  "fixes": [
+   [
+    "Je crois que c'est lui, il devait voir la barre.",
+    "Je croyais qu'il devait viser la barre."
+   ],
+   [
+    "C'est après un morceau.",
+    ""
+   ],
+   [
+    "C'est pour ça qu'il disait ça.",
+    ""
+   ],
+   [
+    "Pour moi, là, c'est l'enculacage, là, à ce moment-là.",
+    ""
+   ],
+   [
+    "Même sa panca est ratée.",
+    "Même sa panenka est ratée."
+   ],
+   [
+    "Il est là, le putain.",
+    ""
+   ],
+   [
+    "Wallah, tout le temps, il doit être pris.",
+    ""
+   ],
+   [
+    "T'embrasse le balle.",
+    ""
+   ],
+   [
+    "Regarde comment elle l'a.",
+    ""
+   ],
+   [
+    "C'est encore moins pire, c'est ça, le putain.",
+    ""
+   ]
+  ]
+ },
+ "brahim_celebre": {
+  "start_at": "Comment, comment il peut",
+  "hook_at": "t'as raté une panne kai et tu vas célébrer",
+  "hook_text": [
+   "IL RATE LA PANENKA...",
+   "ET IL CÉLÈBRE ?!"
+  ],
+  "fixes": [
+   [
+    "qu'encore on se pleure ?",
+    "qu'encore on le sélectionne ?"
+   ],
+   [
+    "Il va juste prendre des sprains, il va juste prendre des sprains, il n'est jamais sélectionné.",
+    ""
+   ],
+   [
+    "Viens.",
+    ""
+   ],
+   [
+    "T'as un cri.",
+    ""
+   ],
+   [
+    "panne kai",
+    "panenka"
+   ],
+   [
+    "C'est bon, faut saluer le proche de Norbert.",
+    ""
+   ],
+   [
+    "Mais il y a une normale logique.",
+    ""
+   ],
+   [
+    "elle est même pas monté en l'air",
+    "elle est même pas montée en l'air"
+   ]
+  ]
+ },
+ "can_marocain": {
+  "end_after": "ça casse les couilles.",
+  "hook_at": "Je suis marocain, mais qu'Allah ne vous la fasse pas gagner",
+  "hook_text": [
+   "IL EST MAROCAIN",
+   "ET IL DIT ÇA ?!"
+  ],
+  "fixes": [
+   [
+    "canne",
+    "CAN"
+   ],
+   [
+    "Donc Mbaye, il a retrouvé son titre alors ? Son titre ? Bah, Niklas Nega. Ben ouais.",
+    ""
+   ],
+   [
+    "j'espère que c'est un clip parce que je veux dire",
+    "j'espère que ça va être clippé parce que je veux dire"
+   ]
+  ],
+  "start_at": "En fait, pour les Marocains"
+ },
+ "c10_torse_nu": {
+  "start_at": "Ok, c'est une 10, mais la guerre",
+  "end_after": "Oui mais c'est plus normalisé qu'une femme.",
+  "hook_at": "Comment elle marche torse nu ?",
+  "hook_text": [
+   "C'EST UNE 10 MAIS...",
+   "ELLE MARCHE TORSE NU ?!"
+  ],
+  "fixes": [
+   [
+    "la guerre de films plastiques sur Pentefl depuis trop ralent.",
+    "elle garde le film plastique sur son téléphone depuis trop longtemps."
+   ],
+   [
+    "sans nu",
+    "torse nu"
+   ]
+  ]
+ },
+ "c10_eternue": {
+  "start_at": "C'est une 10, mais elle est éternue",
+  "end_after": "2 fois, 2 fois c'est bon.",
+  "hook_at": "Comment tu peux être éternue 3 fois",
+  "hook_text": [
+   "ÉTERNUER 3 FOIS",
+   "C'EST UN RED FLAG ?!"
+  ],
+  "fixes": [
+   [
+    "elle est éternue",
+    "elle éternue"
+   ],
+   [
+    "Comment tu peux être éternue",
+    "Comment tu peux éternuer"
+   ],
+   [
+    "2 fois d'affilée, on est trop flottes.",
+    ""
+   ],
+   [
+    "Elle l'a dit trop petit.",
+    ""
+   ]
+  ]
+ },
+ "c10_mere_5_fois": {
+  "start_at": "C'est une 10 mais, elle appelle",
+  "end_after": "il est passé de 10, 7 à 5,",
+  "hook_at": "elle appelle sa daronne tous les 2 heures,",
+  "hook_text": [
+   "ELLE APPELLE SA DARONNE",
+   "TOUTES LES 2 HEURES"
+  ],
+  "fixes": [
+   [
+    "on l'a déjà fait mais ils s'en veulent,",
+    ""
+   ],
+   [
+    "5 fois c'est quoi ? C'est 7, bah 2 10 c'est 207 genre, eux c'est pour eux c'est 2 genre,",
+    "5 fois c'est quoi ? C'est 7,"
+   ],
+   [
+    "imagine je suis de réveiller à 10h, mais ça peut tirer 5 secondes, mais juste pour toi, vas-y maintenant t'as mangé,",
+    "imagine elle se réveille à 10h, ça peut durer 5 secondes, juste pour dire t'as mangé ?"
+   ],
+   [
+    "5 fois ça veut dire en gros tu te laves à 10h,",
+    ""
+   ],
+   [
+    "t'es en sécurité et pas,",
+    "t'es en sécurité,"
+   ],
+   [
+    "moi j'ai un petit 7, ou mieux c'est ça wesh, wesh,",
+    "moi je mets un petit 7,"
+   ],
+   [
+    "c'est une nuit par appel,",
+    "c'est une minute par appel,"
+   ]
+  ]
+ },
+ "c10_1m90": {
+  "start_at": "C'est une 10 mais elle a fait 1m90.",
+  "end_after": "Il y a que Nono qui pourrait assumer.",
+  "hook_at": "Déjà, 1m70 ça commence à bégayer",
+  "hook_text": [
+   "1M90...",
+   "TU ASSUMES OU PAS ?"
+  ],
+  "fixes": [
+   [
+    "elle a fait 1m90.",
+    "elle fait 1m90."
+   ],
+   [
+    "il n'y a pas de discrétion de taille.",
+    "il n'y a pas de discrimination de taille."
+   ],
+   [
+    "une feed 1m90.",
+    "une meuf d'1m90."
+   ],
+   [
+    "Shem, c'est une combien ?",
+    "C'est une combien ?"
+   ]
+  ]
+ },
+ "c10_album_ex": {
+  "start_at": "C'est une 10 mais elle garde les photos",
+  "end_after": "T'as raison, mais t'as totalement raison.",
+  "hook_at": "Non, elle a créé une collection, un album photo.",
+  "hook_text": [
+   "ELLE A UN ALBUM PHOTO",
+   "AVEC SON EX ?!"
+  ],
+  "fixes": [
+   [
+    "J'ai juste un peu le museau comme ça en des 0.",
+    ""
+   ],
+   [
+    "moi je fais le museau c'est...",
+    ""
+   ],
+   [
+    "C'est des chats qui restent fait par la bouche.",
+    ""
+   ],
+   [
+    "genre avec son ex et ses exes.",
+    "genre avec son ex."
+   ],
+   [
+    "Mais est-ce qu'elle a un outil de la balle à la 4 ?",
+    ""
+   ],
+   [
+    "Allez vous envoyer avec elle, on lui demande des questions.",
+    ""
+   ],
+   [
+    "Non mais lui va.",
+    ""
+   ],
+   [
+    "Oh mais toi, Yassine, Yassine.",
+    ""
+   ],
+   [
+    "Yassine, Yassine.",
+    ""
+   ],
+   [
+    "Y'a rien, pas de morceaux.",
+    ""
+   ],
+   [
+    "Je re-cycline.",
+    ""
+   ]
+  ]
+ },
+ "c10_meilleur_ami": {
+  "start_at": "Ok, c'est une 10 mais elle a un meilleur ami",
+  "end_after": "Moi aussi, c'est pas ami.",
+  "hook_at": "C'est ami ou pas ami ?",
+  "hook_text": [
+   "MEILLEUR AMI",
+   "OU PAS AMI ?"
+  ],
+  "fixes": [
+   [
+    "C'est très cool.",
+    ""
+   ],
+   [
+    "c'est très fricant en fait.",
+    "c'est très fréquent en fait."
+   ],
+   [
+    "c'est très fricant que",
+    "c'est très fréquent que"
+   ]
+  ]
+ },
+ "c10_menace_quitter": {
+  "end_after": "Ah t'es le dernier.",
+  "hook_at": "Vous pensez qui a le plus d'indigence émotionnelle ici ?",
+  "hook_end": "C'est moi.",
+  "hook_text": [
+   "QUI A LE PLUS",
+   "D'INTELLIGENCE ÉMOTIONNELLE ?"
+  ],
+  "fixes": [
+   [
+    "d'indigence émotionnelle",
+    "d'intelligence émotionnelle"
+   ],
+   [
+    "l'indigence émotionnelle",
+    "l'intelligence émotionnelle"
+   ],
+   [
+    "indigence émotionnelle",
+    "intelligence émotionnelle"
+   ],
+   [
+    "Quand je dis comment elle va, j'ai dansé son chemin.",
+    ""
+   ],
+   [
+    "C'est la stripte. Viens chez moi.",
+    ""
+   ],
+   [
+    "C'est la quoi ? La stripte.",
+    ""
+   ],
+   [
+    "La stripte de quoi ? De la chapelle ?",
+    ""
+   ],
+   [
+    "Je devais dire la même chose. Merci Yacine.",
+    ""
+   ]
+  ]
+ },
+ "c10_metro": {
+  "start_at": "Bref, c'est une 10 mais regarde,",
+  "end_after": "Je dérange tout le temps.",
+  "hook_at": "C'est une crasseuse.",
+  "hook_text": [
+   "SANS ÉCOUTEURS DANS LE MÉTRO",
+   "« C'EST UNE CRASSEUSE »"
+  ],
+  "fixes": [
+   [
+    "Bref, c'est une 10 mais regarde, il a mis 200 écouteurs dans le métro.",
+    "C'est une 10 mais elle regarde des vidéos sans écouteurs dans le métro."
+   ],
+   [
+    "Moi je me la rends.",
+    ""
+   ],
+   [
+    "Ah, je suis un reculé, c'est ça, ok.",
+    ""
+   ],
+   [
+    "Mais on prend pas le truc.",
+    ""
+   ],
+   [
+    "Bon en fait, c'est toujours une 10 sons. Non, ça se dérange pas.",
+    "Non, ça me dérange pas."
+   ],
+   [
+    "En fait, moi je serais juste un peu gêné de ce que j'ai dit.",
+    "En fait, moi je serais juste un peu gêné."
+   ],
+   [
+    "Là t'as pas dit son fort,",
+    "Là t'as pas dit le son fort,"
+   ]
+  ]
+ },
+ "n_dictature": {
+  "start_at": "Oh, il y en a 5 personnes",
+  "end_after": "Tu l'as fait fuir !",
+  "hook_at": "C'est la dictature ici.",
+  "hook_text": [
+   "5 VIEWERS SUR LE LIVE",
+   "« C'EST LA DICTATURE ICI »"
+  ],
+  "fixes": [
+   [
+    "Oh, il y en a 5 personnes sur Twitch ?",
+    "Oh, il y a 5 personnes sur Twitch ?"
+   ],
+   [
+    "Marco Reis, on l'a essayé.",
+    ""
+   ],
+   [
+    "Reis, yes, we like but it's not...",
+    ""
+   ],
+   [
+    "Qu'est-ce que ça pourrait être ?",
+    ""
+   ],
+   [
+    "Il y a une personne qui est morte, merci.",
+    "Il y a une personne qui est partie, merci."
+   ]
+  ]
+ },
+ "n_journee": {
+  "start_at": "Eh, je vais vous raconter",
+  "end_after": "Bonne nuit.",
+  "fixes": [
+   [
+    "J'ai suivi à midi.",
+    ""
+   ],
+   [
+    "Attends, c'est pas à 5 heures que t'as rêvé.",
+    ""
+   ],
+   [
+    "Elle a dit on veut pas savoir.",
+    "Elle a dit : on veut pas savoir."
+   ]
+  ]
+ },
+ "n_pet": {
+  "start_at": "Meckel, t'as tellement",
+  "end_after": "Oui.",
+  "fixes": [
+   [
+    "Meckel, t'as tellement pété",
+    "Wesh, t'as tellement pété"
+   ],
+   [
+    "De mal, je ne comprenais pas",
+    "Moi je comprenais pas"
+   ]
+  ]
+ },
+ "n_trompe": {
+  "start_at": "Vas-y, ça t'as déjà",
+  "end_after": "La réponse c'était non.",
+  "hook_at": "T'as déjà trompé ? Non.",
+  "hook_text": [
+   "« T'AS DÉJÀ TROMPÉ ? »",
+   "EN PLEIN LIVE"
+  ],
+  "fixes": [
+   [
+    "Vas-y, ça t'as déjà trompé ?",
+    "Vas-y, écris : t'as déjà trompé ?"
+   ],
+   [
+    "T'as jamais tant coupé ?",
+    "T'as jamais tenté le coup ?"
+   ],
+   [
+    "Pose la question à Nier.",
+    "Pose la question à Anir."
+   ],
+   [
+    "C'est sûr, elles t'ont dénoncé.",
+    "C'est sûr ? Elles t'ont dénoncé."
+   ],
+   [
+    "Je suis genre posé la question la dernière fois.",
+    "Je lui ai posé la question la dernière fois."
+   ],
+   [
+    "On m'a déjà répondu.",
+    ""
+   ],
+   [
+    "Oui, j'suis dans le live.",
+    ""
+   ]
+  ]
+ },
+ "n_sortir_mariee": {
+  "start_at": "Est-ce qu'on peut continuer",
+  "end_after": "Toi tu es dans la sauce tout le temps.",
+  "fixes": [
+   [
+    "sortir le starf le soir avec ses amis une fois marié ?",
+    "sortir tard le soir avec ses copines une fois mariée ?"
+   ],
+   [
+    "Non pour la femme aussi, t'as dit marié.",
+    "Non ! T'as dit mariée !"
+   ],
+   [
+    "Oui, on a dit enfant.",
+    ""
+   ]
+  ]
+ },
+ "n_jamais_marier": {
+  "start_at": "Tu as vu, je ne vais",
+  "end_after": "finir gays ensemble.",
+  "fixes": [
+   [
+    "jamais me marrer de ma vie",
+    "jamais me marier de ma vie"
+   ]
+  ]
+ },
+ "n_son_brahim": {
+  "start_at": "Brahim Díaz, le premier",
+  "fixes": [
+   [
+    "le premier truc c'est Penalchi,",
+    "le premier truc c'est la panenka,"
+   ],
+   [
+    "T'as jamais eu son son de merde",
+    "T'as jamais écouté son son de merde"
+   ],
+   [
+    "Non, en gros l'apparence n'est qu'une meuf.",
+    "En gros, il a fait un son avec une meuf."
+   ],
+   [
+    "Je pense que c'est ça, ça ne peut pas que la banque.",
+    ""
+   ],
+   [
+    "Wallah elle est plus blanche.",
+    ""
+   ],
+   [
+    "Non mais c'est pas ça son gap, il y a un son où on ne brouille pas.",
+    ""
+   ],
+   [
+    "c'est pour ça que t'as la tête à Pamika.",
+    "c'est pour ça que t'as raté ta panenka."
+   ]
+  ],
+  "end_after": "la tête à Pamika.",
+  "hook_at": "c'est pour ça que t'as",
+  "hook_text": [
+   "BRAHIM DÍAZ",
+   "« C'EST POUR ÇA QUE T'AS RATÉ TA PANENKA »"
+  ]
+ }
+}

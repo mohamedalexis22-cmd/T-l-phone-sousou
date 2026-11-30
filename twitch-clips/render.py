@@ -364,9 +364,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         txt = w['w'].strip().upper()
         if not txt:
             continue
-        s, e = remap(w['s'], segs), remap(w['e'], segs)
-        if e - s < 0.05:
+        if not any(g[0] - 0.05 <= w['s'] <= g[1] for g in segs):
             continue
+        s, e = remap(w['s'], segs), remap(w['e'], segs)
+        e = max(e, s + 0.12)
         if swear(txt):
             bleeps.append((max(0, s - 0.03), e + 0.03))
             txt = '{\\c&H3B3BFF&}' + mask(txt) + '{\\c&HFFFFFF&}'

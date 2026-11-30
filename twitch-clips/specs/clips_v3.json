@@ -1,0 +1,74 @@
+[
+ {
+  "vod": "2943533654",
+  "slug": "n_son_brahim",
+  "start": 552,
+  "end": 624,
+  "kind": "screen",
+  "title": [
+   "BRAHIM DÍAZ A RATÉ SA PANENKA",
+   "À CAUSE DE SON SON ?"
+  ]
+ },
+ {
+  "vod": "2943533654",
+  "slug": "n_dictature",
+  "start": 6488,
+  "end": 6526,
+  "title": [
+   "5 VIEWERS SUR LE LIVE",
+   "ET C'EST DÉJÀ LA DICTATURE"
+  ]
+ },
+ {
+  "vod": "2943533654",
+  "slug": "n_journee",
+  "start": 8334,
+  "end": 8362,
+  "title": [
+   "IL VEUT RACONTER SA JOURNÉE",
+   "PERSONNE VEUT SAVOIR"
+  ]
+ },
+ {
+  "vod": "2944665481",
+  "slug": "n_pet",
+  "start": 6682,
+  "end": 6724,
+  "title": [
+   "IL A TELLEMENT PÉTÉ HIER",
+   "QUE L'ODEUR EST RESTÉE"
+  ]
+ },
+ {
+  "vod": "2944665481",
+  "slug": "n_trompe",
+  "start": 11197,
+  "end": 11252,
+  "title": [
+   "« T'AS DÉJÀ TROMPÉ ? »",
+   "EN PLEIN LIVE"
+  ],
+  "kind": "room"
+ },
+ {
+  "vod": "2944665481",
+  "slug": "n_sortir_mariee",
+  "start": 9680,
+  "end": 9708,
+  "title": [
+   "UNE FOIS MARIÉE",
+   "ELLE PEUT SORTIR TARD AVEC SES COPINES ?"
+  ]
+ },
+ {
+  "vod": "2942590368",
+  "slug": "n_jamais_marier",
+  "start": 3822,
+  "end": 3846,
+  "title": [
+   "POURQUOI IL VA JAMAIS",
+   "SE MARIER DE SA VIE"
+  ]
+ }
+]
