@@ -98,13 +98,17 @@ CFG = {'pill': ['EN LIVE TOUS LES SOIRS À PARTIR DE 21H', 'twitch.tv/teekkaa_']
        'pop2': '♥ ENREGISTRE ET LIKE', 'kind': None, 'cam_top': [690, 620], 'cam_bot': [1300, 1380], 'cam_cy': 600}
 
 
-def panel_filters(kind, variant):
+def panel_filters(kind, variant, box=None):
     """Return (top, bottom) crop filters for a 1920x1080 source -> 1080x960 each."""
     z_top, z_bot = (1.0, 1.18) if variant % 2 == 0 else (1.18, 1.0)
     if kind == 'screen':
         # top: the shared screen (left of the cam overlay); bottom: the cam overlay
         cw, ch = 1215 / z_top, 1080 / z_top
         top = f"crop={cw:.0f}:{ch:.0f}:{max(0, 640 - cw / 2):.0f}:{(1080 - ch) / 2:.0f}"
+        if box:  # explicit region of the screen (whole video, or a zoom on the action), letterboxed
+            x, y, w, h = box
+            top = (f"crop={w}:{h}:{x}:{y},scale={W}:{PANEL_H}:force_original_aspect_ratio=decrease:flags=lanczos,"
+                   f"pad={W}:{PANEL_H}:(ow-iw)/2:(oh-ih)/2:color=0x2A0A5E")
         cw2 = 400 / z_bot; ch2 = cw2 / 1.125
         bot = f"crop={cw2:.0f}:{ch2:.0f}:{1605 - cw2 / 2:.0f}:{max(0, 177 - ch2 / 2):.0f}"
     elif kind == 'match':
@@ -127,6 +131,14 @@ def panel_filters(kind, variant):
     return f"{top},{sc}", f"{bot},{sc}"
 
 
+def box_for(a, b):
+    m = (a + b) / 2
+    for t0, t1, bx in CFG.get('boxes') or []:
+        if t0 <= m <= t1:
+            return bx
+    return CFG.get('screen_box')
+
+
 def render_segment(vod, a, b, kind, variant, out, audio=True):
     if kind == 'full':
         z = 1.0 if variant % 2 == 0 else 1.12
@@ -134,7 +146,7 @@ def render_segment(vod, a, b, kind, variant, out, audio=True):
               f"boxblur=30:2,eq=brightness=-0.12[bg];[b]scale={W * z:.0f}:-2,crop={W}:ih[fg];"
               f"[bg][fg]overlay=0:170,setsar=1,format=yuv420p[v]")
     else:
-        top, bot = panel_filters(kind, variant)
+        top, bot = panel_filters(kind, variant, box_for(a, b) if kind == 'screen' else None)
         fc = f"[0:v]fps={FPS},split[a][b];[a]{top}[t];[b]{bot}[u];[t][u]vstack,format=yuv420p[v]"
     nf = max(1, round((b - a) * FPS))
     if audio:
@@ -454,7 +466,7 @@ def detect_layout(vod, t, vid):
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']

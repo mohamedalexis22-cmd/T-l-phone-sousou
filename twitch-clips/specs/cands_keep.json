@@ -12,6 +12,17 @@
  },
  {
   "vod": "2944665481",
+  "slug": "m_causerie",
+  "start": 5307,
+  "end": 5442,
+  "title": [
+   "ON RÉAGIT À LA CAUSERIE",
+   "DU COACH"
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2944665481",
   "slug": "m_coach_nolan",
   "start": 5304,
   "end": 5362,

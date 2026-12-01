@@ -1104,10 +1104,10 @@
   ]
  },
  "x481_11935": {
-  "hook_at": "T'as pris un assassin, là.",
+  "hook_at": "Il servait à tirer.",
   "hook_text": [
    "ROUGE OU JAUNE ?",
-   "« T'AS PRIS UN ASSASSIN »"
+   "REGARDE LE TACLE"
   ],
   "fixes": [
    [
@@ -1152,7 +1152,26 @@
    "TACLE D'ASSASSIN"
   ],
   "start_at": "là j'ai vu là",
-  "end_after": "Le mécanique, il touche la balle."
+  "end_after": "Le mécanique, il touche la balle.",
+  "screen_box": [
+   170,
+   40,
+   1590,
+   940
+  ],
+  "boxes": [
+   [
+    46.5,
+    55.5,
+    [
+     1000,
+     330,
+     780,
+     690
+    ]
+   ]
+  ],
+  "hook_end": "Il a toujours pas eu le tac."
  },
  "x654_121": {
   "title": [
@@ -1501,6 +1520,57 @@
    [
     "petit sage sur le voile ?",
     "petit sage sur le tableau ?"
+   ]
+  ]
+ },
+ "m_causerie": {
+  "title": [
+   "ON RÉAGIT À LA CAUSERIE",
+   "DU COACH"
+  ],
+  "start_at": "Mon rêve qui dit,",
+  "hook_at": "Là, mon rêve c'est qu'il parle",
+  "hook_end": "les gens persos.",
+  "hook_text": [
+   "« MON RÊVE C'EST QUE",
+   "LE COACH PARLE DE NOLAN »"
+  ],
+  "fixes": [
+   [
+    "Mon rêve qui dit, mon rêve...",
+    "Mon rêve..."
+   ],
+   [
+    "de nous les gens persos.",
+    "de Nolan perso."
+   ],
+   [
+    "C'est que t'as un putain de couilles sur la tête.",
+    ""
+   ],
+   [
+    "Il a dit du plomb.",
+    ""
+   ],
+   [
+    "7 000, t'as jure.",
+    "7 minutes elle dure."
+   ],
+   [
+    "4 000 Pierrick dans l'air.",
+    "4 000 Pierrick."
+   ],
+   [
+    "C'est moi, j'ai la vidéo.",
+    "C'est bon, j'ai la vidéo."
+   ],
+   [
+    "Vous allez acheter un pied, voilà.",
+    ""
+   ],
+   [
+    "Je pars à la discussion.",
+    ""
    ]
   ]
  }
