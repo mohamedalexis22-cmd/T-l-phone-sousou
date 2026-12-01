@@ -1579,24 +1579,41 @@
    "IL M'A MIS TITULAIRE",
    "POUR M'ÉTEINDRE"
   ],
-  "start_at": "Attends, attends, attends, comment il peut te dire ça ?",
-  "end_after": "J'aurais sauvé le match.",
-  "hook_at": "là, il m'a mis titulaire pour m'éteindre.",
+  "start_at": "(LE COACH PARLE)",
+  "end_after": "J'aurais saboté le match !",
+  "hook_at": "il m'a mis le titulaire",
+  "hook_end": "pour mettre un ordre.",
   "hook_text": [
    "LA CAUSERIE D'AVANT-MATCH",
    "« IL M'A MIS TITULAIRE POUR M'ÉTEINDRE »"
   ],
   "fixes": [
    [
-    "On dirait un côté de Clotus.",
+    "il m'a mis le titulaire pour mettre un ordre.",
+    "il m'a mis titulaire pour m'éteindre."
+   ],
+   [
+    "On dirait un côté de Clotou.",
     ""
    ],
    [
-    "Hey, dans tout cas, tu pules à l'heure.",
+    "Le match n'avait pas que mon fil.",
     ""
    ],
    [
-    "Attends, mais ça tue à moi ?",
+    "J'aurais un grand.",
+    ""
+   ],
+   [
+    "Hey, dans tout cas, tu es plus là-bas.",
+    ""
+   ],
+   [
+    "Toi, quand est-ce que ça ?",
+    "Quand il te dit ça,"
+   ],
+   [
+    "Non mais ça tue un match t'as !",
     ""
    ],
    [
@@ -1604,7 +1621,7 @@
     ""
    ],
    [
-    "je vois ta fille, elle me fait...",
+    "j'vois ta fille et moi...",
     ""
    ],
    [
@@ -1612,20 +1629,60 @@
     ""
    ],
    [
-    "Le match il n'y avait pas de conflits.",
+    "Votre maillot il était étant.",
+    "Votre maillot, il était moche."
+   ],
+   [
+    "Il est tellement guile, il le lança à la fin de la fête.",
     ""
    ],
    [
-    "Genre un grand ?",
+    "On revient à ce musclet de la fête.",
     ""
+   ],
+   [
+    "La chapelle à l'écœur.",
+    ""
+   ],
+   [
+    "On revient à l'aventure.",
+    ""
+   ],
+   [
+    "Ah ça un gal",
+    ""
+   ],
+   [
+    "à l'entraînement, je m'éprisais.",
+    ""
+   ],
+   [
+    "Après ce qu'en fait,",
+    "Après en fait,"
    ],
    [
     "Il a fait ça pour les vidéos, il a fait ça pour les vidéos, il a fait ça pour les vidéos.",
     "Il a fait ça pour les vidéos, pour les vidéos !"
    ],
    [
-    "J'aurais sauvé le match.",
-    "J'aurais saboté le match !"
+    "Il n'a même pas joué à TK.",
+    "Il a même pas joué à la Tekka."
+   ],
+   [
+    "On va y être là.",
+    ""
+   ],
+   [
+    "Je ne l'ai jamais rendu.",
+    ""
+   ],
+   [
+    "Comment peux-tu dire ça ?",
+    "Comment il peut te dire ça ?"
+   ],
+   [
+    "de toi",
+    ""
    ]
   ]
  },
