@@ -930,5 +930,500 @@
    "BRAHIM DÍAZ",
    "« C'EST POUR ÇA QUE T'AS RATÉ TA PANENKA »"
   ]
+ },
+ "m_compile_vigile": {
+  "start_at": "C'est quoi cette frappe ?",
+  "hook_at": "pourquoi tu marches comme un vigile",
+  "hook_end": "Je ne comprends pas en fait.",
+  "hook_text": [
+   "ON RÉAGIT À LA COMPILE",
+   "« IL MARCHE COMME UN VIGILE »"
+  ],
+  "fixes": [
+   [
+    "Aguilain",
+    "Aguilain"
+   ],
+   [
+    "yombe",
+    "ambiance"
+   ],
+   [
+    "La pénique.",
+    "Le péno."
+   ]
+  ],
+  "title": [
+   "POURQUOI IL MARCHE",
+   "COMME UN VIGILE ?"
+  ]
+ },
+ "m_compile_video": {
+  "start_at": "Ah c'est moi, j'ai la vidéo",
+  "fixes": [
+   [
+    "Il pue la merde !",
+    "Il pue la merde !"
+   ]
+  ],
+  "title": [
+   "SA COMPILE DURE",
+   "7 MINUTES"
+  ]
+ },
+ "m_compile_ludrick": {
+  "start_at": "Vas-y, venez, on met Ludrik",
+  "hook_at": "Ah, Ludrik, t'es pas sérieux ?",
+  "hook_text": [
+   "LA COMPILE DE LUDRICK",
+   "« T'ES PAS SÉRIEUX ? »"
+  ],
+  "fixes": [
+   [
+    "Ludrik",
+    "Ludrick"
+   ],
+   [
+    "Maïr.",
+    "Niro."
+   ],
+   [
+    "Naïr",
+    "Niro"
+   ]
+  ],
+  "title": [
+   "ON MET LA COMPILE",
+   "DE LUDRICK"
+  ]
+ },
+ "x481_264": {
+  "start_at": "Mais non, il faut que ça aille",
+  "title": [
+   "LA LUMIÈRE QUI",
+   "GÂCHE TOUT LE LIVE"
+  ]
+ },
+ "x481_329": {
+  "start_at": "Nola, tu veux voir",
+  "fixes": [
+   [
+    "Nola,",
+    "Nolan,"
+   ],
+   [
+    "Mataigny",
+    "Mathéo"
+   ]
+  ],
+  "title": [
+   "ON REFAIT NOS",
+   "RÉACTIONS EN DIRECT"
+  ]
+ },
+ "x481_3590": {
+  "title": [
+   "CHAMPION AVEC",
+   "L'ÉQUIPE 2"
+  ]
+ },
+ "x481_3770": {
+  "start_at": "C'était en coupe ça.",
+  "hook_at": "Tout le monde a tiré, même le goal",
+  "hook_text": [
+   "SÉANCE DE TIRS AU BUT",
+   "« MÊME LE GOAL A TIRÉ »"
+  ],
+  "title": [
+   "MÊME LE GOAL",
+   "A TIRÉ SON PÉNO"
+  ]
+ },
+ "x481_5622": {
+  "hook_at": "Ils ont fait la seule vidéo où il marque ?",
+  "hook_text": [
+   "LA SEULE VIDÉO",
+   "OÙ IL MARQUE"
+  ],
+  "title": [
+   "LA SEULE VIDÉO",
+   "OÙ IL MARQUE"
+  ]
+ },
+ "x481_5755": {
+  "hook_at": "L'arbitre qui nous a demandé 100 euros.",
+  "hook_text": [
+   "L'ARBITRE QUI NOUS A",
+   "DEMANDÉ 100 € ?!"
+  ],
+  "fixes": [
+   [
+    "Yussef Yunez Yasin.",
+    "Youssef, Younès, Yassine."
+   ]
+  ],
+  "title": [
+   "L'ARBITRE QUI NOUS A",
+   "DEMANDÉ 100 EUROS"
+  ]
+ },
+ "x481_5931": {
+  "start_at": "Antoine, salut, je vous regarde",
+  "title": [
+   "UN VIEWER NOUS A FAIT",
+   "UNE MUSIQUE"
+  ]
+ },
+ "x481_6233": {
+  "hook_at": "tu joues en foot sans chaussettes.",
+  "hook_text": [
+   "IL JOUE AU FOOT",
+   "SANS CHAUSSETTES"
+  ],
+  "fixes": [
+   [
+    "cremé",
+    "Crémé"
+   ]
+  ],
+  "title": [
+   "IL JOUE AU FOOT",
+   "SANS CHAUSSETTES"
+  ]
+ },
+ "x481_6994": {
+  "fixes": [
+   [
+    "Ludrik",
+    "Ludrick"
+   ]
+  ],
+  "title": [
+   "LUDRICK MARQUE",
+   "ENFIN !"
+  ]
+ },
+ "x481_11935": {
+  "hook_at": "T'as pris un assassin, là.",
+  "hook_text": [
+   "ROUGE OU JAUNE ?",
+   "« T'AS PRIS UN ASSASSIN »"
+  ],
+  "fixes": [
+   [
+    "remlait",
+    "revenait"
+   ],
+   [
+    "Rouges, bros, les flés.",
+    "Rouge, frérot."
+   ],
+   [
+    "tacler l'âme.",
+    "tacler là."
+   ]
+  ],
+  "title": [
+   "IL S'EST PRIS UN",
+   "TACLE D'ASSASSIN"
+  ]
+ },
+ "x654_121": {
+  "title": [
+   "ON PASSE À",
+   "10 FOLLOWERS"
+  ]
+ },
+ "x654_2096": {
+  "start_at": "C'est quelqu'un qui t'insulte",
+  "title": [
+   "SON PREMIER SUB",
+   "L'INSULTE"
+  ]
+ },
+ "x654_5082": {
+  "fixes": [
+   [
+    "Montour Pitch.",
+    "Mitroglou."
+   ],
+   [
+    "Montour Pitch.",
+    "Mitroglou."
+   ]
+  ],
+  "title": [
+   "T'AS ÉCRIT VILLA",
+   "WESH"
+  ]
+ },
+ "x654_5796": {
+  "fixes": [
+   [
+    "Grilish,",
+    "Grealish,"
+   ],
+   [
+    "Grilish",
+    "Grealish"
+   ],
+   [
+    "Jams Miller,",
+    "James Milner,"
+   ]
+  ],
+  "title": [
+   "GREALISH,",
+   "J'AIME DE LA VIE"
+  ]
+ },
+ "x654_6033": {
+  "fixes": [
+   [
+    "Anton Griezmann,",
+    "Antoine Griezmann,"
+   ]
+  ],
+  "title": [
+   "MEILLEURS BUTEURS",
+   "DE LDC DEPUIS 2014"
+  ]
+ },
+ "x654_7123": {
+  "hook_at": "Bousquet, faut pas abuser frérot.",
+  "hook_text": [
+   "BUSQUETS MEILLEUR BUTEUR ?",
+   "« FAUT PAS ABUSER »"
+  ],
+  "fixes": [
+   [
+    "Bousquet",
+    "Busquets"
+   ],
+   [
+    "Bousquet,",
+    "Busquets,"
+   ],
+   [
+    "Bousquet...",
+    "Busquets..."
+   ],
+   [
+    "du PLG",
+    "du PSG"
+   ]
+  ],
+  "title": [
+   "IL PROPOSE BUSQUETS",
+   "FAUT PAS ABUSER"
+  ]
+ },
+ "x654_7524": {
+  "title": [
+   "C'EST QUI",
+   "SHALOM ?"
+  ]
+ },
+ "x654_7602": {
+  "start_at": "Ah, Yacine, ça va ?",
+  "title": [
+   "DEPUIS QU'IL A DIT",
+   "« JE SUIS GROS »"
+  ]
+ },
+ "x654_7886": {
+  "title": [
+   "LE QUIZ DES BUTEURS",
+   "DU SHAKHTAR"
+  ]
+ },
+ "x654_8071": {
+  "fixes": [
+   [
+    "Crava Rich,",
+    "Kovačić,"
+   ],
+   [
+    "Crava Rich",
+    "Kovačić"
+   ]
+  ],
+  "title": [
+   "LA VÉRITÉ",
+   "C'EST TRICHÉ"
+  ]
+ },
+ "x654_9715": {
+  "start_at": "Yannis, t'as toujours pas payé",
+  "hook_at": "Yannis, t'as toujours pas payé ta participation.",
+  "hook_text": [
+   "YANNIS T'AS TOUJOURS",
+   "PAS PAYÉ"
+  ],
+  "title": [
+   "YANNIS T'AS TOUJOURS",
+   "PAS PAYÉ"
+  ]
+ },
+ "x654_14895": {
+  "title": [
+   "IL A ABANDONNÉ",
+   "LE QUIZ"
+  ]
+ },
+ "x654_17712": {
+  "start_at": "Règlement de la TKR.",
+  "fixes": [
+   [
+    "TKR.",
+    "Tekka."
+   ]
+  ],
+  "title": [
+   "RÈGLEMENT",
+   "DE LA TEKKA"
+  ]
+ },
+ "x654_18121": {
+  "title": [
+   "TU PEUX NOUS FAIRE",
+   "UN VIREMENT ?"
+  ]
+ },
+ "x654_18316": {
+  "title": [
+   "RÈGLEMENT :",
+   "PAS DE FILLES ?"
+  ]
+ },
+ "x368_160": {
+  "start_at": "Qui a acheté des vues",
+  "title": [
+   "QUI A ACHETÉ",
+   "DES VUES WALLAH ?"
+  ]
+ },
+ "x368_2020": {
+  "hook_at": "Je sais pas faire cuire de pâtes.",
+  "hook_text": [
+   "IL SAIT PAS FAIRE",
+   "CUIRE DES PÂTES"
+  ],
+  "fixes": [
+   [
+    "suffusion",
+    "Fusion"
+   ],
+   [
+    "vitrie",
+    "Vitry"
+   ],
+   [
+    "Vitrie,",
+    "Vitry,"
+   ],
+   [
+    "3 et remplier.",
+    "Thiais et Rungis."
+   ],
+   [
+    "3 et remplier.",
+    "Thiais et Rungis."
+   ]
+  ],
+  "title": [
+   "IL SAIT PAS FAIRE",
+   "CUIRE DES PÂTES"
+  ]
+ },
+ "x368_2341": {
+  "title": [
+   "POURQUOI ON A",
+   "QUE 6 ABONNÉS ?"
+  ]
+ },
+ "x368_3492": {
+  "start_at": "le travail m'appelle",
+  "title": [
+   "LA PUB EN PLEIN",
+   "LIVE"
+  ]
+ },
+ "x368_3803": {
+  "title": [
+   "ON LE GARDE",
+   "OU ON LE VEND ?"
+  ]
+ },
+ "x368_4020": {
+  "title": [
+   "ACHETÉ 4 MILLIONS",
+   "ON EN VEUT 30"
+  ]
+ },
+ "x368_4116": {
+  "fixes": [
+   [
+    "Das Lever.",
+    "Dasilva."
+   ],
+   [
+    "Damsegarde",
+    "Damsgaard"
+   ]
+  ],
+  "title": [
+   "IL RESSEMBLE AU",
+   "GARS DE BREAKING BAD"
+  ]
+ },
+ "x368_5156": {
+  "title": [
+   "TOUT LE MONDE VEUT",
+   "KAVAN SULLIVAN"
+  ]
+ },
+ "x888_422": {
+  "title": [
+   "T'AS PAS LE CHOIX",
+   "T'ES MODÉRATRICE"
+  ]
+ },
+ "x888_2991": {
+  "fixes": [
+   [
+    "Shamsa Oud.",
+    "Shams."
+   ],
+   [
+    "Shamsa Oud,",
+    "Shams,"
+   ],
+   [
+    "Couéneau",
+    "Couéneau"
+   ]
+  ],
+  "title": [
+   "LE TRIO QUI",
+   "FAISAIT LA LOI"
+  ]
+ },
+ "x888_3205": {
+  "title": [
+   "RECONNU",
+   "À LA CAISSE"
+  ]
+ },
+ "x888_4371": {
+  "hook_at": "Ils avaient pris 4-0 en 5 minutes.",
+  "hook_text": [
+   "4-0 EN 5 MINUTES",
+   "PUIS 9-1"
+  ],
+  "title": [
+   "ILS SE SONT",
+   "PRIS 9-1"
+  ]
  }
 }
