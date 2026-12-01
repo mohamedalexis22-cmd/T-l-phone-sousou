@@ -12,12 +12,23 @@
  },
  {
   "vod": "2944665481",
-  "slug": "m_compile_video",
-  "start": 5365,
-  "end": 5440,
+  "slug": "m_coach_nolan",
+  "start": 5304,
+  "end": 5362,
   "title": [
-   "SA COMPILE DURE",
-   "7 MINUTES"
+   "LE COACH QUI PARLE",
+   "DE NOLAN"
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2944665481",
+  "slug": "m_quatre_zones",
+  "start": 5424,
+  "end": 5512,
+  "title": [
+   "NOLAN, CITE-NOUS",
+   "LES 4 ZONES"
   ],
   "kind": "screen"
  },
@@ -135,7 +146,7 @@
   "vod": "2944665481",
   "slug": "x481_11935",
   "start": 11897,
-  "end": 11943,
+  "end": 11980,
   "title": [
    "IL S'EST PRIS UN",
    "TACLE D'ASSASSIN"

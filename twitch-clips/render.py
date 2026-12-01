@@ -127,13 +127,23 @@ def panel_filters(kind, variant):
     return f"{top},{sc}", f"{bot},{sc}"
 
 
-def render_segment(vod, a, b, kind, variant, out):
-    top, bot = panel_filters(kind, variant)
-    fc = (f"[0:v]fps={FPS},split[a][b];[a]{top}[t];[b]{bot}[u];[t][u]vstack,format=yuv420p[v];"
-          f"[0:a]aresample=48000,aformat=channel_layouts=stereo[au]")
-    run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-i', vod, '-t', f'{b - a:.3f}',
-         '-filter_complex', fc, '-map', '[v]', '-map', '[au]',
-         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-c:a', 'aac', '-b:a', '192k', out])
+def render_segment(vod, a, b, kind, variant, out, audio=True):
+    if kind == 'full':
+        z = 1.0 if variant % 2 == 0 else 1.12
+        fc = (f"[0:v]fps={FPS},split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"boxblur=30:2,eq=brightness=-0.12[bg];[b]scale={W * z:.0f}:-2,crop={W}:ih[fg];"
+              f"[bg][fg]overlay=0:170,setsar=1,format=yuv420p[v]")
+    else:
+        top, bot = panel_filters(kind, variant)
+        fc = f"[0:v]fps={FPS},split[a][b];[a]{top}[t];[b]{bot}[u];[t][u]vstack,format=yuv420p[v]"
+    nf = max(1, round((b - a) * FPS))
+    if audio:
+        fc += f";[0:a]atrim=0:{b - a:.3f},aresample=48000,aformat=channel_layouts=stereo[au]"
+    cmd = ['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-i', vod, '-filter_complex', fc, '-map', '[v]',
+           '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18']
+    if audio:
+        cmd += ['-map', '[au]', '-c:a', 'aac', '-b:a', '192k']
+    run(cmd + [out])
 
 
 # ---------------------------------------------------------------- graphics
@@ -393,6 +403,54 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return bleeps
 
 
+def continuous_segments(words, start, end, max_len=4.5, min_len=1.5):
+    """No time is removed: split [start, end] into back-to-back pieces (framing changes only),
+    boundaries placed in pauses between words and snapped to whole frames."""
+    ws = [w for w in words if w['s'] >= start and w['e'] <= end]
+    snap = lambda t: start + round((t - start) * FPS) / FPS
+    bounds, cut = [start], start
+    for i, w in enumerate(ws):
+        nxt = ws[i + 1]['s'] if i + 1 < len(ws) else end
+        if w['e'] - cut > max_len and end - w['e'] > min_len and nxt - w['e'] > 0.05:
+            cut = snap((w['e'] + nxt) / 2); bounds.append(cut)
+    if end - cut > max_len * 2:
+        t = cut + max_len
+        while end - t > min_len:
+            bounds.append(snap(t)); t += max_len
+    bounds.append(snap(end))
+    return [(a, b) for a, b in zip(bounds, bounds[1:]) if b - a > 1 / FPS], ws
+
+
+REF_DIR = '/home/user/clips/work/refs'
+
+
+def _small(vod, t):
+    import numpy as np
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', f'{t:.2f}', '-i', vod, '-frames:v', '1',
+                          '-vf', 'scale=192:108', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    if len(raw) < 192 * 108 * 3:
+        return None
+    return np.frombuffer(raw, np.uint8).reshape(108, 192, 3).astype(float)
+
+
+def detect_layout(vod, t, vid):
+    """'room' (full room cam), 'screen' (shared screen + cam overlay top-right) or 'full' (anything else:
+    show the whole frame, never a blind crop). Compared against reference frames of the same live."""
+    import numpy as np
+    a = _small(vod, t)
+    try:
+        rc = np.load(f'{REF_DIR}/{vid}_cam.npy'); rr = np.load(f'{REF_DIR}/{vid}_room.npy')
+    except Exception:
+        return 'full' if a is None else scene_kind(vod, t)
+    if a is None:
+        return 'full'
+    if np.abs(a - rr).mean() < 45:
+        return 'room'
+    if np.abs(a[2:34, 142:180] - rc[2:34, 142:180]).mean() < 45:
+        return 'screen'
+    return 'full'
+
+
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
@@ -401,25 +459,36 @@ def main(spec_path):
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
     words = [w for seg in json.load(open(spec['transcript'])) for w in seg['words']]
-    segs, ws = speech_segments(words, start, end)
     tmp = tempfile.mkdtemp(prefix='tekka_')
     random.seed(int(start))
+    # clean, fully decoded copy of the source: no broken frames when seeking into the .ts
+    src = os.path.join(tmp, 'src.mp4')
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-fflags', '+genpts+discardcorrupt', '-i', vod, '-r', str(FPS),
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-g', str(FPS), '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', src])
+    vod = src
+    segs, ws = continuous_segments(words, start, end)
+    vid = spec.get('vid', '')
 
-    # 1. segments (jump cuts + alternating framing)
+    # 1. segments: continuous time, framing changes + layout detected per piece
     parts, variant, prev_screen = [], 0, None
     for i, (a, b) in enumerate(segs):
-        scr = scene_kind(vod, (a + b) / 2) if CFG['kind'] in (None, 'auto_room') else CFG['kind']
-        if CFG['kind'] == 'auto_room' and scr == 'match':
+        if CFG['kind'] == 'room':
             scr = 'room'
+        else:
+            ks = [detect_layout(vod, a + (b - a) * q, vid) for q in (0.2, 0.5, 0.8)]
+            scr = 'full' if 'full' in ks else max(set(ks), key=ks.count)
         variant = variant + 1 if scr == prev_screen else 0
         prev_screen = scr
         p = os.path.join(tmp, f'seg{i:03d}.mp4')
-        render_segment(vod, a, b, scr, variant, p)
+        render_segment(vod, a, b, scr, variant, p, audio=False)
         parts.append(p)
     lst = os.path.join(tmp, 'list.txt')
     open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    vcat = os.path.join(tmp, 'vcat.mp4')
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vcat])
     base = os.path.join(tmp, 'base.mp4')
-    run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', base])
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vcat, '-ss', f'{segs[0][0]:.3f}', '-i', vod,
+         '-map', '0:v', '-map', '1:a', '-t', f'{segs[-1][1] - segs[0][0]:.3f}', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', base])
     real = [probe_dur(p) for p in parts]
     segs = [(a, b, d) for (a, b), d in zip(segs, real)]
     dur = probe_dur(base)
@@ -441,7 +510,7 @@ def main(spec_path):
     OUT_D = 1.6
 
     # 3. compose: banner slides in, captions, progress dot, popups, flash on hard cuts
-    flash = ''.join(f"drawbox=x=0:y=0:w=iw:h=ih:color=white@0.35:t=fill:enable='between(t,{c:.2f},{c + 0.05:.2f})'," for c in cut_times[2::5])
+    flash = ''
     flash += ''.join(f"drawbox=x=0:y=0:w=iw:h=ih:color=0x7B2CFF@0.30:t=fill:enable='between(t,{a:.2f},{a + 0.08:.2f})'," for a, b in bleeps)
     pop_in = lambda t0: f"if(lt(t,{t0}+0.12),(t-{t0})/0.12,1)"
     fc = (
@@ -484,9 +553,7 @@ def main(spec_path):
     if spec.get('hook'):
         h = spec['hook']
         hp = os.path.join(tmp, 'hook_raw.mp4')
-        kind = scene_kind(vod, (h['start'] + h['end']) / 2) if CFG['kind'] in (None, 'auto_room') else CFG['kind']
-        if CFG['kind'] == 'auto_room' and kind == 'match':
-            kind = 'room'
+        kind = 'room' if CFG['kind'] == 'room' else detect_layout(vod, (h['start'] + h['end']) / 2, vid)
         render_segment(vod, h['start'], h['end'], kind, 1, hp)
         hd = probe_dur(hp)
         hw = [w for w in words if w['s'] >= h['start'] and w['e'] <= h['end']]

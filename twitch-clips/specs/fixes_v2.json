@@ -1121,12 +1121,38 @@
    [
     "tacler l'âme.",
     "tacler là."
+   ],
+   [
+    "tac de lui.",
+    "tacle de loin."
+   ],
+   [
+    "le tac.",
+    "le tacle."
+   ],
+   [
+    "Le mécanique,",
+    "Le mec,"
+   ],
+   [
+    "Il a pris les deux champs.",
+    "Il a pris les deux jambes."
+   ],
+   [
+    "Il servait à tirer.",
+    "Il s'apprêtait à tirer."
+   ],
+   [
+    "ce qui est boom,",
+    "ce qui est ouf,"
    ]
   ],
   "title": [
    "IL S'EST PRIS UN",
    "TACLE D'ASSASSIN"
-  ]
+  ],
+  "start_at": "là j'ai vu là",
+  "end_after": "Le mécanique, il touche la balle."
  },
  "x654_121": {
   "title": [
@@ -1424,6 +1450,58 @@
   "title": [
    "ILS SE SONT",
    "PRIS 9-1"
+  ]
+ },
+ "m_coach_nolan": {
+  "title": [
+   "LE COACH QUI PARLE",
+   "DE NOLAN"
+  ],
+  "fixes": [
+   [
+    "Nolympe",
+    "Nolan"
+   ],
+   [
+    "Nolympe,",
+    "Nolan,"
+   ],
+   [
+    "C'est que t'as un putain de couilles sur la tête.",
+    ""
+   ]
+  ]
+ },
+ "m_quatre_zones": {
+  "title": [
+   "NOLAN, CITE-NOUS",
+   "LES 4 ZONES"
+  ],
+  "fixes": [
+   [
+    "Nelan,",
+    "Nolan,"
+   ],
+   [
+    "Nelan",
+    "Nolan"
+   ],
+   [
+    "la truie.",
+    "le truc."
+   ],
+   [
+    "zones, Fondad ?",
+    "zones ?"
+   ],
+   [
+    "des verres des",
+    "des"
+   ],
+   [
+    "petit sage sur le voile ?",
+    "petit sage sur le tableau ?"
+   ]
   ]
  }
 }
