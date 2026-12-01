@@ -1573,5 +1573,119 @@
     ""
    ]
   ]
+ },
+ "m_cav_titulaire": {
+  "title": [
+   "IL M'A MIS TITULAIRE",
+   "POUR M'ÉTEINDRE"
+  ],
+  "start_at": "Attends, attends, attends, comment il peut te dire ça ?",
+  "end_after": "J'aurais sauvé le match.",
+  "hook_at": "là, il m'a mis titulaire pour m'éteindre.",
+  "hook_text": [
+   "LA CAUSERIE D'AVANT-MATCH",
+   "« IL M'A MIS TITULAIRE POUR M'ÉTEINDRE »"
+  ],
+  "fixes": [
+   [
+    "On dirait un côté de Clotus.",
+    ""
+   ],
+   [
+    "Hey, dans tout cas, tu pules à l'heure.",
+    ""
+   ],
+   [
+    "Attends, mais ça tue à moi ?",
+    ""
+   ],
+   [
+    "J'étais là, j'étais au mode.",
+    ""
+   ],
+   [
+    "je vois ta fille, elle me fait...",
+    ""
+   ],
+   [
+    "j'aurais tous aboité pour eux.",
+    ""
+   ],
+   [
+    "Le match il n'y avait pas de conflits.",
+    ""
+   ],
+   [
+    "Genre un grand ?",
+    ""
+   ],
+   [
+    "Il a fait ça pour les vidéos, il a fait ça pour les vidéos, il a fait ça pour les vidéos.",
+    "Il a fait ça pour les vidéos, pour les vidéos !"
+   ]
+  ]
+ },
+ "m_cav_endormir": {
+  "title": [
+   "LA CAUSERIE QUI",
+   "NOUS ENDORT"
+  ],
+  "start_at": "Il a encore pris sa décision",
+  "end_after": "Il y a 2-0 au mi-temps, là, je crois.",
+  "hook_at": "Là, il est en train de nous endormir.",
+  "hook_text": [
+   "LA CAUSERIE D'AVANT-MATCH",
+   "« IL EST EN TRAIN DE NOUS ENDORMIR »"
+  ],
+  "fixes": [
+   [
+    "Il m'a pris une désio.",
+    ""
+   ],
+   [
+    "Pour le temps, les deux dames.",
+    ""
+   ],
+   [
+    "Est-ce que vous avez vu le logement de tête ?",
+    ""
+   ],
+   [
+    "Allez, le gentil, il t'accueille.",
+    ""
+   ],
+   [
+    "Parce que je pense qu'il n'a pas du dire que c'est ça.",
+    ""
+   ],
+   [
+    "Il accueille le mec.",
+    ""
+   ],
+   [
+    "Ça se voit, il accueille.",
+    ""
+   ],
+   [
+    "Tu sais, c'est 16. Tu sais qu'il y a encore des coachs en feignure, là.",
+    ""
+   ],
+   [
+    "C'est parce que déjà dans l'engouement, il y a des coups.",
+    ""
+   ],
+   [
+    "Il y a de l'espoir dans le dieu.",
+    ""
+   ],
+   [
+    "Je pense qu'il a pensé bien.",
+    ""
+   ],
+   [
+    "Il voulait pas re-insulter.",
+    ""
+   ]
+  ]
  }
 }
