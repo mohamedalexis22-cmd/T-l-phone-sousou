@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekka Tier List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plateau de live, énergique, lisible de loin
+   IDEA: le tableau de cartes FUT d'un vestiaire, éclairé en bleu nuit
+   PICTURE: la tier list elle-même, cartes qui changent de skin selon la ligne
+   COLOUR and TYPE: bleu nuit profond, bleu électrique, or des cartes ; Barlow Condensed + Inter
+   LAYOUT: barre fine en haut, 6 lignes pleine largeur, banc des joueurs en bas */
+:root{color-scheme:dark;--bg:#030b22;--panel:#071a45;--line:#16357c;--ink:#eaf2ff;--mute:#8fa8d8;--acc:#2f7bff;--cy:#6fd3ff;--cw:clamp(66px,8.4vw,112px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0d3aa0 0,transparent 60%),radial-gradient(900px 500px at 100% 110%,#08307f 0,transparent 60%),var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wall{position:fixed;inset:-20%;z-index:-1;background:url(assets/tekka-logo.png) 0 0/120px auto repeat;opacity:.045;transform:rotate(-12deg);pointer-events:none}
+.beams{position:fixed;inset:0;z-index:-1;pointer-events:none;background:conic-gradient(from 200deg at 10% -10%,transparent 0 8deg,rgba(111,211,255,.10) 12deg,transparent 18deg 40deg),conic-gradient(from 140deg at 90% -10%,transparent 0 8deg,rgba(111,211,255,.10) 12deg,transparent 18deg 40deg)}
+.hero{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2.4vw,32px);padding:clamp(16px,2.6vw,30px) max(2.5vw,12px) 12px}
+.logo{position:relative;width:clamp(74px,9vw,126px);aspect-ratio:1;display:grid;place-items:center}
+.logo img{width:82%;filter:drop-shadow(0 0 14px rgba(111,211,255,.55))}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--cy),transparent 30%,var(--acc) 50%,transparent 80%,var(--cy));-webkit-mask:radial-gradient(circle,transparent 64%,#000 66%);mask:radial-gradient(circle,transparent 64%,#000 66%);animation:spin 6s linear infinite}
+.logo::after{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,#0d3aa0,#041038 70%);z-index:-1}
+@keyframes spin{to{transform:rotate(1turn)}}
+.htx{display:flex;flex-direction:column;gap:6px}
+.kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:6px;background:#e0193a;color:#fff;border-radius:6px;padding:3px 9px;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.brand{margin:0;font:400 clamp(40px,6.4vw,92px)/.9 Anton,'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;outline:none;background:linear-gradient(180deg,#fff 30%,#9fd8ff 70%,#3f86ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(47,123,255,.45))}
+.sub{margin:0;font:700 clamp(18px,2.2vw,28px)/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--cy);outline:none}
+.stats{display:flex;gap:10px}
+.stat{min-width:92px;text-align:center;background:linear-gradient(180deg,rgba(47,123,255,.25),rgba(7,26,69,.6));border:1px solid #2a58c0;border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:400 clamp(28px,3.4vw,44px)/1 Anton,sans-serif;color:#fff}
+.stat span{font:700 13px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--mute);letter-spacing:.5px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:6px max(2.5vw,12px) 16px}
+.tools .sp{flex:1}
+button{font:600 15px Inter,sans-serif;color:var(--ink);background:rgba(11,39,102,.85);border:1px solid #2450b0;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;backdrop-filter:blur(4px);transition:background .15s,transform .1s}
+button:hover{background:#12358a}button:active{transform:scale(.97)}button:focus-visible,[contenteditable]:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button.main{background:linear-gradient(180deg,#4a8dff,#1f5fe0);border-color:#7fb0ff;box-shadow:0 4px 16px rgba(47,123,255,.4)}button.main:hover{background:#4a8dff}
+button.warn{border-color:#b04a5a}button.armed{background:#b3263d;border-color:#ff6b80}
+main{padding:0 max(2.5vw,12px) 24px}
+.tiers{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(4,16,48,.7)}
+.row{display:grid;grid-template-columns:clamp(70px,9vw,120px) minmax(0,1fr);border-top:1px solid var(--line);min-height:calc(var(--cw)*1.4 + 16px)}
+.row:first-child{border-top:0}
+.lab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px 6px}
+.lab .ln{font:400 clamp(26px,3.6vw,52px)/1 Anton,sans-serif;text-transform:uppercase;outline:none;word-break:break-word;cursor:text;max-width:100%}
+.lab .lt{font:700 12px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;opacity:.75}
+.lab .lc{position:absolute;top:6px;right:7px;font:700 12px 'Barlow Condensed',sans-serif;opacity:.7}
+.lab[data-k=toty]{background:linear-gradient(160deg,#1747c9,#06195c);color:#fff;box-shadow:inset 0 0 0 1px #6fa0ff}
+.lab[data-k=icon]{background:linear-gradient(160deg,#ffffff,#d9dbe0);color:#8a6a12}
+.lab[data-k=noir]{background:linear-gradient(160deg,#20201a,#050505);color:#e6c66a}
+.lab[data-k=or]{background:linear-gradient(160deg,#f3d98a,#d7a83c);color:#3a2805}
+.lab[data-k=argent]{background:linear-gradient(160deg,#f2f3f5,#a9adb6);color:#2a2d33}
+.lab[data-k=bronze]{background:linear-gradient(160deg,#f1b38a,#b8653a);color:#3a1a08}
+.row .zone{background:linear-gradient(90deg,var(--tint),transparent 60%)}
+.zone{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:8px;min-height:100%;transition:background .15s}
+.zone.over{background:rgba(47,123,255,.16)}
+.bench{margin-top:16px;border:1px dashed #2a58c0;border-radius:14px;background:rgba(7,26,69,.6)}
+.bench h2{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px 0;font:700 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--mute)}
+.bench .zone{min-height:calc(var(--cw)*1.4 + 16px)}
+.empty{color:var(--mute);padding:14px;font-size:14px;align-self:center}
+.card{position:relative;width:var(--cw);aspect-ratio:5/7;flex:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.card .bg{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.card[data-k=pool] .bg{background:linear-gradient(170deg,#3b7dff,#0a2a78 55%,#061a4d);clip-path:polygon(50% 0,62% 4%,100% 6%,100% 86%,50% 100%,0 86%,0 6%,38% 4%);border-radius:6px}
+.card[data-k=toty] .bg{background-image:url(assets/card-toty.webp)}
+.card[data-k=icon] .bg{background-image:url(assets/card-icon.webp)}
+.card[data-k=noir] .bg{background-image:url(assets/card-noir.webp)}
+.card[data-k=or] .bg{background-image:url(assets/card-or.webp)}
+.card[data-k=argent] .bg{background-image:url(assets/card-argent.webp)}
+.card[data-k=bronze] .bg{background-image:url(assets/card-bronze.webp)}
+.card img{position:absolute;left:12%;top:11%;width:76%;height:54%;object-fit:contain;object-position:50% 100%;pointer-events:none;-webkit-user-drag:none}
+.card .nm{position:absolute;left:6%;right:6%;top:67%;text-align:center;font:800 calc(var(--cw)*.15)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2a1d05}
+.card .tg{position:absolute;left:12%;top:10%;font:800 calc(var(--cw)*.17)/1 'Barlow Condensed',sans-serif;color:#2a1d05;max-width:30%;overflow:hidden}
+.card[data-k=pool] .nm,.card[data-k=pool] .tg{color:#fff}
+.card[data-k=toty] .nm,.card[data-k=toty] .tg,.card[data-k=noir] .nm,.card[data-k=noir] .tg{color:#f3dc95}
+.card.lift{opacity:.35}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;transform-origin:center;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6))}
+.card.pop{animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(.8) rotateY(90deg)}60%{transform:scale(1.1) rotateY(0)}100%{transform:scale(1)}}
+.card.pop::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%) -150% 0/250% 100% no-repeat;animation:shine .8s ease .1s;pointer-events:none;mix-blend-mode:overlay}
+@keyframes shine{to{background-position:150% 0}}
+.dlg{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(1,6,20,.82);backdrop-filter:blur(6px);padding:16px}
+.dlg.on{display:grid}
+.box{width:min(520px,100%);max-height:94vh;overflow:auto;background:var(--panel);border:1px solid #2a58c0;border-radius:16px;padding:18px}
+.box h3{margin:0 0 12px;font:800 26px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.reveal .box{width:min(560px,100%);text-align:center;padding:14px}
+.reveal .ph{width:100%;max-height:68vh;object-fit:contain;border-radius:12px;background:#020818;animation:zoom .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes zoom{from{transform:scale(.4) rotateY(80deg);opacity:0}}
+.reveal .who{font:800 clamp(30px,6vw,48px)/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:10px 0 4px;color:var(--cy)}
+.reveal .tierline{color:var(--mute);margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#03112f;border:1px solid #2a58c0;border-radius:10px;padding:10px 12px;min-height:44px}
+input[type=file]{width:100%;font-size:14px;color:var(--mute)}
+.prev{display:flex;gap:10px;margin-top:10px}
+.prev div{flex:1;aspect-ratio:3/4;border:1px dashed #2a58c0;border-radius:10px;display:grid;place-items:center;color:var(--mute);font-size:13px;overflow:hidden;background:#03112f}
+.prev img{width:100%;height:100%;object-fit:contain}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+.bench h2 em{font-style:normal;background:#0b2766;border:1px solid #2a58c0;border-radius:20px;padding:0 10px;font-size:15px;color:var(--ink)}
+footer{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 0 28px;color:var(--mute);font:700 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+footer img{width:34px;opacity:.8}
+.rvlogo{position:absolute;right:14px;top:14px;width:46px;opacity:.85;z-index:2}
+.reveal .box{position:relative;background:radial-gradient(circle at 50% 0,#0f47c0,var(--panel) 60%);box-shadow:0 0 60px rgba(47,123,255,.45)}
+.rvbadge{display:inline-block;padding:4px 14px;border-radius:8px;font:400 22px Anton,sans-serif;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b2766;border:1px solid #2a58c0;padding:10px 16px;border-radius:10px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:760px){.hero{grid-template-columns:auto minmax(0,1fr)}.stats{grid-column:1/-1}.stat{flex:1}}
+@media(max-width:600px){.tools button{flex:1 1 auto}.tools .sp{display:none}}
+@media(prefers-reduced-motion:reduce){.logo::before,.live::before{animation:none}.card.pop,.card.pop::after,.reveal .ph{animation:none}}
+</style>
+</head>
+<body>
+<div class="wall"></div><div class="beams"></div>
+<header class="hero">
+  <div class="logo"><img src="assets/tekka-logo.png" alt="Logo Tekka"></div>
+  <div class="htx">
+    <div class="kick"><span class="live">Live</span><span>Tekka Cup · Romilly-sur-Seine</span></div>
+    <h1 class="brand">Tekka</h1>
+    <p class="sub" id="title" contenteditable="true" spellcheck="false">Tier list des meilleurs joueurs</p>
+  </div>
+  <div class="stats"><div class="stat"><b id="stRank">0</b><span>Classés</span></div><div class="stat"><b id="stAll">0</b><span>Joueurs</span></div></div>
+</header>
+<div class="tools">
+  <button class="main" id="addBtn">+ Ajouter un joueur</button>
+  <button id="sizeBtn">Taille des cartes</button>
+  <span class="sp"></span>
+  <button id="fsBtn">Plein écran</button>
+  <button class="warn" id="resetBtn">Tout remettre au banc</button>
+</div>
+<main>
+  <div class="tiers" id="tiers"></div>
+  <section class="bench"><h2>Banc des joueurs <em id="stPool">0</em></h2><div class="zone" id="z-pool" data-z="pool"></div></section>
+</main>
+<footer><img src="assets/tekka-logo.png" alt="">Tekka · Tier list officielle</footer>
+
+<div class="dlg reveal" id="rv"><div class="box">
+  <img class="rvlogo" src="assets/tekka-logo.png" alt="">
+  <img class="ph" id="rvImg" alt="">
+  <div class="who" id="rvName"></div>
+  <div><span class="rvbadge" id="rvTier"></span></div>
+  <div class="btns"><button id="rvEdit">Modifier</button><button id="rvBench">Renvoyer au banc</button><button class="main" id="rvClose">Fermer</button></div>
+</div></div>
+
+<div class="dlg" id="ed"><form class="box" id="edForm">
+  <h3 id="edTitle">Nouveau joueur</h3>
+  <label for="edName">Nom</label>
+  <input type="text" id="edName" maxlength="24" autocomplete="off" placeholder="Ex : Mec du B">
+  <label for="edHead">Tête détourée (PNG sans fond)</label>
+  <input type="file" id="edHead" accept="image/*">
+  <label for="edPhoto">Vraie photo (affichée quand on appuie)</label>
+  <input type="file" id="edPhoto" accept="image/*">
+  <div class="prev"><div id="pvHead">Tête</div><div id="pvPhoto">Photo</div></div>
+  <div id="multiWrap">
+    <label for="edMulti">Ou ajouter plein de têtes d'un coup</label>
+    <input type="file" id="edMulti" accept="image/*" multiple>
+    <p class="hint">Le nom du fichier devient le nom du joueur. Tu ajoutes les vraies photos après avec « Modifier ».</p>
+  </div>
+  <div class="btns"><button type="button" class="warn" id="edDel">Supprimer le joueur</button><button type="button" id="edCancel">Annuler</button><button type="submit" class="main">Enregistrer</button></div>
+</form></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const KEY='tekkaTier_v1';
+const TYPE={toty:'TOTY',icon:'Icône',noir:'TOTW',or:'Or',argent:'Argent',bronze:'Bronze'};
+const TINT={toty:'rgba(47,123,255,.22)',icon:'rgba(255,255,255,.10)',noir:'rgba(230,198,106,.10)',or:'rgba(243,200,90,.14)',argent:'rgba(200,205,215,.10)',bronze:'rgba(220,130,80,.13)'};
+const SKINS=['toty','icon','noir','or','argent','bronze'];
+const DEF={title:null,size:1,tiers:[{k:'toty',n:'S'},{k:'icon',n:'A'},{k:'noir',n:'B'},{k:'or',n:'C'},{k:'argent',n:'D'},{k:'bronze',n:'E'}],
+  players:{demo:{n:'Mec du B',head:'assets/demo-head.webp',photo:'assets/demo-photo.jpg'}},
+  place:{pool:['demo'],toty:[],icon:[],noir:[],or:[],argent:[],bronze:[]}};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.place)S=structuredClone(DEF);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
+
+/* images en IndexedDB */
+const URLS={};let db=null;
+const idb=new Promise(res=>{try{const r=indexedDB.open('tekkaTier',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}});
+const put=(k,blob)=>new Promise(res=>{URLS[k]=URL.createObjectURL(blob);if(!db)return res();try{const t=db.transaction('img','readwrite');t.objectStore('img').put(blob,k);t.oncomplete=res;t.onerror=res}catch(e){res()}});
+const get=k=>new Promise(res=>{if(!db)return res(null);try{const r=db.transaction('img').objectStore('img').get(k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)}catch(e){res(null)}});
+const del=k=>{try{db&&db.transaction('img','readwrite').objectStore('img').delete(k)}catch(e){}delete URLS[k]};
+const src=(id,f)=>URLS[id+'-'+f]||S.players[id]?.[f]||'';
+function shrink(file,max,type){return new Promise(res=>{const im=new Image();im.onload=()=>{const r=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||file),type,.86);URL.revokeObjectURL(im.src)};im.onerror=()=>res(file);im.src=URL.createObjectURL(file)})}
+
+/* rendu */
+const zoneOf=id=>Object.keys(S.place).find(z=>S.place[z].includes(id))||'pool';
+const tierName=k=>S.tiers.find(t=>t.k===k)?.n||'';
+function cardHTML(id,k){const p=S.players[id];const tag=k==='pool'?'':tierName(k);
+  return `<div class="card" data-id="${esc(id)}" data-k="${k}"><div class="bg"></div>${src(id,'head')?`<img src="${esc(src(id,'head'))}" alt="" draggable="false">`:''}<span class="tg">${esc(tag)}</span><span class="nm">${esc(p.n)}</span></div>`}
+function render(){
+  $('tiers').innerHTML=S.tiers.map(t=>`<div class="row" style="--tint:${TINT[t.k]}"><div class="lab" data-k="${t.k}"><span class="ln" contenteditable="true" spellcheck="false">${esc(t.n)}</span><span class="lt">${TYPE[t.k]}</span><span class="lc">${S.place[t.k].length}</span></div><div class="zone" data-z="${t.k}" id="z-${t.k}">${S.place[t.k].map(id=>cardHTML(id,t.k)).join('')}</div></div>`).join('');
+  const pool=S.place.pool;
+  $('z-pool').innerHTML=pool.length?pool.map(id=>cardHTML(id,'pool')).join(''):`<span class="empty">Banc vide. Ajoute des joueurs avec « + Ajouter un joueur ».</span>`;
+  const all=Object.keys(S.players).length;$('stAll').textContent=all;$('stRank').textContent=all-pool.length;$('stPool').textContent=pool.length;
+  document.documentElement.style.setProperty('--cw',['clamp(56px,6.6vw,88px)','clamp(62px,7.2vw,98px)','clamp(80px,10.5vw,140px)'][S.size]);
+}
+if(S.sub)$('title').textContent=S.sub;
+$('title').addEventListener('input',e=>{S.sub=e.target.textContent.trim().slice(0,60);save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.isContentEditable){e.preventDefault();e.target.blur()}if(e.key==='Escape')closeAll()});
+document.addEventListener('paste',e=>{if(e.target.isContentEditable){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\n/g,' '))}});
+$('tiers').addEventListener('input',e=>{const l=e.target.closest('.lab');if(!l)return;const t=S.tiers.find(x=>x.k===l.dataset.k);t.n=l.querySelector('.ln').textContent.trim().slice(0,30);save();
+  document.querySelectorAll(`#z-${t.k} .tg`).forEach(g=>g.textContent=t.n)});
+
+/* glisser-déposer (souris + tactile) */
+let D=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!c||c.classList.contains('ghost')||(e.button&&e.button>0))return;
+  D={c,id:c.dataset.id,x:e.clientX,y:e.clientY,on:false,from:zoneOf(c.dataset.id)};try{c.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{if(!D)return;
+  if(!D.on){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<7)return;
+    const r=D.c.getBoundingClientRect();D.on=true;D.ox=D.x-r.left;D.oy=D.y-r.top;
+    D.g=D.c.cloneNode(true);D.g.classList.add('ghost');D.g.style.width=r.width+'px';document.body.append(D.g);D.c.classList.add('lift')}
+  D.g.style.transform=`translate(${e.clientX-D.ox}px,${e.clientY-D.oy}px) rotate(-4deg) scale(1.08)`;
+  const el=document.elementFromPoint(e.clientX,e.clientY);let z=el&&(el.closest('.zone')||el.closest('.row')?.querySelector('.zone')||el.closest('.bench')?.querySelector('.zone'));
+  document.querySelectorAll('.zone.over').forEach(x=>x!==z&&x.classList.remove('over'));if(!z)return;z.classList.add('over');
+  z.querySelector('.empty')?.remove();
+  const k=z.dataset.z;if(D.c.dataset.k!==k){D.c.dataset.k=k;D.g.dataset.k=k;const tg=k==='pool'?'':tierName(k);D.c.querySelector('.tg').textContent=tg;D.g.querySelector('.tg').textContent=tg}
+  const sibs=[...z.querySelectorAll('.card')].filter(x=>x!==D.c);
+  const before=sibs.find(s=>{const r=s.getBoundingClientRect();return e.clientY<r.top||(e.clientY<=r.bottom&&e.clientX<r.left+r.width/2)});
+  if(before){if(D.c.nextElementSibling!==before)z.insertBefore(D.c,before)}else if(z.lastElementChild!==D.c)z.append(D.c)});
+function endDrag(e,cancel){if(!D)return;const d=D;D=null;
+  if(!d.on){if(!cancel)openReveal(d.id);return}
+  d.g.remove();d.c.classList.remove('lift');document.querySelectorAll('.zone.over').forEach(x=>x.classList.remove('over'));
+  if(cancel){render();return}
+  for(const z of Object.keys(S.place))S.place[z]=[...document.querySelectorAll(`#z-${z} .card`)].map(c=>c.dataset.id);
+  save();const to=zoneOf(d.id);render();
+  if(to!==d.from&&to!=='pool'){const c=document.querySelector(`.card[data-id="${CSS.escape(d.id)}"]`);c&&c.classList.add('pop')}}
+document.addEventListener('pointerup',e=>endDrag(e,false));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
+
+/* révélation photo */
+let cur=null;
+function openReveal(id){cur=id;const p=S.players[id];const ph=src(id,'photo')||src(id,'head');
+  $('rvImg').src=ph;$('rvImg').style.display=ph?'':'none';$('rvName').textContent=p.n;
+  const z=zoneOf(id),bd=$('rvTier');bd.textContent=z==='pool'?'Sur le banc':tierName(z)+' · '+TYPE[z];bd.className='rvbadge lab';bd.dataset.k=z==='pool'?'toty':z;
+  $('rvBench').style.display=z==='pool'?'none':'';
+  const img=$('rvImg');img.style.animation='none';void img.offsetWidth;img.style.animation='';$('rv').classList.add('on')}
+$('rvClose').onclick=()=>$('rv').classList.remove('on');
+$('rv').onclick=e=>{if(e.target.id==='rv')$('rv').classList.remove('on')};
+$('rvBench').onclick=()=>{const z=zoneOf(cur);S.place[z]=S.place[z].filter(x=>x!==cur);S.place.pool.push(cur);save();render();$('rv').classList.remove('on')};
+$('rvEdit').onclick=()=>{$('rv').classList.remove('on');openEdit(cur)};
+
+/* ajout / modification */
+let edId=null,fHead=null,fPhoto=null;
+function preview(box,file,fallback){const b=$(box);if(file){b.innerHTML='';const i=new Image();i.src=URL.createObjectURL(file);b.append(i)}else if(fallback){b.innerHTML=`<img src="${esc(fallback)}" alt="">`}else b.textContent=box==='pvHead'?'Tête':'Photo'}
+function openEdit(id){edId=id;fHead=fPhoto=null;$('edForm').reset();
+  $('edTitle').textContent=id?'Modifier le joueur':'Nouveau joueur';$('edName').value=id?S.players[id].n:'';
+  $('edDel').style.display=id?'':'none';$('multiWrap').style.display=id?'none':'';
+  preview('pvHead',null,id&&src(id,'head'));preview('pvPhoto',null,id&&src(id,'photo'));
+  $('ed').classList.add('on');setTimeout(()=>$('edName').focus(),50)}
+$('addBtn').onclick=()=>openEdit(null);
+$('edCancel').onclick=()=>$('ed').classList.remove('on');
+$('edHead').onchange=e=>{fHead=e.target.files[0]||null;preview('pvHead',fHead)};
+$('edPhoto').onchange=e=>{fPhoto=e.target.files[0]||null;preview('pvPhoto',fPhoto)};
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+$('edMulti').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;
+  for(const f of files){const id=newId();const n=f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim().slice(0,24)||'Joueur';
+    S.players[id]={n};S.place.pool.push(id);await put(id+'-head',await shrink(f,520,'image/webp'))}
+  save();render();$('ed').classList.remove('on');toast(files.length+' joueur(s) ajouté(s) au banc')};
+$('edForm').onsubmit=async e=>{e.preventDefault();const n=$('edName').value.trim().slice(0,24);if(!n){$('edName').focus();toast('Mets un nom');return}
+  const id=edId||newId();if(!edId){S.players[id]={n};S.place.pool.push(id)}else S.players[id].n=n;
+  if(fHead){await put(id+'-head',await shrink(fHead,520,'image/webp'));delete S.players[id].head}
+  if(fPhoto){await put(id+'-photo',await shrink(fPhoto,1400,'image/jpeg'));delete S.players[id].photo}
+  save();render();$('ed').classList.remove('on');toast(edId?'Joueur modifié':n+' est sur le banc')};
+let delArm=0;
+$('edDel').onclick=()=>{const b=$('edDel');if(!delArm){delArm=1;b.textContent='Sûr ? Appuie encore';b.classList.add('armed');setTimeout(()=>{delArm=0;b.textContent='Supprimer le joueur';b.classList.remove('armed')},2500);return}
+  delArm=0;b.textContent='Supprimer le joueur';b.classList.remove('armed');
+  for(const z in S.place)S.place[z]=S.place[z].filter(x=>x!==edId);delete S.players[edId];del(edId+'-head');del(edId+'-photo');save();render();$('ed').classList.remove('on')};
+
+/* outils */
+let resetArm=0;
+$('resetBtn').onclick=()=>{const b=$('resetBtn');if(!resetArm){resetArm=1;b.textContent='Sûr ? Appuie encore';b.classList.add('armed');setTimeout(()=>{resetArm=0;b.textContent='Tout remettre au banc';b.classList.remove('armed')},2500);return}
+  resetArm=0;b.textContent='Tout remettre au banc';b.classList.remove('armed');
+  for(const k of SKINS){S.place.pool.push(...S.place[k]);S.place[k]=[]}save();render();toast('Tout le monde est au banc')};
+$('sizeBtn').onclick=()=>{S.size=(S.size+1)%3;save();render();toast(['Petites cartes','Cartes moyennes','Grandes cartes'][S.size])};
+$('fsBtn').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){toast('Plein écran pas dispo ici')}};
+function closeAll(){$('rv').classList.remove('on');$('ed').classList.remove('on')}
+
+render();
+idb.then(async()=>{for(const id in S.players)for(const f of['head','photo']){const b=await get(id+'-'+f);if(b)URLS[id+'-'+f]=URL.createObjectURL(b)}render()});
+}
+</script>
+</body>
+</html>
