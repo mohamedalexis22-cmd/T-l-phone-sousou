@@ -2585,5 +2585,642 @@
    "ET DANS MON CŒUR »"
   ],
   "fixes": []
+ },
+ "x_hazard_salah_full": {
+  "title": [
+   "HAZARD OU SALAH ?",
+   "LE DÉBAT EN ENTIER"
+  ],
+  "hook_at": "Je regarde du foot, je regarde pas un concours de stats",
+  "hook_text": [
+   "HAZARD OU SALAH ?",
+   "« JE REGARDE PAS UN CONCOURS DE STATS »"
+  ],
+  "fixes": [
+   [
+    "Azar,",
+    "Hazard,"
+   ],
+   [
+    "Azar",
+    "Hazard"
+   ],
+   [
+    "Azar ?",
+    "Hazard ?"
+   ],
+   [
+    "Henri,",
+    "Henry,"
+   ],
+   [
+    "Alain.",
+    "Hazard."
+   ],
+   [
+    "émash émash émash émash émash émash",
+    ""
+   ],
+   [
+    "Azar de Boutisteuf.",
+    ""
+   ],
+   [
+    "Denazer",
+    "Hazard"
+   ],
+   [
+    "une dalleuse que tu as déjà",
+    ""
+   ],
+   [
+    "sensuel",
+    "sensuel"
+   ],
+   [
+    "Missy",
+    "Messi"
+   ],
+   [
+    "nazars,",
+    "Hazard,"
+   ],
+   [
+    "de stade",
+    "de stats"
+   ],
+   [
+    "dises",
+    "dis"
+   ],
+   [
+    "The Boy.",
+    "beau."
+   ],
+   [
+    "FAMAS",
+    "Famas"
+   ],
+   [
+    "Bastio",
+    "Bastien"
+   ]
+  ],
+  "start_at": "Si tu me dis Hazard, Hazard il est plus fort",
+  "end_after": "c'est normal que je dises ça."
+ },
+ "x_meilleur_pl_full": {
+  "title": [
+   "LE MEILLEUR JOUEUR",
+   "DE L'HISTOIRE DE LA PL ?"
+  ],
+  "hook_at": "c'est le seul joueur qui a fait ça mesdames et messieurs",
+  "hook_text": [
+   "MEILLEUR JOUEUR DE PL ?",
+   "« LE SEUL JOUEUR QUI A FAIT ÇA »"
+  ],
+  "fixes": [
+   [
+    "Metsa là !",
+    "Mohamed Salah !"
+   ],
+   [
+    "Metsa là",
+    "Mohamed Salah"
+   ],
+   [
+    "mon medsala",
+    "Mohamed Salah"
+   ],
+   [
+    "mon repasseur",
+    "meilleur passeur"
+   ],
+   [
+    "134 charges.",
+    "1,3 milliard."
+   ],
+   [
+    "Henri,",
+    "Henry,"
+   ],
+   [
+    "Salah Manet",
+    "Salah, Mané"
+   ],
+   [
+    "pelles",
+    "PL"
+   ],
+   [
+    "pelle",
+    "PL"
+   ],
+   [
+    "nagri.",
+    "dinguerie."
+   ],
+   [
+    "nagri",
+    "dinguerie"
+   ],
+   [
+    "pamas",
+    "Famas"
+   ],
+   [
+    "en chester city",
+    "Manchester City"
+   ],
+   [
+    "Med",
+    "Mohamed"
+   ],
+   [
+    "Manez",
+    "Mané"
+   ],
+   [
+    "slot,",
+    "Slot,"
+   ],
+   [
+    "slot",
+    "Slot"
+   ],
+   [
+    "l'angébité",
+    "la longévité"
+   ],
+   [
+    "Youtube le vire",
+    ""
+   ]
+  ],
+  "start_at": "Déjà, longévité",
+  "end_after": "Oui voilà à la rigueur"
+ },
+ "x_brahim_full": {
+  "title": [
+   "NOTRE ENNEMI COMMUN :",
+   "BRAHIM DÍAZ"
+  ],
+  "fixes": [
+   [
+    "Brian Diaz",
+    "Brahim Díaz"
+   ],
+   [
+    "Brian Diaz,",
+    "Brahim Díaz,"
+   ],
+   [
+    "Bren Diaz.",
+    "Brahim Díaz."
+   ],
+   [
+    "Bren Diaz,",
+    "Brahim Díaz,"
+   ],
+   [
+    "Bren Diaz",
+    "Brahim Díaz"
+   ],
+   [
+    "scie nationale",
+    "sélection nationale"
+   ]
+  ],
+  "start_at": "on a un ennemi commun",
+  "end_after": "heureusement il est Marocain"
+ },
+ "z_africain": {
+  "title": [
+   "MEILLEUR JOUEUR",
+   "AFRICAIN ?"
+  ],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "fixes": [
+   [
+    "Hito !",
+    "Eto'o !"
+   ],
+   [
+    "Hito",
+    "Eto'o"
+   ],
+   [
+    "de le salon",
+    "de Salah"
+   ],
+   [
+    "Aos.",
+    "Ramos."
+   ],
+   [
+    "ça là,",
+    "Salah,"
+   ],
+   [
+    "l'EG",
+    "l'Égypte"
+   ],
+   [
+    "camp",
+    "CAN"
+   ],
+   [
+    "Arrosse",
+    "Ramos"
+   ],
+   [
+    "s'aller",
+    "Salah"
+   ],
+   [
+    "Arrête de tomber",
+    "Laisse tomber"
+   ],
+   [
+    "rade",
+    "rate"
+   ],
+   [
+    "T'aimes pas",
+    "T'as pas"
+   ]
+  ],
+  "start_at": "C'est-à-dire que pour toi",
+  "end_after": "on était ensemble quand on a vu ça"
+ },
+ "z_neymar": {
+  "title": [
+   "« NEYMAR SE RAPPROCHE PLUS",
+   "DE MESSI QUE RONALDO »"
+  ],
+  "fixes": [
+   [
+    "pelés,",
+    "Pelé,"
+   ],
+   [
+    "crèves,",
+    "Cruyff,"
+   ],
+   [
+    "mes yeux",
+    "Messi"
+   ],
+   [
+    "celle-là",
+    "Salah"
+   ],
+   [
+    "Salah est meilleur",
+    "Salah est meilleur"
+   ],
+   [
+    "à l'égard",
+    "Alexis"
+   ]
+  ],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "start_at": "j'ai dit que Messi c'était le joueur le plus sous",
+  "end_after": "parce qu'il a le seum."
+ },
+ "z_liga": {
+  "title": [
+   "LA LIGA 2015 :",
+   "MEILLEUR CHAMPIONNAT ?"
+  ],
+  "fixes": [
+   [
+    "porc",
+    "Barça"
+   ],
+   [
+    "Société d'Ahad",
+    "Real Sociedad"
+   ],
+   [
+    "maire",
+    "merde"
+   ],
+   [
+    "mer,",
+    "merde,"
+   ],
+   [
+    "bain gris",
+    "dinguerie"
+   ]
+  ],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "start_at": "Attends, tu savais pas me dire",
+  "end_after": "genre de championnat"
+ },
+ "z_salah_chie": {
+  "title": [
+   "",
+   ""
+  ],
+  "fixes": [],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "x_anir_csc": {
+  "title": [
+   "IL RENTRE 1 MINUTE",
+   "ET IL MET UN CSC"
+  ],
+  "start_at": "Je me rappelle quand il est rentré",
+  "end_after": "une minute de jeu avec son camp",
+  "hook_at": "je sais pas comment il met un CS",
+  "hook_end": "c'est un exploit de ouf",
+  "hook_text": [
+   "1 MINUTE DE JEU…",
+   "ET UN CSC"
+  ],
+  "fixes": [
+   [
+    "Yassine",
+    "Yacine"
+   ],
+   [
+    "CS",
+    "CSC"
+   ],
+   [
+    "mauve",
+    "mauvais"
+   ],
+   [
+    "camp",
+    "camp."
+   ]
+  ]
+ },
+ "x_physique": {
+  "title": [
+   "« PHYSIQUEMENT DÉJÀ… »",
+   "LE DÉBAT PART EN PING-PONG"
+  ],
+  "start_at": "Ce qu'il fume c'est que ton frère",
+  "fixes": [
+   [
+    "chou.",
+    ""
+   ]
+  ]
+ },
+ "x_brave_pub": {
+  "title": [
+   "LA PUB QUI PREND TOUTE",
+   "LA PLACE SUR LA TIER LIST"
+  ],
+  "start_at": "wesh la pub prend toute la place",
+  "end_after": "vous voyez les équipes là non ?",
+  "fixes": [
+   [
+    "de chat",
+    "le chat"
+   ]
+  ]
+ },
+ "x_shams_gaz": {
+  "title": [
+   "ON A DONNÉ DU GAZ À SHAMS",
+   "IL SE CROIT BON AU FOOT"
+  ],
+  "start_at": "Cotini a donné du gaz",
+  "end_after": "J'en suis fait des stats en façade",
+  "fixes": [
+   [
+    "Cotini",
+    "Cotini"
+   ],
+   [
+    "Chem,",
+    "Shams,"
+   ],
+   [
+    "futsalin.",
+    "futsal."
+   ]
+  ]
+ },
+ "x_gibril_sauce": {
+  "title": [
+   "LE MEILLEUR JOUEUR ?",
+   "ISAAC OU GIBRIL"
+  ],
+  "start_at": "Ah c'est Gibril",
+  "end_after": "c'est Isaac qui les a mis.",
+  "fixes": [
+   [
+    "saucé",
+    "saucé"
+   ]
+  ]
+ },
+ "x_enzo": {
+  "title": [
+   "« IL SERA LE MEILLEUR",
+   "JOUEUR DE LA TEKKA CUP »"
+  ],
+  "start_at": "je tiens à dire que s'il serait allé",
+  "fixes": [
+   [
+    "Purimachil,",
+    ""
+   ],
+   [
+    "mergeur",
+    "meilleur joueur"
+   ],
+   [
+    "plus tard",
+    ""
+   ]
+  ]
+ },
+ "x_allemagne": {
+  "title": [
+   "L'ALLEMAGNE",
+   "ÇA MANQUAIT DE MATURITÉ ?"
+  ],
+  "start_at": "Attends, moi j'ai un gros débat sur l'Allemagne",
+  "end_after": "oui c'est bon je ferme ma gueule",
+  "fixes": []
+ },
+ "x_maroc_mbappe": {
+  "title": [
+   "IL S'EST PRIS",
+   "POUR MBAPPÉ"
+  ],
+  "start_at": "En fait, j'ai rien contre Maroc",
+  "end_after": "Maron, trop fort",
+  "fixes": [
+   [
+    "mmape,",
+    "Mbappé,"
+   ],
+   [
+    "Maroc c'est très mal",
+    "Maroc c'est très fort"
+   ],
+   [
+    "Monstro",
+    "Monstro"
+   ]
+  ]
+ },
+ "x_espagne_palax": {
+  "title": [
+   "« L'ESPAGNE ÇA AURAIT",
+   "ÉTÉ CHAUD POUR VOUS »"
+  ],
+  "start_at": "Vous avez joué l'Espagne",
+  "end_after": "Tiago t'étais trop fort",
+  "fixes": [
+   [
+    "Zyken,",
+    "Zyken,"
+   ],
+   [
+    "Tchag,",
+    "Tiago,"
+   ],
+   [
+    "Tchag",
+    "Tiago"
+   ],
+   [
+    "Tchago,",
+    "Tiago,"
+   ]
+  ]
+ },
+ "x_pas_dire": {
+  "title": [
+   "« DIS-LE,",
+   "C'EST PAS GRAVE »"
+  ],
+  "start_at": "Allez, t'as dit parle",
+  "end_after": "Personne ne saura",
+  "fixes": []
+ },
+ "x_maroc_goat": {
+  "title": [
+   "LE MAROC :",
+   "SUPER GOAT ?"
+  ],
+  "start_at": "Bon du coup, Maroc",
+  "fixes": [
+   [
+    "Goûte ?",
+    "GOAT ?"
+   ],
+   [
+    "Super Goûte",
+    "Super GOAT"
+   ],
+   [
+    "Super Goûte.",
+    "Super GOAT."
+   ],
+   [
+    "Super Goûte ?",
+    "Super GOAT ?"
+   ]
+  ]
+ },
+ "x_usa_objectif": {
+  "title": [
+   "« VOUS N'AVEZ GAGNÉ",
+   "QU'UN MATCH »"
+  ],
+  "start_at": "Parce qu'en vrai vous avez gagné le Portugal",
+  "end_after": "Cool mani",
+  "fixes": []
+ },
+ "x_allstars": {
+  "title": [
+   "MAROC CONTRE",
+   "LES ALL-STARS DE LA TEKKA"
+  ],
+  "fixes": [
+   [
+    "hosts",
+    "all-stars"
+   ]
+  ]
+ },
+ "x_japon_usa": {
+  "title": [
+   "JAPON OU USA ?",
+   "LE DÉBAT"
+  ],
+  "start_at": "Japon, je crois que vous l'a mis trop haut",
+  "end_after": "Mais t'es con quoi",
+  "fixes": []
+ },
+ "x_nosco_retard": {
+  "title": [
+   "« ON M'A PAYÉ",
+   "LE DÉPLACEMENT »"
+  ],
+  "start_at": "Je n'ai pas joué avec le Brésil",
+  "end_after": "il faut juste être bon avec les gens.",
+  "fixes": []
+ },
+ "x_le_plus_claque": {
+  "title": [
+   "LE JOUEUR LE PLUS",
+   "CLAQUÉ DE LA TEKKA ?"
+  ],
+  "start_at": "Pour vous, c'est lequel le joueur le plus claqué",
+  "pop2": "C'EST QUI POUR VOUS ?",
+  "fixes": []
+ },
+ "y_sourire": {
+  "title": [
+   "ILS ONT LE MÊME",
+   "SOURIRE ?"
+  ],
+  "end_after": "il a le même sourire il a le même sourire",
+  "fixes": [
+   [
+    "zéro R",
+    "zéro rapport"
+   ],
+   [
+    "Djago",
+    "Tiago"
+   ],
+   [
+    "Redone",
+    "Redouane"
+   ]
+  ]
  }
 }

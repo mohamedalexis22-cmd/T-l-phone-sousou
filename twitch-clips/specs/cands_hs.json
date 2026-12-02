@@ -1,0 +1,46 @@
+[
+ {
+  "vod": "2946482559",
+  "slug": "x_hazard_salah_full",
+  "start": 1440,
+  "end": 1625,
+  "title": [
+   "HAZARD OU SALAH ?",
+   "LE DÉBAT EN ENTIER"
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "x_meilleur_pl_full",
+  "start": 1262,
+  "end": 1440,
+  "title": [
+   "LE MEILLEUR JOUEUR",
+   "DE L'HISTOIRE DE LA PL ?"
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "x_brahim_full",
+  "start": 1735,
+  "end": 1850,
+  "title": [
+   "NOTRE ENNEMI COMMUN :",
+   "BRAHIM DÍAZ"
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946637994",
+  "slug": "z_africain",
+  "start": 755,
+  "end": 885,
+  "title": [
+   "MEILLEUR JOUEUR",
+   "AFRICAIN ?"
+  ],
+  "kind": "feed"
+ }
+]

@@ -143,7 +143,9 @@ def box_for(a, b):
 def render_segment(vod, a, b, kind, variant, out, audio=True):
     if kind == 'full':
         z = 1.0 if variant % 2 == 0 else 1.12
-        fc = (f"[0:v]fps={FPS},split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        fb = CFG.get('feed_box')
+        pre = f"crop={fb[2]}:{fb[3]}:{fb[0]}:{fb[1]}," if fb else ''
+        fc = (f"[0:v]fps={FPS},{pre}split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
               f"boxblur=30:2,eq=brightness=-0.12[bg];[b]scale={W * z:.0f}:-2,crop={W}:ih[fg];"
               f"[bg][fg]overlay=0:170,setsar=1,format=yuv420p[v]")
     else:
@@ -503,7 +505,7 @@ def detect_layout(vod, t, vid):
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
@@ -523,6 +525,8 @@ def main(spec_path):
     for i, (a, b) in enumerate(segs):
         if CFG['kind'] == 'room':
             scr = 'room'
+        elif CFG['kind'] == 'feed':
+            scr = 'full'
         else:
             ks = [detect_layout(vod, a + (b - a) * q, vid) for q in (0.2, 0.5, 0.8)]
             scr = 'full' if 'full' in ks else max(set(ks), key=ks.count)
@@ -620,7 +624,7 @@ def main(spec_path):
     if spec.get('hook'):
         h = spec['hook']
         hp = os.path.join(tmp, 'hook_raw.mp4')
-        kind = 'room' if CFG['kind'] == 'room' else detect_layout(vod, (h['start'] + h['end']) / 2, vid)
+        kind = 'room' if CFG['kind'] == 'room' else 'full' if CFG['kind'] == 'feed' else detect_layout(vod, (h['start'] + h['end']) / 2, vid)
         render_segment(vod, h['start'], h['end'], kind, 1, hp)
         hd = probe_dur(hp)
         hw = [w for w in words if w['s'] >= h['start'] and w['e'] <= h['end']]
