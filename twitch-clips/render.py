@@ -20,6 +20,7 @@ FONT_XB = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
 PANEL_H = 960          # each half
 BANNER_Y = 830         # banner sits across the seam
 CAP_Y = 1520           # captions baseline area (bottom panel)
+CHAT_Y = 1110          # chat bubble top (bottom panel, under the banner)
 
 
 def run(cmd):
@@ -225,6 +226,42 @@ def make_popup(text, path, color=(255, 59, 92)):
     rounded(d, (6, 10, im.width - 2, im.height - 2), 40, (0, 0, 0, 120))
     rounded(d, (0, 0, im.width - 8, im.height - 12), 40, color + (255,), outline=WHITE + (255,), width=4)
     d.text(((im.width - 8) / 2, (im.height - 12) / 2), text, font=f, fill=WHITE, anchor='mm')
+    im.save(path)
+    return im.size
+
+
+CHAT_COLORS = [(255, 200, 61), (185, 138, 255), (0, 214, 143), (255, 105, 180), (64, 196, 255)]
+
+
+def make_chat_bubble(user, msg, path, k=0):
+    """Twitch-chat style message: dark rounded card, coloured username, white bold text."""
+    fu = ImageFont.truetype(FONT_BLACK, 50); fm = ImageFont.truetype(FONT_XB, 50)
+    maxw = W - 220
+    words, lines, cur = msg.split(), [], user + ': '
+    first_prefix = fu.getlength(user + ': ')
+    for w in words:
+        test = (cur + ' ' + w) if cur.strip() and not cur.endswith(': ') else cur + w
+        width = (fm.getlength(test[len(user) + 2:]) + first_prefix) if not lines else fm.getlength(test)
+        if width > maxw and cur.strip() and not cur.endswith(': '):
+            lines.append(cur); cur = w
+        else:
+            cur = test
+    lines.append(cur)
+    lh = 64; pad = 34
+    tw = max((first_prefix + fm.getlength(lines[0][len(user) + 2:])) if i == 0 else fm.getlength(l) for i, l in enumerate(lines))
+    im = Image.new('RGBA', (int(tw + 2 * pad + 8), len(lines) * lh + 2 * pad - 6 + 8), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rounded(d, (6, 8, im.width - 1, im.height - 1), 26, (0, 0, 0, 110))
+    rounded(d, (0, 0, im.width - 7, im.height - 9), 26, (24, 24, 27, 238))
+    y = pad - 4
+    col = CHAT_COLORS[k % len(CHAT_COLORS)]
+    for i, l in enumerate(lines):
+        if i == 0:
+            d.text((pad, y), user + ':', font=fu, fill=col)
+            d.text((pad + first_prefix, y), l[len(user) + 2:], font=fm, fill=WHITE)
+        else:
+            d.text((pad, y), l, font=fm, fill=WHITE)
+        y += lh
     im.save(path)
     return im.size
 
@@ -532,23 +569,41 @@ def main(spec_path):
         f"[v1][2:v]overlay=x='{tx0}+({tx1}-{tx0})*t/{dur:.3f}-17':y={ty - 17}[v2];"
         f"[3:v]format=rgba[pa];[v2][pa]overlay=x='W-w-40':y='150-60*(1-min(1,(t-{t_pop1:.2f})/0.15))':enable='between(t,{t_pop1:.2f},{t_pop1 + 2.4:.2f})'[v3];"
         f"[4:v]format=rgba[pb];[v3][pb]overlay=x='W-w-40':y='150-60*(1-min(1,(t-{t_pop2:.2f})/0.15))':enable='between(t,{t_pop2:.2f},{t_pop2 + 2.4:.2f})'[v4];"
-        f"[v4]ass={ass}:fontsdir=/usr/share/fonts/opentype/inter,trim=duration={dur:.3f},setpts=PTS-STARTPTS[v5];"
+        f"{{CHAT}}[v4c]ass={ass}:fontsdir=/usr/share/fonts/opentype/inter,trim=duration={dur:.3f},setpts=PTS-STARTPTS[v5];"
         f"[5:v]loop=-1:size=1,trim=duration={OUT_D},fps={FPS},format=yuv420p,setsar=1,"
         f"zoompan=z='1.12-0.12*on/{int(OUT_D * FPS)}':d=1:s={W}x{H}:fps={FPS},fade=t=in:d=0.12[o];"
         f"[v5][o]concat=n=2:v=1:a=0,format=yuv420p[v]"
     )
+    # chat bubbles (Twitch chat read on stream)
+    chats = []
+    for k, c in enumerate(spec.get('chat') or []):
+        t0 = remap(c['t'], segs); t1 = min(dur - 0.1, t0 + c.get('dur', 3.2))
+        if t1 - t0 < 0.8:
+            continue
+        cp = os.path.join(tmp, f'chat{k}.png'); cw, ch = make_chat_bubble(c.get('user', 'Viewer'), c['msg'], cp, k)
+        chats.append((cp, t0, t1, cw, ch))
     # audio: speech + sfx
     sfx = [(A('sfx_whoosh.wav'), 0.0, 0.45), (A('sfx_impact.wav'), 0.05, 0.3)]
     for k, c in enumerate(cut_times):
         if k % 3 == 1:
             sfx.append((A('sfx_whoosh.wav'), max(0, c - 0.12), 0.16))
     sfx += [(A('sfx_pop.wav'), t_pop1, 0.6), (A('sfx_pop.wav'), t_pop2, 0.6), (A('sfx_impact.wav'), dur, 0.35)]
+    sfx += [(A('sfx_pop.wav'), t0, 0.45) for _, t0, _, _, _ in chats]
     beep = os.path.join(tmp, 'beep.wav'); make_beep(bleeps, dur + OUT_D, beep)
     sfx.append((beep, 0.0, 1.0))
     inputs = ['-i', base, '-loop', '1', '-i', ov, '-loop', '1', '-i', dot, '-loop', '1', '-i', pop1,
               '-loop', '1', '-i', pop2, '-i', outro]
     for f, _, _ in sfx:
         inputs += ['-i', f]
+    base_i = 6 + len(sfx); chain, last = '', 'v4'
+    for k, (cp, t0, t1, cw, ch) in enumerate(chats):
+        inputs += ['-loop', '1', '-i', cp]
+        y = CHAT_Y
+        chain += (f"[{base_i + k}:v]format=rgba,fade=t=in:st={t0:.2f}:d=0.15:alpha=1,fade=t=out:st={t1 - 0.2:.2f}:d=0.2:alpha=1[cb{k}];"
+                  f"[{last}][cb{k}]overlay=x=(W-w)/2:y='{y}+24*(1-min(1,max(0,(t-{t0:.2f})/0.15)))':enable='between(t,{t0:.2f},{t1:.2f})'[vc{k}];")
+        last = f'vc{k}'
+    chain += f"[{last}]null[v4c];"
+    fc = fc.replace('{CHAT}', chain)
     afc = f"[0:a]{mute_expr(bleeps)}apad=pad_dur={OUT_D},acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-15:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[sp];"
     labels = ['[sp]']
     for k, (_, t0, vol) in enumerate(sfx):

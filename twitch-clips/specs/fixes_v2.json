@@ -1890,6 +1890,14 @@
   "title": [
    "« SALAH, MEILLEUR",
    "JOUEUR DU MONDE »"
+  ],
+  "chat": [
+   {
+    "at": "De toute façon, le meilleur joueur du monde",
+    "user": "Viewer",
+    "msg": "De toute façon, le meilleur joueur du monde c'est Mohamed Salah",
+    "dur": 4.0
+   }
   ]
  },
  "t_vrai_debat": {
@@ -2256,7 +2264,15 @@
    "JAMES : PLUS FORT À LA",
    "BOXE OU AU FOOT ?"
   ],
-  "fixes": []
+  "fixes": [],
+  "chat": [
+   {
+    "at": "James, en vrai de vrai, t'es plus fort",
+    "user": "Viewer",
+    "msg": "James, t'es plus fort à la boxe ou au foot ? Vraie question",
+    "dur": 4.0
+   }
+  ]
  },
  "t_pire_coach": {
   "start_at": "est-ce que Gabriel est le pire coach",
@@ -2307,10 +2323,18 @@
   "title": [
    "SHAMS,",
    "T'ES TROP LARGE"
+  ],
+  "chat": [
+   {
+    "at": "C'est Wallah qui demande.",
+    "user": "Walid",
+    "msg": "Tu passes pas dans les portes ?",
+    "dur": 4.5
+   }
   ]
  },
  "t_belgique_france": {
-  "start_at": "T'avais qu'à être là pour la tier list.",
+  "start_at": "changer Japon",
   "fixes": [
    [
     "Wallah j'ai fait du champagne, j'aime trop.",
@@ -2332,10 +2356,18 @@
   "title": [
    "LA FRANCE, PIRE ÉQUIPE",
    "DU TOURNOI ?"
+  ],
+  "chat": [
+   {
+    "at": "changer Japon",
+    "user": "Mose",
+    "msg": "S'il vous plaît, changez Japon et États-Unis",
+    "dur": 3.5
+   }
   ]
  },
  "t_fallait_etre_la": {
-  "start_at": "Non, t'étais pas là, fallait être là",
+  "start_at": "Mettez plus haut les steady quand même",
   "hook_at": "T'as pas vécu le moment",
   "hook_text": [
    "IL ARRIVE AVEC 2H DE RETARD",
@@ -2361,11 +2393,23 @@
    [
     "Pas mes croissants, oh merci",
     ""
+   ],
+   [
+    "les steady",
+    "les States"
    ]
   ],
   "title": [
    "« T'ÉTAIS PAS LÀ,",
    "FALLAIT ÊTRE LÀ »"
+  ],
+  "chat": [
+   {
+    "at": "Mettez plus haut les steady quand même",
+    "user": "Viewer",
+    "msg": "S'il vous plaît, mettez plus haut les States quand même",
+    "dur": 3.5
+   }
   ]
  },
  "t_chips": {
@@ -2445,12 +2489,20 @@
   "fixes": [
    [
     "Moises,",
-    "Moussa,"
+    "Moses,"
    ]
   ],
   "title": [
    "LE MEILLEUR AU FOOT",
    "ENTRE NOUS TROIS ?"
+  ],
+  "chat": [
+   {
+    "at": "Et la question c'est",
+    "user": "Viewer",
+    "msg": "Qui est le meilleur au foot entre Moses, Mohamed et Shams ?",
+    "dur": 4.0
+   }
   ]
  },
  "t_suspension": {
