@@ -2674,10 +2674,9 @@
    "LE MEILLEUR JOUEUR",
    "DE L'HISTOIRE DE LA PL ?"
   ],
-  "hook_at": "c'est le seul joueur qui a fait ça mesdames et messieurs",
   "hook_text": [
-   "MEILLEUR JOUEUR DE PL ?",
-   "« LE SEUL JOUEUR QUI A FAIT ÇA »"
+   "« C'EST QUI ALORS LE",
+   "MEILLEUR JOUEUR DE PL ? »"
   ],
   "fixes": [
    [
@@ -2755,10 +2754,93 @@
    [
     "Youtube le vire",
     ""
+   ],
+   [
+    "du goût de la question",
+    "une question"
+   ],
+   [
+    "qu'ADB",
+    "KDB"
+   ],
+   [
+    "genre de pêle",
+    "joueur de PL"
+   ],
+   [
+    "Longevité",
+    "Longévité"
+   ],
+   [
+    "Longevité.",
+    "Longévité."
+   ],
+   [
+    "c'est le dinguerie,",
+    "c'est une dinguerie,"
+   ],
+   [
+    "c'est pas un dinguerie",
+    "c'est pas une dinguerie"
+   ],
+   [
+    "1,3 milliard.",
+    "134 charges"
+   ],
+   [
+    "Tu me manges tout",
+    "Tu mélanges tout"
+   ],
+   [
+    "Metsala",
+    "Mohamed Salah"
+   ],
+   [
+    "de brun",
+    "De Bruyne"
+   ],
+   [
+    "l'épelle",
+    "la PL"
+   ],
+   [
+    "la rigueur",
+    "à la rigueur"
+   ],
+   [
+    "la je me tue",
+    "là que je me tue"
    ]
   ],
-  "start_at": "Déjà, longévité",
-  "end_after": "Oui voilà à la rigueur"
+  "start_at": "J'ai du goût de la question Walid",
+  "end_after": "Oui voilà la rigueur",
+  "hook_at": "si c'est pas KDB c'est moi Metsala",
+  "chat": [
+   {
+    "user": "walidelh31",
+    "msg": "Moi j'ai une question, Mohamed mdrrr",
+    "at": "J'ai du goût de la question Walid",
+    "dur": 3.5
+   },
+   {
+    "user": "walidelh31",
+    "msg": "Comment KDB est le meilleur joueur de PL ?",
+    "at": "Comment qu'ADB",
+    "dur": 4.5
+   },
+   {
+    "user": "nox0_",
+    "msg": "Ça dévie les frr le sujet c'est la tekka",
+    "at": "je vais te ban",
+    "dur": 4
+   },
+   {
+    "user": "famas9377",
+    "msg": "Salah est le meilleur joueur de pl",
+    "at": "Sur plusieurs saisons",
+    "dur": 4
+   }
+  ]
  },
  "x_brahim_full": {
   "title": [
@@ -2789,10 +2871,26 @@
    [
     "scie nationale",
     "sélection nationale"
+   ],
+   [
+    "Marocois.",
+    "Marocain."
+   ],
+   [
+    "cette canne",
+    "cette CAN"
+   ],
+   [
+    "en haut",
+    ""
+   ],
+   [
+    "Colombien,",
+    "Colombien,"
    ]
   ],
   "start_at": "on a un ennemi commun",
-  "end_after": "heureusement il est Marocain"
+  "end_after": "Écoute l'argentine comment vous avez fait ?"
  },
  "z_africain": {
   "title": [
