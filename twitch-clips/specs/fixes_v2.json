@@ -1860,5 +1860,678 @@
     ""
    ]
   ]
+ },
+ "t_messi_cr7": {
+  "start_at": "De toute façon, le meilleur joueur du monde, c'est Mohamed Salah.",
+  "end_after": "il lui a enlevé deux LDC",
+  "hook_at": "Mais en quoi CR7 il est meilleur que Messi ?",
+  "hook_text": [
+   "MESSI OU CR7 ?",
+   "DÉBAT EN COMMENTAIRE"
+  ],
+  "fixes": [
+   [
+    "Coutinal,",
+    "Arsenal,"
+   ],
+   [
+    "procéacètre",
+    "pro CR7"
+   ],
+   [
+    "ton salat",
+    "Salah"
+   ],
+   [
+    "Messi s'arrête",
+    "Messi s'arrête"
+   ]
+  ],
+  "title": [
+   "« SALAH, MEILLEUR",
+   "JOUEUR DU MONDE »"
+  ]
+ },
+ "t_vrai_debat": {
+  "start_at": "un vrai débat, c'est pas le Messi CR7",
+  "fixes": [
+   [
+    "la Sankrout la Sankrout ça casse les couilles",
+    "la Champions League"
+   ],
+   [
+    "c'est la Sankrout",
+    "c'est la Champions League"
+   ]
+  ],
+  "title": [
+   "LE VRAI DÉBAT, C'EST",
+   "PAS MESSI OU CR7"
+  ]
+ },
+ "t_salah_kdb": {
+  "hook_at": "c'est le seul joueur qui a fait ça mesdames et messieurs",
+  "hook_text": [
+   "SALAH OU DE BRUYNE ?",
+   "« LE SEUL JOUEUR QUI A FAIT ÇA »"
+  ],
+  "fixes": [
+   [
+    "Metsa là !",
+    "Mohamed Salah !"
+   ],
+   [
+    "Metsa là",
+    "Mohamed Salah"
+   ],
+   [
+    "mon medsala",
+    "Mohamed Salah"
+   ],
+   [
+    "mon repasseur",
+    "meilleur passeur"
+   ],
+   [
+    "134 charges.",
+    "1,3 milliard."
+   ]
+  ],
+  "title": [
+   "SALAH OU DE BRUYNE",
+   "MEILLEUR JOUEUR DE PL ?"
+  ]
+ },
+ "t_salah_top5": {
+  "fixes": [
+   [
+    "Henri,",
+    "Henry,"
+   ],
+   [
+    "Salah Manet",
+    "Salah, Mané"
+   ],
+   [
+    "pelles",
+    "PL"
+   ],
+   [
+    "pelle",
+    "PL"
+   ]
+  ],
+  "title": [
+   "SALAH PAS TOP 5",
+   "DE L'HISTOIRE DE LA PL ?"
+  ]
+ },
+ "t_hazard_salah": {
+  "hook_at": "Je regarde du foot, je regarde pas un concours de stats",
+  "hook_text": [
+   "HAZARD OU SALAH ?",
+   "« JE REGARDE PAS UN CONCOURS DE STATS »"
+  ],
+  "fixes": [
+   [
+    "Azar,",
+    "Hazard,"
+   ],
+   [
+    "Azar",
+    "Hazard"
+   ],
+   [
+    "Azar ?",
+    "Hazard ?"
+   ],
+   [
+    "Henri,",
+    "Henry,"
+   ],
+   [
+    "Alain.",
+    "Hazard."
+   ],
+   [
+    "émash émash émash émash émash émash",
+    ""
+   ],
+   [
+    "Azar de Boutisteuf.",
+    ""
+   ]
+  ],
+  "title": [
+   "HAZARD PLUS FORT",
+   "QUE SALAH ?"
+  ]
+ },
+ "t_egyptien": {
+  "hook_at": "après je suis égyptien frérot",
+  "hook_text": [
+   "HAZARD OU SALAH ?",
+   "« JE SUIS ÉGYPTIEN, C'EST NORMAL »"
+  ],
+  "fixes": [
+   [
+    "Denazer",
+    "Hazard"
+   ],
+   [
+    "une dalleuse que tu as déjà",
+    ""
+   ],
+   [
+    "sensuel",
+    "sensuel"
+   ]
+  ],
+  "title": [
+   "« JE SUIS ÉGYPTIEN",
+   "C'EST NORMAL »"
+  ]
+ },
+ "t_salah_mahrez": {
+  "fixes": [
+   [
+    "Bale t'avance ça là,",
+    "Bale devant Salah,"
+   ],
+   [
+    "Bale t'avance ça là !",
+    "Bale devant Salah !"
+   ],
+   [
+    "Salaud Marez",
+    "Salah ou Mahrez"
+   ],
+   [
+    "T'es stardom ?",
+    ""
+   ]
+  ],
+  "title": [
+   "MESSI, MODRIC, RAMOS",
+   "ET BALE DEVANT SALAH ?"
+  ]
+ },
+ "t_puyol_pique": {
+  "start_at": "pour moi et Mohammed on a un ennemi commun",
+  "fixes": [
+   [
+    "Brian Diaz",
+    "Brahim Díaz"
+   ],
+   [
+    "André Ndiase.",
+    ""
+   ]
+  ],
+  "title": [
+   "NOTRE ENNEMI COMMUN :",
+   "BRAHIM DÍAZ"
+  ]
+ },
+ "t_tier_D": {
+  "start_at": "Ok, que des mecs nuls",
+  "hook_at": "Je sais que je dois être en D,",
+  "hook_text": [
+   "TIER LIST DE LA TEKKA CUP",
+   "« JE VEUX ÊTRE EN S »"
+  ],
+  "fixes": [
+   [
+    "mais je ne veux pas mettre devant les joueurs que je dois être en B,",
+    "mais je veux pas l'admettre devant les joueurs,"
+   ],
+   [
+    "Ah, vous êtes pota sonjé.",
+    ""
+   ],
+   [
+    "Qui est pota sonjé ?",
+    ""
+   ],
+   [
+    "bravo.",
+    "Brave."
+   ]
+  ],
+  "title": [
+   "« JE DOIS ÊTRE EN D",
+   "MAIS JE VEUX ÊTRE EN S »"
+  ]
+ },
+ "t_note_frais": {
+  "start_at": "Kenny, il voulait déplacer un match",
+  "hook_at": "ils avaient payé 180€ de train",
+  "hook_text": [
+   "« REMBOURSEZ-NOUS",
+   "LE TRAIN »"
+  ],
+  "fixes": [
+   [
+    "note de prêt",
+    "note de frais"
+   ]
+  ],
+  "title": [
+   "ILS NOUS ONT ENVOYÉ",
+   "UNE NOTE DE FRAIS"
+  ]
+ },
+ "t_usa_moha": {
+  "start_at": "USA, cool money.",
+  "fixes": [
+   [
+    "cool money.",
+    "Cool Money."
+   ],
+   [
+    "le goal des yeux sains,",
+    "le goal des USA,"
+   ]
+  ],
+  "title": [
+   "MOHA, LE JOUEUR LE",
+   "PLUS DRÔLE DE L'HISTOIRE"
+  ]
+ },
+ "t_congo": {
+  "start_at": "Wallah, Kongo, c'est survivre.",
+  "fixes": [
+   [
+    "Kongo,",
+    "Congo,"
+   ],
+   [
+    "Kongo.",
+    "Congo."
+   ],
+   [
+    "Kongo",
+    "Congo"
+   ],
+   [
+    "comment tu plus autant la merde",
+    "comment tu peux puer autant la merde"
+   ],
+   [
+    "Jibri",
+    "Jibril"
+   ]
+  ],
+  "title": [
+   "« COMMENT TU PEUX",
+   "PUER AUTANT LA MERDE »"
+  ]
+ },
+ "t_argentine": {
+  "start_at": "En plus c'était un match qu'on maîtrisait au début.",
+  "fixes": [
+   [
+    "C'est vrai, beurk.",
+    ""
+   ]
+  ],
+  "title": [
+   "« MAÎTRISER, C'EST UN",
+   "GROS MOT QUAND MÊME »"
+  ]
+ },
+ "t_mexique": {
+  "start_at": "Yorick, il faisait le branleur.",
+  "fixes": [
+   [
+    "coup de manie,",
+    "Cool Money,"
+   ]
+  ],
+  "title": [
+   "LE MEXIQUE,",
+   "L'ÉQUIPE DE LA HONTE"
+  ]
+ },
+ "t_mexique2": {
+  "fixes": [
+   [
+    "Mixflix",
+    ""
+   ]
+  ],
+  "title": [
+   "UNE ÉQUIPE DE MECS QUI",
+   "SE CONNAISSAIENT PAS"
+  ]
+ },
+ "t_belgique": {
+  "start_at": "Bref, Belgique,",
+  "fixes": [
+   [
+    "chemistière",
+    "championnat"
+   ],
+   [
+    "Chemistière, chemistière",
+    ""
+   ]
+  ],
+  "title": [
+   "LAVÉS PAR DES MECS",
+   "SANS CRAMPONS"
+  ]
+ },
+ "t_gardien": {
+  "fixes": [
+   [
+    "sujet équipage",
+    "sujet épineux"
+   ]
+  ],
+  "title": [
+   "« PAUL EST MEILLEUR",
+   "AU GOAL QUE LE GARDIEN »"
+  ]
+ },
+ "t_norvege_pro": {
+  "fixes": [
+   [
+    "mergeant",
+    "meilleur joueur"
+   ],
+   [
+    "l'éligamment",
+    "les ligaments"
+   ]
+  ],
+  "title": [
+   "IL ÉTAIT PRO",
+   "OU PAS PRO ?"
+  ]
+ },
+ "t_james_boxe": {
+  "start_at": "Après, James, le boxeur.",
+  "title": [
+   "JAMES : PLUS FORT À LA",
+   "BOXE OU AU FOOT ?"
+  ],
+  "fixes": []
+ },
+ "t_pire_coach": {
+  "start_at": "est-ce que Gabriel est le pire coach",
+  "hook_at": "c'est le pire coach de l'histoire",
+  "hook_text": [
+   "TEKKA CUP",
+   "« LE PIRE COACH DE L'HISTOIRE »"
+  ],
+  "fixes": [
+   [
+    "Gavriel",
+    "Gabriel"
+   ],
+   [
+    "fêtres",
+    "feutres"
+   ],
+   [
+    "magas",
+    "coachs"
+   ],
+   [
+    "La femme du lait, elle a fait une sabaka et elle nous a ramené de l'eau",
+    ""
+   ]
+  ],
+  "title": [
+   "GABRIEL, LE PIRE",
+   "COACH DE L'HISTOIRE ?"
+  ]
+ },
+ "t_shams_large": {
+  "start_at": "C'est Wallah qui demande.",
+  "fixes": [
+   [
+    "C'est Wallah qui demande.",
+    "C'est Walid qui demande."
+   ],
+   [
+    "Ah, champ tu fais 2 balles XS au scuri,",
+    "Ah, Shams, tu fais du XS ?"
+   ],
+   [
+    "Yoro.",
+    ""
+   ]
+  ],
+  "title": [
+   "SHAMS,",
+   "T'ES TROP LARGE"
+  ]
+ },
+ "t_belgique_france": {
+  "start_at": "T'avais qu'à être là pour la tier list.",
+  "fixes": [
+   [
+    "Wallah j'ai fait du champagne, j'aime trop.",
+    ""
+   ],
+   [
+    "Arrête de me tuer comme ça j'peux aller en terre",
+    ""
+   ],
+   [
+    "la salle la salle La salle ?",
+    ""
+   ],
+   [
+    "il m'a dit il y a battle à vous êtes mort mais t'es quoi ?",
+    ""
+   ]
+  ],
+  "title": [
+   "LA FRANCE, PIRE ÉQUIPE",
+   "DU TOURNOI ?"
+  ]
+ },
+ "t_fallait_etre_la": {
+  "start_at": "Non, t'étais pas là, fallait être là",
+  "hook_at": "T'as pas vécu le moment",
+  "hook_text": [
+   "IL ARRIVE AVEC 2H DE RETARD",
+   "« T'AS PAS VÉCU LE MOMENT »"
+  ],
+  "fixes": [
+   [
+    "Parouk",
+    "Farouk"
+   ],
+   [
+    "un jube",
+    "Najib"
+   ],
+   [
+    "Il n'a pas que mangé naji par Wooker avec tout le respect",
+    "Il a pas que mangé Najib, avec tout le respect"
+   ],
+   [
+    "penachis",
+    "penaltys"
+   ],
+   [
+    "Pas mes croissants, oh merci",
+    ""
+   ]
+  ],
+  "title": [
+   "« T'ÉTAIS PAS LÀ,",
+   "FALLAIT ÊTRE LÀ »"
+  ]
+ },
+ "t_chips": {
+  "start_at": "Walid, respecte le McDo.",
+  "hook_at": "Tout à l'heure on était 22,",
+  "hook_text": [
+   "ON ÉTAIT 22, ON EST 12",
+   "À CAUSE DES CHIPS"
+  ],
+  "fixes": [
+   [
+    "Mon papa,",
+    "Mon gars,"
+   ],
+   [
+    "Et pas de morasse, on va en ronfler.",
+    ""
+   ],
+   [
+    "C'est comme ma play Karanito",
+    ""
+   ],
+   [
+    "Est-ce que c'est une clé de clé de",
+    ""
+   ],
+   [
+    "Moi j'pense que tu t'as mis une coque",
+    ""
+   ]
+  ],
+  "title": [
+   "ON A PERDU 10 VIEWERS",
+   "À CAUSE DES CHIPS"
+  ]
+ },
+ "t_chaussettes": {
+  "start_at": "Non non moi c'est sur les chaussettes",
+  "fixes": [
+   [
+    "ils sont battes",
+    "elles sont basses"
+   ],
+   [
+    "Chef, faut que tu...",
+    ""
+   ]
+  ],
+  "title": [
+   "LES CHAUSSETTES LES",
+   "PLUS BASSES DU MONDE"
+  ]
+ },
+ "t_retard_danse": {
+  "start_at": "En fait t'arrives en retard.",
+  "fixes": [
+   [
+    "chaque party",
+    "chaque gars"
+   ],
+   [
+    "bande de chien",
+    ""
+   ],
+   [
+    "Mets le goby.",
+    ""
+   ]
+  ],
+  "title": [
+   "ARRIVÉ EN RETARD ?",
+   "IL DOIT DANSER"
+  ]
+ },
+ "t_meilleur_trois": {
+  "start_at": "Et la question c'est",
+  "fixes": [
+   [
+    "Moises,",
+    "Moussa,"
+   ]
+  ],
+  "title": [
+   "LE MEILLEUR AU FOOT",
+   "ENTRE NOUS TROIS ?"
+  ]
+ },
+ "t_suspension": {
+  "start_at": "Du coup, les deux là,",
+  "hook_at": "Il a fait sa licence pour purger sa peine",
+  "hook_text": [
+   "35 MATCHS DE SUSPENSION",
+   "« IL A FAIT SA LICENCE POUR PURGER »"
+  ],
+  "fixes": [
+   [
+    "Morgent d'Oie",
+    "Morangis"
+   ],
+   [
+    "Si t'as pris trac,",
+    ""
+   ],
+   [
+    "Là je peux pas dire un vote",
+    ""
+   ]
+  ],
+  "title": [
+   "IL A PRIS 35 MATCHS",
+   "DE SUSPENSION"
+  ]
+ },
+ "t_yeux_rouges": {
+  "start_at": "On est parti manger, après on est sorti.",
+  "hook_at": "dès qu'ils ont vu des yeux rouges",
+  "hook_text": [
+   "L'HISTOIRE DES",
+   "YEUX ROUGES"
+  ],
+  "fixes": [
+   [
+    "Paysal",
+    "Faysal"
+   ],
+   [
+    "PSAL?",
+    "Faysal ?"
+   ],
+   [
+    "faixal",
+    "Faysal"
+   ],
+   [
+    "on avait couru comme des salam",
+    ""
+   ],
+   [
+    "on fait des signes crétins",
+    ""
+   ],
+   [
+    "tous les mouslims ils auraient cité aïe t'as vu tous les crétins ils ont fait",
+    ""
+   ],
+   [
+    "Le sangio,",
+    ""
+   ],
+   [
+    "il est meilleur en GRI.",
+    ""
+   ]
+  ],
+  "title": [
+   "ILS ONT VU DES",
+   "YEUX ROUGES"
+  ]
+ },
+ "t_mal_coeur": {
+  "start_at": "Et là, à ce moment-là, elle me dit quoi ?",
+  "end_after": "j'avais mal dans mon cœur !",
+  "title": [
+   "« J'AVAIS MAL PHYSIQUEMENT",
+   "ET DANS MON CŒUR »"
+  ],
+  "fixes": []
  }
 }

@@ -14,7 +14,7 @@ FX = json.load(open('/home/user/clips/vods2/fixes_v2.json')) if os.path.exists('
 GF = json.load(open('/home/user/clips/work/fixes_global.json'))
 os.makedirs(D, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 PROMPT = ("Live Twitch Tekka entre potes, on débat de foot et de tout. Wallah, wesh, frérot, starfoullah, mskn, "
-          "c'est une 10 mais, red flag, Brahim Díaz, Mbappé, Messi, Ronaldo, Dembélé, PSG, OM, Real Madrid, Football Manager.")
+          "la Tekka Cup, tier list.")
 
 
 def key(c):
@@ -60,7 +60,7 @@ for c in CL:
             wav = f'/tmp/{k}.wav'
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', ts, '-vn', '-ac', '1', '-ar', '16000', wav], check=True)
             try:
-                segs, _ = model.transcribe(wav, language='fr', word_timestamps=True, beam_size=5, initial_prompt=PROMPT, vad_filter=True)
+                segs, _ = model.transcribe(wav, language='fr', word_timestamps=True, beam_size=5, initial_prompt=PROMPT, vad_filter=True, condition_on_previous_text=False)
                 tr = [{'start': s.start, 'end': s.end, 'text': s.text,
                        'words': [{'s': w.start, 'e': w.end, 'w': w.word} for w in s.words]} for s in segs]
             except Exception as ex:

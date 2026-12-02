@@ -591,6 +591,7 @@ def main(spec_path):
              '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', spec['out']])
         total += hd
     print(f"{spec['out']}: {total:.1f}s, {len(segs)} cuts (source {end - start:.1f}s)")
+    import shutil; shutil.rmtree(tmp, ignore_errors=True)
     return spec['out']
 
 
