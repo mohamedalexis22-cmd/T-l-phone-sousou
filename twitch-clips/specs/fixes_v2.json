@@ -3328,7 +3328,6 @@
   ],
   "start_at": "De toute façon, le meilleur joueur du monde",
   "end_after": "Même choqué mon père Messi.",
-  "hook_at": "le meilleur joueur du monde c'est Mohamed Salah",
   "fixes": [
    [
     "Koutinal,",
@@ -3337,12 +3336,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_text": [
-   "IL A OSÉ DIRE ÇA…",
-   "« SALAH MEILLEUR JOUEUR DU MONDE »"
-  ],
-  "hook_style": "impact",
-  "hook_end": "le meilleur joueur du monde c'est Mohamed Salah"
+  "hook_style": "native",
+  "top_text": "Il a dit que Salah est le meilleur joueur du monde 💀",
+  "snap": true
  },
  "i_courtois": {
   "title": [
@@ -3363,13 +3359,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_style": "impact",
-  "hook_at": "un peu pourrir ton salat",
-  "hook_text": [
-   "VRAI OU FAUX ?",
-   "« COURTOIS A VOLÉ 2 LDC À SALAH »"
-  ],
-  "hook_end": "un peu pourrir ton salat"
+  "hook_style": "native",
+  "top_text": "Selon lui Courtois a volé 2 Ligue des champions à Salah 🤔",
+  "snap": true
  },
  "i_messi_r7": {
   "title": [
@@ -3386,13 +3378,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_style": "impact",
-  "hook_at": "il y a Messi, il y a CR7 et après il y a les autres",
-  "hook_text": [
-   "LE DÉBAT EST CLOS ?",
-   "« MESSI, CR7… ET LES AUTRES »"
-  ],
-  "hook_end": "il y a Messi, il y a CR7 et après il y a les autres"
+  "hook_style": "native",
+  "top_text": "Pour lui le débat Messi CR7 est inutile 💀",
+  "snap": true
  },
  "i_kdb_records": {
   "title": [
@@ -3417,21 +3405,17 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_style": "impact",
-  "hook_at": "il a des records qui seront imbattables",
-  "hook_text": [
-   "KDB, LE MEILLEUR DE L'HISTOIRE ?",
-   "« DES RECORDS IMBATTABLES »"
-  ],
-  "hook_end": "il a des records qui seront imbattables"
+  "hook_style": "native",
+  "top_text": "Il veut nous faire croire que KDB est le meilleur de l'histoire de la PL 😭",
+  "snap": true
  },
  "i_city_titres": {
   "title": [
    "LES TITRES DE CITY",
    "NE COMPTENT PAS ?"
   ],
-  "start_at": "Il a gagné une PL ?",
-  "end_after": "Tu me manges tout. Tu me manges tout.",
+  "start_at": "Mais comme Manchester City, ils ont 134 charges.",
+  "end_after": "Merci, il est même pas le meilleur joueur de Liverpool",
   "fixes": [
    [
     "manges",
@@ -3440,13 +3424,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_style": "impact",
-  "hook_at": "Mais comme Manchester City, ils ont 134 charges.",
-  "hook_text": [
-   "IL A DIT ÇA EN LIVE…",
-   "« 134 CHARGES, NORMAL QU'ILS GAGNENT »"
-  ],
-  "hook_end": "Mais comme Manchester City, ils ont 134 charges."
+  "hook_style": "native",
+  "top_text": "Il dit que les titres de City comptent pas 💀",
+  "snap": true
  },
  "i_mane": {
   "title": [
@@ -3455,7 +3435,6 @@
   ],
   "start_at": "Merci, il n'est même pas le meilleur joueur de Liverpool",
   "end_after": "Mané meilleur que ça là à Liverpool.",
-  "hook_at": "Ne me dis pas c'est Mané.",
   "fixes": [
    [
     "ça là",
@@ -3464,12 +3443,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_text": [
-   "IL A OSÉ…",
-   "« MANÉ MEILLEUR QUE SALAH »"
-  ],
-  "hook_style": "impact",
-  "hook_end": "Mais bien sûr que oui."
+  "hook_style": "native",
+  "top_text": "Il a osé dire que Mané était meilleur que Salah 😭",
+  "snap": true
  },
  "i_salah_fact": {
   "title": [
@@ -3502,20 +3478,16 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_style": "impact",
-  "hook_at": "c'est le seul joueur qui a fait ça mesdames et messieurs",
-  "hook_text": [
-   "AUCUN JOUEUR N'A FAIT ÇA…",
-   "SAUF SALAH"
-  ],
-  "hook_end": "c'est le seul joueur qui a fait ça mesdames et messieurs"
+  "hook_style": "native",
+  "top_text": "La stat de Salah que personne peut contredire 📊",
+  "snap": true
  },
  "i_salah_top5": {
   "title": [
    "« SALAH N'EST PAS",
    "TOP 5 DE LA PL »"
   ],
-  "start_at": "à part cette pelle là",
+  "start_at": "ça là il est pas top 5",
   "end_after": "je mets De Bruyne, je mets Henri,",
   "fixes": [
    [
@@ -3541,13 +3513,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_style": "impact",
-  "hook_at": "ça là il est pas top 5",
-  "hook_text": [
-   "IL A OSÉ…",
-   "« SALAH PAS TOP 5 DE LA PL »"
-  ],
-  "hook_end": "ça là il est pas top 5"
+  "hook_style": "native",
+  "top_text": "Il a dit que Salah est même pas top 5 de la PL 💀",
+  "snap": true
  },
  "i_hazard": {
   "title": [
@@ -3556,7 +3524,6 @@
   ],
   "start_at": "Mais Azar, il est plus fort que Salah",
   "end_after": "on dit le meilleur joueur.",
-  "hook_at": "Mais Azar, il est plus fort que Salah",
   "fixes": [
    [
     "Azar,",
@@ -3581,12 +3548,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_text": [
-   "IL LE RÉPÈTE 4 FOIS…",
-   "« HAZARD PLUS FORT QUE SALAH »"
-  ],
-  "hook_style": "impact",
-  "hook_end": "Mais Azar, il est plus fort que Salah"
+  "hook_style": "native",
+  "top_text": "Il dit que Hazard est plus fort que Salah 😭",
+  "snap": true
  },
  "i_stats": {
   "title": [
@@ -3611,13 +3575,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_style": "impact",
-  "hook_at": "Je regarde du foot, je regarde pas un concours de stats",
-  "hook_text": [
-   "LA PHRASE QUI A TOUT LANCÉ",
-   "« PAS UN CONCOURS DE STATS »"
-  ],
-  "hook_end": "Je regarde du foot, je regarde pas un concours de stats"
+  "hook_style": "native",
+  "top_text": "Il a mis tout le monde d'accord avec cette phrase 🎯",
+  "snap": true
  },
  "i_0_0": {
   "title": [
@@ -3650,13 +3610,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_style": "impact",
-  "hook_at": "Je préfère la deuxième option",
-  "hook_text": [
-   "IL PRÉFÈRE ÇA…",
-   "« SALAH NUL MAIS QUI MARQUE »"
-  ],
-  "hook_end": "Je préfère la deuxième option"
+  "hook_style": "native",
+  "top_text": "Il préfère un Salah nul qui marque qu'un Hazard qui régale 💀",
+  "snap": true
  },
  "i_haaland": {
   "title": [
@@ -3665,7 +3621,6 @@
   ],
   "start_at": "Et vous pensez quoi d'Alande",
   "end_after": "Genre c'est brutal",
-  "hook_at": "Je préfère Allende que Salah",
   "fixes": [
    [
     "d'Alande ?",
@@ -3686,12 +3641,9 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_text": [
-   "SALAH OU HAALAND ?",
-   "« JE PRÉFÈRE HAALAND »"
-  ],
-  "hook_style": "impact",
-  "hook_end": "Je préfère Allende que Salah"
+  "hook_style": "native",
+  "top_text": "Il préfère Haaland à Salah 😳",
+  "snap": true
  },
  "i_salah_mahrez": {
   "title": [
@@ -3725,42 +3677,46 @@
    432,
    678
   ],
-  "hook_style": "impact",
-  "hook_at": "le joueur le plus sous côté",
-  "hook_text": [
-   "MESSI…",
-   "« LE PLUS SOUS-COTÉ DE L'HISTOIRE »"
-  ],
-  "hook_end": "le joueur le plus sous côté"
+  "hook_style": "native",
+  "top_text": "Pour lui Messi est le joueur le plus sous-coté de l'histoire 🤯",
+  "snap": true
  },
  "i_neymar_r7": {
   "title": [
    "« NEYMAR EST PLUS PROCHE DE CR7",
    "QUE CR7 DE MESSI »"
   ],
-  "start_at": "Moi j'ai toujours dit un truc à tous mes collègues",
-  "end_after": "Le prime de Neymar, c'est pas déconnant.",
-  "hook_at": "J'ai toujours dit que Neymar se rapprochait",
+  "start_at": "J'ai toujours dit que Neymar se rapprochait",
+  "end_after": "il est meilleur que Neymar frère",
   "fixes": [
    [
     "mes yeux",
     "Messi"
+   ],
+   [
+    "ça là,",
+    "Salah,"
+   ],
+   [
+    "ça là",
+    "Salah"
+   ],
+   [
+    "à l'aigle.",
+    ""
    ]
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_text": [
-   "NEYMAR AU NIVEAU DE CR7 ?",
-   "« IL S'EN RAPPROCHE PLUS »"
-  ],
   "feed_box": [
    270,
    132,
    432,
    678
   ],
-  "hook_style": "impact",
-  "hook_end": "J'ai toujours dit que Neymar se rapprochait"
+  "hook_style": "native",
+  "top_text": "Il dit que Neymar est plus proche de CR7 que CR7 de Messi 😳",
+  "snap": true
  },
  "i_salah_neymar": {
   "title": [
@@ -3789,20 +3745,16 @@
    432,
    678
   ],
-  "hook_style": "impact",
-  "hook_at": "comment est-ce que Salah est meilleur que Neymar",
-  "hook_text": [
-   "« T'AS JURÉ ? »",
-   "« SALAH MEILLEUR QUE NEYMAR »"
-  ],
-  "hook_end": "comment est-ce que Salah est meilleur que Neymar"
+  "hook_style": "native",
+  "top_text": "Il a juré que Salah est meilleur que Neymar 😭",
+  "snap": true
  },
  "i_espagne": {
   "title": [
    "« LE PAYS DU FOOT,",
    "C'EST L'ESPAGNE »"
   ],
-  "start_at": "la vérité c'est l'Espagne",
+  "start_at": "c'est plus le Brésil, la vérité c'est l'Espagne",
   "end_after": "laisse tomber frère.",
   "fixes": [
    [
@@ -3818,13 +3770,9 @@
    432,
    678
   ],
-  "hook_style": "impact",
-  "hook_at": "c'est plus le Brésil, la vérité c'est l'Espagne",
-  "hook_text": [
-   "LE BRÉSIL, C'EST FINI ?",
-   "« LE PAYS DU FOOT, C'EST L'ESPAGNE »"
-  ],
-  "hook_end": "c'est plus le Brésil, la vérité c'est l'Espagne"
+  "hook_style": "native",
+  "top_text": "Pour lui le pays du foot c'est plus le Brésil 💀",
+  "snap": true
  },
  "i_liga2015": {
   "title": [
@@ -3863,13 +3811,9 @@
    432,
    678
   ],
-  "hook_style": "impact",
-  "hook_at": "Arsenal ça pue la merde frère",
-  "hook_text": [
-   "IL A DIT ÇA SUR ARSENAL…",
-   "« ÇA FAIT LONGTEMPS QU'ILS SONT NULS »"
-  ],
-  "hook_end": "Arsenal ça pue la merde frère"
+  "hook_style": "native",
+  "top_text": "Il a détruit Arsenal en live 💀",
+  "snap": true
  },
  "i_salah_top5_afrique": {
   "title": [
@@ -3892,13 +3836,9 @@
    432,
    678
   ],
-  "hook_style": "impact",
-  "hook_at": "Pas dans le top 5.",
-  "hook_text": [
-   "SALAH…",
-   "« PAS TOP 5 AFRICAIN »"
-  ],
-  "hook_end": "Allez, va manger de la soupe."
+  "hook_style": "native",
+  "top_text": "Il a dit que Salah est même pas top 5 africain 😭",
+  "snap": true
  },
  "i_salah_finales": {
   "title": [
@@ -3907,7 +3847,6 @@
   ],
   "start_at": "C'est l'inverse, carrément.",
   "end_after": "Si, quand il se blesse contre Arros.",
-  "hook_at": "il se chie dessus",
   "fixes": [
    [
     "Arros.",
@@ -3944,18 +3883,15 @@
   ],
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
-  "hook_text": [
-   "SALAH EN FINALE…",
-   "« IL SE CHIE DESSUS »"
-  ],
   "feed_box": [
    270,
    132,
    432,
    678
   ],
-  "hook_style": "impact",
-  "hook_end": "il se chie dessus"
+  "hook_style": "native",
+  "top_text": "Il a dit que Salah se chie dessus en finale 💀",
+  "snap": true
  },
  "i_cr7_meilleur": {
   "title": [
@@ -3967,12 +3903,8 @@
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
   "fixes": [],
-  "hook_style": "impact",
-  "hook_at": "Pour moi CR7 est meilleur que Messi.",
-  "hook_text": [
-   "IL ASSUME…",
-   "« CR7 MEILLEUR QUE MESSI »"
-  ],
-  "hook_end": "Pour moi CR7 est meilleur que Messi."
+  "hook_style": "native",
+  "top_text": "Il pense vraiment que CR7 est meilleur que Messi 😭",
+  "snap": true
  }
 }

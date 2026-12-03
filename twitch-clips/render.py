@@ -175,6 +175,59 @@ def fit_font(path, text, max_w, size):
     return ImageFont.truetype(path, size)
 
 
+EMOJI_FONT = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
+
+
+def _is_emoji(ch):
+    o = ord(ch)
+    return o >= 0x1F000 or 0x2600 <= o <= 0x27BF or o in (0xFE0F, 0x200D)
+
+
+def draw_mixed(im, xy, text, font, fill):
+    """Draw text with colour emoji (Noto) mixed in. xy = left, top."""
+    d = ImageDraw.Draw(im); x, y = xy
+    ef = ImageFont.truetype(EMOJI_FONT, 109)
+    size = font.size
+    for ch in text:
+        if ch in '\ufe0f\u200d':
+            continue
+        if _is_emoji(ch):
+            e = Image.new('RGBA', (140, 140), (0, 0, 0, 0))
+            ImageDraw.Draw(e).text((0, 0), ch, font=ef, embedded_color=True)
+            e = e.crop(e.getbbox() or (0, 0, 1, 1)).resize((int(size * 1.05), int(size * 1.05)), Image.LANCZOS)
+            im.alpha_composite(e, (int(x + 4), int(y + size * 0.05)))
+            x += size * 1.05 + 8
+        else:
+            d.text((x, y), ch, font=font, fill=fill)
+            x += font.getlength(ch)
+
+
+def mixed_len(text, font):
+    return sum(font.size * 1.05 + 8 if _is_emoji(c) else (0 if c in '\ufe0f\u200d' else font.getlength(c)) for c in text)
+
+
+def draw_top_text(im, text):
+    """TikTok-native caption box: white rounded box, black bold text, emoji."""
+    f = ImageFont.truetype(FONT_XB, 58); maxw = W - 200
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if mixed_len(t, f) > maxw and cur:
+            lines.append(cur); cur = w
+        else:
+            cur = t
+    lines.append(cur)
+    lh = 78; y0 = 250
+    d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        lw = mixed_len(ln, f)
+        x0 = W / 2 - lw / 2
+        rounded(d, (x0 - 26, y0 + i * lh - 8, x0 + lw + 26, y0 + i * lh + lh - 2), 18, (255, 255, 255, 255))
+    for i, ln in enumerate(lines):
+        lw = mixed_len(ln, f)
+        draw_mixed(im, (W / 2 - lw / 2, y0 + i * lh + 4), ln, f, (0, 0, 0))
+
+
 def make_overlay(title, path):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -190,6 +243,8 @@ def make_overlay(title, path):
         tw = f2.getlength(l2)
         rounded(d, (W / 2 - tw / 2 - 26, by0 + 100, W / 2 + tw / 2 + 26, by0 + 160), 30, WHITE + (255,))
         d.text((W / 2, by0 + 131), l2, font=f2, fill=PURPLE_D, anchor='mm')
+    if CFG.get('top_text'):
+        draw_top_text(im, CFG['top_text'])
     # progress track
     d.rounded_rectangle((bx0 + 40, by1 - 40, bx1 - 40, by1 - 32), 4, fill=(255, 255, 255, 170))
     # logo top-left
@@ -556,7 +611,7 @@ def detect_layout(vod, t, vid):
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style', 'top_text', 'snap'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
@@ -617,8 +672,9 @@ def main(spec_path):
     flash = ''
     flash += ''.join(f"drawbox=x=0:y=0:w=iw:h=ih:color=0x7B2CFF@0.30:t=fill:enable='between(t,{a:.2f},{a + 0.08:.2f})'," for a, b in bleeps)
     pop_in = lambda t0: f"if(lt(t,{t0}+0.12),(t-{t0})/0.12,1)"
-    fc = (
-        f"[0:v]{flash}null[v0];"
+    v0 = (f"[0:v]split[za][zb];[zb]crop=iw/1.16:ih/1.16,scale={W}:{H}[zc];[za][zc]overlay=0:0:enable='lt(t,0.5)',{flash}null[v0];"
+          if CFG.get('snap') else f"[0:v]{flash}null[v0];")
+    fc = v0 + (
         f"[1:v]format=rgba[ovl];"
         f"[v0][ovl]overlay=x='if(lt(t,0.25),-W+W*t/0.25,0)':y=0[v1];"
         f"[v1][2:v]overlay=x='{tx0}+({tx1}-{tx0})*t/{dur:.3f}-17':y={ty - 17}[v2];"
@@ -641,7 +697,7 @@ def main(spec_path):
         pp = os.path.join(tmp, 'poll.png'); pw, ph = make_poll(pp)
         chats.append((pp, max(0.5, dur - 3.6), dur - 0.05, pw, ph))
     # audio: speech + sfx
-    sfx = [(A('sfx_whoosh.wav'), 0.0, 0.45), (A('sfx_impact.wav'), 0.05, 0.3)]
+    sfx = [(A('sfx_boom.wav'), 0.0, 0.7)] if CFG.get('snap') else [(A('sfx_whoosh.wav'), 0.0, 0.45), (A('sfx_impact.wav'), 0.05, 0.3)]
     for k, c in enumerate(cut_times):
         if k % 3 == 1:
             sfx.append((A('sfx_whoosh.wav'), max(0, c - 0.12), 0.16))
@@ -703,13 +759,12 @@ def main(spec_path):
                    f"[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.55[hs1];"
                    f"[5:a]aresample=48000,aformat=channel_layouts=stereo[hs3];"
                    f"[ha0][hs1][hs3]amix=inputs=3:normalize=0:duration=first,atrim=0:{hd:.3f}[ha];"
-                   f"[hr0]atrim=0:{hd:.3f},areverse,atempo=2,atempo=2,lowpass=f=3000,volume=0.35[ra0];"
-                   f"[7:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.8[rs];"
-                   f"[ra0][rs]amix=inputs=2:normalize=0:duration=first,apad,atrim=0:{rd:.3f}[ra];"
+                   f"[hr0]anullsink;"
+                   f"[7:a]aresample=48000,aformat=channel_layouts=stereo,areverse,volume=0.5,adelay={int(max(0, rd - 0.31) * 1000)}|{int(max(0, rd - 0.31) * 1000)},apad,atrim=0:{rd:.3f}[ra];"
                    f"[2:v]fps={FPS},format=yuv420p,setsar=1[mv];[2:a]aresample=48000,aformat=channel_layouts=stereo[ma];"
                    f"[hv][ha][rw][ra][mv][ma]concat=n=3:v=1:a=1[v][a]")
             run(['ffmpeg', '-loglevel', 'error', '-y', '-i', hp, '-loop', '1', '-i', hpng, '-i', mainp,
-                 '-i', A('sfx_impact.wav'), '-i', A('sfx_whoosh.wav'), '-i', hbeep, '-loop', '1', '-i', rpng, '-i', A('sfx_scratch.wav'),
+                 '-i', A('sfx_impact.wav'), '-i', A('sfx_whoosh.wav'), '-i', hbeep, '-loop', '1', '-i', rpng, '-i', A('sfx_whoosh.wav'),
                  '-filter_complex', hfc, '-map', '[v]', '-map', '[a]', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
                  '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', spec['out']])
             total += hd + rd
