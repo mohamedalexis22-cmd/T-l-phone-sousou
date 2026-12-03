@@ -3555,21 +3555,19 @@
   "vs": [
    [
     "HAZARD",
-    "#034694"
+    "#034694",
+    "hazard_c.jpg",
+    [
+     "azar"
+    ]
    ],
    [
     "SALAH",
-    "#C8102E"
+    "#C8102E",
+    "salah_c.jpg"
    ]
   ],
-  "solo": true,
-  "gags": [
-   {
-    "at": "Mais attends",
-    "type": "clown",
-    "seat": 0
-   }
-  ]
+  "solo": true
  },
  "i_stats": {
   "title": [

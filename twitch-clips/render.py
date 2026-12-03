@@ -332,25 +332,68 @@ def make_gag_text(text, path):
     return im.size
 
 
+PLAYERS = '/home/user/clips/assets/players'
+
+
+def player_crop(img, w, h, face_w, cy=0.42):
+    """Crop a still around its face so the face is face_w px wide, centred at (w/2, cy*h)."""
+    import faces
+    src = os.path.join(PLAYERS, img)
+    im = Image.open(src).convert('RGB')
+    fc = faces.photo_face(src) or (im.width / 2, im.height / 3, im.width / 3)
+    s = face_w / fc[2]
+    im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+    x0, y0 = fc[0] * s - w / 2, fc[1] * s - cy * h
+    out = Image.new('RGB', (w, h), (20, 20, 20))
+    out.paste(im, (int(-x0), int(-y0)))
+    return out
+
+
 def make_vs(path, vs):
-    """Face-off band: two coloured halves with names, Tekka badge in the middle."""
-    bw, bh = W, 330
+    """Face-off band: each half shows the player's photo tinted in his colour, name at the bottom, Tekka badge in the middle."""
+    bw, bh = W, 400
     im = Image.new('RGBA', (bw, bh + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    for i, (name, col) in enumerate(vs):
+    hw = bw // 2 - 6
+    for i, e in enumerate(vs):
+        name, col = e[0], e[1]
         x0 = 0 if i == 0 else bw // 2 + 6
-        x1 = bw // 2 - 6 if i == 0 else bw
         c = hexrgb(col)
-        d.rectangle((x0, 20, x1, 20 + bh), fill=c + (255,))
-        # darker diagonal stripe for depth
-        d.polygon([(x0, 20 + bh), (x0 + 160, 20), (x0 + 260, 20), (x0 + 100, 20 + bh)], fill=tuple(int(v * 0.85) for v in c) + (255,))
-        f = fit_font(FONT_BLACK, name.upper(), bw // 2 - 200, 96)
-        cx = (x0 + x1) / 2 + (-60 if i == 0 else 60)
-        d.text((cx, 20 + bh / 2), name.upper(), font=f, fill=WHITE, anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0))
-    r = 150; cx, cy = bw / 2, 20 + bh / 2
+        half = Image.new('RGBA', (hw, bh), c + (255,))
+        if len(e) > 2 and e[2]:
+            ph = player_crop(e[2], hw, bh, 230, cy=0.40).convert('RGBA')
+            # shift face away from the centre badge
+            sh = Image.new('RGBA', (hw, bh), c + (255,))
+            sh.paste(ph, (-70 if i == 0 else 70, 0))
+            half = sh
+            grad = Image.new('L', (1, bh)); grad.putdata([int(max(0, (y / bh - 0.45) / 0.55) * 235) for y in range(bh)])
+            half.paste(Image.new('RGBA', (hw, bh), c + (255,)), (0, 0), grad.resize((hw, bh)))
+        im.alpha_composite(half, (x0, 20))
+        f = fit_font(FONT_BLACK, name.upper(), hw - 200, 84)
+        cx = x0 + hw / 2 + (-70 if i == 0 else 70)
+        d.text((cx, 20 + bh - 58), name.upper(), font=f, fill=WHITE, anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0))
+    r = 130; cx, cy = bw / 2, 20 + bh / 2
     d.ellipse((cx - r - 8, cy - r - 8, cx + r + 8, cy + r + 8), fill=WHITE + (255,))
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=PURPLE_D + (255,))
-    logo = Image.open(A('logo_white.png')).resize((240, 240), Image.LANCZOS)
-    im.alpha_composite(logo, (int(cx - 120), int(cy - 120)))
+    logo = Image.open(A('logo_white.png')).resize((210, 210), Image.LANCZOS)
+    im.alpha_composite(logo, (int(cx - 105), int(cy - 105)))
+    im.save(path)
+    return im.size
+
+
+def make_player_pop(path, e):
+    """Round portrait with a ring in the player's colour and his name under it."""
+    name, col, img = e[0], e[1], e[2]
+    D = 300; c = hexrgb(col)
+    im = Image.new('RGBA', (D + 80, D + 120), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    ph = player_crop(img, D, D, 150, cy=0.45).convert('RGBA')
+    m = Image.new('L', (D, D), 0); ImageDraw.Draw(m).ellipse((0, 0, D - 1, D - 1), fill=255)
+    d.ellipse((40 - 14, 6, 40 + D + 14, 6 + D + 28), fill=c + (255,))
+    d.ellipse((40 - 6, 14, 40 + D + 6, 14 + D + 12), fill=WHITE + (255,))
+    im.paste(ph, (40, 20), m)
+    f = fit_font(FONT_BLACK, name.upper(), D + 60, 60)
+    tw = f.getlength(name.upper())
+    d.rounded_rectangle(((D + 80) / 2 - tw / 2 - 22, D + 26, (D + 80) / 2 + tw / 2 + 22, D + 26 + f.size + 26), 14, fill=c + (255,))
+    d.text(((D + 80) / 2, D + 26 + (f.size + 26) / 2), name.upper(), font=f, fill=WHITE, anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
     im.save(path)
     return im.size
 
@@ -888,7 +931,22 @@ def main(spec_path):
         chats.append((gp, tg, min(dur - 0.1, tg + 1.6), gw, gh, 360))
     if CFG.get('vs'):
         vp = os.path.join(tmp, 'vs.png'); vw, vh = make_vs(vp, CFG['vs'])
-        chats.append((vp, 0.0, min(dur - 0.2, 3.8), vw, vh, 1290))
+        vs_end = min(dur - 0.2, 3.8)
+        chats.append((vp, 0.0, vs_end, vw, vh, 1270))
+        # pop the player's photo each time he is named after the band is gone
+        busy = vs_end
+        for w in ws:
+            nw = _norm(w['w'])
+            for e in CFG['vs']:
+                if len(e) < 3 or not e[2] or nw not in [_norm(x) for x in [e[0]] + (e[3] if len(e) > 3 else [])]:
+                    continue
+                t0 = remap(w['s'], segs)
+                if t0 is None or t0 < busy or t0 > dur - 4.0:
+                    continue
+                pp = os.path.join(tmp, f'pp{len(chats)}.png'); pw, ph = make_player_pop(pp, e)
+                chats.append((pp, t0, t0 + 1.4, pw, ph, 1280))
+                gag_sfx.append((A('sfx_pop.wav'), t0, 0.5))
+                busy = t0 + 2.2
     if CFG.get('poll'):
         pp = os.path.join(tmp, 'poll.png'); pw, ph = make_poll(pp)
         chats.append((pp, max(0.5, dur - 3.6), dur - 0.05, pw, ph))

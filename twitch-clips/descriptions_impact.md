@@ -64,6 +64,8 @@ Hazard ou Salah, qui est le PLUS FORT (pas le meilleur, le plus fort) ? 👇
 
 #hazard #salah #chelsea #liverpool #premierleague #debatfoot #tekka
 
+Photos : Eden Hazard par Samsung Belgium (CC BY 2.0) ; Mohamed Salah par Franco237 (CC BY-SA 4.0), via Wikimedia Commons
+
 ## 11. i_stats : « Je regarde pas un concours de stats »
 « Comment tu peux dire que t'aimes le foot et que Salah te procure plus de plaisir que Hazard ? » 🎯
 Le foot, c'est les stats ou le plaisir ? 👇

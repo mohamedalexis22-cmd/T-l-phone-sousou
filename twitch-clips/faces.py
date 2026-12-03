@@ -99,3 +99,18 @@ def median_face(lst):
     nx = float(np.median([f['kp'][2][0] for f in fs])); ny = float(np.median([f['kp'][2][1] for f in fs]))
     fw = float(np.median([f['w'] for f in fs]))
     return nx, ny, fw
+
+
+def photo_face(path):
+    """Face box (cx, cy, w) in a still photo's own pixels, or None."""
+    import mediapipe as mp
+    from PIL import Image
+    im = Image.open(path).convert('RGB')
+    for crop in [(0, 0, im.width, im.height), (0, 0, im.width, im.height // 2), (im.width // 4, 0, im.width * 3 // 4, im.height // 3)]:
+        sub = im.crop(crop); s = 640 / max(sub.size)
+        sub = sub.resize((max(1, int(sub.width * s)), max(1, int(sub.height * s))))
+        r = _detector().detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.asarray(sub).copy()))
+        if r.detections:
+            bb = max(r.detections, key=lambda d: d.bounding_box.width).bounding_box
+            return (crop[0] + (bb.origin_x + bb.width / 2) / s, crop[1] + (bb.origin_y + bb.height / 2) / s, bb.width / s)
+    return None
