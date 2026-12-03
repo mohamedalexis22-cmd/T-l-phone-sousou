@@ -78,7 +78,7 @@ for c in CL:
     if 'hook_at' in f:
         h0 = find(words, f['hook_at']) - 0.1
         h1 = find(words, f['hook_end'], last=True) + 0.25 if 'hook_end' in f else h0 + 2.6
-        hook = {'start': h0, 'end': min(h1, h0 + 3.5), 'text': f['hook_text']}
+        hook = {'start': h0, 'end': min(max(h1, h0 + (2.8 if f.get('hook_style') == 'impact' else 0)), h0 + 3.5), 'text': f['hook_text']}
     fixes = GF + f.get('fixes', [])
     if mode == 'dry':
         ws = render.apply_fixes([dict(w) for w in words if start <= w['s'] and w['e'] <= end], fixes)
@@ -87,7 +87,7 @@ for c in CL:
         continue
     spec = {'vod': ts, 'transcript': trp, 'start': start, 'end': end, 'title': f['title'], 'fixes': f.get('fixes', []),
             'kind': c.get('kind', 'auto_room'), 'cam_top': c.get('cam_top', [600, 560]), 'cam_bot': c.get('cam_bot', [1400, 1440]),
-            'cam_cy': c.get('cam_cy', 640), 'pop2': f.get('pop2', 'TON AVIS EN COMMENTAIRE ?'), 'out': f'{OUT}/{k}.mp4', 'vid': c['vod'], 'screen_box': f.get('screen_box'), 'boxes': f.get('boxes'), 'feed_box': f.get('feed_box'), 'tag': f.get('tag'), 'poll': f.get('poll')}
+            'cam_cy': c.get('cam_cy', 640), 'pop2': f.get('pop2', 'TON AVIS EN COMMENTAIRE ?'), 'out': f'{OUT}/{k}.mp4', 'vid': c['vod'], 'screen_box': f.get('screen_box'), 'boxes': f.get('boxes'), 'feed_box': f.get('feed_box'), 'tag': f.get('tag'), 'poll': f.get('poll'), 'hook_style': f.get('hook_style')}
     spec['chat'] = [dict(ch, t=(off + ch['vt'] - (c['start'] - 3)) if 'vt' in ch else find(words, ch['at'])) for ch in f.get('chat', [])]
     if hook:
         spec['hook'] = hook

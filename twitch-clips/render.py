@@ -190,15 +190,6 @@ def make_overlay(title, path):
         tw = f2.getlength(l2)
         rounded(d, (W / 2 - tw / 2 - 26, by0 + 100, W / 2 + tw / 2 + 26, by0 + 160), 30, WHITE + (255,))
         d.text((W / 2, by0 + 131), l2, font=f2, fill=PURPLE_D, anchor='mm')
-    if CFG.get('tag'):
-        ft = ImageFont.truetype(FONT_BLACK, 52); tt = CFG['tag'].upper()
-        tw2 = ft.getlength(tt)
-        tag = Image.new('RGBA', (int(tw2 + 90), 120), (0, 0, 0, 0)); td = ImageDraw.Draw(tag)
-        rounded(td, (8, 10, tag.width - 2, tag.height - 4), 18, (0, 0, 0, 130))
-        rounded(td, (0, 0, tag.width - 10, tag.height - 14), 18, (255, 59, 92, 255), outline=WHITE + (255,), width=5)
-        td.text(((tag.width - 10) / 2, (tag.height - 14) / 2), tt, font=ft, fill=WHITE, anchor='mm')
-        tag = tag.rotate(4, expand=True, resample=Image.BICUBIC)
-        im.alpha_composite(tag, (int(W / 2 - tag.width / 2), int(by0 - tag.height + 34)))
     # progress track
     d.rounded_rectangle((bx0 + 40, by1 - 40, bx1 - 40, by1 - 32), 4, fill=(255, 255, 255, 170))
     # logo top-left
@@ -309,6 +300,41 @@ def make_hook_png(lines, path):
             d.text((W / 2, y + f.size / 2 + 6), ln, font=f, fill=WHITE, anchor='mm', stroke_width=9, stroke_fill=PURPLE_D + (255,))
         y += f.size + 60
     im = im.rotate(-3, resample=Image.BICUBIC, expand=False)
+    im.save(path)
+
+
+def make_hook_impact(lines, path):
+    im = Image.new('RGBA', (W, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    y = 40
+    for k, ln in enumerate(lines):
+        ln = ln.upper()
+        f = fit_font(FONT_BLACK, ln, W - 110, 74 if k == 0 else 112)
+        if k == 0:
+            tw = f.getlength(ln)
+            rounded(d, (W / 2 - tw / 2 - 30, y - 8, W / 2 + tw / 2 + 30, y + f.size + 22), 18, (0, 0, 0, 215))
+            d.text((W / 2, y + f.size / 2 + 7), ln, font=f, fill=(255, 214, 0), anchor='mm')
+            y += f.size + 56
+        else:
+            # wrap long quote on 2 lines
+            words = ln.split(); rows = [ln]
+            if f.size < 90 and len(words) > 2:
+                h = len(words) // 2; rows = [' '.join(words[:h]), ' '.join(words[h:])]
+            for r in rows:
+                fr = fit_font(FONT_BLACK, r, W - 110, 112)
+                d.text((W / 2 + 6, y + fr.size / 2 + 12), r, font=fr, fill=(0, 0, 0, 160), anchor='mm', stroke_width=14, stroke_fill=(0, 0, 0, 160))
+                d.text((W / 2, y + fr.size / 2 + 6), r, font=fr, fill=WHITE, anchor='mm', stroke_width=12, stroke_fill=PURPLE_D + (255,))
+                y += fr.size + 22
+    im.save(path)
+
+
+def make_rewind_png(path):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy = W / 2, H / 2 + 360
+    for dx in (-70, 10):
+        d.polygon([(cx + dx + 60, cy - 70), (cx + dx + 60, cy + 70), (cx + dx - 30, cy)], fill=WHITE)
+    f = ImageFont.truetype(FONT_BLACK, 70)
+    d.text((cx, cy + 150), 'ON REMBOBINE', font=f, fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0))
+    d.text((60, 90), 'REW', font=ImageFont.truetype(FONT_BLACK, 56), fill=WHITE, stroke_width=5, stroke_fill=(0, 0, 0))
     im.save(path)
 
 
@@ -530,7 +556,7 @@ def detect_layout(vod, t, vid):
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
@@ -660,6 +686,36 @@ def main(spec_path):
         hb = make_ass(hw, [(h['start'], h['end'], hd)], hass, gfix + spec.get('fixes', []))
         hbeep = os.path.join(tmp, 'hbeep.wav'); make_beep(hb, hd, hbeep)
         hpng = os.path.join(tmp, 'hook.png'); make_hook_png(h['text'], hpng)
+        if CFG.get('hook_style') == 'impact':
+            make_hook_impact(h['text'], hpng)
+            rpng = os.path.join(tmp, 'rew.png'); make_rewind_png(rpng)
+            mainp = os.path.join(tmp, 'main.mp4'); os.replace(spec['out'], mainp)
+            rd = hd / 4
+            zp = (f"zoompan=z='if(lt(on,9),1+0.2*on/9,1.2+0.003*(on-9))':"
+                  f"x='iw/2-(iw/zoom/2)+if(lt(on,10),22*sin(on*2.4),0)':y='ih/2-(ih/zoom/2)+if(lt(on,10),16*cos(on*3.3),0)':d=1:s={W}x{H}:fps={FPS}")
+            hfc = (f"[0:v]{zp},eq=contrast=1.12:saturation=1.3,vignette=PI/5,ass={hass}:fontsdir=/usr/share/fonts/opentype/inter,"
+                   f"fade=t=in:st=0:d=0.2:color=white[hz];"
+                   f"[1:v]format=rgba[hp];[hz][hp]overlay=x='(W-w)/2':y='640-420*exp(-t*9)*cos(t*22)':shortest=1,"
+                   f"trim=duration={hd:.3f},setpts=PTS-STARTPTS,format=yuv420p,setsar=1,split[hv][hr];"
+                   f"[hr]reverse,setpts=0.25*PTS,noise=alls=40:allf=t,rgbashift=rh=-16:bh=16,eq=saturation=0.45:brightness=-0.05[rw0];"
+                   f"[6:v]format=rgba[rp];[rw0][rp]overlay=0:0:shortest=1,fps={FPS},format=yuv420p,setsar=1[rw];"
+                   f"[0:a]{mute_expr(hb)}acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-15:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo,asplit[ha0][hr0];"
+                   f"[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.55[hs1];"
+                   f"[5:a]aresample=48000,aformat=channel_layouts=stereo[hs3];"
+                   f"[ha0][hs1][hs3]amix=inputs=3:normalize=0:duration=first,atrim=0:{hd:.3f}[ha];"
+                   f"[hr0]atrim=0:{hd:.3f},areverse,atempo=2,atempo=2,lowpass=f=3000,volume=0.35[ra0];"
+                   f"[7:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.8[rs];"
+                   f"[ra0][rs]amix=inputs=2:normalize=0:duration=first,apad,atrim=0:{rd:.3f}[ra];"
+                   f"[2:v]fps={FPS},format=yuv420p,setsar=1[mv];[2:a]aresample=48000,aformat=channel_layouts=stereo[ma];"
+                   f"[hv][ha][rw][ra][mv][ma]concat=n=3:v=1:a=1[v][a]")
+            run(['ffmpeg', '-loglevel', 'error', '-y', '-i', hp, '-loop', '1', '-i', hpng, '-i', mainp,
+                 '-i', A('sfx_impact.wav'), '-i', A('sfx_whoosh.wav'), '-i', hbeep, '-loop', '1', '-i', rpng, '-i', A('sfx_scratch.wav'),
+                 '-filter_complex', hfc, '-map', '[v]', '-map', '[a]', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
+                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', spec['out']])
+            total += hd + rd
+            print(f"{spec['out']}: {total:.1f}s (impact hook)")
+            import shutil; shutil.rmtree(tmp, ignore_errors=True)
+            return spec['out']
         mainp = os.path.join(tmp, 'main.mp4'); os.replace(spec['out'], mainp)
         hfc = (f"[0:v]scale=iw*1.1:-1,crop={W}:{H},ass={hass}:fontsdir=/usr/share/fonts/opentype/inter[hv0];"
                f"[1:v]format=rgba[hp];[hv0][hp]overlay=x='(W-w)/2+8*sin(t*40)*exp(-t*6)':y=640:shortest=1,"
