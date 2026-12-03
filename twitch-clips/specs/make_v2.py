@@ -32,6 +32,9 @@ def merge(words):
     return m
 
 
+SEATS = {'2946482559': [[320, 530], [820, 540], [1620, 460]]}
+
+
 def find(words, phrase, last=False):
     o = [x for x in (render._norm(t) for t in phrase.split()) if x]
     n = [render._norm(w['w']) for w in words]
@@ -87,8 +90,9 @@ for c in CL:
         continue
     spec = {'vod': ts, 'transcript': trp, 'start': start, 'end': end, 'title': f['title'], 'fixes': f.get('fixes', []),
             'kind': c.get('kind', 'auto_room'), 'cam_top': c.get('cam_top', [600, 560]), 'cam_bot': c.get('cam_bot', [1400, 1440]),
-            'cam_cy': c.get('cam_cy', 640), 'pop2': f.get('pop2', 'TON AVIS EN COMMENTAIRE ?'), 'out': f'{OUT}/{k}.mp4', 'vid': c['vod'], 'screen_box': f.get('screen_box'), 'boxes': f.get('boxes'), 'feed_box': f.get('feed_box'), 'tag': f.get('tag'), 'poll': f.get('poll'), 'hook_style': f.get('hook_style'), 'top_text': f.get('top_text'), 'snap': f.get('snap')}
+            'cam_cy': c.get('cam_cy', 640), 'pop2': f.get('pop2', 'TON AVIS EN COMMENTAIRE ?'), 'out': f'{OUT}/{k}.mp4', 'vid': c['vod'], 'screen_box': f.get('screen_box'), 'boxes': f.get('boxes'), 'feed_box': f.get('feed_box'), 'tag': f.get('tag'), 'poll': f.get('poll'), 'hook_style': f.get('hook_style'), 'top_text': f.get('top_text'), 'snap': f.get('snap'), 'quote': f.get('quote'), 'emoji': f.get('emoji'), 'vs': f.get('vs'), 'seats': SEATS.get(c['vod']) if f.get('solo') else None}
     spec['chat'] = [dict(ch, t=(off + ch['vt'] - (c['start'] - 3)) if 'vt' in ch else find(words, ch['at'])) for ch in f.get('chat', [])]
+    spec['gags'] = [dict(g, t=find(words, g['at'], last=g.get('after', False))) for g in f.get('gags', [])]
     if hook:
         spec['hook'] = hook
     sp = f'{D}/{k}.spec.json'; json.dump(spec, open(sp, 'w'), ensure_ascii=False)

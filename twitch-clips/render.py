@@ -140,7 +140,97 @@ def box_for(a, b):
     return CFG.get('screen_box')
 
 
+def seat_scores(vod, a, b, seats):
+    """Mouth-region motion per seat (seat = head centre in 1920x1080): who is talking."""
+    import numpy as np
+    w, h = 960, 540
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', f'{a:.3f}', '-i', vod, '-t', f'{b - a:.3f}', '-vf', f'fps=10,scale={w}:{h},format=gray',
+                          '-f', 'rawvideo', '-'], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8)
+    if fr.size < w * h * 2:
+        return [0] * len(seats)
+    fr = fr[:fr.size // (w * h) * w * h].reshape(-1, h, w).astype(np.int16)
+    d = np.abs(np.diff(fr, axis=0))
+    out = []
+    for sx, sy in seats:
+        x, y = sx // 2, (sy + 65) // 2
+        out.append(float(d[:, y - 14:y + 14, x - 22:x + 22].mean()))
+    return out
+
+
+GAG_D = 2.6
+
+
+def apply_gags(path, gags, track, crop, seg_a):
+    """Draw a clown nose / crying tears on the tracked face, frame by frame (in place)."""
+    import numpy as np
+    x0, y0, cwz, chz = crop
+    sx, sy = W / cwz, H / chz
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    n = len(raw) // (W * H * 3)
+    frames = np.frombuffer(raw, np.uint8)[:n * W * H * 3].reshape(n, H, W, 3)
+    tt = [t for t, f in track]
+    det = [(tk, f) for tk, f in track if f]
+    def face_at(t):
+        prv = [d for d in det if d[0] <= t]; nxt = [d for d in det if d[0] > t]
+        p = prv[-1] if prv else None; q = nxt[0] if nxt else None
+        if p and q and q[0] - p[0] < 0.5:
+            u = (t - p[0]) / (q[0] - p[0])
+            return {'w': p[1]['w'] * (1 - u) + q[1]['w'] * u,
+                    'kp': [(a[0] * (1 - u) + b[0] * u, a[1] * (1 - u) + b[1] * u) for a, b in zip(p[1]['kp'], q[1]['kp'])]}
+        best = min([d for d in (p, q) if d], key=lambda d: abs(d[0] - t), default=None)
+        return best[1] if best and abs(best[0] - t) < 0.6 else None
+    out = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+                            '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', path + '.g.mp4'], stdin=subprocess.PIPE)
+    for i in range(n):
+        t = i / FPS; tv = seg_a + t
+        im = None
+        for g in gags:
+            dt = tv - g['t']
+            if not (0 <= dt <= GAG_D):
+                continue
+            f = face_at(t)
+            if not f:
+                continue
+            if im is None:
+                im = Image.fromarray(frames[i]).convert('RGBA')
+            ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+            P = lambda p: ((p[0] - x0) * sx, (p[1] - y0) * sy)
+            fw = f['w'] * sx
+            pop = min(1.0, dt / 0.12)
+            if g['type'] == 'clown':
+                nx, ny = P(f['kp'][2]); r = fw * 0.16 * pop
+                d.ellipse((nx - r * 1.08, ny - r * 0.9, nx + r * 1.08, ny + r * 1.26), fill=(120, 0, 0, 120))
+                d.ellipse((nx - r, ny - r, nx + r, ny + r), fill=(230, 20, 30, 255), outline=(150, 0, 10, 255), width=max(2, int(r / 10)))
+                d.ellipse((nx - r * 0.55, ny - r * 0.6, nx - r * 0.1, ny - r * 0.2), fill=(255, 255, 255, 200))
+            else:
+                for e in (0, 1):
+                    ex, ey = P(f['kp'][e]); ey += fw * 0.06
+                    d.line((ex, ey, ex + (1 if e else -1) * fw * 0.02, ey + fw * 0.55), fill=(150, 210, 255, 110), width=max(4, int(fw * 0.045)))
+                    for j in range(3):
+                        yy = ey + ((dt * fw * 1.1 + j * fw * 0.22) % (fw * 0.6))
+                        r = fw * 0.035
+                        d.ellipse((ex - r, yy - r, ex + r, yy + r * 1.5), fill=(120, 200, 255, 235), outline=(255, 255, 255, 230), width=2)
+            im.alpha_composite(ov)
+        out.stdin.write((np.asarray(im.convert('RGB')) if im is not None else frames[i]).tobytes())
+    out.stdin.close(); out.wait()
+    os.replace(path + '.g.mp4', path)
+
+
 def render_segment(vod, a, b, kind, variant, out, audio=True):
+    if kind == 'solo':
+        nx, ny = CFG['_seat']
+        cw, ch = 540, 960
+        z = 1.0 if variant % 2 == 0 else 1.12
+        cwz, chz = cw / z, ch / z
+        x0 = min(max(0, nx - cwz / 2), 1920 - cwz); y0 = min(max(0, ny - 330 / z), 1080 - chz)
+        CFG['_crop'] = (x0, y0, cwz, chz)
+        fc = (f"[0:v]fps={FPS},crop={cwz:.0f}:{chz:.0f}:{x0:.0f}:{y0:.0f},"
+              f"scale={W}:{H}:flags=lanczos,setsar=1,format=yuv420p[v]")
+        nf = max(1, round((b - a) * FPS))
+        run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-i', vod, '-filter_complex', fc, '-map', '[v]',
+             '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', out])
+        return
     if kind == 'full':
         z = 1.0 if variant % 2 == 0 else 1.12
         fb = CFG.get('feed_box')
@@ -228,7 +318,75 @@ def draw_top_text(im, text):
         draw_mixed(im, (W / 2 - lw / 2, y0 + i * lh + 4), ln, f, (0, 0, 0))
 
 
+def hexrgb(h):
+    h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def make_gag_text(text, path):
+    f = ImageFont.truetype(FONT_BLACK, 130)
+    tw = mixed_len(text, f)
+    im = Image.new('RGBA', (int(tw + 120), 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.text((60, 50), text, font=f, fill=(255, 214, 0), stroke_width=12, stroke_fill=(0, 0, 0))
+    im = im.rotate(-6, expand=True, resample=Image.BICUBIC)
+    im.save(path)
+    return im.size
+
+
+def make_vs(path, vs):
+    """Face-off band: two coloured halves with names, Tekka badge in the middle."""
+    bw, bh = W, 330
+    im = Image.new('RGBA', (bw, bh + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for i, (name, col) in enumerate(vs):
+        x0 = 0 if i == 0 else bw // 2 + 6
+        x1 = bw // 2 - 6 if i == 0 else bw
+        c = hexrgb(col)
+        d.rectangle((x0, 20, x1, 20 + bh), fill=c + (255,))
+        # darker diagonal stripe for depth
+        d.polygon([(x0, 20 + bh), (x0 + 160, 20), (x0 + 260, 20), (x0 + 100, 20 + bh)], fill=tuple(int(v * 0.85) for v in c) + (255,))
+        f = fit_font(FONT_BLACK, name.upper(), bw // 2 - 200, 96)
+        cx = (x0 + x1) / 2 + (-60 if i == 0 else 60)
+        d.text((cx, 20 + bh / 2), name.upper(), font=f, fill=WHITE, anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0))
+    r = 150; cx, cy = bw / 2, 20 + bh / 2
+    d.ellipse((cx - r - 8, cy - r - 8, cx + r + 8, cy + r + 8), fill=WHITE + (255,))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=PURPLE_D + (255,))
+    logo = Image.open(A('logo_white.png')).resize((240, 240), Image.LANCZOS)
+    im.alpha_composite(logo, (int(cx - 120), int(cy - 120)))
+    im.save(path)
+    return im.size
+
+
+def make_overlay_tiktok(path):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    q = CFG['quote'].upper()
+    f = fit_font(FONT_BLACK, q, W - 200, 60)
+    tw = f.getlength(q)
+    by0, by1 = 1160, 1160 + f.size + 52
+    d.rectangle((W / 2 - tw / 2 - 40 + 6, by0 + 8, W / 2 + tw / 2 + 40 + 6, by1 + 8), fill=(0, 0, 0, 120))
+    d.rectangle((W / 2 - tw / 2 - 40, by0, W / 2 + tw / 2 + 40, by1), fill=PURPLE + (255,))
+    d.text((W / 2, (by0 + by1) / 2 + 2), q, font=f, fill=WHITE, anchor='mm')
+    if CFG.get('emoji'):
+        ef = ImageFont.truetype(FONT_BLACK, 130)
+        draw_mixed(im, (W / 2 - tw / 2 - 10, by0 - 150), CFG['emoji'], ef, WHITE)
+    logo = Image.open(A('logo_white.png')).resize((170, 170), Image.LANCZOS)
+    shadow = Image.new('RGBA', logo.size, (0, 0, 0, 0)); shadow.putalpha(logo.getchannel('A').point(lambda v: v * 0.5))
+    im.alpha_composite(shadow, (34, 44)); im.alpha_composite(logo, (30, 40))
+    f1 = ImageFont.truetype(FONT_BLACK, 34); f2 = ImageFont.truetype(FONT_XB, 32)
+    l1, l2 = CFG['pill']
+    tw = max(f1.getlength(l1) + 40, f2.getlength(l2))
+    px0 = W / 2 - tw / 2 - 40; px1 = W / 2 + tw / 2 + 40; py0, py1 = H - 214, H - 96
+    rounded(d, (px0 + 5, py0 + 7, px1 + 5, py1 + 7), 30, (0, 0, 0, 110))
+    rounded(d, (px0, py0, px1, py1), 30, WHITE + (255,))
+    lx = W / 2 - (f1.getlength(l1) + 40) / 2
+    d.ellipse((lx, py0 + 26, lx + 24, py0 + 50), fill=(255, 59, 92))
+    d.text((lx + 40, py0 + 38), l1, font=f1, fill=PURPLE, anchor='lm')
+    d.text((W / 2, py0 + 86), l2, font=f2, fill=PURPLE_D, anchor='mm')
+    im.save(path)
+    return (0, 0, -100)
+
+
 def make_overlay(title, path):
+    if CFG.get('quote'):
+        return make_overlay_tiktok(path)
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     # banner
@@ -611,10 +769,12 @@ def detect_layout(vod, t, vid):
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style', 'top_text', 'snap'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style', 'top_text', 'snap', 'seats', 'quote', 'emoji', 'vs'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
+    CFG['_last'] = None
+    if 'seats' not in spec: CFG['seats'] = None
     words = [w for seg in json.load(open(spec['transcript'])) for w in seg['words']]
     tmp = tempfile.mkdtemp(prefix='tekka_')
     random.seed(int(start))
@@ -624,6 +784,7 @@ def main(spec_path):
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-g', str(FPS), '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', src])
     vod = src
     segs, ws = continuous_segments(words, start, end)
+    gags = spec.get('gags') or []
     vid = spec.get('vid', '')
 
     # 1. segments: continuous time, framing changes + layout detected per piece
@@ -636,10 +797,29 @@ def main(spec_path):
         else:
             ks = [detect_layout(vod, a + (b - a) * q, vid) for q in (0.2, 0.5, 0.8)]
             scr = 'full' if 'full' in ks else max(set(ks), key=ks.count)
+        track = None
+        if scr == 'room' and CFG.get('seats'):
+            import faces
+            tr, grays = faces.track(vod, a, b)
+            en = faces.mouth_energy(tr, grays)
+            forced = [g['seat'] for g in gags if g['t'] < b and g['t'] + GAG_D > a]
+            cand = [k for k in en if faces.median_face(tr[k])]
+            if cand:
+                best = forced[0] if forced and forced[0] in cand else max(cand, key=lambda k: en[k])
+                last = CFG.get('_last')
+                if not forced and last in cand and en[last] * 1.3 >= en[best]:
+                    best = last
+                CFG['_last'] = best
+                nx, ny, fw = faces.median_face(tr[best])
+                CFG['_seat'] = (nx, ny); scr = 'solo'; track = tr[best]
         variant = variant + 1 if scr == prev_screen else 0
         prev_screen = scr
         p = os.path.join(tmp, f'seg{i:03d}.mp4')
         render_segment(vod, a, b, scr, variant, p, audio=False)
+        if track is not None:
+            mine = [g for g in gags if g['t'] < b and g['t'] + GAG_D > a and g['type'] in ('clown', 'cry')]
+            if mine:
+                apply_gags(p, mine, track, CFG['_crop'], a)
         parts.append(p)
     lst = os.path.join(tmp, 'list.txt')
     open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
@@ -658,14 +838,18 @@ def main(spec_path):
     # 2. graphics
     ov = os.path.join(tmp, 'overlay.png'); dot = os.path.join(tmp, 'dot.png')
     tx0, tx1, ty = make_overlay(spec['title'], ov); make_dot(dot)
+    if CFG.get('quote'):
+        Image.new('RGBA', (34, 34), (0, 0, 0, 0)).save(dot)
     pop1 = os.path.join(tmp, 'pop1.png'); pop2 = os.path.join(tmp, 'pop2.png')
     p1 = make_popup('ABONNE-TOI !', pop1)
     p2 = make_popup(CFG['pop2'], pop2, PURPLE)
     outro = os.path.join(tmp, 'outro.png'); make_outro(outro)
     ass = os.path.join(tmp, 'caps.ass')
     gfix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixes_global.json')))
+    global CAP_Y
+    CAP_Y = 930 if CFG.get('quote') else 1520
     bleeps = make_ass(ws, segs, ass, gfix + spec.get('fixes', []))
-    t_pop1, t_pop2 = dur * 0.22, dur * 0.62
+    t_pop1, t_pop2 = (dur + 50, dur + 60) if CFG.get('quote') else (dur * 0.22, dur * 0.62)
     OUT_D = 1.6
 
     # 3. compose: banner slides in, captions, progress dot, popups, flash on hard cuts
@@ -686,13 +870,25 @@ def main(spec_path):
         f"[v5][o]concat=n=2:v=1:a=0,format=yuv420p[v]"
     )
     # chat bubbles (Twitch chat read on stream)
-    chats = []
+    chats = []; gag_sfx = []
     for k, c in enumerate(spec.get('chat') or []):
         t0 = remap(c['t'], segs); t1 = min(dur - 0.1, t0 + c.get('dur', 3.2))
         if t1 - t0 < 0.8:
             continue
         cp = os.path.join(tmp, f'chat{k}.png'); cw, ch = make_chat_bubble(c.get('user', 'Viewer'), c['msg'], cp, k)
         chats.append((cp, t0, t1, cw, ch))
+    for g in gags:
+        tg = remap(g['t'], segs)
+        if tg is None or tg >= dur - 0.3:
+            continue
+        snd = {'clown': ('sfx_honk.wav', 0.8), 'cry': ('sfx_cry.wav', 0.6), 'boing': ('sfx_boing2.wav', 0.8)}[g['type']]
+        gag_sfx.append((A(snd[0]), tg, snd[1]))
+        lab = g.get('text') or {'clown': 'LE CLOWN', 'cry': 'OUINNN', 'boing': 'BOING'}[g['type']]
+        gp = os.path.join(tmp, f'gag{len(gag_sfx)}.png'); gw, gh = make_gag_text(lab, gp)
+        chats.append((gp, tg, min(dur - 0.1, tg + 1.6), gw, gh, 360))
+    if CFG.get('vs'):
+        vp = os.path.join(tmp, 'vs.png'); vw, vh = make_vs(vp, CFG['vs'])
+        chats.append((vp, 0.0, min(dur - 0.2, 3.8), vw, vh, 1290))
     if CFG.get('poll'):
         pp = os.path.join(tmp, 'poll.png'); pw, ph = make_poll(pp)
         chats.append((pp, max(0.5, dur - 3.6), dur - 0.05, pw, ph))
@@ -702,7 +898,8 @@ def main(spec_path):
         if k % 3 == 1:
             sfx.append((A('sfx_whoosh.wav'), max(0, c - 0.12), 0.16))
     sfx += [(A('sfx_pop.wav'), t_pop1, 0.6), (A('sfx_pop.wav'), t_pop2, 0.6), (A('sfx_impact.wav'), dur, 0.35)]
-    sfx += [(A('sfx_pop.wav'), t0, 0.45) for _, t0, _, _, _ in chats]
+    sfx += [(A('sfx_pop.wav'), c[1], 0.45) for c in chats if len(c) == 5]
+    sfx += gag_sfx
     beep = os.path.join(tmp, 'beep.wav'); make_beep(bleeps, dur + OUT_D, beep)
     sfx.append((beep, 0.0, 1.0))
     inputs = ['-i', base, '-loop', '1', '-i', ov, '-loop', '1', '-i', dot, '-loop', '1', '-i', pop1,
@@ -710,9 +907,10 @@ def main(spec_path):
     for f, _, _ in sfx:
         inputs += ['-i', f]
     base_i = 6 + len(sfx); chain, last = '', 'v4'
-    for k, (cp, t0, t1, cw, ch) in enumerate(chats):
+    for k, c in enumerate(chats):
+        cp, t0, t1, cw, ch = c[:5]
         inputs += ['-loop', '1', '-i', cp]
-        y = CHAT_Y
+        y = c[5] if len(c) > 5 else CHAT_Y
         chain += (f"[{base_i + k}:v]format=rgba,fade=t=in:st={t0:.2f}:d=0.15:alpha=1,fade=t=out:st={t1 - 0.2:.2f}:d=0.2:alpha=1[cb{k}];"
                   f"[{last}][cb{k}]overlay=x=(W-w)/2:y='{y}+24*(1-min(1,max(0,(t-{t0:.2f})/0.15)))':enable='between(t,{t0:.2f},{t1:.2f})'[vc{k}];")
         last = f'vc{k}'

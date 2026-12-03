@@ -3549,8 +3549,27 @@
   "poll": true,
   "pop2": "LIKE SI T'ES D'ACCORD",
   "hook_style": "native",
-  "top_text": "Il dit que Hazard est plus fort que Salah 😭",
-  "snap": true
+  "snap": true,
+  "quote": "« HAZARD EST PLUS FORT QUE SALAH ! »",
+  "emoji": "😭",
+  "vs": [
+   [
+    "HAZARD",
+    "#034694"
+   ],
+   [
+    "SALAH",
+    "#C8102E"
+   ]
+  ],
+  "solo": true,
+  "gags": [
+   {
+    "at": "Mais attends",
+    "type": "clown",
+    "seat": 0
+   }
+  ]
  },
  "i_stats": {
   "title": [
