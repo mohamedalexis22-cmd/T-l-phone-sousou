@@ -190,6 +190,15 @@ def make_overlay(title, path):
         tw = f2.getlength(l2)
         rounded(d, (W / 2 - tw / 2 - 26, by0 + 100, W / 2 + tw / 2 + 26, by0 + 160), 30, WHITE + (255,))
         d.text((W / 2, by0 + 131), l2, font=f2, fill=PURPLE_D, anchor='mm')
+    if CFG.get('tag'):
+        ft = ImageFont.truetype(FONT_BLACK, 52); tt = CFG['tag'].upper()
+        tw2 = ft.getlength(tt)
+        tag = Image.new('RGBA', (int(tw2 + 90), 120), (0, 0, 0, 0)); td = ImageDraw.Draw(tag)
+        rounded(td, (8, 10, tag.width - 2, tag.height - 4), 18, (0, 0, 0, 130))
+        rounded(td, (0, 0, tag.width - 10, tag.height - 14), 18, (255, 59, 92, 255), outline=WHITE + (255,), width=5)
+        td.text(((tag.width - 10) / 2, (tag.height - 14) / 2), tt, font=ft, fill=WHITE, anchor='mm')
+        tag = tag.rotate(4, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(tag, (int(W / 2 - tag.width / 2), int(by0 - tag.height + 34)))
     # progress track
     d.rounded_rectangle((bx0 + 40, by1 - 40, bx1 - 40, by1 - 32), 4, fill=(255, 255, 255, 170))
     # logo top-left
@@ -233,6 +242,22 @@ def make_popup(text, path, color=(255, 59, 92)):
 
 
 CHAT_COLORS = [(255, 200, 61), (185, 138, 255), (0, 214, 143), (255, 105, 180), (64, 196, 255)]
+
+
+def make_poll(path, q='TON AVIS EN COMMENTAIRE'):
+    fq = ImageFont.truetype(FONT_BLACK, 46); fb = ImageFont.truetype(FONT_BLACK, 58)
+    w, h = W - 140, 300
+    im = Image.new('RGBA', (w + 8, h + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    rounded(d, (6, 8, w + 6, h + 8), 30, (0, 0, 0, 120))
+    rounded(d, (0, 0, w, h), 30, (24, 24, 27, 240), outline=WHITE + (255,), width=4)
+    d.text((w / 2, 60), q, font=fq, fill=WHITE, anchor='mm')
+    bw = (w - 3 * 30) / 2
+    for i, (lab, col) in enumerate([("D'ACCORD", (0, 196, 120)), ('AVIS NUL', (255, 59, 92))]):
+        x0 = 30 + i * (bw + 30)
+        rounded(d, (x0, 120, x0 + bw, 260), 24, col + (255,))
+        d.text((x0 + bw / 2, 190), lab, font=fit_font(FONT_BLACK, lab, bw - 40, 58), fill=WHITE, anchor='mm')
+    im.save(path)
+    return im.size
 
 
 def make_chat_bubble(user, msg, path, k=0):
@@ -505,7 +530,7 @@ def detect_layout(vod, t, vid):
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
@@ -586,6 +611,9 @@ def main(spec_path):
             continue
         cp = os.path.join(tmp, f'chat{k}.png'); cw, ch = make_chat_bubble(c.get('user', 'Viewer'), c['msg'], cp, k)
         chats.append((cp, t0, t1, cw, ch))
+    if CFG.get('poll'):
+        pp = os.path.join(tmp, 'poll.png'); pw, ph = make_poll(pp)
+        chats.append((pp, max(0.5, dur - 3.6), dur - 0.05, pw, ph))
     # audio: speech + sfx
     sfx = [(A('sfx_whoosh.wav'), 0.0, 0.45), (A('sfx_impact.wav'), 0.05, 0.3)]
     for k, c in enumerate(cut_times):

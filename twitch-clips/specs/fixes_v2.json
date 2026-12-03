@@ -3320,5 +3320,569 @@
     "Redouane"
    ]
   ]
+ },
+ "i_r7_choque": {
+  "tag": "TAKE CHOC",
+  "title": [
+   "« LE MEILLEUR JOUEUR DU MONDE",
+   "C'EST MOHAMED SALAH »"
+  ],
+  "start_at": "De toute façon, le meilleur joueur du monde",
+  "end_after": "Même choqué mon père Messi.",
+  "hook_at": "le meilleur joueur du monde c'est Mohamed Salah",
+  "fixes": [
+   [
+    "Koutinal,",
+    ""
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_text": [
+   "« LE MEILLEUR JOUEUR DU MONDE",
+   "C'EST MOHAMED SALAH »"
+  ]
+ },
+ "i_courtois": {
+  "tag": "VRAI OU FAUX ?",
+  "title": [
+   "COURTOIS A PRIVÉ SALAH",
+   "DE DEUX LDC"
+  ],
+  "start_at": "C'est vrai que Courtois il a",
+  "end_after": "Ouais, c'est vrai, c'est vrai.",
+  "fixes": [
+   [
+    "court toi, un peu pourrir ton salat et",
+    "Courtois, il a fait pourrir Salah et"
+   ],
+   [
+    "Tu peux me mettre.",
+    ""
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD"
+ },
+ "i_messi_r7": {
+  "tag": "TAKE CHOC",
+  "title": [
+   "« MESSI, CR7…",
+   "ET APRÈS LES AUTRES »"
+  ],
+  "start_at": "Le débat Messi CR7 il est inutile",
+  "end_after": "Le vrai débat il s'arrête là,",
+  "fixes": [
+   [
+    "Messie Cercelles",
+    "Messi-CR7"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD"
+ },
+ "i_kdb_records": {
+  "tag": "AVIS",
+  "title": [
+   "KDB : LE MEILLEUR JOUEUR",
+   "DE L'HISTOIRE DE LA PL ?"
+  ],
+  "start_at": "Bah, pour moi, c'est le meilleur genre de pêle",
+  "end_after": "il a trop de records imbattables.",
+  "fixes": [
+   [
+    "genre de pêle,",
+    "joueur de PL,"
+   ],
+   [
+    "nagri.",
+    "dinguerie."
+   ],
+   [
+    "nagri",
+    "dinguerie"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD"
+ },
+ "i_city_titres": {
+  "tag": "TAKE CHOC",
+  "title": [
+   "LES TITRES DE CITY",
+   "NE COMPTENT PAS ?"
+  ],
+  "start_at": "Il a gagné une PL ?",
+  "end_after": "Tu me manges tout. Tu me manges tout.",
+  "fixes": [
+   [
+    "manges",
+    "mélanges"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD"
+ },
+ "i_mane": {
+  "tag": "AVIS NUL ?",
+  "title": [
+   "« MANÉ ÉTAIT MEILLEUR",
+   "QUE SALAH À LIVERPOOL »"
+  ],
+  "start_at": "Merci, il n'est même pas le meilleur joueur de Liverpool",
+  "end_after": "Mané meilleur que ça là à Liverpool.",
+  "hook_at": "Mais bien sûr que oui.",
+  "fixes": [
+   [
+    "ça là",
+    "Salah"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_text": [
+   "« MANÉ ÉTAIT MEILLEUR",
+   "QUE SALAH À LIVERPOOL »"
+  ]
+ },
+ "i_salah_fact": {
+  "tag": "FACT",
+  "title": [
+   "MEILLEUR JOUEUR, BUTEUR,",
+   "PASSEUR ET CHAMPION"
+  ],
+  "start_at": "C'est qui alors, le meilleur joueur de PL",
+  "end_after": "c'est le seul joueur qui a fait ça mesdames et messieurs",
+  "fixes": [
+   [
+    "Med",
+    "Mohamed"
+   ],
+   [
+    "Henri",
+    "Henry"
+   ],
+   [
+    "Henri ?",
+    "Henry ?"
+   ],
+   [
+    "passer",
+    "passeur"
+   ],
+   [
+    "Il a pas fini le meilleur pas sûr,",
+    "Il a pas fini meilleur passeur ?"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD"
+ },
+ "i_salah_top5": {
+  "tag": "AVIS NUL ?",
+  "title": [
+   "« SALAH N'EST PAS",
+   "TOP 5 DE LA PL »"
+  ],
+  "start_at": "à part cette pelle là",
+  "end_after": "je mets De Bruyne, je mets Henri,",
+  "fixes": [
+   [
+    "pelle",
+    "PL"
+   ],
+   [
+    "pelles de ça là,",
+    "PL de Salah,"
+   ],
+   [
+    "pelles",
+    "PL"
+   ],
+   [
+    "ça là",
+    "Salah"
+   ],
+   [
+    "Henri,",
+    "Henry,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD"
+ },
+ "i_hazard": {
+  "tag": "TAKE CHOC",
+  "title": [
+   "« HAZARD EST PLUS FORT",
+   "QUE SALAH »"
+  ],
+  "start_at": "Mais Azar, il est plus fort que Salah",
+  "end_after": "on dit le meilleur joueur.",
+  "hook_at": "Mais Azar, il est plus fort que Salah",
+  "fixes": [
+   [
+    "Azar,",
+    "Hazard,"
+   ],
+   [
+    "Azar",
+    "Hazard"
+   ],
+   [
+    "Azar ?",
+    "Hazard ?"
+   ],
+   [
+    "T'as le meilleur joueur",
+    "C'est un meilleur joueur"
+   ],
+   [
+    "Il est que 10 putain.",
+    ""
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_text": [
+   "« HAZARD EST PLUS FORT",
+   "QUE SALAH »"
+  ]
+ },
+ "i_stats": {
+  "tag": "DÉBAT",
+  "title": [
+   "« JE REGARDE PAS UN",
+   "CONCOURS DE STATS »"
+  ],
+  "start_at": "Comment tu peux dire que t'aimes le foot",
+  "end_after": "Je regarde des matchs de foot.",
+  "fixes": [
+   [
+    "Azar",
+    "Hazard"
+   ],
+   [
+    "Azar ?",
+    "Hazard ?"
+   ],
+   [
+    "FAMAS,",
+    "Famas,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD"
+ },
+ "i_0_0": {
+  "tag": "DÉBAT",
+  "title": [
+   "0-0 AVEC HAZARD",
+   "OU 1-0 AVEC SALAH ?"
+  ],
+  "start_at": "Attends, je vais te mettre en contexte",
+  "end_after": "c'est la même que je dis ça.",
+  "fixes": [
+   [
+    "Denazer",
+    "Eden Hazard"
+   ],
+   [
+    "ça là",
+    "Salah"
+   ],
+   [
+    "un 0,",
+    "1-0,"
+   ],
+   [
+    "égyptain",
+    "égyptien"
+   ],
+   [
+    "c'est la même que je dis ça.",
+    "c'est normal que je dise ça."
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD"
+ },
+ "i_haaland": {
+  "tag": "AVIS NUL ?",
+  "title": [
+   "« JE PRÉFÈRE HAALAND",
+   "QUE SALAH »"
+  ],
+  "start_at": "Et vous pensez quoi d'Alande",
+  "end_after": "Genre c'est brutal",
+  "hook_at": "Je préfère Allende que Salah",
+  "fixes": [
+   [
+    "d'Alande ?",
+    "d'Haaland ?"
+   ],
+   [
+    "Alande ?",
+    "Haaland ?"
+   ],
+   [
+    "Alande",
+    "Haaland"
+   ],
+   [
+    "Allende",
+    "Haaland"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_text": [
+   "« JE PRÉFÈRE HAALAND",
+   "QUE SALAH »"
+  ]
+ },
+ "i_salah_mahrez": {
+  "title": [
+   "",
+   ""
+  ],
+  "fixes": []
+ },
+ "i_messi_souscote": {
+  "tag": "TAKE CHOC",
+  "title": [
+   "« MESSI EST LE JOUEUR LE PLUS",
+   "SOUS-COTÉ DE L'HISTOIRE »"
+  ],
+  "start_at": "j'ai dit que Messi c'était le joueur le plus sous",
+  "end_after": "de débat dans un moment",
+  "fixes": [
+   [
+    "pelés,",
+    "Pelé,"
+   ],
+   [
+    "crèves,",
+    "Cruyff,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "i_neymar_r7": {
+  "tag": "TAKE CHOC",
+  "title": [
+   "« NEYMAR EST PLUS PROCHE DE CR7",
+   "QUE CR7 DE MESSI »"
+  ],
+  "start_at": "Moi j'ai toujours dit un truc à tous mes collègues",
+  "end_after": "Le prime de Neymar, c'est pas déconnant.",
+  "hook_at": "J'ai toujours dit que Neymar se rapprochait",
+  "fixes": [
+   [
+    "mes yeux",
+    "Messi"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_text": [
+   "« NEYMAR EST PLUS PROCHE DE CR7",
+   "QUE CR7 DE MESSI »"
+  ],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "i_salah_neymar": {
+  "tag": "AVIS NUL ?",
+  "title": [
+   "« SALAH EST MEILLEUR",
+   "QUE NEYMAR »"
+  ],
+  "fixes": [
+   [
+    "la liga,",
+    ""
+   ],
+   [
+    "l'ULV des Champions",
+    "Ligue des Champions"
+   ],
+   [
+    "tes jurés,",
+    "t'as juré,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "i_espagne": {
+  "tag": "DÉBAT",
+  "title": [
+   "« LE PAYS DU FOOT,",
+   "C'EST L'ESPAGNE »"
+  ],
+  "start_at": "la vérité c'est l'Espagne",
+  "end_after": "laisse tomber frère.",
+  "fixes": [
+   [
+    "le Euro Cup du monde,",
+    "l'Euro, la Coupe du monde,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "i_liga2015": {
+  "tag": "DÉBAT",
+  "title": [
+   "LA LIGA 2015 : MEILLEUR",
+   "CHAMPIONNAT DE L'HISTOIRE ?"
+  ],
+  "start_at": "Il y avait Chelsea.",
+  "end_after": "genre, de championnat.",
+  "fixes": [
+   [
+    "maire,",
+    "merde,"
+   ],
+   [
+    "société de HAD",
+    "Real Sociedad"
+   ],
+   [
+    "bain gris",
+    "dinguerie"
+   ],
+   [
+    "démission",
+    "demi-finale"
+   ],
+   [
+    "tente.",
+    "tante."
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "i_salah_top5_afrique": {
+  "tag": "AVIS NUL ?",
+  "title": [
+   "« SALAH PAS TOP 5",
+   "DES JOUEURS AFRICAINS »"
+  ],
+  "start_at": "C'est-à-dire que pour toi",
+  "end_after": "top 10 bas ou top 10 haut ?",
+  "fixes": [
+   [
+    "ça là,",
+    "Salah,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "i_salah_finales": {
+  "tag": "TAKE CHOC",
+  "title": [
+   "« SALAH SE CHIE DESSUS",
+   "EN FINALE »"
+  ],
+  "start_at": "C'est l'inverse, carrément.",
+  "end_after": "Si, quand il se blesse contre Arros.",
+  "hook_at": "il se chie dessus",
+  "fixes": [
+   [
+    "Arros.",
+    "Ramos."
+   ],
+   [
+    "le salaire",
+    "Salah"
+   ],
+   [
+    "pénalités trop importants",
+    "penaltys trop importants"
+   ],
+   [
+    "l'EG.",
+    "l'Égypte."
+   ],
+   [
+    "camp,",
+    "CAN,"
+   ],
+   [
+    "camp",
+    "CAN"
+   ],
+   [
+    "joint,",
+    "joueur,"
+   ],
+   [
+    "joint.",
+    "joueur."
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_text": [
+   "« SALAH SE CHIE DESSUS",
+   "EN FINALE »"
+  ],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "i_cr7_meilleur": {
+  "tag": "DÉBAT",
+  "title": [
+   "CR7 MEILLEUR",
+   "QUE MESSI ?"
+  ],
+  "start_at": "Mais en quoi CR7 est meilleur que Messi",
+  "end_after": "C'est le mec qui n'a rien compris.",
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "fixes": []
  }
 }

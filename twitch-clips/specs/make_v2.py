@@ -87,7 +87,7 @@ for c in CL:
         continue
     spec = {'vod': ts, 'transcript': trp, 'start': start, 'end': end, 'title': f['title'], 'fixes': f.get('fixes', []),
             'kind': c.get('kind', 'auto_room'), 'cam_top': c.get('cam_top', [600, 560]), 'cam_bot': c.get('cam_bot', [1400, 1440]),
-            'cam_cy': c.get('cam_cy', 640), 'pop2': f.get('pop2', 'TON AVIS EN COMMENTAIRE ?'), 'out': f'{OUT}/{k}.mp4', 'vid': c['vod'], 'screen_box': f.get('screen_box'), 'boxes': f.get('boxes'), 'feed_box': f.get('feed_box')}
+            'cam_cy': c.get('cam_cy', 640), 'pop2': f.get('pop2', 'TON AVIS EN COMMENTAIRE ?'), 'out': f'{OUT}/{k}.mp4', 'vid': c['vod'], 'screen_box': f.get('screen_box'), 'boxes': f.get('boxes'), 'feed_box': f.get('feed_box'), 'tag': f.get('tag'), 'poll': f.get('poll')}
     spec['chat'] = [dict(ch, t=(off + ch['vt'] - (c['start'] - 3)) if 'vt' in ch else find(words, ch['at'])) for ch in f.get('chat', [])]
     if hook:
         spec['hook'] = hook

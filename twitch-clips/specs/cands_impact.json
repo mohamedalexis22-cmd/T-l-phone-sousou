@@ -1,0 +1,222 @@
+[
+ {
+  "vod": "2946482559",
+  "slug": "i_r7_choque",
+  "start": 990,
+  "end": 1040,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_cr7_meilleur",
+  "start": 990,
+  "end": 1040,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_courtois",
+  "start": 1040,
+  "end": 1075,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_messi_r7",
+  "start": 1120,
+  "end": 1160,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_kdb_records",
+  "start": 1255,
+  "end": 1295,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_city_titres",
+  "start": 1288,
+  "end": 1318,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_mane",
+  "start": 1305,
+  "end": 1330,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_salah_fact",
+  "start": 1320,
+  "end": 1350,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_salah_top5",
+  "start": 1365,
+  "end": 1405,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_hazard",
+  "start": 1450,
+  "end": 1480,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_stats",
+  "start": 1468,
+  "end": 1500,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_0_0",
+  "start": 1585,
+  "end": 1622,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946482559",
+  "slug": "i_haaland",
+  "start": 1618,
+  "end": 1652,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "screen"
+ },
+ {
+  "vod": "2946637994",
+  "slug": "i_messi_souscote",
+  "start": 555,
+  "end": 645,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "feed"
+ },
+ {
+  "vod": "2946637994",
+  "slug": "i_neymar_r7",
+  "start": 583,
+  "end": 618,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "feed"
+ },
+ {
+  "vod": "2946637994",
+  "slug": "i_salah_neymar",
+  "start": 610,
+  "end": 648,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "feed"
+ },
+ {
+  "vod": "2946637994",
+  "slug": "i_espagne",
+  "start": 668,
+  "end": 705,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "feed"
+ },
+ {
+  "vod": "2946637994",
+  "slug": "i_liga2015",
+  "start": 703,
+  "end": 762,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "feed"
+ },
+ {
+  "vod": "2946637994",
+  "slug": "i_salah_top5_afrique",
+  "start": 788,
+  "end": 828,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "feed"
+ },
+ {
+  "vod": "2946637994",
+  "slug": "i_salah_finales",
+  "start": 838,
+  "end": 885,
+  "title": [
+   "",
+   ""
+  ],
+  "kind": "feed"
+ }
+]
