@@ -3923,5 +3923,169 @@
   "hook_style": "native",
   "top_text": "Il pense vraiment que CR7 est meilleur que Messi 😭",
   "snap": true
+ },
+ "q_briser_couple": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "QUI DE NOUS 3 POURRAIT",
+   "BRISER UN COUPLE ?"
+  ],
+  "start_at": "qui de vous trois pourrait briser un couple",
+  "end_after": "elle est trop fraîche"
+ },
+ "q_femme_gagne_plus": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« JE POURRAIS PAS ÉPOUSER",
+   "UNE FEMME QUI GAGNE PLUS »"
+  ],
+  "start_at": "qui de vous trois pourrait épouser",
+  "end_after": "dans les affaires avec sa famille"
+ },
+ "q_prison": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "50 ANS DE PRISON OU 50 PERSONNES",
+   "EN PRISON À TA PLACE ?"
+  ],
+  "start_at": "Je me rappelle",
+  "end_after": "60 ans",
+  "fixes": [
+   [
+    "ou 50% de prison",
+    "ou 50 personnes en prison"
+   ],
+   [
+    "soit 50% de prison",
+    "soit 50 personnes en prison"
+   ],
+   [
+    "pour toi ? 50% ?",
+    "pour toi ? 50 personnes ?"
+   ]
+  ]
+ },
+ "q_10_millions": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "RECOMMENCER TA VIE À 10 ANS",
+   "OU 10 MILLIONS D'EUROS ?"
+  ],
+  "start_at": "Recommencer ta vie",
+  "end_after": "tu peux être plus riche",
+  "fixes": [
+   [
+    "la bête",
+    "la B"
+   ],
+   [
+    "la bête,",
+    "la B,"
+   ],
+   [
+    "La bête,",
+    "La B,"
+   ],
+   [
+    "La bête",
+    "La B"
+   ],
+   [
+    "la bête.",
+    "la B."
+   ]
+  ]
+ },
+ "q_ile_deserte": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "SUR UNE ÎLE DÉSERTE,",
+   "TU PRENDS QUI ?"
+  ],
+  "start_at": "si vous étiez sur une île déserte",
+  "end_after": "on va construire un empire",
+  "fixes": [
+   [
+    "crois",
+    "prends"
+   ],
+   [
+    "prends à Mohamed",
+    "prends Mohamed"
+   ],
+   [
+    "prends pas à Mohamed",
+    "prends pas Mohamed"
+   ]
+  ]
+ },
+ "q_passe_adversaire": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "QUI DE NOUS 3 FERAIT UNE PASSE",
+   "DÉCISIVE À L'ADVERSAIRE ?"
+  ],
+  "start_at": "qui de vous trois ferait une passe",
+  "end_after": "depuis cette année",
+  "fixes": [
+   [
+    "pause",
+    "passe"
+   ]
+  ]
+ },
+ "q_mauvais_perdant": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "LE PLUS MAUVAIS",
+   "PERDANT DE NOUS 3"
+  ],
+  "start_at": "Le plus mauvais perdant",
+  "end_after": "après une défaite et tout",
+  "fixes": [
+   [
+    "yoga",
+    "joyeux"
+   ]
+  ]
+ },
+ "q_carton_rouge": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "IL A DÉCOUPÉ UN JOUEUR",
+   "EN TOURNOI"
+  ],
+  "start_at": "pour vous expliquer le contexte",
+  "end_after": "Il a mal parlé",
+  "fixes": [
+   [
+    "Tibia",
+    "le tibia"
+   ],
+   [
+    "shooté",
+    "tapé"
+   ],
+   [
+    "bougé à Noir,",
+    "bougé,"
+   ]
+  ]
  }
 }

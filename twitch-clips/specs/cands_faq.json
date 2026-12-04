@@ -1,0 +1,154 @@
+[
+ {
+  "vod": "2948273757",
+  "slug": "q_briser_couple",
+  "start": 2808,
+  "end": 2876,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   680
+  ],
+  "cam_bot": [
+   1400,
+   1380
+  ],
+  "cam_cy": 620
+ },
+ {
+  "vod": "2948273757",
+  "slug": "q_passe_adversaire",
+  "start": 3563,
+  "end": 3598,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   680
+  ],
+  "cam_bot": [
+   1400,
+   1380
+  ],
+  "cam_cy": 620
+ },
+ {
+  "vod": "2948273757",
+  "slug": "q_mauvais_perdant",
+  "start": 3650,
+  "end": 3716,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   680
+  ],
+  "cam_bot": [
+   1400,
+   1380
+  ],
+  "cam_cy": 620
+ },
+ {
+  "vod": "2948273757",
+  "slug": "q_carton_rouge",
+  "start": 3938,
+  "end": 4020,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   680
+  ],
+  "cam_bot": [
+   1400,
+   1380
+  ],
+  "cam_cy": 620
+ },
+ {
+  "vod": "2948273757",
+  "slug": "q_femme_gagne_plus",
+  "start": 4573,
+  "end": 4630,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   680
+  ],
+  "cam_bot": [
+   1400,
+   1380
+  ],
+  "cam_cy": 620
+ },
+ {
+  "vod": "2948273757",
+  "slug": "q_prison",
+  "start": 5808,
+  "end": 5925,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   680
+  ],
+  "cam_bot": [
+   1400,
+   1380
+  ],
+  "cam_cy": 620
+ },
+ {
+  "vod": "2948273757",
+  "slug": "q_10_millions",
+  "start": 6958,
+  "end": 7085,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   680
+  ],
+  "cam_bot": [
+   1400,
+   1380
+  ],
+  "cam_cy": 620
+ },
+ {
+  "vod": "2948273757",
+  "slug": "q_ile_deserte",
+  "start": 7427,
+  "end": 7530,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   680
+  ],
+  "cam_bot": [
+   1400,
+   1380
+  ],
+  "cam_cy": 620
+ }
+]
