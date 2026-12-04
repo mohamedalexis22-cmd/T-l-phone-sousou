@@ -741,7 +741,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             txt = '{\\c&H3B3BFF&}' + mask(txt) + '{\\c&HFFFFFF&}'
         ws.append((s, e, txt))
     groups, cur = [], []
+    vis = lambda g: len(' '.join(re.sub(r'\{[^}]*\}', '', w[2]) for w in g))
     for wd in ws:
+        if cur and vis(cur + [wd]) > 22:
+            groups.append(cur); cur = []
         cur.append(wd)
         if len(cur) == 3 or re.sub(r'\{[^}]*\}', '', wd[2])[-1:] in '.?!,':
             groups.append(cur); cur = []
