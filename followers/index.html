@@ -142,7 +142,8 @@ body.hide .ctl{display:none}
   const q = new URLSearchParams(location.search);
   const $ = id => document.getElementById(id);
 
-  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   const s = {
     count: saved.count ?? 0,
     goal: +(q.get('objectif') || saved.goal || 100),
@@ -150,7 +151,14 @@ body.hide .ctl{display:none}
     clear: q.has('transparent') || !!saved.clear,
   };
   if (q.has('overlay')) document.body.classList.add('hide');
-  const save = () => localStorage.setItem(KEY, JSON.stringify(s));
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  // Double clic pour confirmer (pas de fenêtre confirm, qui est bloquée dans certains lecteurs)
+  function sure(btn, label) {
+    if (btn.dataset.armed) { delete btn.dataset.armed; clearTimeout(btn.t); btn.textContent = btn.id === 'resetBtn' ? 'Remettre à zéro' : ''; return true; }
+    const old = btn.textContent; btn.dataset.armed = 1; btn.textContent = label;
+    btn.t = setTimeout(() => { delete btn.dataset.armed; btn.textContent = old; }, 2500);
+    return false;
+  }
   const milestones = () => [0.25, 0.5, 0.75].map(f => Math.round(s.goal * f));
 
   function render(pop) {
@@ -202,12 +210,12 @@ body.hide .ctl{display:none}
   $('setVal').onchange = e => setCount(+e.target.value || 0);
   $('setGoal').onchange = e => { s.goal = Math.max(1, Math.round(+e.target.value || 100)); save(); render(); };
   $('startBtn').onclick = () => {
-    if (s.start && !confirm('Relancer le compte à rebours de 24 h ?')) return;
+    if (s.start && !sure($('startBtn'), 'Sûr ? Reclique')) return;
     s.start = Date.now(); save(); render(); toast('C\'est parti', 'Live 24 h');
   };
   $('bgBtn').onclick = () => { s.clear = !s.clear; save(); render(); };
   $('resetBtn').onclick = () => {
-    if (!confirm('Remettre le compteur et le chrono à zéro ?')) return;
+    if (!sure($('resetBtn'), 'Sûr ? Reclique')) return;
     s.count = 0; s.start = null; save(); render();
   };
   addEventListener('keydown', e => {
