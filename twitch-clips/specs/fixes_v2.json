@@ -4087,5 +4087,247 @@
     "bougé,"
    ]
   ]
+ },
+ "t_pire_gardien": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« C'EST LE PIRE GARDIEN",
+   "DE LA TEKKA »"
+  ],
+  "start_at": "Yarin",
+  "end_after": "un petit débat",
+  "fixes": [
+   [
+    "TK",
+    "Tekka"
+   ],
+   [
+    "la TK",
+    "la Tekka"
+   ],
+   [
+    "Ollis",
+    "Olise"
+   ]
+  ]
+ },
+ "t_nosco": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "NOSCO EN S ?",
+   "« C'EST L'AFFECT ! »"
+  ],
+  "start_at": "Désolé Biggy",
+  "end_after": "Mais vous vous rendez compte",
+  "fixes": [
+   [
+    "Nosko",
+    "Nosco"
+   ],
+   [
+    "NOSCO",
+    "Nosco"
+   ],
+   [
+    "T'es une nosco sexuelle, t'en fous.",
+    ""
+   ],
+   [
+    "Biggy",
+    "Biggie"
+   ]
+  ]
+ },
+ "t_coach_parti": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "LE COACH QUI QUITTE SON BANC",
+   "CONTRE LE MAROC"
+  ],
+  "start_at": "un truc à dire",
+  "end_after": "Placement S"
+ },
+ "t_galactiques": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« T'AVAIS LES GALACTIQUES",
+   "MAIS T'AS PAS GÉRÉ L'EGO »"
+  ],
+  "start_at": "en vrai Biggy",
+  "end_after": "Delor que toi",
+  "fixes": [
+   [
+    "Galactics,",
+    "Galactiques,"
+   ],
+   [
+    "l'Origo.",
+    "l'ego."
+   ],
+   [
+    "Biggy",
+    "Biggie"
+   ],
+   [
+    "Biki,",
+    "Biggie,"
+   ],
+   [
+    "Armal.",
+    "bouffons."
+   ]
+  ]
+ },
+ "t_joris": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "IL A MARQUÉ 9 BUTS",
+   "ET IL RESTE EN B ?"
+  ],
+  "start_at": "Moi tu vois là",
+  "end_after": "un match du tournoi",
+  "fixes": [
+   [
+    "Jauris,",
+    "Joris,"
+   ],
+   [
+    "Jauris",
+    "Joris"
+   ]
+  ]
+ },
+ "t_claque": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "IL A MIS UNE CLAQUE",
+   "À UN JOUEUR EN PLEIN MATCH"
+  ],
+  "start_at": "Malik",
+  "end_after": "son caractère"
+ },
+ "t_gardien_3places": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« UN MATCH EN GARDIEN",
+   "ET JE MÉRITE 3 PLACES »"
+  ],
+  "start_at": "Attends, attends",
+  "end_after": "Pour la canne",
+  "fixes": [
+   [
+    "Codedenue et Khyacine.",
+    "Codedenue et Yacine."
+   ]
+  ]
+ },
+ "t_najib": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« T'AS VU LE CAPITAINE",
+   "QUE J'ÉTAIS ? »"
+  ],
+  "start_at": "Nagyb",
+  "end_after": "je te mens C",
+  "fixes": [
+   [
+    "Nagyb,",
+    "Najib,"
+   ],
+   [
+    "Nagyb",
+    "Najib"
+   ],
+   [
+    "mens",
+    "mets"
+   ]
+  ]
+ },
+ "t_yacine": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« YACINE, ON LE CLASSE",
+   "MÊME PAS »"
+  ],
+  "start_at": "Vas-y Yacine",
+  "end_after": "rester sur le bandes et joueurs",
+  "fixes": [
+   [
+    "bandes et joueurs",
+    "banc des joueurs"
+   ],
+   [
+    "jacine",
+    "Yacine"
+   ],
+   [
+    "CS",
+    "CSC"
+   ]
+  ]
+ },
+ "t_zaki_noe": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« MÊME TON CAPITAINE",
+   "TE CONNAÎT PAS »"
+  ],
+  "start_at": "Zaki",
+  "end_after": "la vraie vérité"
+ },
+ "t_jaurice": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "IL A ÉTEINT LE BRÉSIL",
+   "ET IL EST PAS EN S ?"
+  ],
+  "start_at": "Mais vous voyez pas la triplette",
+  "end_after": "éteindre en 8ème",
+  "fixes": [
+   [
+    "Jauris",
+    "Joris"
+   ]
+  ]
+ },
+ "t_biggie_coach": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "BIGGIE MEILLEUR COACH ?",
+   "SON CAPITAINE RÉPOND"
+  ],
+  "start_at": "Demande lui",
+  "end_after": "il a servi à rien",
+  "fixes": [
+   [
+    "Biggy",
+    "Biggie"
+   ]
+  ]
  }
 }

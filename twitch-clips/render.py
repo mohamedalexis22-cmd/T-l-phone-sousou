@@ -110,8 +110,9 @@ def panel_filters(kind, variant, box=None):
             x, y, w, h = box
             top = (f"crop={w}:{h}:{x}:{y},scale={W}:{PANEL_H}:force_original_aspect_ratio=decrease:flags=lanczos,"
                    f"pad={W}:{PANEL_H}:(ow-iw)/2:(oh-ih)/2:color=0x2A0A5E")
-        cw2 = 400 / z_bot; ch2 = cw2 / 1.125
-        bot = f"crop={cw2:.0f}:{ch2:.0f}:{1605 - cw2 / 2:.0f}:{max(0, 177 - ch2 / 2):.0f}"
+        ox, oy, ow = CFG.get('ov') or (1605, 177, 400)
+        cw2 = ow / z_bot; ch2 = cw2 / 1.125
+        bot = f"crop={cw2:.0f}:{ch2:.0f}:{min(1920 - cw2, ox - cw2 / 2):.0f}:{max(0, oy - ch2 / 2):.0f}"
     elif kind == 'match':
         # reactions only (no broadcast footage): two crops of the cam overlay
         def ov(cx, z):
@@ -815,7 +816,7 @@ def detect_layout(vod, t, vid):
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style', 'top_text', 'snap', 'seats', 'quote', 'emoji', 'vs'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style', 'top_text', 'snap', 'seats', 'quote', 'emoji', 'vs', 'ov'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
@@ -836,8 +837,8 @@ def main(spec_path):
     # 1. segments: continuous time, framing changes + layout detected per piece
     parts, variant, prev_screen = [], 0, None
     for i, (a, b) in enumerate(segs):
-        if CFG['kind'] == 'room':
-            scr = 'room'
+        if CFG['kind'] in ('room', 'screen'):
+            scr = CFG['kind']
         elif CFG['kind'] == 'feed':
             scr = 'full'
         else:
@@ -993,7 +994,7 @@ def main(spec_path):
     if spec.get('hook'):
         h = spec['hook']
         hp = os.path.join(tmp, 'hook_raw.mp4')
-        kind = 'room' if CFG['kind'] == 'room' else 'full' if CFG['kind'] == 'feed' else detect_layout(vod, (h['start'] + h['end']) / 2, vid)
+        kind = CFG['kind'] if CFG['kind'] in ('room', 'screen') else 'full' if CFG['kind'] == 'feed' else detect_layout(vod, (h['start'] + h['end']) / 2, vid)
         render_segment(vod, h['start'], h['end'], kind, 1, hp)
         hd = probe_dur(hp)
         hw = [w for w in words if w['s'] >= h['start'] and w['e'] <= h['end']]
