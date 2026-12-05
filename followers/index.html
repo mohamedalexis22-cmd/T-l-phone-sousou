@@ -80,6 +80,12 @@ button.ghost{background:none;border-color:transparent;color:var(--mute)}
 button.ghost:hover{color:var(--ink)}
 .hint{width:100%;color:var(--mute);font-size:12px;opacity:.7}
 body.hide .ctl{display:none}
+.tw{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.twlogo{font-weight:800;color:#a970ff;margin-right:4px}
+.tw input{width:280px;font-size:14px}
+#twBtn{background:#9146ff;border-color:#9146ff;font-weight:700}
+#twStat{color:var(--mute);font-size:13px}
+#twStat.ok{color:#7dffb0}#twStat.err{color:#ff8a8a}
 
 @media (max-width:760px){
   :root{--k:14px}
@@ -132,11 +138,20 @@ body.hide .ctl{display:none}
   <button id="startBtn">Démarrer les 24 h</button>
   <button class="ghost" id="bgBtn">Fond transparent</button>
   <button class="ghost" id="resetBtn">Remettre à zéro</button>
+  <div class="tw">
+    <span class="twlogo">Twitch</span>
+    <input id="cid" placeholder="Client ID de ton appli Twitch" autocomplete="off" spellcheck="false">
+    <button id="twBtn">Connecter Twitch</button>
+    <button id="obsBtn" hidden>Copier le lien OBS</button>
+    <span id="twStat">Pas connecté : le compteur se règle à la main.</span>
+  </div>
   <div class="hint">↑ / ↓ pour +1 / −1 · H cache ce panneau · tout reste enregistré si tu recharges</div>
 </div>
 
 <script>
 (() => {
+  // Mets ici le Client ID de ton appli Twitch (dev.twitch.tv/console) pour ne plus avoir à le taper
+  const CLIENT_ID = '';
   const KEY = 'tekka-followers-v1';
   const DAY = 24 * 3600 * 1000;
   const q = new URLSearchParams(location.search);
@@ -149,7 +164,22 @@ body.hide .ctl{display:none}
     goal: +(q.get('objectif') || saved.goal || 100),
     start: saved.start ?? null,
     clear: q.has('transparent') || !!saved.clear,
+    tw: saved.tw || null,       // { token, cid, id, login }
+    base: saved.base ?? null,   // nombre de followers Twitch au départ
   };
+  let total = null;             // nombre de followers Twitch actuel
+
+  // Retour de la connexion Twitch (#access_token=...) ou lien OBS (#tw=...&cid=...)
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('access_token') || h.get('tw')) {
+    const cid = h.get('cid') || sessionStorageGet('tekka-cid') || CLIENT_ID;
+    s.tw = { token: h.get('access_token') || h.get('tw'), cid };
+    if (h.has('base')) s.base = +h.get('base');
+    if (h.has('start')) s.start = +h.get('start') || null;
+    if (h.has('goal')) s.goal = +h.get('goal') || s.goal;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  function sessionStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   if (q.has('overlay')) document.body.classList.add('hide');
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   // Double clic pour confirmer (pas de fenêtre confirm, qui est bloquée dans certains lecteurs)
@@ -203,20 +233,79 @@ body.hide .ctl{display:none}
       if (hit) toast(hit + ' followers');
     }
   }
-  const add = n => setCount(s.count + n);
+  // Avec Twitch, corriger le chiffre à la main décale le point de départ
+  function manual(v) {
+    v = Math.max(0, Math.round(v));
+    if (s.tw && total != null) s.base = total - v;
+    setCount(v);
+  }
+  const add = n => manual(s.count + n);
+
+  // ---- Twitch ----
+  function twStatus(txt, cls) { const e = $('twStat'); e.textContent = txt; e.className = cls || ''; }
+  async function twFetch(url, auth) {
+    const r = await fetch(url, { headers: auth });
+    if (r.status === 401) throw new Error('expired');
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }
+  async function twConnect() {
+    try {
+      const v = await twFetch('https://id.twitch.tv/oauth2/validate', { Authorization: 'OAuth ' + s.tw.token });
+      s.tw.id = v.user_id; s.tw.login = v.login; s.tw.cid = v.client_id || s.tw.cid;
+      save();
+      $('obsBtn').hidden = false; $('cid').hidden = true;
+      await twPoll();
+      setInterval(twPoll, 15000);
+    } catch (e) { twFail(e); }
+  }
+  async function twPoll() {
+    try {
+      const d = await twFetch('https://api.twitch.tv/helix/channels/followers?first=1&broadcaster_id=' + s.tw.id,
+        { Authorization: 'Bearer ' + s.tw.token, 'Client-Id': s.tw.cid });
+      total = d.total;
+      if (s.base == null) { s.base = total - s.count; save(); }
+      twStatus('Connecté à ' + s.tw.login + ' · ' + total + ' followers au total · mise à jour toutes les 15 s', 'ok');
+      if (total - s.base !== s.count) setCount(total - s.base);
+    } catch (e) { twFail(e); }
+  }
+  function twFail(e) {
+    twStatus(e.message === 'expired' ? 'Connexion Twitch expirée : reclique sur « Connecter Twitch ».' : 'Twitch ne répond pas, nouvel essai dans 15 s.', 'err');
+  }
+  function twLogin() {
+    const cid = ($('cid').value || CLIENT_ID).trim();
+    if (!cid) { twStatus('Colle d\'abord le Client ID de ton appli Twitch.', 'err'); $('cid').focus(); return; }
+    try { localStorage.setItem('tekka-cid', cid); } catch (e) {}
+    const u = new URL('https://id.twitch.tv/oauth2/authorize');
+    u.search = new URLSearchParams({ response_type: 'token', client_id: cid, redirect_uri: location.origin + location.pathname, scope: 'moderator:read:followers' });
+    location.href = u;
+  }
+  function obsLink() {
+    const u = location.origin + location.pathname + '?overlay&transparent#' + new URLSearchParams({
+      tw: s.tw.token, cid: s.tw.cid, base: s.base ?? '', start: s.start ?? '', goal: s.goal });
+    navigator.clipboard.writeText(u).then(
+      () => twStatus('Lien OBS copié. Colle-le dans une Source navigateur. Ne le montre à personne : il contient ta connexion Twitch.', 'ok'),
+      () => prompt('Copie ce lien pour OBS :', u));
+  }
+  $('cid').value = sessionStorageGet('tekka-cid') || CLIENT_ID;
+  if (CLIENT_ID) $('cid').hidden = true;
+  $('twBtn').onclick = twLogin;
+  $('obsBtn').onclick = obsLink;
 
   document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => add(+b.dataset.add));
   $('num').onclick = () => add(1);
-  $('setVal').onchange = e => setCount(+e.target.value || 0);
+  $('setVal').onchange = e => manual(+e.target.value || 0);
   $('setGoal').onchange = e => { s.goal = Math.max(1, Math.round(+e.target.value || 100)); save(); render(); };
   $('startBtn').onclick = () => {
     if (s.start && !sure($('startBtn'), 'Sûr ? Reclique')) return;
-    s.start = Date.now(); save(); render(); toast('C\'est parti', 'Live 24 h');
+    s.start = Date.now();
+    if (total != null) { s.base = total; s.count = 0; }
+    save(); render(); toast('C\'est parti', 'Live 24 h');
   };
   $('bgBtn').onclick = () => { s.clear = !s.clear; save(); render(); };
   $('resetBtn').onclick = () => {
     if (!sure($('resetBtn'), 'Sûr ? Reclique')) return;
-    s.count = 0; s.start = null; save(); render();
+    s.count = 0; s.start = null; s.base = total; save(); render();
   };
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
@@ -231,6 +320,7 @@ body.hide .ctl{display:none}
   });
 
   render();
+  if (s.tw && s.tw.token) { $('twBtn').textContent = 'Reconnecter Twitch'; twConnect(); }
 })();
 </script>
 </body>
