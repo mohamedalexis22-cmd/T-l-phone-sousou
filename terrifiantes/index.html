@@ -72,7 +72,7 @@ main{padding:0 max(1.6vw,10px) 10px}
 .dlg{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.86);backdrop-filter:blur(5px);padding:14px}
 .dlg.on{display:grid}
 .box{position:relative;width:min(760px,100%);max-height:94vh;overflow:auto;background:linear-gradient(180deg,#1a0407,#0a0203);border:1px solid #6a0e18;border-radius:12px;box-shadow:0 0 60px rgba(224,16,42,.35)}
-.big{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.big{position:relative;aspect-ratio:21/9;background:#000;overflow:hidden}
 .big .ph{position:absolute;inset:0;background:radial-gradient(90% 90% at 85% 0%,var(--c) 0,transparent 55%),linear-gradient(200deg,#1a0407,#050102)}
 .big img:not(.lg){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .big .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9) 5%,transparent 50%);pointer-events:none}
@@ -90,6 +90,15 @@ h4{margin:6px 0 8px;font:400 22px Anton,sans-serif;text-transform:uppercase;colo
 .xi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0;padding:0;list-style:none}
 .xi li{display:flex;align-items:center;gap:8px;background:#140306;border:1px solid #3a0a10;border-radius:6px;padding:7px 10px;font-weight:600}
 .xi li i{font:400 16px Anton,sans-serif;font-style:normal;color:var(--red);width:20px;text-align:right}
+.pitch{position:relative;aspect-ratio:16/9;max-height:52vh;margin:0 auto;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(90deg,#0f0305 0 9.09%,#140407 9.09% 18.18%);border:1px solid #5a1018;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:stretch;padding:2% 3%}
+.pitch::before{content:"";position:absolute;inset:4%;border:2px solid rgba(224,16,42,.35);border-radius:4px;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(224,16,42,.35) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(circle at 50% 50%,transparent 11%,rgba(224,16,42,.35) 11% calc(11% + 2px),transparent calc(11% + 2px));pointer-events:none}
+.pitch .bx{position:absolute;top:28%;width:12%;height:44%;border:2px solid rgba(224,16,42,.35);pointer-events:none}.pitch .bx.l{left:4%;border-left:0}.pitch .bx.r{right:4%;border-right:0}
+.ln2{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.pl{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:100%}
+.pl i{display:grid;place-items:center;width:clamp(26px,4.4vw,40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4a5e,#a8001a 70%);box-shadow:0 0 12px rgba(224,16,42,.7),0 2px 4px #000;font:400 clamp(12px,1.8vw,17px) Anton,sans-serif;font-style:normal;color:#fff}
+.pl.gk i{background:radial-gradient(circle at 35% 30%,#fff,#bbb 70%);color:#7a0010}
+.pl span{font:700 clamp(11px,1.5vw,15px)/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;text-align:center;color:#fff;text-shadow:0 1px 3px #000;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:3px;max-width:100%;overflow-wrap:anywhere}
+.fm{font:400 18px Anton,sans-serif;color:var(--mute);margin-left:8px}
 .more{margin:10px 0 0;color:var(--mute)}.more b{color:var(--ink)}
 textarea,input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#0d0204;border:1px solid #5a1018;border-radius:8px;padding:10px 12px}
 textarea{min-height:240px;resize:vertical;line-height:1.5}
@@ -134,7 +143,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
 function fresh(){const teams={};(window.TEAMS||[]).forEach(t=>teams[t.id]={...t,xi:[...t.xi]});
-  return {dv:4,title:null,size:1,names:[...DEF_NAMES],teams,place:{pool:Object.keys(teams),t1:[],t2:[],t3:[],t4:[],t5:[]}}}
+  return {dv:5,title:null,size:1,names:[...DEF_NAMES],teams,place:{pool:Object.keys(teams),t1:[],t2:[],t3:[],t4:[],t5:[]}}}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.place||!S.teams)S=fresh();
 (window.TEAMS||[]).forEach(t=>{if(S.teams[t.id]&&t.p)S.teams[t.id].p=t.p});
@@ -145,6 +154,10 @@ if(S.dv<3){if(S.teams.bresil){for(const z in S.place)S.place[z]=S.place[z].filte
 if(S.dv<4){for(const id of ['milan','chelsea','arsenal']){if(S.teams[id]){for(const z in S.place)S.place[z]=S.place[z].filter(x=>x!==id);delete S.teams[id]}}
   for(const t of (window.TEAMS||[]))if(!S.teams[t.id]){S.teams[t.id]={...t,xi:[...t.xi]};S.place.pool.push(t.id)}
   S.dv=4;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.dv<5){if(S.teams.atalanta){for(const z in S.place)S.place[z]=S.place[z].filter(x=>x!=='atalanta');delete S.teams.atalanta}
+  const RE=['juve','manu','real','psg25','allemagne14','atletico','real24','city23'];
+  for(const t of (window.TEAMS||[])){const c=S.teams[t.id];if(!c)continue;c.f=t.f;if(RE.includes(t.id)){c.xi=[...t.xi];c.more=t.more}}
+  S.dv=5;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* photos en IndexedDB */
@@ -208,10 +221,16 @@ document.addEventListener('pointercancel',()=>endDrag(true));
 /* grande vue + effectif */
 let cur=null,editing=false;
 function openDv(id,edit){cur=id;editing=!!edit;drawDv(true);$('dv').classList.add('on')}
+function pitch(t){
+  const n=(t.f||'').split(/[^0-9]+/).filter(Boolean).map(Number);const xi=t.xi;
+  if(!n.length||n.reduce((a,b)=>a+b,0)!==xi.length-1)return `<ol class="xi">${xi.map((p,i)=>`<li><i>${i+1}</i>${esc(p)}</li>`).join('')}</ol>`;
+  const cols=[[xi[0]]];let k=1;for(const c of n){cols.push(xi.slice(k,k+c));k+=c}
+  return `<div class="pitch"><b class="bx l"></b><b class="bx r"></b>${cols.map((c,ci)=>`<div class="ln2">${c.slice().reverse().map(p=>`<div class="pl${ci===0?' gk':''}"><i>${ci===0?1:''}</i><span>${esc(p)}</span></div>`).join('')}</div>`).join('')}</div>`}
 function drawDv(anim){const t=S.teams[cur];if(!t)return;const z=zoneOf(cur);
   const tier=z==='pool'?'Dans la fosse':S.names[TIERS.indexOf(z)];
-  const view=`<h4>Le onze</h4><ol class="xi">${t.xi.map((p,i)=>`<li><i>${i+1}</i>${esc(p)}</li>`).join('')}</ol>${t.more?`<p class="more"><b>Aussi dans l’effectif :</b> ${esc(t.more)}</p>`:''}`;
-  const edit=`<label for="eXi">Le onze (un joueur par ligne)</label><textarea id="eXi">${esc(t.xi.join('\n'))}</textarea>
+  const view=`<h4>Le onze<span class="fm">${esc(t.f||'')}</span></h4>${pitch(t)}${t.more?`<p class="more"><b>Aussi dans l’effectif :</b> ${esc(t.more)}</p>`:''}`;
+  const edit=`<label for="eF">Schéma (ex : 4-3-3)</label><input type="text" id="eF" value="${esc(t.f||'')}">
+    <label for="eXi">Le onze, un joueur par ligne : le gardien, puis chaque ligne de la défense à l’attaque, de droite à gauche</label><textarea id="eXi">${esc(t.xi.join('\n'))}</textarea>
     <label for="eMore">Aussi dans l’effectif</label><input type="text" id="eMore" value="${esc(t.more||'')}">
     <p class="hint">Le nom de l’équipe, l’année, le coach et le palmarès se modifient en appuyant directement dessus.</p>`;
   $('dvBox').innerHTML=`<button class="x" id="dvX" aria-label="Fermer">✕</button>
@@ -235,7 +254,7 @@ $('dv').addEventListener('click',async e=>{
   if(e.target.id==='dv'||e.target.id==='dvX')return closeDv();
   const t=S.teams[cur];
   if(e.target.id==='dvEdit'){editing=true;drawDv()}
-  if(e.target.id==='dvSave'){t.xi=$('eXi').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30);t.more=$('eMore').value.trim();save();editing=false;drawDv();toast('Effectif enregistré')}
+  if(e.target.id==='dvSave'){t.xi=$('eXi').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30);t.more=$('eMore').value.trim();t.f=$('eF').value.trim().slice(0,12);save();editing=false;drawDv();toast('Effectif enregistré')}
   if(e.target.id==='dvPhoto')$('fileIn').click();
   if(e.target.id==='dvNoPhoto'){delImg(cur);drawDv()}
   if(e.target.id==='dvPit'){const z=zoneOf(cur);S.place[z]=S.place[z].filter(x=>x!==cur);S.place.pool.push(cur);save();drawDv()}
