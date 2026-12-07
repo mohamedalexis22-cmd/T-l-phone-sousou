@@ -17,7 +17,7 @@ window.TEAMS = [
   xi:['Casillas','Arbeloa','Piqué','Ramos','Jordi Alba','Busquets','Xabi Alonso','Xavi','Silva','Fàbregas','Iniesta'],more:'Torres, Pedro, Navas, Cazorla, Llorente'},
  {id:'leverkusen',f:'3-4-2-1',p:'assets/teams/leverkusen.jpg',n:'Leverkusen',y:'2023-24',c:'#e32221',coach:'Xabi Alonso',palm:'Champion d’Allemagne invaincu, Coupe d’Allemagne',
   xi:['Hrádecký','Tapsoba','Tah','Hincapié','Frimpong','Xhaka','Andrich','Grimaldo','Hofmann','Wirtz','Boniface'],more:'Schick, Palacios, Adli, Stanišić'},
- {id:'barca',f:'4-3-3',p:'assets/teams/barca.jpg',n:'FC Barcelone',y:'2011',c:'#a50044',coach:'Pep Guardiola',palm:'C1 (3-1 contre Man United à Wembley), Liga',
+ {id:'barca',f:'4-3-3',p:'assets/teams/barca.jpg',n:'FC Barcelone',y:'2009-2011',c:'#a50044',coach:'Pep Guardiola',palm:'Sextuplé 2009, C1 2009 et 2011 (deux finales gagnées contre Man United)',
   xi:['Valdés','Dani Alves','Piqué','Mascherano','Abidal','Busquets','Xavi','Iniesta','Pedro','Messi','Villa'],more:'Puyol, Keita, Afellay, Bojan'},
  {id:'naples',f:'4-3-3',p:'assets/teams/naples.jpg',n:'Naples',y:'2022-23',c:'#12a0d7',coach:'Luciano Spalletti',palm:'Scudetto, le premier depuis 1990',
   xi:['Meret','Di Lorenzo','Rrahmani','Kim Min-jae','Mário Rui','Anguissa','Lobotka','Zieliński','Politano','Osimhen','Kvaratskhelia'],more:'Lozano, Raspadori, Simeone, Olivera, Elmas'},
@@ -51,6 +51,8 @@ window.TEAMS = [
   xi:['Schmeichel','Simpson','Morgan','Huth','Fuchs','Mahrez','Kanté','Drinkwater','Albrighton','Okazaki','Vardy'],more:'Ulloa, Schlupp, Wasilewski, Gray'},
  {id:'argentine22',f:'4-3-3',n:'Argentine',y:'2022',c:'#75aadb',coach:'Lionel Scaloni',palm:'Coupe du monde 2022, entre deux Copa América (2021 et 2024)',
   xi:['E. Martínez','Molina','Romero','Otamendi','Tagliafico','De Paul','Enzo Fernández','Mac Allister','Messi','Álvarez','Di María'],more:'Lautaro Martínez, Acuña, Paredes, Montiel, Lisandro Martínez'},
- {id:'egypte',f:'3-4-1-2',n:'Égypte',y:'2006-2010',c:'#ce1126',coach:'Hassan Shehata',palm:'3 Coupes d’Afrique d’affilée : 2006, 2008, 2010',
-  xi:['El-Hadary','Wael Gomaa','Hany Said','Mahmoud Fathallah','Ahmed Fathy','Hosny Abd Rabou','Mohamed Shawky','Sayed Moawad','Aboutrika','Amr Zaki','Zidan'],more:'Ahmed Hassan (capitaine), Gedo (meilleur buteur de la CAN 2010), Emad Moteab, El-Mohamady, Shady Mohamed'}
+ {id:'egypte',p:'assets/teams/egypte.jpg',f:'3-4-1-2',n:'Égypte',y:'2006-2010',c:'#ce1126',coach:'Hassan Shehata',palm:'3 Coupes d’Afrique d’affilée : 2006, 2008, 2010',
+  xi:['El-Hadary','Wael Gomaa','Hany Said','Mahmoud Fathallah','Ahmed Fathy','Hosny Abd Rabou','Mohamed Shawky','Sayed Moawad','Aboutrika','Amr Zaki','Zidan'],more:'Ahmed Hassan (capitaine), Gedo (meilleur buteur de la CAN 2010), Emad Moteab, El-Mohamady, Shady Mohamed'},
+ {id:'algerie19',p:'assets/teams/algerie19.jpg',f:'4-3-3',n:'Algérie',y:'2019',c:'#006233',coach:'Djamel Belmadi',palm:'Coupe d’Afrique 2019, 1-0 contre le Sénégal en finale',
+  xi:['M’Bolhi','Atal','Mandi','Benlamri','Bensebaïni','Feghouli','Bennacer','Guedioura','Mahrez','Bounedjah','Belaïli'],more:'Zeffane, Ounas, Slimani, Delort, Brahimi, Ferhat'}
 ];
