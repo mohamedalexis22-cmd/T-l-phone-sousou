@@ -50,5 +50,7 @@ window.TEAMS = [
  {id:'leicester',f:'4-4-2',n:'Leicester',y:'2015-16',c:'#003090',coach:'Claudio Ranieri',palm:'Champion d’Angleterre alors qu’ils étaient donnés à 5000 contre 1',
   xi:['Schmeichel','Simpson','Morgan','Huth','Fuchs','Mahrez','Kanté','Drinkwater','Albrighton','Okazaki','Vardy'],more:'Ulloa, Schlupp, Wasilewski, Gray'},
  {id:'argentine22',f:'4-3-3',n:'Argentine',y:'2022',c:'#75aadb',coach:'Lionel Scaloni',palm:'Coupe du monde 2022, entre deux Copa América (2021 et 2024)',
-  xi:['E. Martínez','Molina','Romero','Otamendi','Tagliafico','De Paul','Enzo Fernández','Mac Allister','Messi','Álvarez','Di María'],more:'Lautaro Martínez, Acuña, Paredes, Montiel, Lisandro Martínez'}
+  xi:['E. Martínez','Molina','Romero','Otamendi','Tagliafico','De Paul','Enzo Fernández','Mac Allister','Messi','Álvarez','Di María'],more:'Lautaro Martínez, Acuña, Paredes, Montiel, Lisandro Martínez'},
+ {id:'egypte',f:'3-4-1-2',n:'Égypte',y:'2006-2010',c:'#ce1126',coach:'Hassan Shehata',palm:'3 Coupes d’Afrique d’affilée : 2006, 2008, 2010',
+  xi:['El-Hadary','Wael Gomaa','Hany Said','Mahmoud Fathallah','Ahmed Fathy','Hosny Abd Rabou','Mohamed Shawky','Sayed Moawad','Aboutrika','Amr Zaki','Zidan'],more:'Ahmed Hassan (capitaine), Gedo (meilleur buteur de la CAN 2010), Emad Moteab, El-Mohamady, Shady Mohamed'}
 ];
