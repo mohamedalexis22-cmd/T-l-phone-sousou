@@ -134,7 +134,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
 function fresh(){const teams={};(window.TEAMS||[]).forEach(t=>teams[t.id]={...t,xi:[...t.xi]});
-  return {dv:3,title:null,size:1,names:[...DEF_NAMES],teams,place:{pool:Object.keys(teams),t1:[],t2:[],t3:[],t4:[],t5:[]}}}
+  return {dv:4,title:null,size:1,names:[...DEF_NAMES],teams,place:{pool:Object.keys(teams),t1:[],t2:[],t3:[],t4:[],t5:[]}}}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.place||!S.teams)S=fresh();
 (window.TEAMS||[]).forEach(t=>{if(S.teams[t.id]&&t.p)S.teams[t.id].p=t.p});
@@ -142,6 +142,9 @@ if((S.dv||1)<2){for(const id of ['esp12','psg25']){const d=(window.TEAMS||[]).fi
 if(S.dv<3){if(S.teams.bresil){for(const z in S.place)S.place[z]=S.place[z].filter(x=>x!=='bresil');delete S.teams.bresil}
   for(const t of (window.TEAMS||[]))if(!S.teams[t.id]){S.teams[t.id]={...t,xi:[...t.xi]};S.place.pool.push(t.id)}
   S.dv=3;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.dv<4){for(const id of ['milan','chelsea','arsenal']){if(S.teams[id]){for(const z in S.place)S.place[z]=S.place[z].filter(x=>x!==id);delete S.teams[id]}}
+  for(const t of (window.TEAMS||[]))if(!S.teams[t.id]){S.teams[t.id]={...t,xi:[...t.xi]};S.place.pool.push(t.id)}
+  S.dv=4;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* photos en IndexedDB */

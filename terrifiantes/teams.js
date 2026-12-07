@@ -43,14 +43,14 @@ window.TEAMS = [
   xi:['Oblak','Juanfran','Godín','Giménez','Filipe Luís','Gabi','Koke','Saúl','Carrasco','Griezmann','Torres'],more:'Courtois, Diego Costa, Miranda, Arda Turan, Villa, Lucas Hernández'},
  {id:'real24',p:'assets/teams/real24.jpg',n:'Real Madrid',y:'2022-2024',c:'#febe10',coach:'Carlo Ancelotti',palm:'C1 2022 et C1 2024',
   xi:['Courtois','Carvajal','Militão','Rüdiger','Mendy','Kroos','Modrić','Valverde','Bellingham','Benzema','Vinícius'],more:'Casemiro, Camavinga, Tchouaméni, Rodrygo, Alaba, Nacho'},
- {id:'milan',n:'AC Milan',y:'1988-1990',c:'#fb090b',coach:'Arrigo Sacchi',palm:'2 C1 d’affilée (1989, 1990), le pressing qui a changé le foot',
-  xi:['Galli','Tassotti','Costacurta','Baresi','Maldini','Donadoni','Rijkaard','Ancelotti','Evani','Gullit','Van Basten'],more:'Colombo, Massaro, Virdis, Filippo Galli'},
- {id:'arsenal',n:'Arsenal',y:'2003-04',c:'#ef0107',coach:'Arsène Wenger',palm:'Les Invincibles : champions sans perdre un match de Premier League',
-  xi:['Lehmann','Lauren','Campbell','Touré','Cole','Ljungberg','Vieira','Gilberto Silva','Pirès','Bergkamp','Henry'],more:'Reyes, Wiltord, Edu, Kanu, Parlour'},
  {id:'barca15',n:'FC Barcelone',y:'2014-15',c:'#004d98',coach:'Luis Enrique',palm:'Triplé avec la MSN : Liga, Coupe du Roi, C1',
   xi:['ter Stegen','Dani Alves','Piqué','Mascherano','Jordi Alba','Rakitić','Busquets','Iniesta','Messi','Suárez','Neymar'],more:'Bravo, Xavi, Pedro, Mathieu, Sergi Roberto'},
  {id:'bayern13',n:'Bayern Munich',y:'2012-13',c:'#dc052d',coach:'Jupp Heynckes',palm:'Triplé, avec un 7-0 cumulé contre le Barça en demi',
   xi:['Neuer','Lahm','Boateng','Dante','Alaba','Javi Martínez','Schweinsteiger','Robben','Müller','Ribéry','Mandžukić'],more:'Gómez, Kroos, Shaqiri, Luiz Gustavo, Pizarro'},
- {id:'chelsea',n:'Chelsea',y:'2004-05',c:'#034694',coach:'José Mourinho',palm:'Premier League avec 95 points et 15 buts encaissés',
-  xi:['Čech','Paulo Ferreira','Terry','Carvalho','Gallas','Makélélé','Lampard','Tiago','Robben','Drogba','Duff'],more:'Gudjohnsen, Joe Cole, Kežman, Geremi, Huth'}
+ {id:'leicester',n:'Leicester',y:'2015-16',c:'#003090',coach:'Claudio Ranieri',palm:'Champion d’Angleterre alors qu’ils étaient donnés à 5000 contre 1',
+  xi:['Schmeichel','Simpson','Morgan','Huth','Fuchs','Mahrez','Kanté','Drinkwater','Albrighton','Okazaki','Vardy'],more:'Ulloa, Schlupp, Wasilewski, Gray'},
+ {id:'argentine22',n:'Argentine',y:'2022',c:'#75aadb',coach:'Lionel Scaloni',palm:'Coupe du monde 2022, entre deux Copa América (2021 et 2024)',
+  xi:['E. Martínez','Molina','Romero','Otamendi','Tagliafico','De Paul','Enzo Fernández','Mac Allister','Messi','Álvarez','Di María'],more:'Lautaro Martínez, Acuña, Paredes, Montiel, Lisandro Martínez'},
+ {id:'atalanta',n:'Atalanta',y:'2023-24',c:'#1e71b8',coach:'Gian Piero Gasperini',palm:'Ligue Europa : 3-0 en finale contre le Leverkusen invaincu, triplé de Lookman',
+  xi:['Musso','Djimsiti','Hien','Kolašinac','Zappacosta','De Roon','Ederson','Ruggeri','Koopmeiners','De Ketelaere','Lookman'],more:'Scamacca, Carnesecchi, Holm, Miranda, Pašalić'}
 ];
