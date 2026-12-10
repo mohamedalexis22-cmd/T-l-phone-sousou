@@ -128,7 +128,11 @@ def panel_filters(kind, variant, box=None):
             return f"crop={cw:.0f}:{ch:.0f}:{x:.0f}:{y:.0f}"
         cy = CFG['cam_cy']
         top = cam(CFG['cam_top'][variant % 2], cy if z_top == 1.0 else cy + 30, z_top)
-        bot = cam(CFG['cam_bot'][variant % 2], cy if z_bot == 1.0 else cy + 30, z_bot)
+        if CFG.get('bot_cy'):
+            bz = max(z_bot, CFG.get('bot_z') or 1.25)
+            bot = cam(CFG['cam_bot'][variant % 2], CFG['bot_cy'], bz)
+        else:
+            bot = cam(CFG['cam_bot'][variant % 2], cy if z_bot == 1.0 else cy + 30, z_bot)
     sc = f"scale={W}:{PANEL_H}:flags=lanczos,setsar=1"
     return f"{top},{sc}", f"{bot},{sc}"
 
@@ -816,7 +820,7 @@ def detect_layout(vod, t, vid):
 # ---------------------------------------------------------------- main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style', 'top_text', 'snap', 'seats', 'quote', 'emoji', 'vs', 'ov'):
+    for k in ('pill', 'outro', 'kind', 'cam_top', 'cam_bot', 'cam_cy', 'pop2', 'screen_box', 'boxes', 'feed_box', 'tag', 'poll', 'hook_style', 'top_text', 'snap', 'seats', 'quote', 'emoji', 'vs', 'ov', 'bot_cy', 'bot_z'):
         if k in spec:
             CFG[k] = spec[k]
     vod, start, end = spec['vod'], spec['start'], spec['end']
@@ -830,6 +834,26 @@ def main(spec_path):
     run(['ffmpeg', '-loglevel', 'error', '-y', '-fflags', '+genpts+discardcorrupt', '-i', vod, '-r', str(FPS),
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-g', str(FPS), '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', src])
     vod = src
+    vod0, words0 = vod, words
+    skips = sorted(spec.get('skips') or [])
+    if skips:
+        kept, t = [], start
+        for a, b in skips:
+            if a > t: kept.append((t, a))
+            t = max(t, b)
+        if end > t: kept.append((t, end))
+        ins = []
+        for a, b in kept:
+            ins += ['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', src]
+        fc = ''.join(f"[{i}:v][{i}:a]" for i in range(len(kept))) + f"concat=n={len(kept)}:v=1:a=1[v][a]"
+        src2 = os.path.join(tmp, 'src2.mp4')
+        run(['ffmpeg', '-loglevel', 'error', '-y', *ins, '-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-r', str(FPS),
+             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-g', str(FPS), '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', src2])
+        nw, off = [], 0.0
+        for a, b in kept:
+            nw += [dict(w, s=w['s'] - a + off, e=w['e'] - a + off) for w in words if a <= w['s'] and w['e'] <= b]
+            off += b - a
+        vod, words, start, end = src2, nw, 0.0, off
     segs, ws = continuous_segments(words, start, end)
     gags = spec.get('gags') or []
     vid = spec.get('vid', '')
@@ -992,6 +1016,7 @@ def main(spec_path):
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
          '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', spec['out']])
     if spec.get('hook'):
+        vod, words = vod0, words0
         h = spec['hook']
         hp = os.path.join(tmp, 'hook_raw.mp4')
         kind = CFG['kind'] if CFG['kind'] in ('room', 'screen') else 'full' if CFG['kind'] == 'feed' else detect_layout(vod, (h['start'] + h['end']) / 2, vid)

@@ -1,0 +1,4699 @@
+{
+ "c10_pizza_bruits": {
+  "start_at": "C'est une 10, mais n'a jamais regardé un film en entier.",
+  "end_after": "Après, c'est que des bruits de bouche.",
+  "hook_at": "Elle perd deux points, donc on va vite.",
+  "hook_text": [
+   "ELLE PERD 2 POINTS",
+   "POUR ÇA ?!"
+  ],
+  "fixes": [
+   [
+    "mais n'a jamais regardé",
+    "mais elle a jamais regardé"
+   ],
+   [
+    "N'a jamais regardé un film",
+    "Elle a jamais regardé un film"
+   ],
+   [
+    "Je t'en fous de tout en fait.",
+    "Je m'en fous de tout en fait."
+   ],
+   [
+    "Ça aussi, je pense que je t'en fous aussi.",
+    "Ça aussi, je m'en fous aussi."
+   ],
+   [
+    "Mais il en fait, donc...",
+    ""
+   ]
+  ]
+ },
+ "c10_telephone": {
+  "start_at": "C'est une 10 mais à peur du noir.",
+  "end_after": "C'est les divorces directes en fait.",
+  "hook_at": "C'est une 0 parce que j'ai trop de choses à cacher.",
+  "hook_text": [
+   "« J'AI TROP DE CHOSES",
+   "À CACHER »"
+  ],
+  "title": [
+   "C'EST UNE 10 MAIS...",
+   "ELLE LIT TON TÉLÉPHONE"
+  ],
+  "fixes": [
+   [
+    "C'est une 10 mais à peur du noir.",
+    "C'est une 10 mais elle a peur du noir."
+   ],
+   [
+    "Elle vient sur toi Brahim Díaz.",
+    ""
+   ],
+   [
+    "C'est une 10 et...",
+    ""
+   ],
+   [
+    "C'est un être humain Brahim Díaz.",
+    "C'est un être humain."
+   ],
+   [
+    "C'est une 10 mais elle est tombée des potes par dessus.",
+    "C'est une 10 mais elle lit ton téléphone par-dessus."
+   ],
+   [
+    "C'est les divorces directes en fait.",
+    "C'est le divorce direct en fait."
+   ]
+  ]
+ },
+ "c10_nager_lac": {
+  "start_at": "C'est une 10 mais elle ne sait pas nager",
+  "end_after": "J'ai pas prié.",
+  "hook_at": "J'avais trop d'égo pour lui dire, viens me sauver.",
+  "hook_text": [
+   "IL A FAILLI MOURIR",
+   "PAR FIERTÉ..."
+  ],
+  "title": [
+   "IL A FAILLI MOURIR",
+   "DANS LE LAC D'ORIENT"
+  ],
+  "pop2": "♥ ENREGISTRE ET LIKE",
+  "fixes": [
+   [
+    "je t'en fous.",
+    "je m'en fous."
+   ],
+   [
+    "T'es un écriteur de ski, elle comprends pas.",
+    ""
+   ],
+   [
+    "T'en fous là ?",
+    "Tu t'en fous là ?"
+   ],
+   [
+    "Tu vas faire l'approvisionnement ?",
+    ""
+   ],
+   [
+    "Je t'en raconte comment j'ai fait mourir ?",
+    "Je vous raconte comment j'ai failli mourir ?"
+   ],
+   [
+    "J'étais avec un pote à main.",
+    "J'étais avec un pote à moi."
+   ],
+   [
+    "bouillées jaunes",
+    "bouées jaunes"
+   ],
+   [
+    "Je me dis que t'es chaud,",
+    "Il me dit t'es chaud,"
+   ],
+   [
+    "À l'automne, c'était le meilleur.",
+    ""
+   ],
+   [
+    "Parce que c'était con de vivre ce moment-là.",
+    ""
+   ],
+   [
+    "je commençais à faire les toiles",
+    "je commençais à faire l'étoile"
+   ],
+   [
+    "j'ai plus de souple,",
+    "j'ai plus de souffle,"
+   ],
+   [
+    "Mon chien.",
+    ""
+   ],
+   [
+    "J'ai voulu lui faire puer.",
+    ""
+   ],
+   [
+    "J'aime pas.",
+    ""
+   ],
+   [
+    "La gueule.",
+    ""
+   ],
+   [
+    "Je me rendais en étoile de merde",
+    "Je me retrouvais en étoile de mer"
+   ],
+   [
+    "Et à Allah, par pitié,",
+    "Et Allah, par pitié,"
+   ]
+  ]
+ },
+ "c10_emoji": {
+  "start_at": "C'est une 10 mais elle met des emojis",
+  "end_after": "Oh le con!",
+  "hook_at": "C'est une 10, elle pète à côté de toi.",
+  "hook_text": [
+   "C'EST UNE 10 MAIS...",
+   "ELLE PÈTE À CÔTÉ DE TOI"
+  ],
+  "fixes": [
+   [
+    "Vous allez lui enlever 1.1 pour des emojis en truc virtual.",
+    "Vous allez lui enlever un point pour des emojis en virtuel ?"
+   ],
+   [
+    "Sanji?",
+    "Sandy ?"
+   ]
+  ]
+ },
+ "c10_karaoke": {
+  "start_at": "Ok, c'est une 10. Bah ça je pense",
+  "end_after": "C'est une 2, frérot.",
+  "hook_at": "C'est une 2, frérot.",
+  "hook_text": [
+   "DE 10 À 2",
+   "POUR UN KARAOKÉ ?!"
+  ],
+  "fixes": [
+   [
+    "karaoke",
+    "karaoké"
+   ],
+   [
+    "c'est les vaqués d'où, je sais pas.",
+    ""
+   ],
+   [
+    "Et elle meuf, genre c'est à moi comme son frère.",
+    ""
+   ],
+   [
+    "Bah ça je pense que tu aurais kiffé, toi, tous les sons.",
+    "Bah ça je pense que t'aurais kiffé, toi."
+   ]
+  ]
+ },
+ "c10_3_jours": {
+  "start_at": "C'est une 10 mais elle répond au message",
+  "end_after": "En raison, c'est pas des messages importants.",
+  "hook_at": "Moi tu m'as dit quoi depuis 3 jours ?",
+  "hook_text": [
+   "IL SE FAIT AFFICHER",
+   "EN DIRECT"
+  ],
+  "fixes": [
+   [
+    "il m'a laissé 24 heures de remise bâtard.",
+    "il m'a laissé 24 heures en vu, bâtard."
+   ],
+   [
+    "je sais pas exprès",
+    "je fais pas exprès"
+   ],
+   [
+    "En raison, c'est pas des messages importants.",
+    "Heureusement, c'est pas des messages importants."
+   ]
+  ]
+ },
+ "c10_vocaux": {
+  "start_at": "là c'est très controversé",
+  "end_after": "de 5 secondes 10 secondes",
+  "hook_at": "8 minutes vous vous rendez compte",
+  "hook_text": [
+   "UN VOCAL DE 8 MINUTES",
+   "C'EST UN RED FLAG ?"
+  ],
+  "fixes": [
+   [
+    "c'est un 10 mais",
+    "c'est une 10 mais"
+   ],
+   [
+    "alors que c'est individu là",
+    ""
+   ],
+   [
+    "non mais moi c'était le trait là",
+    ""
+   ],
+   [
+    "vous vous rendez compte tout ce que t'as à dire en 8 minutes",
+    "vous vous rendez compte ? Tout ce que t'as à dire en 8 minutes ?"
+   ]
+  ]
+ },
+ "c10_reveils": {
+  "start_at": "C'est une 10 mais 14 à l'heure.",
+  "end_after": "Tu te rends compte ? C'est fou.",
+  "hook_at": "14, c'est-à-dire que moi je vais me réveiller",
+  "hook_text": [
+   "14 ALARMES",
+   "TOUS LES MATINS ?!"
+  ],
+  "fixes": [
+   [
+    "C'est une 10 mais 14 à l'heure.",
+    "C'est une 10 mais elle met 14 alarmes le matin."
+   ],
+   [
+    "C'est ma gueule, j'ai mis 14 à l'heure pour prier le matin, ça me dérange pas.",
+    "Ma gueule, si c'est 14 alarmes pour prier le matin, ça me dérange pas."
+   ],
+   [
+    "Mais c'est pour se réveiller, c'est tellement les chaos, c'est pas se réveiller tout seul.",
+    "Mais c'est parce qu'elle arrive pas à se réveiller toute seule."
+   ],
+   [
+    "1 ou 2 à l'heure,",
+    "1 ou 2 alarmes,"
+   ],
+   [
+    "au bout de la 5ème à l'heure,",
+    "au bout de la 5ème alarme,"
+   ]
+  ]
+ },
+ "c10_tenue_serveur": {
+  "start_at": "C'est une 10 mais elle porte la même tenue",
+  "end_after": "c'est porte la même tenue depuis 2015.",
+  "hook_at": "Les jean-gautiques, wesh,",
+  "hook_text": [
+   "C'EST UNE 10 MAIS...",
+   "TU LA GARDES OU PAS ?"
+  ],
+  "title": [
+   "C'EST UNE 10 MAIS...",
+   "ELLE A LA MÊME TENUE DEPUIS 2015"
+  ],
+  "fixes": [
+   [
+    "du jean-gautique.",
+    "du gothique."
+   ],
+   [
+    "Les jean-gautiques, wesh, les jean-gautiques,",
+    "Les gothiques, wesh, les gothiques,"
+   ],
+   [
+    "c'est vraiment le même style de PS.",
+    "c'est vraiment le même style."
+   ],
+   [
+    "Alors, Monsar, Monsar, Monsar, il a pas beaucoup changé depuis...",
+    ""
+   ]
+  ]
+ },
+ "brahim_mendy_savait": {
+  "start_at": "Edouard Mendy, c'est un grand gardien.",
+  "end_after": "Il s'est pas dit à un moment.",
+  "hook_at": "En fait, comment on a pu laisser tirer ce mec-là ?",
+  "hook_text": [
+   "COMMENT ON A PU",
+   "LE LAISSER TIRER ?!"
+  ],
+  "fixes": [
+   [
+    "savait déjà que Stanky et de Brahim Díaz, ils allaient faire une panique là.",
+    "savait déjà que Brahim Díaz allait faire une panenka là."
+   ],
+   [
+    "C'est pour ça qu'il tapait là-bas avec Tessé là-bas.",
+    ""
+   ],
+   [
+    "Déjà que moi, je suis recontre...",
+    ""
+   ],
+   [
+    "Edouard Mendy, je me dis non.",
+    ""
+   ],
+   [
+    "il a le chétan dans lui.",
+    "il a le sheitan en lui."
+   ],
+   [
+    "il fait là le chétan dans lui.",
+    "il a le sheitan en lui."
+   ],
+   [
+    "Il me frappe !",
+    ""
+   ],
+   [
+    "Je me suis dit...",
+    ""
+   ],
+   [
+    "Il encule la cage, germe moi.",
+    ""
+   ],
+   [
+    "Il y a un trou dans le punaire.",
+    ""
+   ],
+   [
+    "Là, il part sur en plus.",
+    ""
+   ],
+   [
+    "c'est dit...",
+    "il s'est dit..."
+   ]
+  ]
+ },
+ "brahim_balle_leve_pas": {
+  "start_at": "Je crois que c'est lui, il devait voir la barre.",
+  "end_after": "comme il a mal coupé, il savait pas.",
+  "hook_at": "Regarde, la balle, elle se lève même pas.",
+  "hook_text": [
+   "LA BALLE",
+   "SE LÈVE MÊME PAS"
+  ],
+  "fixes": [
+   [
+    "Je crois que c'est lui, il devait voir la barre.",
+    "Je croyais qu'il devait viser la barre."
+   ],
+   [
+    "C'est après un morceau.",
+    ""
+   ],
+   [
+    "C'est pour ça qu'il disait ça.",
+    ""
+   ],
+   [
+    "Pour moi, là, c'est l'enculacage, là, à ce moment-là.",
+    ""
+   ],
+   [
+    "Même sa panca est ratée.",
+    "Même sa panenka est ratée."
+   ],
+   [
+    "Il est là, le putain.",
+    ""
+   ],
+   [
+    "Wallah, tout le temps, il doit être pris.",
+    ""
+   ],
+   [
+    "T'embrasse le balle.",
+    ""
+   ],
+   [
+    "Regarde comment elle l'a.",
+    ""
+   ],
+   [
+    "C'est encore moins pire, c'est ça, le putain.",
+    ""
+   ]
+  ]
+ },
+ "brahim_celebre": {
+  "start_at": "Comment, comment il peut",
+  "hook_at": "t'as raté une panne kai et tu vas célébrer",
+  "hook_text": [
+   "IL RATE LA PANENKA...",
+   "ET IL CÉLÈBRE ?!"
+  ],
+  "fixes": [
+   [
+    "qu'encore on se pleure ?",
+    "qu'encore on le sélectionne ?"
+   ],
+   [
+    "Il va juste prendre des sprains, il va juste prendre des sprains, il n'est jamais sélectionné.",
+    ""
+   ],
+   [
+    "Viens.",
+    ""
+   ],
+   [
+    "T'as un cri.",
+    ""
+   ],
+   [
+    "panne kai",
+    "panenka"
+   ],
+   [
+    "C'est bon, faut saluer le proche de Norbert.",
+    ""
+   ],
+   [
+    "Mais il y a une normale logique.",
+    ""
+   ],
+   [
+    "elle est même pas monté en l'air",
+    "elle est même pas montée en l'air"
+   ]
+  ]
+ },
+ "can_marocain": {
+  "end_after": "ça casse les couilles.",
+  "hook_at": "Je suis marocain, mais qu'Allah ne vous la fasse pas gagner",
+  "hook_text": [
+   "IL EST MAROCAIN",
+   "ET IL DIT ÇA ?!"
+  ],
+  "fixes": [
+   [
+    "canne",
+    "CAN"
+   ],
+   [
+    "Donc Mbaye, il a retrouvé son titre alors ? Son titre ? Bah, Niklas Nega. Ben ouais.",
+    ""
+   ],
+   [
+    "j'espère que c'est un clip parce que je veux dire",
+    "j'espère que ça va être clippé parce que je veux dire"
+   ]
+  ],
+  "start_at": "En fait, pour les Marocains"
+ },
+ "c10_torse_nu": {
+  "start_at": "Ok, c'est une 10, mais la guerre",
+  "end_after": "Oui mais c'est plus normalisé qu'une femme.",
+  "hook_at": "Comment elle marche torse nu ?",
+  "hook_text": [
+   "C'EST UNE 10 MAIS...",
+   "ELLE MARCHE TORSE NU ?!"
+  ],
+  "fixes": [
+   [
+    "la guerre de films plastiques sur Pentefl depuis trop ralent.",
+    "elle garde le film plastique sur son téléphone depuis trop longtemps."
+   ],
+   [
+    "sans nu",
+    "torse nu"
+   ]
+  ]
+ },
+ "c10_eternue": {
+  "start_at": "C'est une 10, mais elle est éternue",
+  "end_after": "2 fois, 2 fois c'est bon.",
+  "hook_at": "Comment tu peux être éternue 3 fois",
+  "hook_text": [
+   "ÉTERNUER 3 FOIS",
+   "C'EST UN RED FLAG ?!"
+  ],
+  "fixes": [
+   [
+    "elle est éternue",
+    "elle éternue"
+   ],
+   [
+    "Comment tu peux être éternue",
+    "Comment tu peux éternuer"
+   ],
+   [
+    "2 fois d'affilée, on est trop flottes.",
+    ""
+   ],
+   [
+    "Elle l'a dit trop petit.",
+    ""
+   ]
+  ]
+ },
+ "c10_mere_5_fois": {
+  "start_at": "C'est une 10 mais, elle appelle",
+  "end_after": "il est passé de 10, 7 à 5,",
+  "hook_at": "elle appelle sa daronne tous les 2 heures,",
+  "hook_text": [
+   "ELLE APPELLE SA DARONNE",
+   "TOUTES LES 2 HEURES"
+  ],
+  "fixes": [
+   [
+    "on l'a déjà fait mais ils s'en veulent,",
+    ""
+   ],
+   [
+    "5 fois c'est quoi ? C'est 7, bah 2 10 c'est 207 genre, eux c'est pour eux c'est 2 genre,",
+    "5 fois c'est quoi ? C'est 7,"
+   ],
+   [
+    "imagine je suis de réveiller à 10h, mais ça peut tirer 5 secondes, mais juste pour toi, vas-y maintenant t'as mangé,",
+    "imagine elle se réveille à 10h, ça peut durer 5 secondes, juste pour dire t'as mangé ?"
+   ],
+   [
+    "5 fois ça veut dire en gros tu te laves à 10h,",
+    ""
+   ],
+   [
+    "t'es en sécurité et pas,",
+    "t'es en sécurité,"
+   ],
+   [
+    "moi j'ai un petit 7, ou mieux c'est ça wesh, wesh,",
+    "moi je mets un petit 7,"
+   ],
+   [
+    "c'est une nuit par appel,",
+    "c'est une minute par appel,"
+   ]
+  ]
+ },
+ "c10_1m90": {
+  "start_at": "C'est une 10 mais elle a fait 1m90.",
+  "end_after": "Il y a que Nono qui pourrait assumer.",
+  "hook_at": "Déjà, 1m70 ça commence à bégayer",
+  "hook_text": [
+   "1M90...",
+   "TU ASSUMES OU PAS ?"
+  ],
+  "fixes": [
+   [
+    "elle a fait 1m90.",
+    "elle fait 1m90."
+   ],
+   [
+    "il n'y a pas de discrétion de taille.",
+    "il n'y a pas de discrimination de taille."
+   ],
+   [
+    "une feed 1m90.",
+    "une meuf d'1m90."
+   ],
+   [
+    "Shem, c'est une combien ?",
+    "C'est une combien ?"
+   ]
+  ]
+ },
+ "c10_album_ex": {
+  "start_at": "C'est une 10 mais elle garde les photos",
+  "end_after": "T'as raison, mais t'as totalement raison.",
+  "hook_at": "Non, elle a créé une collection, un album photo.",
+  "hook_text": [
+   "ELLE A UN ALBUM PHOTO",
+   "AVEC SON EX ?!"
+  ],
+  "fixes": [
+   [
+    "J'ai juste un peu le museau comme ça en des 0.",
+    ""
+   ],
+   [
+    "moi je fais le museau c'est...",
+    ""
+   ],
+   [
+    "C'est des chats qui restent fait par la bouche.",
+    ""
+   ],
+   [
+    "genre avec son ex et ses exes.",
+    "genre avec son ex."
+   ],
+   [
+    "Mais est-ce qu'elle a un outil de la balle à la 4 ?",
+    ""
+   ],
+   [
+    "Allez vous envoyer avec elle, on lui demande des questions.",
+    ""
+   ],
+   [
+    "Non mais lui va.",
+    ""
+   ],
+   [
+    "Oh mais toi, Yassine, Yassine.",
+    ""
+   ],
+   [
+    "Yassine, Yassine.",
+    ""
+   ],
+   [
+    "Y'a rien, pas de morceaux.",
+    ""
+   ],
+   [
+    "Je re-cycline.",
+    ""
+   ]
+  ]
+ },
+ "c10_meilleur_ami": {
+  "start_at": "Ok, c'est une 10 mais elle a un meilleur ami",
+  "end_after": "Moi aussi, c'est pas ami.",
+  "hook_at": "C'est ami ou pas ami ?",
+  "hook_text": [
+   "MEILLEUR AMI",
+   "OU PAS AMI ?"
+  ],
+  "fixes": [
+   [
+    "C'est très cool.",
+    ""
+   ],
+   [
+    "c'est très fricant en fait.",
+    "c'est très fréquent en fait."
+   ],
+   [
+    "c'est très fricant que",
+    "c'est très fréquent que"
+   ]
+  ]
+ },
+ "c10_menace_quitter": {
+  "end_after": "Ah t'es le dernier.",
+  "hook_at": "Vous pensez qui a le plus d'indigence émotionnelle ici ?",
+  "hook_end": "C'est moi.",
+  "hook_text": [
+   "QUI A LE PLUS",
+   "D'INTELLIGENCE ÉMOTIONNELLE ?"
+  ],
+  "fixes": [
+   [
+    "d'indigence émotionnelle",
+    "d'intelligence émotionnelle"
+   ],
+   [
+    "l'indigence émotionnelle",
+    "l'intelligence émotionnelle"
+   ],
+   [
+    "indigence émotionnelle",
+    "intelligence émotionnelle"
+   ],
+   [
+    "Quand je dis comment elle va, j'ai dansé son chemin.",
+    ""
+   ],
+   [
+    "C'est la stripte. Viens chez moi.",
+    ""
+   ],
+   [
+    "C'est la quoi ? La stripte.",
+    ""
+   ],
+   [
+    "La stripte de quoi ? De la chapelle ?",
+    ""
+   ],
+   [
+    "Je devais dire la même chose. Merci Yacine.",
+    ""
+   ]
+  ]
+ },
+ "c10_metro": {
+  "start_at": "Bref, c'est une 10 mais regarde,",
+  "end_after": "Je dérange tout le temps.",
+  "hook_at": "C'est une crasseuse.",
+  "hook_text": [
+   "SANS ÉCOUTEURS DANS LE MÉTRO",
+   "« C'EST UNE CRASSEUSE »"
+  ],
+  "fixes": [
+   [
+    "Bref, c'est une 10 mais regarde, il a mis 200 écouteurs dans le métro.",
+    "C'est une 10 mais elle regarde des vidéos sans écouteurs dans le métro."
+   ],
+   [
+    "Moi je me la rends.",
+    ""
+   ],
+   [
+    "Ah, je suis un reculé, c'est ça, ok.",
+    ""
+   ],
+   [
+    "Mais on prend pas le truc.",
+    ""
+   ],
+   [
+    "Bon en fait, c'est toujours une 10 sons. Non, ça se dérange pas.",
+    "Non, ça me dérange pas."
+   ],
+   [
+    "En fait, moi je serais juste un peu gêné de ce que j'ai dit.",
+    "En fait, moi je serais juste un peu gêné."
+   ],
+   [
+    "Là t'as pas dit son fort,",
+    "Là t'as pas dit le son fort,"
+   ]
+  ]
+ },
+ "n_dictature": {
+  "start_at": "Oh, il y en a 5 personnes",
+  "end_after": "Tu l'as fait fuir !",
+  "hook_at": "C'est la dictature ici.",
+  "hook_text": [
+   "5 VIEWERS SUR LE LIVE",
+   "« C'EST LA DICTATURE ICI »"
+  ],
+  "fixes": [
+   [
+    "Oh, il y en a 5 personnes sur Twitch ?",
+    "Oh, il y a 5 personnes sur Twitch ?"
+   ],
+   [
+    "Marco Reis, on l'a essayé.",
+    ""
+   ],
+   [
+    "Reis, yes, we like but it's not...",
+    ""
+   ],
+   [
+    "Qu'est-ce que ça pourrait être ?",
+    ""
+   ],
+   [
+    "Il y a une personne qui est morte, merci.",
+    "Il y a une personne qui est partie, merci."
+   ]
+  ]
+ },
+ "n_journee": {
+  "start_at": "Eh, je vais vous raconter",
+  "end_after": "Bonne nuit.",
+  "fixes": [
+   [
+    "J'ai suivi à midi.",
+    ""
+   ],
+   [
+    "Attends, c'est pas à 5 heures que t'as rêvé.",
+    ""
+   ],
+   [
+    "Elle a dit on veut pas savoir.",
+    "Elle a dit : on veut pas savoir."
+   ]
+  ]
+ },
+ "n_pet": {
+  "start_at": "Meckel, t'as tellement",
+  "end_after": "Oui.",
+  "fixes": [
+   [
+    "Meckel, t'as tellement pété",
+    "Wesh, t'as tellement pété"
+   ],
+   [
+    "De mal, je ne comprenais pas",
+    "Moi je comprenais pas"
+   ]
+  ]
+ },
+ "n_trompe": {
+  "start_at": "Vas-y, ça t'as déjà",
+  "end_after": "La réponse c'était non.",
+  "hook_at": "T'as déjà trompé ? Non.",
+  "hook_text": [
+   "« T'AS DÉJÀ TROMPÉ ? »",
+   "EN PLEIN LIVE"
+  ],
+  "fixes": [
+   [
+    "Vas-y, ça t'as déjà trompé ?",
+    "Vas-y, écris : t'as déjà trompé ?"
+   ],
+   [
+    "T'as jamais tant coupé ?",
+    "T'as jamais tenté le coup ?"
+   ],
+   [
+    "Pose la question à Nier.",
+    "Pose la question à Anir."
+   ],
+   [
+    "C'est sûr, elles t'ont dénoncé.",
+    "C'est sûr ? Elles t'ont dénoncé."
+   ],
+   [
+    "Je suis genre posé la question la dernière fois.",
+    "Je lui ai posé la question la dernière fois."
+   ],
+   [
+    "On m'a déjà répondu.",
+    ""
+   ],
+   [
+    "Oui, j'suis dans le live.",
+    ""
+   ]
+  ]
+ },
+ "n_sortir_mariee": {
+  "start_at": "Est-ce qu'on peut continuer",
+  "end_after": "Toi tu es dans la sauce tout le temps.",
+  "fixes": [
+   [
+    "sortir le starf le soir avec ses amis une fois marié ?",
+    "sortir tard le soir avec ses copines une fois mariée ?"
+   ],
+   [
+    "Non pour la femme aussi, t'as dit marié.",
+    "Non ! T'as dit mariée !"
+   ],
+   [
+    "Oui, on a dit enfant.",
+    ""
+   ]
+  ]
+ },
+ "n_jamais_marier": {
+  "start_at": "Tu as vu, je ne vais",
+  "end_after": "finir gays ensemble.",
+  "fixes": [
+   [
+    "jamais me marrer de ma vie",
+    "jamais me marier de ma vie"
+   ]
+  ]
+ },
+ "n_son_brahim": {
+  "start_at": "Brahim Díaz, le premier",
+  "fixes": [
+   [
+    "le premier truc c'est Penalchi,",
+    "le premier truc c'est la panenka,"
+   ],
+   [
+    "T'as jamais eu son son de merde",
+    "T'as jamais écouté son son de merde"
+   ],
+   [
+    "Non, en gros l'apparence n'est qu'une meuf.",
+    "En gros, il a fait un son avec une meuf."
+   ],
+   [
+    "Je pense que c'est ça, ça ne peut pas que la banque.",
+    ""
+   ],
+   [
+    "Wallah elle est plus blanche.",
+    ""
+   ],
+   [
+    "Non mais c'est pas ça son gap, il y a un son où on ne brouille pas.",
+    ""
+   ],
+   [
+    "c'est pour ça que t'as la tête à Pamika.",
+    "c'est pour ça que t'as raté ta panenka."
+   ]
+  ],
+  "end_after": "la tête à Pamika.",
+  "hook_at": "c'est pour ça que t'as",
+  "hook_text": [
+   "BRAHIM DÍAZ",
+   "« C'EST POUR ÇA QUE T'AS RATÉ TA PANENKA »"
+  ]
+ },
+ "m_compile_vigile": {
+  "start_at": "C'est quoi cette frappe ?",
+  "hook_at": "pourquoi tu marches comme un vigile",
+  "hook_end": "Je ne comprends pas en fait.",
+  "hook_text": [
+   "ON RÉAGIT À LA COMPILE",
+   "« IL MARCHE COMME UN VIGILE »"
+  ],
+  "fixes": [
+   [
+    "Aguilain",
+    "Aguilain"
+   ],
+   [
+    "yombe",
+    "ambiance"
+   ],
+   [
+    "La pénique.",
+    "Le péno."
+   ]
+  ],
+  "title": [
+   "POURQUOI IL MARCHE",
+   "COMME UN VIGILE ?"
+  ]
+ },
+ "m_compile_video": {
+  "start_at": "Ah c'est moi, j'ai la vidéo",
+  "fixes": [
+   [
+    "Il pue la merde !",
+    "Il pue la merde !"
+   ]
+  ],
+  "title": [
+   "SA COMPILE DURE",
+   "7 MINUTES"
+  ]
+ },
+ "m_compile_ludrick": {
+  "start_at": "Vas-y, venez, on met Ludrik",
+  "hook_at": "Ah, Ludrik, t'es pas sérieux ?",
+  "hook_text": [
+   "LA COMPILE DE LUDRICK",
+   "« T'ES PAS SÉRIEUX ? »"
+  ],
+  "fixes": [
+   [
+    "Ludrik",
+    "Ludrick"
+   ],
+   [
+    "Maïr.",
+    "Niro."
+   ],
+   [
+    "Naïr",
+    "Niro"
+   ]
+  ],
+  "title": [
+   "ON MET LA COMPILE",
+   "DE LUDRICK"
+  ]
+ },
+ "x481_264": {
+  "start_at": "Mais non, il faut que ça aille",
+  "title": [
+   "LA LUMIÈRE QUI",
+   "GÂCHE TOUT LE LIVE"
+  ]
+ },
+ "x481_329": {
+  "start_at": "Nola, tu veux voir",
+  "fixes": [
+   [
+    "Nola,",
+    "Nolan,"
+   ],
+   [
+    "Mataigny",
+    "Mathéo"
+   ]
+  ],
+  "title": [
+   "ON REFAIT NOS",
+   "RÉACTIONS EN DIRECT"
+  ]
+ },
+ "x481_3590": {
+  "title": [
+   "CHAMPION AVEC",
+   "L'ÉQUIPE 2"
+  ]
+ },
+ "x481_3770": {
+  "start_at": "C'était en coupe ça.",
+  "hook_at": "Tout le monde a tiré, même le goal",
+  "hook_text": [
+   "SÉANCE DE TIRS AU BUT",
+   "« MÊME LE GOAL A TIRÉ »"
+  ],
+  "title": [
+   "MÊME LE GOAL",
+   "A TIRÉ SON PÉNO"
+  ]
+ },
+ "x481_5622": {
+  "hook_at": "Ils ont fait la seule vidéo où il marque ?",
+  "hook_text": [
+   "LA SEULE VIDÉO",
+   "OÙ IL MARQUE"
+  ],
+  "title": [
+   "LA SEULE VIDÉO",
+   "OÙ IL MARQUE"
+  ]
+ },
+ "x481_5755": {
+  "hook_at": "L'arbitre qui nous a demandé 100 euros.",
+  "hook_text": [
+   "L'ARBITRE QUI NOUS A",
+   "DEMANDÉ 100 € ?!"
+  ],
+  "fixes": [
+   [
+    "Yussef Yunez Yasin.",
+    "Youssef, Younès, Yassine."
+   ]
+  ],
+  "title": [
+   "L'ARBITRE QUI NOUS A",
+   "DEMANDÉ 100 EUROS"
+  ]
+ },
+ "x481_5931": {
+  "start_at": "Antoine, salut, je vous regarde",
+  "title": [
+   "UN VIEWER NOUS A FAIT",
+   "UNE MUSIQUE"
+  ]
+ },
+ "x481_6233": {
+  "hook_at": "tu joues en foot sans chaussettes.",
+  "hook_text": [
+   "IL JOUE AU FOOT",
+   "SANS CHAUSSETTES"
+  ],
+  "fixes": [
+   [
+    "cremé",
+    "Crémé"
+   ]
+  ],
+  "title": [
+   "IL JOUE AU FOOT",
+   "SANS CHAUSSETTES"
+  ]
+ },
+ "x481_6994": {
+  "fixes": [
+   [
+    "Ludrik",
+    "Ludrick"
+   ]
+  ],
+  "title": [
+   "LUDRICK MARQUE",
+   "ENFIN !"
+  ]
+ },
+ "x481_11935": {
+  "hook_at": "Il servait à tirer.",
+  "hook_text": [
+   "ROUGE OU JAUNE ?",
+   "REGARDE LE TACLE"
+  ],
+  "fixes": [
+   [
+    "remlait",
+    "revenait"
+   ],
+   [
+    "Rouges, bros, les flés.",
+    "Rouge, frérot."
+   ],
+   [
+    "tacler l'âme.",
+    "tacler là."
+   ],
+   [
+    "tac de lui.",
+    "tacle de loin."
+   ],
+   [
+    "le tac.",
+    "le tacle."
+   ],
+   [
+    "Le mécanique,",
+    "Le mec,"
+   ],
+   [
+    "Il a pris les deux champs.",
+    "Il a pris les deux jambes."
+   ],
+   [
+    "Il servait à tirer.",
+    "Il s'apprêtait à tirer."
+   ],
+   [
+    "ce qui est boom,",
+    "ce qui est ouf,"
+   ]
+  ],
+  "title": [
+   "IL S'EST PRIS UN",
+   "TACLE D'ASSASSIN"
+  ],
+  "start_at": "là j'ai vu là",
+  "end_after": "Le mécanique, il touche la balle.",
+  "screen_box": [
+   170,
+   40,
+   1590,
+   940
+  ],
+  "boxes": [
+   [
+    46.5,
+    55.5,
+    [
+     1000,
+     330,
+     780,
+     690
+    ]
+   ]
+  ],
+  "hook_end": "Il a toujours pas eu le tac."
+ },
+ "x654_121": {
+  "title": [
+   "ON PASSE À",
+   "10 FOLLOWERS"
+  ]
+ },
+ "x654_2096": {
+  "start_at": "C'est quelqu'un qui t'insulte",
+  "title": [
+   "SON PREMIER SUB",
+   "L'INSULTE"
+  ]
+ },
+ "x654_5082": {
+  "fixes": [
+   [
+    "Montour Pitch.",
+    "Mitroglou."
+   ],
+   [
+    "Montour Pitch.",
+    "Mitroglou."
+   ]
+  ],
+  "title": [
+   "T'AS ÉCRIT VILLA",
+   "WESH"
+  ]
+ },
+ "x654_5796": {
+  "fixes": [
+   [
+    "Grilish,",
+    "Grealish,"
+   ],
+   [
+    "Grilish",
+    "Grealish"
+   ],
+   [
+    "Jams Miller,",
+    "James Milner,"
+   ]
+  ],
+  "title": [
+   "GREALISH,",
+   "J'AIME DE LA VIE"
+  ]
+ },
+ "x654_6033": {
+  "fixes": [
+   [
+    "Anton Griezmann,",
+    "Antoine Griezmann,"
+   ]
+  ],
+  "title": [
+   "MEILLEURS BUTEURS",
+   "DE LDC DEPUIS 2014"
+  ]
+ },
+ "x654_7123": {
+  "hook_at": "Bousquet, faut pas abuser frérot.",
+  "hook_text": [
+   "BUSQUETS MEILLEUR BUTEUR ?",
+   "« FAUT PAS ABUSER »"
+  ],
+  "fixes": [
+   [
+    "Bousquet",
+    "Busquets"
+   ],
+   [
+    "Bousquet,",
+    "Busquets,"
+   ],
+   [
+    "Bousquet...",
+    "Busquets..."
+   ],
+   [
+    "du PLG",
+    "du PSG"
+   ]
+  ],
+  "title": [
+   "IL PROPOSE BUSQUETS",
+   "FAUT PAS ABUSER"
+  ]
+ },
+ "x654_7524": {
+  "title": [
+   "C'EST QUI",
+   "SHALOM ?"
+  ]
+ },
+ "x654_7602": {
+  "start_at": "Ah, Yacine, ça va ?",
+  "title": [
+   "DEPUIS QU'IL A DIT",
+   "« JE SUIS GROS »"
+  ]
+ },
+ "x654_7886": {
+  "title": [
+   "LE QUIZ DES BUTEURS",
+   "DU SHAKHTAR"
+  ]
+ },
+ "x654_8071": {
+  "fixes": [
+   [
+    "Crava Rich,",
+    "Kovačić,"
+   ],
+   [
+    "Crava Rich",
+    "Kovačić"
+   ]
+  ],
+  "title": [
+   "LA VÉRITÉ",
+   "C'EST TRICHÉ"
+  ]
+ },
+ "x654_9715": {
+  "start_at": "Yannis, t'as toujours pas payé",
+  "hook_at": "Yannis, t'as toujours pas payé ta participation.",
+  "hook_text": [
+   "YANNIS T'AS TOUJOURS",
+   "PAS PAYÉ"
+  ],
+  "title": [
+   "YANNIS T'AS TOUJOURS",
+   "PAS PAYÉ"
+  ]
+ },
+ "x654_14895": {
+  "title": [
+   "IL A ABANDONNÉ",
+   "LE QUIZ"
+  ]
+ },
+ "x654_17712": {
+  "start_at": "Règlement de la TKR.",
+  "fixes": [
+   [
+    "TKR.",
+    "Tekka."
+   ]
+  ],
+  "title": [
+   "RÈGLEMENT",
+   "DE LA TEKKA"
+  ]
+ },
+ "x654_18121": {
+  "title": [
+   "TU PEUX NOUS FAIRE",
+   "UN VIREMENT ?"
+  ]
+ },
+ "x654_18316": {
+  "title": [
+   "RÈGLEMENT :",
+   "PAS DE FILLES ?"
+  ]
+ },
+ "x368_160": {
+  "start_at": "Qui a acheté des vues",
+  "title": [
+   "QUI A ACHETÉ",
+   "DES VUES WALLAH ?"
+  ]
+ },
+ "x368_2020": {
+  "hook_at": "Je sais pas faire cuire de pâtes.",
+  "hook_text": [
+   "IL SAIT PAS FAIRE",
+   "CUIRE DES PÂTES"
+  ],
+  "fixes": [
+   [
+    "suffusion",
+    "Fusion"
+   ],
+   [
+    "vitrie",
+    "Vitry"
+   ],
+   [
+    "Vitrie,",
+    "Vitry,"
+   ],
+   [
+    "3 et remplier.",
+    "Thiais et Rungis."
+   ],
+   [
+    "3 et remplier.",
+    "Thiais et Rungis."
+   ]
+  ],
+  "title": [
+   "IL SAIT PAS FAIRE",
+   "CUIRE DES PÂTES"
+  ]
+ },
+ "x368_2341": {
+  "title": [
+   "POURQUOI ON A",
+   "QUE 6 ABONNÉS ?"
+  ]
+ },
+ "x368_3492": {
+  "start_at": "le travail m'appelle",
+  "title": [
+   "LA PUB EN PLEIN",
+   "LIVE"
+  ]
+ },
+ "x368_3803": {
+  "title": [
+   "ON LE GARDE",
+   "OU ON LE VEND ?"
+  ]
+ },
+ "x368_4020": {
+  "title": [
+   "ACHETÉ 4 MILLIONS",
+   "ON EN VEUT 30"
+  ]
+ },
+ "x368_4116": {
+  "fixes": [
+   [
+    "Das Lever.",
+    "Dasilva."
+   ],
+   [
+    "Damsegarde",
+    "Damsgaard"
+   ]
+  ],
+  "title": [
+   "IL RESSEMBLE AU",
+   "GARS DE BREAKING BAD"
+  ]
+ },
+ "x368_5156": {
+  "title": [
+   "TOUT LE MONDE VEUT",
+   "KAVAN SULLIVAN"
+  ]
+ },
+ "x888_422": {
+  "title": [
+   "T'AS PAS LE CHOIX",
+   "T'ES MODÉRATRICE"
+  ]
+ },
+ "x888_2991": {
+  "fixes": [
+   [
+    "Shamsa Oud.",
+    "Shams."
+   ],
+   [
+    "Shamsa Oud,",
+    "Shams,"
+   ],
+   [
+    "Couéneau",
+    "Couéneau"
+   ]
+  ],
+  "title": [
+   "LE TRIO QUI",
+   "FAISAIT LA LOI"
+  ]
+ },
+ "x888_3205": {
+  "title": [
+   "RECONNU",
+   "À LA CAISSE"
+  ]
+ },
+ "x888_4371": {
+  "hook_at": "Ils avaient pris 4-0 en 5 minutes.",
+  "hook_text": [
+   "4-0 EN 5 MINUTES",
+   "PUIS 9-1"
+  ],
+  "title": [
+   "ILS SE SONT",
+   "PRIS 9-1"
+  ]
+ },
+ "m_coach_nolan": {
+  "title": [
+   "LE COACH QUI PARLE",
+   "DE NOLAN"
+  ],
+  "fixes": [
+   [
+    "Nolympe",
+    "Nolan"
+   ],
+   [
+    "Nolympe,",
+    "Nolan,"
+   ],
+   [
+    "C'est que t'as un putain de couilles sur la tête.",
+    ""
+   ]
+  ]
+ },
+ "m_quatre_zones": {
+  "title": [
+   "NOLAN, CITE-NOUS",
+   "LES 4 ZONES"
+  ],
+  "fixes": [
+   [
+    "Nelan,",
+    "Nolan,"
+   ],
+   [
+    "Nelan",
+    "Nolan"
+   ],
+   [
+    "la truie.",
+    "le truc."
+   ],
+   [
+    "zones, Fondad ?",
+    "zones ?"
+   ],
+   [
+    "des verres des",
+    "des"
+   ],
+   [
+    "petit sage sur le voile ?",
+    "petit sage sur le tableau ?"
+   ]
+  ]
+ },
+ "m_causerie": {
+  "title": [
+   "ON RÉAGIT À LA CAUSERIE",
+   "DU COACH"
+  ],
+  "start_at": "Mon rêve qui dit,",
+  "hook_at": "Là, mon rêve c'est qu'il parle",
+  "hook_end": "les gens persos.",
+  "hook_text": [
+   "« MON RÊVE C'EST QUE",
+   "LE COACH PARLE DE NOLAN »"
+  ],
+  "fixes": [
+   [
+    "Mon rêve qui dit, mon rêve...",
+    "Mon rêve..."
+   ],
+   [
+    "de nous les gens persos.",
+    "de Nolan perso."
+   ],
+   [
+    "C'est que t'as un putain de couilles sur la tête.",
+    ""
+   ],
+   [
+    "Il a dit du plomb.",
+    ""
+   ],
+   [
+    "7 000, t'as jure.",
+    "7 minutes elle dure."
+   ],
+   [
+    "4 000 Pierrick dans l'air.",
+    "4 000 Pierrick."
+   ],
+   [
+    "C'est moi, j'ai la vidéo.",
+    "C'est bon, j'ai la vidéo."
+   ],
+   [
+    "Vous allez acheter un pied, voilà.",
+    ""
+   ],
+   [
+    "Je pars à la discussion.",
+    ""
+   ]
+  ]
+ },
+ "m_cav_titulaire": {
+  "title": [
+   "IL M'A MIS TITULAIRE",
+   "POUR M'ÉTEINDRE"
+  ],
+  "start_at": "(LE COACH PARLE)",
+  "end_after": "J'aurais saboté le match !",
+  "hook_at": "il m'a mis le titulaire",
+  "hook_end": "pour mettre un ordre.",
+  "hook_text": [
+   "LA CAUSERIE D'AVANT-MATCH",
+   "« IL M'A MIS TITULAIRE POUR M'ÉTEINDRE »"
+  ],
+  "fixes": [
+   [
+    "il m'a mis le titulaire pour mettre un ordre.",
+    "il m'a mis titulaire pour m'éteindre."
+   ],
+   [
+    "On dirait un côté de Clotou.",
+    ""
+   ],
+   [
+    "Le match n'avait pas que mon fil.",
+    ""
+   ],
+   [
+    "J'aurais un grand.",
+    ""
+   ],
+   [
+    "Hey, dans tout cas, tu es plus là-bas.",
+    ""
+   ],
+   [
+    "Toi, quand est-ce que ça ?",
+    "Quand il te dit ça,"
+   ],
+   [
+    "Non mais ça tue un match t'as !",
+    ""
+   ],
+   [
+    "J'étais là, j'étais au mode.",
+    ""
+   ],
+   [
+    "j'vois ta fille et moi...",
+    ""
+   ],
+   [
+    "j'aurais tous aboité pour eux.",
+    ""
+   ],
+   [
+    "Votre maillot il était étant.",
+    "Votre maillot, il était moche."
+   ],
+   [
+    "Il est tellement guile, il le lança à la fin de la fête.",
+    ""
+   ],
+   [
+    "On revient à ce musclet de la fête.",
+    ""
+   ],
+   [
+    "La chapelle à l'écœur.",
+    ""
+   ],
+   [
+    "On revient à l'aventure.",
+    ""
+   ],
+   [
+    "Ah ça un gal",
+    ""
+   ],
+   [
+    "à l'entraînement, je m'éprisais.",
+    ""
+   ],
+   [
+    "Après ce qu'en fait,",
+    "Après en fait,"
+   ],
+   [
+    "Il a fait ça pour les vidéos, il a fait ça pour les vidéos, il a fait ça pour les vidéos.",
+    "Il a fait ça pour les vidéos, pour les vidéos !"
+   ],
+   [
+    "Il n'a même pas joué à TK.",
+    "Il a même pas joué à la Tekka."
+   ],
+   [
+    "On va y être là.",
+    ""
+   ],
+   [
+    "Je ne l'ai jamais rendu.",
+    ""
+   ],
+   [
+    "Comment peux-tu dire ça ?",
+    "Comment il peut te dire ça ?"
+   ],
+   [
+    "de toi",
+    ""
+   ]
+  ]
+ },
+ "m_cav_endormir": {
+  "title": [
+   "LA CAUSERIE QUI",
+   "NOUS ENDORT"
+  ],
+  "start_at": "Il a encore pris sa décision",
+  "end_after": "Il y a 2-0 au mi-temps, là, je crois.",
+  "hook_at": "Là, il est en train de nous endormir.",
+  "hook_text": [
+   "LA CAUSERIE D'AVANT-MATCH",
+   "« IL EST EN TRAIN DE NOUS ENDORMIR »"
+  ],
+  "fixes": [
+   [
+    "Il m'a pris une désio.",
+    ""
+   ],
+   [
+    "Pour le temps, les deux dames.",
+    ""
+   ],
+   [
+    "Est-ce que vous avez vu le logement de tête ?",
+    ""
+   ],
+   [
+    "Allez, le gentil, il t'accueille.",
+    ""
+   ],
+   [
+    "Parce que je pense qu'il n'a pas du dire que c'est ça.",
+    ""
+   ],
+   [
+    "Il accueille le mec.",
+    ""
+   ],
+   [
+    "Ça se voit, il accueille.",
+    ""
+   ],
+   [
+    "Tu sais, c'est 16. Tu sais qu'il y a encore des coachs en feignure, là.",
+    ""
+   ],
+   [
+    "C'est parce que déjà dans l'engouement, il y a des coups.",
+    ""
+   ],
+   [
+    "Il y a de l'espoir dans le dieu.",
+    ""
+   ],
+   [
+    "Je pense qu'il a pensé bien.",
+    ""
+   ],
+   [
+    "Il voulait pas re-insulter.",
+    ""
+   ]
+  ]
+ },
+ "m_cav_debut": {
+  "title": [
+   "ON RÉAGIT AU COUP",
+   "DE PRESSION DU COACH"
+  ],
+  "start_at": "Attendez c'est qu'il vient d'arriver",
+  "end_after": "J'aurais saboté le match !",
+  "hook_at": "il m'a mis le titulaire",
+  "hook_end": "pour mettre un ordre.",
+  "hook_text": [
+   "LA CAUSERIE D'AVANT-MATCH",
+   "« IL M'A MIS TITULAIRE POUR M'ÉTEINDRE »"
+  ],
+  "fixes": [
+   [
+    "il m'a mis le titulaire pour mettre un ordre.",
+    "il m'a mis titulaire pour m'éteindre."
+   ],
+   [
+    "On dirait un côté de Clotou.",
+    ""
+   ],
+   [
+    "Le match n'avait pas que mon fil.",
+    ""
+   ],
+   [
+    "J'aurais un grand.",
+    ""
+   ],
+   [
+    "Hey, dans tout cas, tu es plus là-bas.",
+    ""
+   ],
+   [
+    "Toi, quand est-ce que ça ?",
+    "Quand il te dit ça,"
+   ],
+   [
+    "Non mais ça tue un match t'as !",
+    ""
+   ],
+   [
+    "J'étais là, j'étais au mode.",
+    ""
+   ],
+   [
+    "j'vois ta fille et moi...",
+    ""
+   ],
+   [
+    "j'aurais tous aboité pour eux.",
+    ""
+   ],
+   [
+    "Votre maillot il était étant.",
+    "Votre maillot, il était moche."
+   ],
+   [
+    "Il est tellement guile, il le lança à la fin de la fête.",
+    ""
+   ],
+   [
+    "On revient à ce musclet de la fête.",
+    ""
+   ],
+   [
+    "La chapelle à l'écœur.",
+    ""
+   ],
+   [
+    "On revient à l'aventure.",
+    ""
+   ],
+   [
+    "Ah ça un gal",
+    ""
+   ],
+   [
+    "à l'entraînement, je m'éprisais.",
+    ""
+   ],
+   [
+    "Après ce qu'en fait,",
+    "Après en fait,"
+   ],
+   [
+    "Il a fait ça pour les vidéos, il a fait ça pour les vidéos, il a fait ça pour les vidéos.",
+    "Il a fait ça pour les vidéos, pour les vidéos !"
+   ],
+   [
+    "Il n'a même pas joué à TK.",
+    "Il a même pas joué à la Tekka."
+   ],
+   [
+    "On va y être là.",
+    ""
+   ],
+   [
+    "Je ne l'ai jamais rendu.",
+    ""
+   ],
+   [
+    "Comment peux-tu dire ça ?",
+    "Comment il peut te dire ça ?"
+   ],
+   [
+    "de toi",
+    ""
+   ]
+  ]
+ },
+ "t_messi_cr7": {
+  "start_at": "De toute façon, le meilleur joueur du monde, c'est Mohamed Salah.",
+  "end_after": "il lui a enlevé deux LDC",
+  "hook_at": "Mais en quoi CR7 il est meilleur que Messi ?",
+  "hook_text": [
+   "MESSI OU CR7 ?",
+   "DÉBAT EN COMMENTAIRE"
+  ],
+  "fixes": [
+   [
+    "Coutinal,",
+    "Arsenal,"
+   ],
+   [
+    "procéacètre",
+    "pro CR7"
+   ],
+   [
+    "ton salat",
+    "Salah"
+   ],
+   [
+    "Messi s'arrête",
+    "Messi s'arrête"
+   ]
+  ],
+  "title": [
+   "« SALAH, MEILLEUR",
+   "JOUEUR DU MONDE »"
+  ],
+  "chat": [
+   {
+    "at": "De toute façon, le meilleur joueur du monde",
+    "user": "Viewer",
+    "msg": "De toute façon, le meilleur joueur du monde c'est Mohamed Salah",
+    "dur": 4.0
+   }
+  ]
+ },
+ "t_vrai_debat": {
+  "start_at": "un vrai débat, c'est pas le Messi CR7",
+  "fixes": [
+   [
+    "la Sankrout la Sankrout ça casse les couilles",
+    "la Champions League"
+   ],
+   [
+    "c'est la Sankrout",
+    "c'est la Champions League"
+   ]
+  ],
+  "title": [
+   "LE VRAI DÉBAT, C'EST",
+   "PAS MESSI OU CR7"
+  ]
+ },
+ "t_salah_kdb": {
+  "hook_at": "c'est le seul joueur qui a fait ça mesdames et messieurs",
+  "hook_text": [
+   "SALAH OU DE BRUYNE ?",
+   "« LE SEUL JOUEUR QUI A FAIT ÇA »"
+  ],
+  "fixes": [
+   [
+    "Metsa là !",
+    "Mohamed Salah !"
+   ],
+   [
+    "Metsa là",
+    "Mohamed Salah"
+   ],
+   [
+    "mon medsala",
+    "Mohamed Salah"
+   ],
+   [
+    "mon repasseur",
+    "meilleur passeur"
+   ],
+   [
+    "134 charges.",
+    "1,3 milliard."
+   ]
+  ],
+  "title": [
+   "SALAH OU DE BRUYNE",
+   "MEILLEUR JOUEUR DE PL ?"
+  ]
+ },
+ "t_salah_top5": {
+  "fixes": [
+   [
+    "Henri,",
+    "Henry,"
+   ],
+   [
+    "Salah Manet",
+    "Salah, Mané"
+   ],
+   [
+    "pelles",
+    "PL"
+   ],
+   [
+    "pelle",
+    "PL"
+   ]
+  ],
+  "title": [
+   "SALAH PAS TOP 5",
+   "DE L'HISTOIRE DE LA PL ?"
+  ]
+ },
+ "t_hazard_salah": {
+  "hook_at": "Je regarde du foot, je regarde pas un concours de stats",
+  "hook_text": [
+   "HAZARD OU SALAH ?",
+   "« JE REGARDE PAS UN CONCOURS DE STATS »"
+  ],
+  "fixes": [
+   [
+    "Azar,",
+    "Hazard,"
+   ],
+   [
+    "Azar",
+    "Hazard"
+   ],
+   [
+    "Azar ?",
+    "Hazard ?"
+   ],
+   [
+    "Henri,",
+    "Henry,"
+   ],
+   [
+    "Alain.",
+    "Hazard."
+   ],
+   [
+    "émash émash émash émash émash émash",
+    ""
+   ],
+   [
+    "Azar de Boutisteuf.",
+    ""
+   ]
+  ],
+  "title": [
+   "HAZARD PLUS FORT",
+   "QUE SALAH ?"
+  ]
+ },
+ "t_egyptien": {
+  "hook_at": "après je suis égyptien frérot",
+  "hook_text": [
+   "HAZARD OU SALAH ?",
+   "« JE SUIS ÉGYPTIEN, C'EST NORMAL »"
+  ],
+  "fixes": [
+   [
+    "Denazer",
+    "Hazard"
+   ],
+   [
+    "une dalleuse que tu as déjà",
+    ""
+   ],
+   [
+    "sensuel",
+    "sensuel"
+   ]
+  ],
+  "title": [
+   "« JE SUIS ÉGYPTIEN",
+   "C'EST NORMAL »"
+  ]
+ },
+ "t_salah_mahrez": {
+  "fixes": [
+   [
+    "Bale t'avance ça là,",
+    "Bale devant Salah,"
+   ],
+   [
+    "Bale t'avance ça là !",
+    "Bale devant Salah !"
+   ],
+   [
+    "Salaud Marez",
+    "Salah ou Mahrez"
+   ],
+   [
+    "T'es stardom ?",
+    ""
+   ]
+  ],
+  "title": [
+   "MESSI, MODRIC, RAMOS",
+   "ET BALE DEVANT SALAH ?"
+  ]
+ },
+ "t_puyol_pique": {
+  "start_at": "pour moi et Mohammed on a un ennemi commun",
+  "fixes": [
+   [
+    "Brian Diaz",
+    "Brahim Díaz"
+   ],
+   [
+    "André Ndiase.",
+    ""
+   ]
+  ],
+  "title": [
+   "NOTRE ENNEMI COMMUN :",
+   "BRAHIM DÍAZ"
+  ]
+ },
+ "t_tier_D": {
+  "start_at": "Ok, que des mecs nuls",
+  "hook_at": "Je sais que je dois être en D,",
+  "hook_text": [
+   "TIER LIST DE LA TEKKA CUP",
+   "« JE VEUX ÊTRE EN S »"
+  ],
+  "fixes": [
+   [
+    "mais je ne veux pas mettre devant les joueurs que je dois être en B,",
+    "mais je veux pas l'admettre devant les joueurs,"
+   ],
+   [
+    "Ah, vous êtes pota sonjé.",
+    ""
+   ],
+   [
+    "Qui est pota sonjé ?",
+    ""
+   ],
+   [
+    "bravo.",
+    "Brave."
+   ]
+  ],
+  "title": [
+   "« JE DOIS ÊTRE EN D",
+   "MAIS JE VEUX ÊTRE EN S »"
+  ]
+ },
+ "t_note_frais": {
+  "start_at": "Kenny, il voulait déplacer un match",
+  "hook_at": "ils avaient payé 180€ de train",
+  "hook_text": [
+   "« REMBOURSEZ-NOUS",
+   "LE TRAIN »"
+  ],
+  "fixes": [
+   [
+    "note de prêt",
+    "note de frais"
+   ]
+  ],
+  "title": [
+   "ILS NOUS ONT ENVOYÉ",
+   "UNE NOTE DE FRAIS"
+  ]
+ },
+ "t_usa_moha": {
+  "start_at": "USA, cool money.",
+  "fixes": [
+   [
+    "cool money.",
+    "Cool Money."
+   ],
+   [
+    "le goal des yeux sains,",
+    "le goal des USA,"
+   ]
+  ],
+  "title": [
+   "MOHA, LE JOUEUR LE",
+   "PLUS DRÔLE DE L'HISTOIRE"
+  ]
+ },
+ "t_congo": {
+  "start_at": "Wallah, Kongo, c'est survivre.",
+  "fixes": [
+   [
+    "Kongo,",
+    "Congo,"
+   ],
+   [
+    "Kongo.",
+    "Congo."
+   ],
+   [
+    "Kongo",
+    "Congo"
+   ],
+   [
+    "comment tu plus autant la merde",
+    "comment tu peux puer autant la merde"
+   ],
+   [
+    "Jibri",
+    "Jibril"
+   ]
+  ],
+  "title": [
+   "« COMMENT TU PEUX",
+   "PUER AUTANT LA MERDE »"
+  ]
+ },
+ "t_argentine": {
+  "start_at": "En plus c'était un match qu'on maîtrisait au début.",
+  "fixes": [
+   [
+    "C'est vrai, beurk.",
+    ""
+   ]
+  ],
+  "title": [
+   "« MAÎTRISER, C'EST UN",
+   "GROS MOT QUAND MÊME »"
+  ]
+ },
+ "t_mexique": {
+  "start_at": "Yorick, il faisait le branleur.",
+  "fixes": [
+   [
+    "coup de manie,",
+    "Cool Money,"
+   ]
+  ],
+  "title": [
+   "LE MEXIQUE,",
+   "L'ÉQUIPE DE LA HONTE"
+  ]
+ },
+ "t_mexique2": {
+  "fixes": [
+   [
+    "Mixflix",
+    ""
+   ]
+  ],
+  "title": [
+   "UNE ÉQUIPE DE MECS QUI",
+   "SE CONNAISSAIENT PAS"
+  ]
+ },
+ "t_belgique": {
+  "start_at": "Bref, Belgique,",
+  "fixes": [
+   [
+    "chemistière",
+    "championnat"
+   ],
+   [
+    "Chemistière, chemistière",
+    ""
+   ]
+  ],
+  "title": [
+   "LAVÉS PAR DES MECS",
+   "SANS CRAMPONS"
+  ]
+ },
+ "t_gardien": {
+  "fixes": [
+   [
+    "sujet équipage",
+    "sujet épineux"
+   ]
+  ],
+  "title": [
+   "« PAUL EST MEILLEUR",
+   "AU GOAL QUE LE GARDIEN »"
+  ]
+ },
+ "t_norvege_pro": {
+  "fixes": [
+   [
+    "mergeant",
+    "meilleur joueur"
+   ],
+   [
+    "l'éligamment",
+    "les ligaments"
+   ]
+  ],
+  "title": [
+   "IL ÉTAIT PRO",
+   "OU PAS PRO ?"
+  ]
+ },
+ "t_james_boxe": {
+  "start_at": "Après, James, le boxeur.",
+  "title": [
+   "JAMES : PLUS FORT À LA",
+   "BOXE OU AU FOOT ?"
+  ],
+  "fixes": [],
+  "chat": [
+   {
+    "at": "James, en vrai de vrai, t'es plus fort",
+    "user": "Viewer",
+    "msg": "James, t'es plus fort à la boxe ou au foot ? Vraie question",
+    "dur": 4.0
+   }
+  ]
+ },
+ "t_pire_coach": {
+  "start_at": "est-ce que Gabriel est le pire coach",
+  "hook_at": "c'est le pire coach de l'histoire",
+  "hook_text": [
+   "TEKKA CUP",
+   "« LE PIRE COACH DE L'HISTOIRE »"
+  ],
+  "fixes": [
+   [
+    "Gavriel",
+    "Gabriel"
+   ],
+   [
+    "fêtres",
+    "feutres"
+   ],
+   [
+    "magas",
+    "coachs"
+   ],
+   [
+    "La femme du lait, elle a fait une sabaka et elle nous a ramené de l'eau",
+    ""
+   ]
+  ],
+  "title": [
+   "GABRIEL, LE PIRE",
+   "COACH DE L'HISTOIRE ?"
+  ]
+ },
+ "t_shams_large": {
+  "start_at": "C'est Wallah qui demande.",
+  "fixes": [
+   [
+    "C'est Wallah qui demande.",
+    "C'est Walid qui demande."
+   ],
+   [
+    "Ah, champ tu fais 2 balles XS au scuri,",
+    "Ah, Shams, tu fais du XS ?"
+   ],
+   [
+    "Yoro.",
+    ""
+   ]
+  ],
+  "title": [
+   "SHAMS,",
+   "T'ES TROP LARGE"
+  ],
+  "chat": [
+   {
+    "at": "C'est Wallah qui demande.",
+    "user": "Walid",
+    "msg": "Tu passes pas dans les portes ?",
+    "dur": 4.5
+   }
+  ]
+ },
+ "t_belgique_france": {
+  "start_at": "changer Japon",
+  "fixes": [
+   [
+    "Wallah j'ai fait du champagne, j'aime trop.",
+    ""
+   ],
+   [
+    "Arrête de me tuer comme ça j'peux aller en terre",
+    ""
+   ],
+   [
+    "la salle la salle La salle ?",
+    ""
+   ],
+   [
+    "il m'a dit il y a battle à vous êtes mort mais t'es quoi ?",
+    ""
+   ]
+  ],
+  "title": [
+   "LA FRANCE, PIRE ÉQUIPE",
+   "DU TOURNOI ?"
+  ],
+  "chat": [
+   {
+    "at": "changer Japon",
+    "user": "Mose",
+    "msg": "S'il vous plaît, changez Japon et États-Unis",
+    "dur": 3.5
+   }
+  ]
+ },
+ "t_fallait_etre_la": {
+  "start_at": "Mettez plus haut les steady quand même",
+  "hook_at": "T'as pas vécu le moment",
+  "hook_text": [
+   "IL ARRIVE AVEC 2H DE RETARD",
+   "« T'AS PAS VÉCU LE MOMENT »"
+  ],
+  "fixes": [
+   [
+    "Parouk",
+    "Farouk"
+   ],
+   [
+    "un jube",
+    "Najib"
+   ],
+   [
+    "Il n'a pas que mangé naji par Wooker avec tout le respect",
+    "Il a pas que mangé Najib, avec tout le respect"
+   ],
+   [
+    "penachis",
+    "penaltys"
+   ],
+   [
+    "Pas mes croissants, oh merci",
+    ""
+   ],
+   [
+    "les steady",
+    "les States"
+   ]
+  ],
+  "title": [
+   "« T'ÉTAIS PAS LÀ,",
+   "FALLAIT ÊTRE LÀ »"
+  ],
+  "chat": [
+   {
+    "at": "Mettez plus haut les steady quand même",
+    "user": "Viewer",
+    "msg": "S'il vous plaît, mettez plus haut les States quand même",
+    "dur": 3.5
+   }
+  ]
+ },
+ "t_chips": {
+  "start_at": "Walid, respecte le McDo.",
+  "hook_at": "Tout à l'heure on était 22,",
+  "hook_text": [
+   "ON ÉTAIT 22, ON EST 12",
+   "À CAUSE DES CHIPS"
+  ],
+  "fixes": [
+   [
+    "Mon papa,",
+    "Mon gars,"
+   ],
+   [
+    "Et pas de morasse, on va en ronfler.",
+    ""
+   ],
+   [
+    "C'est comme ma play Karanito",
+    ""
+   ],
+   [
+    "Est-ce que c'est une clé de clé de",
+    ""
+   ],
+   [
+    "Moi j'pense que tu t'as mis une coque",
+    ""
+   ]
+  ],
+  "title": [
+   "ON A PERDU 10 VIEWERS",
+   "À CAUSE DES CHIPS"
+  ]
+ },
+ "t_chaussettes": {
+  "start_at": "Non non moi c'est sur les chaussettes",
+  "fixes": [
+   [
+    "ils sont battes",
+    "elles sont basses"
+   ],
+   [
+    "Chef, faut que tu...",
+    ""
+   ]
+  ],
+  "title": [
+   "LES CHAUSSETTES LES",
+   "PLUS BASSES DU MONDE"
+  ]
+ },
+ "t_retard_danse": {
+  "start_at": "En fait t'arrives en retard.",
+  "fixes": [
+   [
+    "chaque party",
+    "chaque gars"
+   ],
+   [
+    "bande de chien",
+    ""
+   ],
+   [
+    "Mets le goby.",
+    ""
+   ]
+  ],
+  "title": [
+   "ARRIVÉ EN RETARD ?",
+   "IL DOIT DANSER"
+  ]
+ },
+ "t_meilleur_trois": {
+  "start_at": "Et la question c'est",
+  "fixes": [
+   [
+    "Moises,",
+    "Moses,"
+   ]
+  ],
+  "title": [
+   "LE MEILLEUR AU FOOT",
+   "ENTRE NOUS TROIS ?"
+  ],
+  "chat": [
+   {
+    "at": "Et la question c'est",
+    "user": "Viewer",
+    "msg": "Qui est le meilleur au foot entre Moses, Mohamed et Shams ?",
+    "dur": 4.0
+   }
+  ]
+ },
+ "t_suspension": {
+  "start_at": "Du coup, les deux là,",
+  "hook_at": "Il a fait sa licence pour purger sa peine",
+  "hook_text": [
+   "35 MATCHS DE SUSPENSION",
+   "« IL A FAIT SA LICENCE POUR PURGER »"
+  ],
+  "fixes": [
+   [
+    "Morgent d'Oie",
+    "Morangis"
+   ],
+   [
+    "Si t'as pris trac,",
+    ""
+   ],
+   [
+    "Là je peux pas dire un vote",
+    ""
+   ]
+  ],
+  "title": [
+   "IL A PRIS 35 MATCHS",
+   "DE SUSPENSION"
+  ]
+ },
+ "t_yeux_rouges": {
+  "start_at": "On est parti manger, après on est sorti.",
+  "hook_at": "dès qu'ils ont vu des yeux rouges",
+  "hook_text": [
+   "L'HISTOIRE DES",
+   "YEUX ROUGES"
+  ],
+  "fixes": [
+   [
+    "Paysal",
+    "Faysal"
+   ],
+   [
+    "PSAL?",
+    "Faysal ?"
+   ],
+   [
+    "faixal",
+    "Faysal"
+   ],
+   [
+    "on avait couru comme des salam",
+    ""
+   ],
+   [
+    "on fait des signes crétins",
+    ""
+   ],
+   [
+    "tous les mouslims ils auraient cité aïe t'as vu tous les crétins ils ont fait",
+    ""
+   ],
+   [
+    "Le sangio,",
+    ""
+   ],
+   [
+    "il est meilleur en GRI.",
+    ""
+   ]
+  ],
+  "title": [
+   "ILS ONT VU DES",
+   "YEUX ROUGES"
+  ]
+ },
+ "t_mal_coeur": {
+  "start_at": "Et là, à ce moment-là, elle me dit quoi ?",
+  "end_after": "j'avais mal dans mon cœur !",
+  "title": [
+   "« J'AVAIS MAL PHYSIQUEMENT",
+   "ET DANS MON CŒUR »"
+  ],
+  "fixes": []
+ },
+ "x_hazard_salah_full": {
+  "title": [
+   "HAZARD OU SALAH ?",
+   "LE DÉBAT EN ENTIER"
+  ],
+  "hook_at": "Je regarde du foot, je regarde pas un concours de stats",
+  "hook_text": [
+   "HAZARD OU SALAH ?",
+   "« JE REGARDE PAS UN CONCOURS DE STATS »"
+  ],
+  "fixes": [
+   [
+    "Azar,",
+    "Hazard,"
+   ],
+   [
+    "Azar",
+    "Hazard"
+   ],
+   [
+    "Azar ?",
+    "Hazard ?"
+   ],
+   [
+    "Henri,",
+    "Henry,"
+   ],
+   [
+    "Alain.",
+    "Hazard."
+   ],
+   [
+    "émash émash émash émash émash émash",
+    ""
+   ],
+   [
+    "Azar de Boutisteuf.",
+    ""
+   ],
+   [
+    "Denazer",
+    "Hazard"
+   ],
+   [
+    "une dalleuse que tu as déjà",
+    ""
+   ],
+   [
+    "sensuel",
+    "sensuel"
+   ],
+   [
+    "Missy",
+    "Messi"
+   ],
+   [
+    "nazars,",
+    "Hazard,"
+   ],
+   [
+    "de stade",
+    "de stats"
+   ],
+   [
+    "dises",
+    "dis"
+   ],
+   [
+    "The Boy.",
+    "beau."
+   ],
+   [
+    "FAMAS",
+    "Famas"
+   ],
+   [
+    "Bastio",
+    "Bastien"
+   ]
+  ],
+  "start_at": "Si tu me dis Hazard, Hazard il est plus fort",
+  "end_after": "c'est normal que je dises ça."
+ },
+ "x_meilleur_pl_full": {
+  "title": [
+   "LE MEILLEUR JOUEUR",
+   "DE L'HISTOIRE DE LA PL ?"
+  ],
+  "hook_text": [
+   "« C'EST QUI ALORS LE",
+   "MEILLEUR JOUEUR DE PL ? »"
+  ],
+  "fixes": [
+   [
+    "Metsa là !",
+    "Mohamed Salah !"
+   ],
+   [
+    "Metsa là",
+    "Mohamed Salah"
+   ],
+   [
+    "mon medsala",
+    "Mohamed Salah"
+   ],
+   [
+    "mon repasseur",
+    "meilleur passeur"
+   ],
+   [
+    "134 charges.",
+    "1,3 milliard."
+   ],
+   [
+    "Henri,",
+    "Henry,"
+   ],
+   [
+    "Salah Manet",
+    "Salah, Mané"
+   ],
+   [
+    "pelles",
+    "PL"
+   ],
+   [
+    "pelle",
+    "PL"
+   ],
+   [
+    "nagri.",
+    "dinguerie."
+   ],
+   [
+    "nagri",
+    "dinguerie"
+   ],
+   [
+    "pamas",
+    "Famas"
+   ],
+   [
+    "en chester city",
+    "Manchester City"
+   ],
+   [
+    "Med",
+    "Mohamed"
+   ],
+   [
+    "Manez",
+    "Mané"
+   ],
+   [
+    "slot,",
+    "Slot,"
+   ],
+   [
+    "slot",
+    "Slot"
+   ],
+   [
+    "l'angébité",
+    "la longévité"
+   ],
+   [
+    "Youtube le vire",
+    ""
+   ],
+   [
+    "du goût de la question",
+    "une question"
+   ],
+   [
+    "qu'ADB",
+    "KDB"
+   ],
+   [
+    "genre de pêle",
+    "joueur de PL"
+   ],
+   [
+    "Longevité",
+    "Longévité"
+   ],
+   [
+    "Longevité.",
+    "Longévité."
+   ],
+   [
+    "c'est le dinguerie,",
+    "c'est une dinguerie,"
+   ],
+   [
+    "c'est pas un dinguerie",
+    "c'est pas une dinguerie"
+   ],
+   [
+    "1,3 milliard.",
+    "134 charges"
+   ],
+   [
+    "Tu me manges tout",
+    "Tu mélanges tout"
+   ],
+   [
+    "Metsala",
+    "Mohamed Salah"
+   ],
+   [
+    "de brun",
+    "De Bruyne"
+   ],
+   [
+    "l'épelle",
+    "la PL"
+   ],
+   [
+    "la rigueur",
+    "à la rigueur"
+   ],
+   [
+    "la je me tue",
+    "là que je me tue"
+   ]
+  ],
+  "start_at": "J'ai du goût de la question Walid",
+  "end_after": "Oui voilà la rigueur",
+  "hook_at": "si c'est pas KDB c'est moi Metsala",
+  "chat": [
+   {
+    "user": "walidelh31",
+    "msg": "Moi j'ai une question, Mohamed mdrrr",
+    "at": "J'ai du goût de la question Walid",
+    "dur": 3.5
+   },
+   {
+    "user": "walidelh31",
+    "msg": "Comment KDB est le meilleur joueur de PL ?",
+    "at": "Comment qu'ADB",
+    "dur": 4.5
+   },
+   {
+    "user": "nox0_",
+    "msg": "Ça dévie les frr le sujet c'est la tekka",
+    "at": "je vais te ban",
+    "dur": 4
+   },
+   {
+    "user": "famas9377",
+    "msg": "Salah est le meilleur joueur de pl",
+    "at": "Sur plusieurs saisons",
+    "dur": 4
+   }
+  ]
+ },
+ "x_brahim_full": {
+  "title": [
+   "NOTRE ENNEMI COMMUN :",
+   "BRAHIM DÍAZ"
+  ],
+  "fixes": [
+   [
+    "Brian Diaz",
+    "Brahim Díaz"
+   ],
+   [
+    "Brian Diaz,",
+    "Brahim Díaz,"
+   ],
+   [
+    "Bren Diaz.",
+    "Brahim Díaz."
+   ],
+   [
+    "Bren Diaz,",
+    "Brahim Díaz,"
+   ],
+   [
+    "Bren Diaz",
+    "Brahim Díaz"
+   ],
+   [
+    "scie nationale",
+    "sélection nationale"
+   ],
+   [
+    "Marocois.",
+    "Marocain."
+   ],
+   [
+    "cette canne",
+    "cette CAN"
+   ],
+   [
+    "en haut",
+    ""
+   ],
+   [
+    "Colombien,",
+    "Colombien,"
+   ]
+  ],
+  "start_at": "on a un ennemi commun",
+  "end_after": "Écoute l'argentine comment vous avez fait ?"
+ },
+ "z_africain": {
+  "title": [
+   "MEILLEUR JOUEUR",
+   "AFRICAIN ?"
+  ],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "fixes": [
+   [
+    "Hito !",
+    "Eto'o !"
+   ],
+   [
+    "Hito",
+    "Eto'o"
+   ],
+   [
+    "de le salon",
+    "de Salah"
+   ],
+   [
+    "Aos.",
+    "Ramos."
+   ],
+   [
+    "ça là,",
+    "Salah,"
+   ],
+   [
+    "l'EG",
+    "l'Égypte"
+   ],
+   [
+    "camp",
+    "CAN"
+   ],
+   [
+    "Arrosse",
+    "Ramos"
+   ],
+   [
+    "s'aller",
+    "Salah"
+   ],
+   [
+    "Arrête de tomber",
+    "Laisse tomber"
+   ],
+   [
+    "rade",
+    "rate"
+   ],
+   [
+    "T'aimes pas",
+    "T'as pas"
+   ]
+  ],
+  "start_at": "C'est-à-dire que pour toi",
+  "end_after": "on était ensemble quand on a vu ça"
+ },
+ "z_neymar": {
+  "title": [
+   "« NEYMAR SE RAPPROCHE PLUS",
+   "DE MESSI QUE RONALDO »"
+  ],
+  "fixes": [
+   [
+    "pelés,",
+    "Pelé,"
+   ],
+   [
+    "crèves,",
+    "Cruyff,"
+   ],
+   [
+    "mes yeux",
+    "Messi"
+   ],
+   [
+    "celle-là",
+    "Salah"
+   ],
+   [
+    "Salah est meilleur",
+    "Salah est meilleur"
+   ],
+   [
+    "à l'égard",
+    "Alexis"
+   ]
+  ],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "start_at": "j'ai dit que Messi c'était le joueur le plus sous",
+  "end_after": "parce qu'il a le seum."
+ },
+ "z_liga": {
+  "title": [
+   "LA LIGA 2015 :",
+   "MEILLEUR CHAMPIONNAT ?"
+  ],
+  "fixes": [
+   [
+    "porc",
+    "Barça"
+   ],
+   [
+    "Société d'Ahad",
+    "Real Sociedad"
+   ],
+   [
+    "maire",
+    "merde"
+   ],
+   [
+    "mer,",
+    "merde,"
+   ],
+   [
+    "bain gris",
+    "dinguerie"
+   ]
+  ],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "start_at": "Attends, tu savais pas me dire",
+  "end_after": "genre de championnat"
+ },
+ "z_salah_chie": {
+  "title": [
+   "",
+   ""
+  ],
+  "fixes": [],
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ]
+ },
+ "x_anir_csc": {
+  "title": [
+   "IL RENTRE 1 MINUTE",
+   "ET IL MET UN CSC"
+  ],
+  "start_at": "Je me rappelle quand il est rentré",
+  "end_after": "une minute de jeu avec son camp",
+  "hook_at": "je sais pas comment il met un CS",
+  "hook_end": "c'est un exploit de ouf",
+  "hook_text": [
+   "1 MINUTE DE JEU…",
+   "ET UN CSC"
+  ],
+  "fixes": [
+   [
+    "Yassine",
+    "Yacine"
+   ],
+   [
+    "CS",
+    "CSC"
+   ],
+   [
+    "mauve",
+    "mauvais"
+   ],
+   [
+    "camp",
+    "camp."
+   ]
+  ]
+ },
+ "x_physique": {
+  "title": [
+   "« PHYSIQUEMENT DÉJÀ… »",
+   "LE DÉBAT PART EN PING-PONG"
+  ],
+  "start_at": "Ce qu'il fume c'est que ton frère",
+  "fixes": [
+   [
+    "chou.",
+    ""
+   ]
+  ]
+ },
+ "x_brave_pub": {
+  "title": [
+   "LA PUB QUI PREND TOUTE",
+   "LA PLACE SUR LA TIER LIST"
+  ],
+  "start_at": "wesh la pub prend toute la place",
+  "end_after": "vous voyez les équipes là non ?",
+  "fixes": [
+   [
+    "de chat",
+    "le chat"
+   ]
+  ]
+ },
+ "x_shams_gaz": {
+  "title": [
+   "ON A DONNÉ DU GAZ À SHAMS",
+   "IL SE CROIT BON AU FOOT"
+  ],
+  "start_at": "Cotini a donné du gaz",
+  "end_after": "J'en suis fait des stats en façade",
+  "fixes": [
+   [
+    "Cotini",
+    "Cotini"
+   ],
+   [
+    "Chem,",
+    "Shams,"
+   ],
+   [
+    "futsalin.",
+    "futsal."
+   ]
+  ]
+ },
+ "x_gibril_sauce": {
+  "title": [
+   "LE MEILLEUR JOUEUR ?",
+   "ISAAC OU GIBRIL"
+  ],
+  "start_at": "Ah c'est Gibril",
+  "end_after": "c'est Isaac qui les a mis.",
+  "fixes": [
+   [
+    "saucé",
+    "saucé"
+   ]
+  ]
+ },
+ "x_enzo": {
+  "title": [
+   "« IL SERA LE MEILLEUR",
+   "JOUEUR DE LA TEKKA CUP »"
+  ],
+  "start_at": "je tiens à dire que s'il serait allé",
+  "fixes": [
+   [
+    "Purimachil,",
+    ""
+   ],
+   [
+    "mergeur",
+    "meilleur joueur"
+   ],
+   [
+    "plus tard",
+    ""
+   ]
+  ]
+ },
+ "x_allemagne": {
+  "title": [
+   "L'ALLEMAGNE",
+   "ÇA MANQUAIT DE MATURITÉ ?"
+  ],
+  "start_at": "Attends, moi j'ai un gros débat sur l'Allemagne",
+  "end_after": "oui c'est bon je ferme ma gueule",
+  "fixes": []
+ },
+ "x_maroc_mbappe": {
+  "title": [
+   "IL S'EST PRIS",
+   "POUR MBAPPÉ"
+  ],
+  "start_at": "En fait, j'ai rien contre Maroc",
+  "end_after": "Maron, trop fort",
+  "fixes": [
+   [
+    "mmape,",
+    "Mbappé,"
+   ],
+   [
+    "Maroc c'est très mal",
+    "Maroc c'est très fort"
+   ],
+   [
+    "Monstro",
+    "Monstro"
+   ]
+  ]
+ },
+ "x_espagne_palax": {
+  "title": [
+   "« L'ESPAGNE ÇA AURAIT",
+   "ÉTÉ CHAUD POUR VOUS »"
+  ],
+  "start_at": "Vous avez joué l'Espagne",
+  "end_after": "Tiago t'étais trop fort",
+  "fixes": [
+   [
+    "Zyken,",
+    "Zyken,"
+   ],
+   [
+    "Tchag,",
+    "Tiago,"
+   ],
+   [
+    "Tchag",
+    "Tiago"
+   ],
+   [
+    "Tchago,",
+    "Tiago,"
+   ]
+  ]
+ },
+ "x_pas_dire": {
+  "title": [
+   "« DIS-LE,",
+   "C'EST PAS GRAVE »"
+  ],
+  "start_at": "Allez, t'as dit parle",
+  "end_after": "Personne ne saura",
+  "fixes": []
+ },
+ "x_maroc_goat": {
+  "title": [
+   "LE MAROC :",
+   "SUPER GOAT ?"
+  ],
+  "start_at": "Bon du coup, Maroc",
+  "fixes": [
+   [
+    "Goûte ?",
+    "GOAT ?"
+   ],
+   [
+    "Super Goûte",
+    "Super GOAT"
+   ],
+   [
+    "Super Goûte.",
+    "Super GOAT."
+   ],
+   [
+    "Super Goûte ?",
+    "Super GOAT ?"
+   ]
+  ]
+ },
+ "x_usa_objectif": {
+  "title": [
+   "« VOUS N'AVEZ GAGNÉ",
+   "QU'UN MATCH »"
+  ],
+  "start_at": "Parce qu'en vrai vous avez gagné le Portugal",
+  "end_after": "Cool mani",
+  "fixes": []
+ },
+ "x_allstars": {
+  "title": [
+   "MAROC CONTRE",
+   "LES ALL-STARS DE LA TEKKA"
+  ],
+  "fixes": [
+   [
+    "hosts",
+    "all-stars"
+   ]
+  ]
+ },
+ "x_japon_usa": {
+  "title": [
+   "JAPON OU USA ?",
+   "LE DÉBAT"
+  ],
+  "start_at": "Japon, je crois que vous l'a mis trop haut",
+  "end_after": "Mais t'es con quoi",
+  "fixes": []
+ },
+ "x_nosco_retard": {
+  "title": [
+   "« ON M'A PAYÉ",
+   "LE DÉPLACEMENT »"
+  ],
+  "start_at": "Je n'ai pas joué avec le Brésil",
+  "end_after": "il faut juste être bon avec les gens.",
+  "fixes": []
+ },
+ "x_le_plus_claque": {
+  "title": [
+   "LE JOUEUR LE PLUS",
+   "CLAQUÉ DE LA TEKKA ?"
+  ],
+  "start_at": "Pour vous, c'est lequel le joueur le plus claqué",
+  "pop2": "C'EST QUI POUR VOUS ?",
+  "fixes": []
+ },
+ "y_sourire": {
+  "title": [
+   "ILS ONT LE MÊME",
+   "SOURIRE ?"
+  ],
+  "end_after": "il a le même sourire il a le même sourire",
+  "fixes": [
+   [
+    "zéro R",
+    "zéro rapport"
+   ],
+   [
+    "Djago",
+    "Tiago"
+   ],
+   [
+    "Redone",
+    "Redouane"
+   ]
+  ]
+ },
+ "i_r7_choque": {
+  "title": [
+   "« LE MEILLEUR JOUEUR DU MONDE",
+   "C'EST MOHAMED SALAH »"
+  ],
+  "start_at": "De toute façon, le meilleur joueur du monde",
+  "end_after": "Même choqué mon père Messi.",
+  "fixes": [
+   [
+    "Koutinal,",
+    ""
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Il a dit que Salah est le meilleur joueur du monde 💀",
+  "snap": true
+ },
+ "i_courtois": {
+  "title": [
+   "COURTOIS A PRIVÉ SALAH",
+   "DE DEUX LDC"
+  ],
+  "start_at": "C'est vrai que Courtois il a",
+  "end_after": "Ouais, c'est vrai, c'est vrai.",
+  "fixes": [
+   [
+    "court toi, un peu pourrir ton salat et",
+    "Courtois, il a fait pourrir Salah et"
+   ],
+   [
+    "Tu peux me mettre.",
+    ""
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Selon lui Courtois a volé 2 Ligue des champions à Salah 🤔",
+  "snap": true
+ },
+ "i_messi_r7": {
+  "title": [
+   "« MESSI, CR7…",
+   "ET APRÈS LES AUTRES »"
+  ],
+  "start_at": "Le débat Messi CR7 il est inutile",
+  "end_after": "Le vrai débat il s'arrête là,",
+  "fixes": [
+   [
+    "Messie Cercelles",
+    "Messi-CR7"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Pour lui le débat Messi CR7 est inutile 💀",
+  "snap": true
+ },
+ "i_kdb_records": {
+  "title": [
+   "KDB : LE MEILLEUR JOUEUR",
+   "DE L'HISTOIRE DE LA PL ?"
+  ],
+  "start_at": "Bah, pour moi, c'est le meilleur genre de pêle",
+  "end_after": "il a trop de records imbattables.",
+  "fixes": [
+   [
+    "genre de pêle,",
+    "joueur de PL,"
+   ],
+   [
+    "nagri.",
+    "dinguerie."
+   ],
+   [
+    "nagri",
+    "dinguerie"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Il veut nous faire croire que KDB est le meilleur de l'histoire de la PL 😭",
+  "snap": true
+ },
+ "i_city_titres": {
+  "title": [
+   "LES TITRES DE CITY",
+   "NE COMPTENT PAS ?"
+  ],
+  "start_at": "Mais comme Manchester City, ils ont 134 charges.",
+  "end_after": "Merci, il est même pas le meilleur joueur de Liverpool",
+  "fixes": [
+   [
+    "manges",
+    "mélanges"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Il dit que les titres de City comptent pas 💀",
+  "snap": true
+ },
+ "i_mane": {
+  "title": [
+   "« MANÉ ÉTAIT MEILLEUR",
+   "QUE SALAH À LIVERPOOL »"
+  ],
+  "start_at": "Merci, il n'est même pas le meilleur joueur de Liverpool",
+  "end_after": "Mané meilleur que ça là à Liverpool.",
+  "fixes": [
+   [
+    "ça là",
+    "Salah"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Il a osé dire que Mané était meilleur que Salah 😭",
+  "snap": true
+ },
+ "i_salah_fact": {
+  "title": [
+   "MEILLEUR JOUEUR, BUTEUR,",
+   "PASSEUR ET CHAMPION"
+  ],
+  "start_at": "C'est qui alors, le meilleur joueur de PL",
+  "end_after": "c'est le seul joueur qui a fait ça mesdames et messieurs",
+  "fixes": [
+   [
+    "Med",
+    "Mohamed"
+   ],
+   [
+    "Henri",
+    "Henry"
+   ],
+   [
+    "Henri ?",
+    "Henry ?"
+   ],
+   [
+    "passer",
+    "passeur"
+   ],
+   [
+    "Il a pas fini le meilleur pas sûr,",
+    "Il a pas fini meilleur passeur ?"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "La stat de Salah que personne peut contredire 📊",
+  "snap": true
+ },
+ "i_salah_top5": {
+  "title": [
+   "« SALAH N'EST PAS",
+   "TOP 5 DE LA PL »"
+  ],
+  "start_at": "ça là il est pas top 5",
+  "end_after": "je mets De Bruyne, je mets Henri,",
+  "fixes": [
+   [
+    "pelle",
+    "PL"
+   ],
+   [
+    "pelles de ça là,",
+    "PL de Salah,"
+   ],
+   [
+    "pelles",
+    "PL"
+   ],
+   [
+    "ça là",
+    "Salah"
+   ],
+   [
+    "Henri,",
+    "Henry,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Il a dit que Salah est même pas top 5 de la PL 💀",
+  "snap": true
+ },
+ "i_hazard": {
+  "title": [
+   "« HAZARD EST PLUS FORT",
+   "QUE SALAH »"
+  ],
+  "start_at": "Mais Azar, il est plus fort que Salah",
+  "end_after": "on dit le meilleur joueur.",
+  "fixes": [
+   [
+    "Azar,",
+    "Hazard,"
+   ],
+   [
+    "Azar",
+    "Hazard"
+   ],
+   [
+    "Azar ?",
+    "Hazard ?"
+   ],
+   [
+    "T'as le meilleur joueur",
+    "C'est un meilleur joueur"
+   ],
+   [
+    "Il est que 10 putain.",
+    ""
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "snap": true,
+  "quote": "« HAZARD EST PLUS FORT QUE SALAH ! »",
+  "emoji": "😭",
+  "vs": [
+   [
+    "HAZARD",
+    "#034694",
+    "hazard_c.jpg",
+    [
+     "azar"
+    ]
+   ],
+   [
+    "SALAH",
+    "#C8102E",
+    "salah_c.jpg"
+   ]
+  ],
+  "solo": true
+ },
+ "i_stats": {
+  "title": [
+   "« JE REGARDE PAS UN",
+   "CONCOURS DE STATS »"
+  ],
+  "start_at": "Comment tu peux dire que t'aimes le foot",
+  "end_after": "Je regarde des matchs de foot.",
+  "fixes": [
+   [
+    "Azar",
+    "Hazard"
+   ],
+   [
+    "Azar ?",
+    "Hazard ?"
+   ],
+   [
+    "FAMAS,",
+    "Famas,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Il a mis tout le monde d'accord avec cette phrase 🎯",
+  "snap": true
+ },
+ "i_0_0": {
+  "title": [
+   "0-0 AVEC HAZARD",
+   "OU 1-0 AVEC SALAH ?"
+  ],
+  "start_at": "Attends, je vais te mettre en contexte",
+  "end_after": "c'est la même que je dis ça.",
+  "fixes": [
+   [
+    "Denazer",
+    "Eden Hazard"
+   ],
+   [
+    "ça là",
+    "Salah"
+   ],
+   [
+    "un 0,",
+    "1-0,"
+   ],
+   [
+    "égyptain",
+    "égyptien"
+   ],
+   [
+    "c'est la même que je dis ça.",
+    "c'est normal que je dise ça."
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Il préfère un Salah nul qui marque qu'un Hazard qui régale 💀",
+  "snap": true
+ },
+ "i_haaland": {
+  "title": [
+   "« JE PRÉFÈRE HAALAND",
+   "QUE SALAH »"
+  ],
+  "start_at": "Et vous pensez quoi d'Alande",
+  "end_after": "Genre c'est brutal",
+  "fixes": [
+   [
+    "d'Alande ?",
+    "d'Haaland ?"
+   ],
+   [
+    "Alande ?",
+    "Haaland ?"
+   ],
+   [
+    "Alande",
+    "Haaland"
+   ],
+   [
+    "Allende",
+    "Haaland"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "native",
+  "top_text": "Il préfère Haaland à Salah 😳",
+  "snap": true
+ },
+ "i_salah_mahrez": {
+  "title": [
+   "",
+   ""
+  ],
+  "fixes": []
+ },
+ "i_messi_souscote": {
+  "title": [
+   "« MESSI EST LE JOUEUR LE PLUS",
+   "SOUS-COTÉ DE L'HISTOIRE »"
+  ],
+  "start_at": "j'ai dit que Messi c'était le joueur le plus sous",
+  "end_after": "de débat dans un moment",
+  "fixes": [
+   [
+    "pelés,",
+    "Pelé,"
+   ],
+   [
+    "crèves,",
+    "Cruyff,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "hook_style": "native",
+  "top_text": "Pour lui Messi est le joueur le plus sous-coté de l'histoire 🤯",
+  "snap": true
+ },
+ "i_neymar_r7": {
+  "title": [
+   "« NEYMAR EST PLUS PROCHE DE CR7",
+   "QUE CR7 DE MESSI »"
+  ],
+  "start_at": "J'ai toujours dit que Neymar se rapprochait",
+  "end_after": "il est meilleur que Neymar frère",
+  "fixes": [
+   [
+    "mes yeux",
+    "Messi"
+   ],
+   [
+    "ça là,",
+    "Salah,"
+   ],
+   [
+    "ça là",
+    "Salah"
+   ],
+   [
+    "à l'aigle.",
+    ""
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "hook_style": "native",
+  "top_text": "Il dit que Neymar est plus proche de CR7 que CR7 de Messi 😳",
+  "snap": true
+ },
+ "i_salah_neymar": {
+  "title": [
+   "« SALAH EST MEILLEUR",
+   "QUE NEYMAR »"
+  ],
+  "fixes": [
+   [
+    "la liga,",
+    ""
+   ],
+   [
+    "l'ULV des Champions",
+    "Ligue des Champions"
+   ],
+   [
+    "tes jurés,",
+    "t'as juré,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "hook_style": "native",
+  "top_text": "Il a juré que Salah est meilleur que Neymar 😭",
+  "snap": true
+ },
+ "i_espagne": {
+  "title": [
+   "« LE PAYS DU FOOT,",
+   "C'EST L'ESPAGNE »"
+  ],
+  "start_at": "c'est plus le Brésil, la vérité c'est l'Espagne",
+  "end_after": "laisse tomber frère.",
+  "fixes": [
+   [
+    "le Euro Cup du monde,",
+    "l'Euro, la Coupe du monde,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "hook_style": "native",
+  "top_text": "Pour lui le pays du foot c'est plus le Brésil 💀",
+  "snap": true
+ },
+ "i_liga2015": {
+  "title": [
+   "LA LIGA 2015 : MEILLEUR",
+   "CHAMPIONNAT DE L'HISTOIRE ?"
+  ],
+  "start_at": "Il y avait Chelsea.",
+  "end_after": "genre, de championnat.",
+  "fixes": [
+   [
+    "maire,",
+    "merde,"
+   ],
+   [
+    "société de HAD",
+    "Real Sociedad"
+   ],
+   [
+    "bain gris",
+    "dinguerie"
+   ],
+   [
+    "démission",
+    "demi-finale"
+   ],
+   [
+    "tente.",
+    "tante."
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "hook_style": "native",
+  "top_text": "Il a détruit Arsenal en live 💀",
+  "snap": true
+ },
+ "i_salah_top5_afrique": {
+  "title": [
+   "« SALAH PAS TOP 5",
+   "DES JOUEURS AFRICAINS »"
+  ],
+  "start_at": "C'est-à-dire que pour toi",
+  "end_after": "top 10 bas ou top 10 haut ?",
+  "fixes": [
+   [
+    "ça là,",
+    "Salah,"
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "hook_style": "native",
+  "top_text": "Il a dit que Salah est même pas top 5 africain 😭",
+  "snap": true
+ },
+ "i_salah_finales": {
+  "title": [
+   "« SALAH SE CHIE DESSUS",
+   "EN FINALE »"
+  ],
+  "start_at": "C'est l'inverse, carrément.",
+  "end_after": "Si, quand il se blesse contre Arros.",
+  "fixes": [
+   [
+    "Arros.",
+    "Ramos."
+   ],
+   [
+    "le salaire",
+    "Salah"
+   ],
+   [
+    "pénalités trop importants",
+    "penaltys trop importants"
+   ],
+   [
+    "l'EG.",
+    "l'Égypte."
+   ],
+   [
+    "camp,",
+    "CAN,"
+   ],
+   [
+    "camp",
+    "CAN"
+   ],
+   [
+    "joint,",
+    "joueur,"
+   ],
+   [
+    "joint.",
+    "joueur."
+   ]
+  ],
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "feed_box": [
+   270,
+   132,
+   432,
+   678
+  ],
+  "hook_style": "native",
+  "top_text": "Il a dit que Salah se chie dessus en finale 💀",
+  "snap": true
+ },
+ "i_cr7_meilleur": {
+  "title": [
+   "CR7 MEILLEUR",
+   "QUE MESSI ?"
+  ],
+  "start_at": "Mais en quoi CR7 est meilleur que Messi",
+  "end_after": "C'est le mec qui n'a rien compris.",
+  "poll": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "fixes": [],
+  "hook_style": "native",
+  "top_text": "Il pense vraiment que CR7 est meilleur que Messi 😭",
+  "snap": true
+ },
+ "q_briser_couple": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "QUI DE NOUS 3 POURRAIT",
+   "BRISER UN COUPLE ?"
+  ],
+  "start_at": "qui de vous trois pourrait briser un couple",
+  "end_after": "elle est trop fraîche"
+ },
+ "q_femme_gagne_plus": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« JE POURRAIS PAS ÉPOUSER",
+   "UNE FEMME QUI GAGNE PLUS »"
+  ],
+  "start_at": "qui de vous trois pourrait épouser",
+  "end_after": "dans les affaires avec sa famille"
+ },
+ "q_prison": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "50 ANS DE PRISON OU 50 PERSONNES",
+   "EN PRISON À TA PLACE ?"
+  ],
+  "start_at": "Je me rappelle",
+  "end_after": "60 ans",
+  "fixes": [
+   [
+    "ou 50% de prison",
+    "ou 50 personnes en prison"
+   ],
+   [
+    "soit 50% de prison",
+    "soit 50 personnes en prison"
+   ],
+   [
+    "pour toi ? 50% ?",
+    "pour toi ? 50 personnes ?"
+   ]
+  ]
+ },
+ "q_10_millions": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "RECOMMENCER TA VIE À 10 ANS",
+   "OU 10 MILLIONS D'EUROS ?"
+  ],
+  "start_at": "Recommencer ta vie",
+  "end_after": "tu peux être plus riche",
+  "fixes": [
+   [
+    "la bête",
+    "la B"
+   ],
+   [
+    "la bête,",
+    "la B,"
+   ],
+   [
+    "La bête,",
+    "La B,"
+   ],
+   [
+    "La bête",
+    "La B"
+   ],
+   [
+    "la bête.",
+    "la B."
+   ]
+  ]
+ },
+ "q_ile_deserte": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "SUR UNE ÎLE DÉSERTE,",
+   "TU PRENDS QUI ?"
+  ],
+  "start_at": "si vous étiez sur une île déserte",
+  "end_after": "on va construire un empire",
+  "fixes": [
+   [
+    "crois",
+    "prends"
+   ],
+   [
+    "prends à Mohamed",
+    "prends Mohamed"
+   ],
+   [
+    "prends pas à Mohamed",
+    "prends pas Mohamed"
+   ]
+  ]
+ },
+ "q_passe_adversaire": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "QUI DE NOUS 3 FERAIT UNE PASSE",
+   "DÉCISIVE À L'ADVERSAIRE ?"
+  ],
+  "start_at": "qui de vous trois ferait une passe",
+  "end_after": "depuis cette année",
+  "fixes": [
+   [
+    "pause",
+    "passe"
+   ]
+  ]
+ },
+ "q_mauvais_perdant": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "LE PLUS MAUVAIS",
+   "PERDANT DE NOUS 3"
+  ],
+  "start_at": "Le plus mauvais perdant",
+  "end_after": "après une défaite et tout",
+  "fixes": [
+   [
+    "yoga",
+    "joyeux"
+   ]
+  ]
+ },
+ "q_carton_rouge": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "IL A DÉCOUPÉ UN JOUEUR",
+   "EN TOURNOI"
+  ],
+  "start_at": "pour vous expliquer le contexte",
+  "end_after": "Il a mal parlé",
+  "fixes": [
+   [
+    "Tibia",
+    "le tibia"
+   ],
+   [
+    "shooté",
+    "tapé"
+   ],
+   [
+    "bougé à Noir,",
+    "bougé,"
+   ]
+  ]
+ },
+ "t_pire_gardien": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« C'EST LE PIRE GARDIEN",
+   "DE LA TEKKA »"
+  ],
+  "start_at": "Yarin",
+  "end_after": "un petit débat",
+  "fixes": [
+   [
+    "TK",
+    "Tekka"
+   ],
+   [
+    "la TK",
+    "la Tekka"
+   ],
+   [
+    "Ollis",
+    "Olise"
+   ]
+  ]
+ },
+ "t_nosco": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "NOSCO EN S ?",
+   "« C'EST L'AFFECT ! »"
+  ],
+  "start_at": "Désolé Biggy",
+  "end_after": "Mais vous vous rendez compte",
+  "fixes": [
+   [
+    "Nosko",
+    "Nosco"
+   ],
+   [
+    "NOSCO",
+    "Nosco"
+   ],
+   [
+    "T'es une nosco sexuelle, t'en fous.",
+    ""
+   ],
+   [
+    "Biggy",
+    "Biggie"
+   ]
+  ]
+ },
+ "t_coach_parti": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "LE COACH QUI QUITTE SON BANC",
+   "CONTRE LE MAROC"
+  ],
+  "start_at": "un truc à dire",
+  "end_after": "Placement S"
+ },
+ "t_galactiques": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« T'AVAIS LES GALACTIQUES",
+   "MAIS T'AS PAS GÉRÉ L'EGO »"
+  ],
+  "start_at": "en vrai Biggy",
+  "end_after": "Delor que toi",
+  "fixes": [
+   [
+    "Galactics,",
+    "Galactiques,"
+   ],
+   [
+    "l'Origo.",
+    "l'ego."
+   ],
+   [
+    "Biggy",
+    "Biggie"
+   ],
+   [
+    "Biki,",
+    "Biggie,"
+   ],
+   [
+    "Armal.",
+    "bouffons."
+   ]
+  ]
+ },
+ "t_joris": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "IL A MARQUÉ 9 BUTS",
+   "ET IL RESTE EN B ?"
+  ],
+  "start_at": "Moi tu vois là",
+  "end_after": "un match du tournoi",
+  "fixes": [
+   [
+    "Jauris,",
+    "Joris,"
+   ],
+   [
+    "Jauris",
+    "Joris"
+   ]
+  ]
+ },
+ "t_claque": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "IL A MIS UNE CLAQUE",
+   "À UN JOUEUR EN PLEIN MATCH"
+  ],
+  "start_at": "Malik",
+  "end_after": "son caractère"
+ },
+ "t_gardien_3places": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« UN MATCH EN GARDIEN",
+   "ET JE MÉRITE 3 PLACES »"
+  ],
+  "start_at": "Attends, attends",
+  "end_after": "Pour la canne",
+  "fixes": [
+   [
+    "Codedenue et Khyacine.",
+    "Codedenue et Yacine."
+   ]
+  ]
+ },
+ "t_najib": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« T'AS VU LE CAPITAINE",
+   "QUE J'ÉTAIS ? »"
+  ],
+  "start_at": "Nagyb",
+  "end_after": "je te mens C",
+  "fixes": [
+   [
+    "Nagyb,",
+    "Najib,"
+   ],
+   [
+    "Nagyb",
+    "Najib"
+   ],
+   [
+    "mens",
+    "mets"
+   ]
+  ]
+ },
+ "t_yacine": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« YACINE, ON LE CLASSE",
+   "MÊME PAS »"
+  ],
+  "start_at": "Vas-y Yacine",
+  "end_after": "rester sur le bandes et joueurs",
+  "fixes": [
+   [
+    "bandes et joueurs",
+    "banc des joueurs"
+   ],
+   [
+    "jacine",
+    "Yacine"
+   ],
+   [
+    "CS",
+    "CSC"
+   ]
+  ]
+ },
+ "t_zaki_noe": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "« MÊME TON CAPITAINE",
+   "TE CONNAÎT PAS »"
+  ],
+  "start_at": "Zaki",
+  "end_after": "la vraie vérité"
+ },
+ "t_jaurice": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "IL A ÉTEINT LE BRÉSIL",
+   "ET IL EST PAS EN S ?"
+  ],
+  "start_at": "Mais vous voyez pas la triplette",
+  "end_after": "éteindre en 8ème",
+  "fixes": [
+   [
+    "Jauris",
+    "Joris"
+   ]
+  ]
+ },
+ "t_biggie_coach": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "title": [
+   "BIGGIE MEILLEUR COACH ?",
+   "SON CAPITAINE RÉPOND"
+  ],
+  "start_at": "Demande lui",
+  "end_after": "il a servi à rien",
+  "fixes": [
+   [
+    "Biggy",
+    "Biggie"
+   ]
+  ]
+ },
+ "a_chaise_bled": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "IL JETTE UNE CHAISE",
+   "PAR LA FENÊTRE AU BLED"
+  ],
+  "start_at": "Alors, première anecdotee",
+  "end_after": "espèce de con",
+  "skip": [
+   [
+    "T'avais quel âge",
+    "il n'y avait personne hein"
+   ],
+   [
+    "Coucou, where is Marie",
+    "Marie n'est pas là"
+   ],
+   [
+    "C'est dans France",
+    "on retournait en France."
+   ]
+  ],
+  "hook_at": "elle a crié Mohammed",
+  "hook_end": "au nom d'Allah",
+  "hook_text": [
+   "IL JETTE UNE CHAISE PAR LA FENÊTRE AU BLED",
+   "« ELLE A CRIÉ AU NOM D'ALLAH »"
+  ],
+  "fixes": [
+   [
+    "anecdotee",
+    "anecdote"
+   ],
+   [
+    "Starfall là",
+    "Starfoullah"
+   ],
+   [
+    "Starfall,",
+    "Starfoullah,"
+   ],
+   [
+    "Starfall",
+    "Starfoullah"
+   ],
+   [
+    "Hamas.",
+    "bled."
+   ],
+   [
+    "dans le Hamas",
+    "au bled"
+   ],
+   [
+    "Moselle,",
+    "Moses,"
+   ],
+   [
+    "elle dit Théo,",
+    "elle dit t'es un"
+   ],
+   [
+    "mosesse",
+    "monstre"
+   ]
+  ]
+ },
+ "a_feu_pompiers": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "À 9 ANS IL MET LE FEU",
+   "AU SAPIN DU VOISIN"
+  ],
+  "start_at": "Donc en fait on se voyait",
+  "end_after": "ont éteint le feu.",
+  "skip": [
+   [
+    "La jeu saliba",
+    "je disais quoi ?"
+   ],
+   [
+    "C'est Philippe Roman.",
+    "Bref"
+   ]
+  ],
+  "hook_at": "Starfalla, on est morts",
+  "hook_end": "on est morts, frérot.",
+  "hook_text": [
+   "À 9 ANS IL MET LE FEU AU SAPIN DU VOISIN",
+   "« ON EST MORTS FRÉROT »"
+  ],
+  "fixes": [
+   [
+    "Starfalla",
+    "Starfoullah"
+   ],
+   [
+    "les bombes elles sont arrivées",
+    "les pompiers sont arrivés"
+   ],
+   [
+    "elles ont éteint",
+    "ils ont éteint"
+   ]
+  ]
+ },
+ "a_aigri_boite": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "IL DRAGUE UN MEC AIGRI",
+   "EN BOÎTE DE NUIT"
+  ],
+  "start_at": "En gros, toi, t'es une meuf",
+  "end_after": "Il s'est arrêté",
+  "hook_at": "Tu fais quoi dans la vie",
+  "hook_end": "Il m'a dit je vis",
+  "hook_text": [
+   "ELLE DRAGUE UN MEC AIGRI EN BOÎTE",
+   "« TU FAIS QUOI DANS LA VIE ? JE VIS »"
+  ],
+  "fixes": [
+   [
+    "les gris",
+    "l'aigri"
+   ],
+   [
+    "égris",
+    "aigri"
+   ],
+   [
+    "Zerma",
+    "zarma"
+   ],
+   [
+    "J'ai des gris",
+    "Il est aigri"
+   ]
+  ],
+  "skip": [
+   [
+    "Vous êtes en mode de nuit",
+    "Ça c'est mon verre"
+   ]
+  ]
+ },
+ "f_bonjour_pointer": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "SA CHEFFE VEUT QU'ELLE DISE",
+   "BONJOUR À TOUT LE MONDE"
+  ],
+  "start_at": "Et elle me dit quoi, elle me prend",
+  "end_after": "C'est incroyable.",
+  "skip": [
+   [
+    "Est-ce que les gars le savaient",
+    "qu'il est grand ?"
+   ],
+   [
+    "Mais tu sais il faut leur close",
+    "Voilà, c'est ça."
+   ]
+  ],
+  "hook_at": "C'est dans le mot, une pause",
+  "hook_end": "poser ton cerveau.",
+  "hook_text": [
+   "SA CHEFFE VEUT QU'ELLE DISE BONJOUR À TOUT LE MONDE",
+   "« UNE PAUSE C'EST POSER TON CERVEAU »"
+  ],
+  "fixes": [
+   [
+    "panté",
+    "pointé"
+   ],
+   [
+    "panter",
+    "pointer"
+   ],
+   [
+    "pantage",
+    "pointage"
+   ],
+   [
+    "non et Marine",
+    "non Marine"
+   ],
+   [
+    "Cette d'homme c'est le pire",
+    "Ça c'est le pire"
+   ],
+   [
+    "la tête d'homme",
+    "la tête d'homme"
+   ]
+  ]
+ },
+ "g_tajine_couscous": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "LE TAJINE ET LE COUSCOUS",
+   "C'EST LA MÊME CHOSE ?"
+  ],
+  "start_at": "Il a ramené des chips",
+  "end_after": "Voilà c'est beaucoup mieux",
+  "hook_at": "le tagine et le couscous",
+  "hook_end": "c'est la même chose",
+  "hook_text": [
+   "IL A VRAIMENT DIT ÇA",
+   "« LE TAJINE ET LE COUSCOUS C'EST LA MÊME CHOSE »"
+  ],
+  "fixes": [
+   [
+    "Moces,",
+    "Moses,"
+   ],
+   [
+    "Moces",
+    "Moses"
+   ],
+   [
+    "Mossette",
+    "Moses"
+   ],
+   [
+    "tagine",
+    "tajine"
+   ],
+   [
+    "Tagine",
+    "Tajine"
+   ],
+   [
+    "tajines",
+    "tajine"
+   ],
+   [
+    "un twisnel",
+    "un cheese naan"
+   ],
+   [
+    "En sars tu, y'a la raison",
+    "Ah ça c'est vrai"
+   ],
+   [
+    "Pertin",
+    "frérot"
+   ]
+  ]
+ },
+ "g_pire_gameplay": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "IL JOUE À GTA VI",
+   "JUSTE POUR ROULER"
+  ],
+  "start_at": "Non, le gameplay de Mosses",
+  "end_after": "Qu'il y a un peu de mouvement",
+  "skip": [
+   [
+    "Vas-y, vas-y, vas-y, tiens",
+    "ils avaient des trucs dans leur coffre, je crois."
+   ],
+   [
+    "Voilà tiens",
+    "sinon ça dit quoi itaro?"
+   ]
+  ],
+  "hook_at": "C'est le pire gameplay de l'histoire",
+  "hook_text": [
+   "IL JOUE À GTA VI JUSTE POUR ROULER",
+   "« C'EST LE PIRE GAMEPLAY DE L'HISTOIRE »"
+  ],
+  "fixes": [
+   [
+    "Mosses, c'est plus la merde",
+    "Mosses, c'est de la merde"
+   ],
+   [
+    "la biage",
+    "le paysage"
+   ],
+   [
+    "J'avis !",
+    "La vie !"
+   ],
+   [
+    "nous n'est pas",
+    "on n'est pas"
+   ],
+   [
+    "itaro",
+    "Itaro"
+   ],
+   [
+    "Ayub",
+    "Ayoub"
+   ]
+  ]
+ },
+ "r_pedri_neves": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "PEDRI",
+   "SURCOTÉ ?"
+  ],
+  "start_at": "Pédry tu kiffes ?",
+  "end_after": "Il a se maîtrisé un match tout seul.",
+  "skip": [
+   [
+    "Oh la la la la",
+    "dans ma queue"
+   ]
+  ],
+  "hook_at": "Il n'est pas crâné mais il est sur-côté",
+  "hook_text": [
+   "LE DÉBAT PEDRI A MAL TOURNÉ",
+   "« IL EST SURCOTÉ »"
+  ],
+  "fixes": [
+   [
+    "Pédry",
+    "Pedri"
+   ],
+   [
+    "loin de douille d'air",
+    "loin du Ballon d'Or"
+   ],
+   [
+    "supercom des Spac",
+    "Supercoupe d'Espagne"
+   ],
+   [
+    "crâné",
+    "claqué"
+   ],
+   [
+    "Beningham",
+    "Bellingham"
+   ],
+   [
+    "Il a se maîtrisé",
+    "Il a maîtrisé"
+   ]
+  ]
+ }
+}

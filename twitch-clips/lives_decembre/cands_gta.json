@@ -1,0 +1,54 @@
+[
+ {
+  "vod": "2949252277",
+  "slug": "g_tajine_couscous",
+  "start": 16675,
+  "end": 16940,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   560,
+   580
+  ],
+  "cam_bot": [
+   1320,
+   1300
+  ],
+  "cam_cy": 400,
+  "kind": "room",
+  "bot_cy": 520
+ },
+ {
+  "vod": "2949252277",
+  "slug": "g_pire_gameplay",
+  "start": 4035,
+  "end": 4300,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   640,
+   660
+  ],
+  "cam_bot": [
+   1300,
+   1280
+  ],
+  "cam_cy": 600,
+  "kind": "screen",
+  "ov": [
+   1580,
+   310,
+   400
+  ],
+  "screen_box": [
+   240,
+   160,
+   1560,
+   900
+  ]
+ }
+]

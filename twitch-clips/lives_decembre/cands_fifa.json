@@ -1,0 +1,44 @@
+[
+ {
+  "vod": "2950349009",
+  "slug": "f_bonjour_pointer",
+  "start": 14320,
+  "end": 14570,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   720,
+   740
+  ],
+  "cam_bot": [
+   1460,
+   1440
+  ],
+  "cam_cy": 560,
+  "kind": "room",
+  "bot_cy": 640
+ },
+ {
+  "vod": "2950349009",
+  "slug": "f_majeur_arabe",
+  "start": 11390,
+  "end": 11500,
+  "title": [
+   "",
+   ""
+  ],
+  "cam_top": [
+   720,
+   740
+  ],
+  "cam_bot": [
+   1460,
+   1440
+  ],
+  "cam_cy": 560,
+  "kind": "room",
+  "bot_cy": 640
+ }
+]
