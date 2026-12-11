@@ -58,6 +58,15 @@ def render_vertical(vod, a, b, face, z, out):
          '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', out])
 
 
+def render_wide(vod, a, b, out):
+    """Whole room (16:9) in the upper half over a blurred, darkened fill: shows everybody's reaction."""
+    fc = (f"[0:v]fps={FPS},split[a][b];[a]scale=-2:{H},crop={W}:{H},boxblur=28:2,eq=brightness=-0.18[bg];"
+          f"[b]scale={W}:-2:flags=lanczos[fg];[bg][fg]overlay=0:300,setsar=1,format=yuv420p[v]")
+    nf = max(1, round((b - a) * FPS))
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-i', vod, '-filter_complex', fc, '-map', '[v]',
+         '-frames:v', str(nf), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', out])
+
+
 # ------------------------------------------------------------------ kinetic captions
 SMALL = {'ET', 'DE', 'LE', 'LA', 'LES', 'UN', 'JE', 'TU', 'IL', 'ON', 'À', 'A', 'EN', 'DU', 'DES', 'SE', 'NE', 'CE',
          'QUE', 'QUI', 'MAIS', 'OU', 'Y', "C'EST", "J'AI", 'MON', 'MA', 'TON', 'TA', 'SON', 'SA', 'AU', 'PAS', 'EST'}
@@ -202,7 +211,11 @@ def build(vod, words, start, end, tmp, tag, fixes, keywords, zoom0=0):
         z = (z + 1) % 2 if same else 0
         prev = f
         p = os.path.join(tmp, f'{tag}{i:03d}.mp4')
-        render_vertical(vod, a, b, f, [1.0, 1.15][z], p); parts.append(p)
+        if tag == 'm' and i % 4 == 2:
+            render_wide(vod, a, b, p); prev = None
+        else:
+            render_vertical(vod, a, b, f, [1.0, 1.15][z], p)
+        parts.append(p)
     lst = os.path.join(tmp, f'{tag}.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
     vcat = os.path.join(tmp, f'{tag}_v.mp4')
     run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vcat])
