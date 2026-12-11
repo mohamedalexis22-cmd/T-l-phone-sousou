@@ -4695,5 +4695,321 @@
     "Il a maîtrisé"
    ]
   ]
+ },
+ "r_bastoni": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "BASTONI",
+   "SOUS-COTÉ ?"
+  ],
+  "start_at": "Et moi je trouve dans leur équipe",
+  "end_after": "Barélar aussi je le trouve sous-côté",
+  "hook_at": "le plus sous-côté pour moi c'est Bastogne",
+  "hook_text": [
+   "LE DÉBAT INTER A DÉRAPÉ",
+   "« LE PLUS SOUS-COTÉ C'EST BASTONI »"
+  ],
+  "fixes": [
+   [
+    "Bastogne",
+    "Bastoni"
+   ],
+   [
+    "Gmarco",
+    "Dimarco"
+   ],
+   [
+    "Barélar",
+    "Barella"
+   ],
+   [
+    "édier",
+    "ailier"
+   ],
+   [
+    "sous-côté",
+    "sous-coté"
+   ]
+  ]
+ },
+ "r_de_jong": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "DE JONG À L'AJAX",
+   "C'ÉTAIT QUI ?"
+  ],
+  "start_at": "De Jong quand on le découvre",
+  "end_after": "tranquilles pendant 10 ans.",
+  "skip": [
+   [
+    "Mais c'est pas moi, c'est pour moi",
+    "Michael, ce qu'il a fait au rien !"
+   ],
+   [
+    "Et en fait, on vient de sortir aussi",
+    "Je t'ai dit, vas-y lui"
+   ]
+  ],
+  "hook_at": "Modric, tu as vu ce qu'il a fait à Modric",
+  "hook_text": [
+   "DE JONG À L'AJAX",
+   "« T'AS VU CE QU'IL A FAIT À MODRIC ? »"
+  ],
+  "fixes": [
+   [
+    "il a la Ajax",
+    "il est à l'Ajax"
+   ],
+   [
+    "Delire",
+    "De Ligt"
+   ],
+   [
+    "pénérie",
+    "pénurie"
+   ],
+   [
+    "tu as vu",
+    "t'as vu"
+   ]
+  ]
+ },
+ "r_neves_pedri": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "JOÃO NEVES",
+   "MEILLEUR QUE PEDRI ?"
+  ],
+  "start_at": "Oui, mais franchement, Joe Neves",
+  "end_after": "il est même meilleur que Vincenzo",
+  "skip": [
+   [
+    "Je te m'empêche",
+    "Mais toi, trop."
+   ]
+  ],
+  "hook_at": "il est meilleur que Pedri mais tous les jours",
+  "hook_text": [
+   "LE DÉBAT JOÃO NEVES",
+   "« IL EST MEILLEUR QUE PEDRI TOUS LES JOURS »"
+  ],
+  "fixes": [
+   [
+    "Joe Neves",
+    "João Neves"
+   ],
+   [
+    "Belinga",
+    "Bellingham"
+   ],
+   [
+    "Vicky",
+    "Vitinha"
+   ],
+   [
+    "Vincenzo",
+    "Vitinha"
+   ],
+   [
+    "Sitchi",
+    "City"
+   ],
+   [
+    "lui montent l'aspect",
+    "lui manquent de respect"
+   ]
+  ]
+ },
+ "r_bellingham": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "100 MILLIONS BELLINGHAM",
+   "C'EST UN BRAQUAGE ?"
+  ],
+  "start_at": "Non mais Pedro, c'est que Pedro",
+  "end_after": "de Decladre S c'est un braquage.",
+  "skip": [
+   [
+    "Ouais mais tu replaces qui",
+    "il a les racines jouantes."
+   ],
+   [
+    "Est-ce que je me dis un truc",
+    "Le Redskin il est trop matchisant."
+   ],
+   [
+    "Même S.",
+    "il y a le bon charton."
+   ]
+  ],
+  "hook_at": "100 millions pour Bellingham",
+  "hook_end": "c'est un braquage.",
+  "hook_text": [
+   "LE MERCATO DU REAL",
+   "« 100 MILLIONS POUR BELLINGHAM C'EST UN BRAQUAGE »"
+  ],
+  "fixes": [
+   [
+    "Pedro",
+    "Pedri"
+   ],
+   [
+    "Decladre S",
+    "Declan Rice"
+   ],
+   [
+    "me cède pas cher",
+    "c'est pas cher"
+   ],
+   [
+    "Billingham",
+    "Bellingham"
+   ]
+  ]
+ },
+ "r_raphinha": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "RAPHINHA",
+   "SOUS-ESTIMÉ ?"
+  ],
+  "start_at": "Ah le meilleur aujourd'hui, c'est Yamal",
+  "end_after": "c'est énorme ce qu'il est en train de dire.",
+  "skip": [
+   [
+    "Rafinha dans les marquants aussi",
+    "Ah doucement, doucement."
+   ],
+   [
+    "Ouais mais nan mais nan mais nan",
+    "Tu sais moi j'ai compris que vous êtes un match entier"
+   ],
+   [
+    "L'équipe de Bameyong là",
+    "MDR Yamal"
+   ],
+   [
+    "Pour moi, il y a un mal après",
+    "Il est juste enceinte de Rafinha."
+   ],
+   [
+    "Il a le même stade",
+    "Il avait 3 buts, et on est à la mi-saison."
+   ],
+   [
+    "Tu sais que Kane, il les avait",
+    "Ce joc depuis mes siècles, ça, c'est du presque jamais vu."
+   ]
+  ],
+  "hook_at": "Mais tu sais que 21 buts en 14 matchs",
+  "hook_end": "c'est du presque jamais vu.",
+  "hook_text": [
+   "LE DÉBAT RAPHINHA",
+   "« 21 BUTS EN 14 MATCHS C'EST PRESQUE JAMAIS VU »"
+  ],
+  "fixes": [
+   [
+    "Rafinha",
+    "Raphinha"
+   ],
+   [
+    "rafia",
+    "Raphinha"
+   ],
+   [
+    "putes",
+    "buts"
+   ],
+   [
+    "butes",
+    "buts"
+   ],
+   [
+    "la courante bute",
+    "les buts"
+   ],
+   [
+    "les stades de",
+    "les stats de"
+   ],
+   [
+    "démonstrant",
+    "démonstratif"
+   ],
+   [
+    "la danger en 14 mêmes",
+    "en 14 même"
+   ],
+   [
+    "l'Ikter",
+    "l'Inter"
+   ]
+  ]
+ },
+ "f_coach_veterans": {
+  "poll": true,
+  "snap": true,
+  "pop2": "LIKE SI T'ES D'ACCORD",
+  "hook_style": "impact",
+  "title": [
+   "IL A CRIÉ",
+   "SUR UN GRAND-PÈRE"
+  ],
+  "start_at": "Tu sais que le monde senior",
+  "end_after": "il m'embrouille toute sa fratrie, je suis mort frère",
+  "hook_at": "mais tu m'as dit que tu cries sur un grand-père",
+  "hook_text": [
+   "COACH DES VÉTÉRANS",
+   "« TU CRIES SUR UN GRAND-PÈRE ? »"
+  ],
+  "fixes": [
+   [
+    "Seigneurs",
+    "seniors"
+   ],
+   [
+    "seigneur",
+    "senior"
+   ],
+   [
+    "Seigneur",
+    "senior"
+   ],
+   [
+    "pénatis",
+    "penalty"
+   ],
+   [
+    "anguler",
+    "engueuler"
+   ],
+   [
+    "des généreux",
+    "des darons"
+   ],
+   [
+    "t'es d'homme et t'es grand-père",
+    "t'es daron et t'es grand-père"
+   ],
+   [
+    "d'anguler",
+    "d'engueuler"
+   ]
+  ]
  }
 }
