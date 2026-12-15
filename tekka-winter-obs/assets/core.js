@@ -72,7 +72,7 @@
   function load() { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}) } catch { return blank() } }
   function save(s) { s.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { } }
   function watch(cb) {
-    let last = '';
+    let last = null;
     const tick = () => { let raw = ''; try { raw = localStorage.getItem(KEY) || '' } catch { } if (raw !== last) { last = raw; cb(load()) } };
     addEventListener('storage', tick); setInterval(tick, 800); tick();
   }
