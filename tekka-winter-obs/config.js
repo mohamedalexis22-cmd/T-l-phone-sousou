@@ -12,13 +12,24 @@ window.TEKKA = {
   // ---------- lives de tous les jours (scènes live-cam, live-jeu, pause, fin)
   horaire: 'EN LIVE TOUS LES SOIRS À PARTIR DE 21H',
   // titres prêts à l'emploi pour le thème du live (touche T dans OBS > Interagir)
-  titres: [
-    'Présentation des équipes',
-    'React du match',
-    'Débat foot',
-    'Tirage au sort',
-    'Questions / réponses',
+titres: [
+    'Découverte équipe',
+    'React match Tekka Académie',
+    'Tirage au sort de la Tekka Cup',
+    'Présentation du format',
+    'Tout est permis',
   ],
+  // programme de la semaine : le thème s'affiche tout seul selon le jour (0 = dimanche ... 6 = samedi)
+  // un thème choisi à la main avec la touche T remplace celui du jour, jusqu'au lendemain
+  programme: {
+    1: '',
+    2: 'Découverte équipe',
+    3: 'React match Tekka Académie',
+    4: 'Découverte équipe',
+    5: '',
+    6: 'Tirage au sort de la Tekka Cup + présentation du format',
+    0: 'Tout est permis',
+  },
   // messages qui défilent en bas de l'écran (un toutes les 8 secondes)
   messages: [
     'EN LIVE TOUS LES SOIRS À PARTIR DE 21H',

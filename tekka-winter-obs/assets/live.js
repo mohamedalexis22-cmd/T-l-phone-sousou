@@ -48,8 +48,14 @@
 
   // ---------- titre du live : réglé dans OBS (Interagir > touche T), partagé entre toutes les scènes
   const KEY = 'tekkaWinter.titre';
-  const titre = () => { if (Q.get('titre') !== null) return Q.get('titre'); try { return localStorage.getItem(KEY) || '' } catch (e) { return '' } };
-  const setTitre = v => { try { localStorage.setItem(KEY, v) } catch (e) {} };
+  const today = () => new Date().toDateString();
+  const duJour = () => ((T.programme || {})[new Date().getDay()] || '');
+  const titre = () => {
+    if (Q.get('titre') !== null) return Q.get('titre');
+    try { const m = JSON.parse(localStorage.getItem(KEY) || 'null'); if (m && m.jour === today()) return m.t } catch (e) {}
+    return duJour();
+  };
+  const setTitre = v => { try { localStorage.setItem(KEY, JSON.stringify({ t: v, jour: today() })) } catch (e) {} };
   function bindTitre(render) {
     let last = null;
     const up = () => { const t = titre(); if (t !== last) { last = t; render(t) } };
@@ -63,13 +69,14 @@
     document.head.appendChild(css);
     const p = document.createElement('div'); p.id = 'lvp'; p.hidden = true;
     p.innerHTML = `<h4>THÈME DU LIVE · T = FERMER</h4><input id="lvi" placeholder="Ex : React du match PSG - OM">
-      <div class="row"><button class="go" id="lvok">Afficher</button><button id="lvx">Pas de titre</button></div>
+      <div class="row"><button class="go" id="lvok">Afficher</button><button id="lvx">Pas de titre</button><button id="lvj">Programme du jour</button></div>
       <div class="row">${(T.titres || []).map((t, i) => `<button data-t="${esc(t)}">${i + 1}. ${esc(t)}</button>`).join('')}</div>
       <small>Le titre change sur toutes les scènes (Discussion, Jeu). Raccourcis : 1 à ${(T.titres || []).length} quand ce panneau est fermé.</small>`;
     document.body.appendChild(p);
     const inp = p.querySelector('#lvi');
     const apply = v => { setTitre(v); up(); };
     p.querySelector('#lvok').onclick = () => { apply(inp.value.trim()); p.hidden = true };
+    p.querySelector('#lvj').onclick = () => { try { localStorage.removeItem(KEY) } catch (e) {} inp.value = titre(); up() };
     p.querySelector('#lvx').onclick = () => { apply(''); inp.value = ''; };
     p.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { inp.value = b.dataset.t; apply(b.dataset.t) });
     inp.onkeydown = e => { if (e.key === 'Enter') { apply(inp.value.trim()); p.hidden = true } e.stopPropagation() };
