@@ -16,31 +16,33 @@ body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); 
 .arches path { fill: none; stroke-width: 2 }
 .ghost { position: absolute; left: -30px; top: 250px; font: italic 500 330px/0.8 var(--serif); letter-spacing: -14px; color: rgba(233, 223, 199, .04); white-space: nowrap }
 .logo { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); height: 118px; filter: drop-shadow(0 8px 30px rgba(0, 0, 0, .6)) }
-h1 { position: absolute; left: 0; right: 0; top: 248px; text-align: center; font: italic 500 112px/0.98 var(--serif); letter-spacing: -4px; text-transform: uppercase }
+h1 { position: absolute; left: 0; right: 0; top: 232px; text-align: center; font: italic 800 136px/0.9 var(--serif); letter-spacing: -5px; text-transform: uppercase; text-shadow: 0 10px 40px rgba(0, 0, 0, .8) }
 h1 span { display: block }
-h1 em { font-style: inherit; color: var(--gold) }
-.pill { position: absolute; left: 50%; top: 498px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 11px 26px; border-radius: 2px;
+h1 .dl { font: 500 40px/1 var(--head); letter-spacing: 22px; color: var(--cream); margin: 14px 0 6px; text-shadow: none }
+h1 em { font-style: inherit; font-size: 172px; color: var(--gold); background: linear-gradient(180deg, #f6e2a6 0%, #d8b04a 55%, #b8892a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 30px rgba(216, 176, 74, .45)) drop-shadow(0 8px 20px rgba(0, 0, 0, .8)) }
+.pill { position: absolute; left: 50%; top: 600px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 11px 26px; border-radius: 2px;
   border: 1px solid var(--line); background: rgba(233, 223, 199, .04); font: 400 24px var(--head); letter-spacing: 7px; text-transform: uppercase; white-space: nowrap }
 .pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red) }
 .pill small { font: inherit; color: var(--dim) }
-.list { position: absolute; left: 72px; right: 72px; top: 600px; display: flex; flex-direction: column; gap: 22px }
-.card { position: relative; height: 158px; border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: 300px 1fr;
+.list { position: absolute; left: 72px; right: 72px; top: 692px; display: flex; flex-direction: column; gap: 18px }
+.card { position: relative; height: 138px; border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: 300px 1fr;
   background: linear-gradient(110deg, #0e1222, #08090d); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--gold)); box-shadow: 0 14px 40px rgba(0, 0, 0, .6) }
 .card:nth-child(odd) { transform: rotate(-1.4deg) translateX(-6px) }
 .card:nth-child(even) { transform: rotate(1.2deg) translateX(8px) }
-.card .ph { position: absolute; right: 0; top: 0; bottom: 0; width: 420px; background-size: cover; background-position: center;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 50%); mask-image: linear-gradient(90deg, transparent 0%, #000 50%); filter: grayscale(.3) contrast(1.05) }
+.card .ph { position: absolute; right: 0; top: 0; bottom: 0; width: 420px; background-size: cover; background-position: center 22%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); filter: saturate(.85) contrast(1.08) brightness(.9) }
 .day { position: relative; display: flex; flex-direction: column; justify-content: center; padding-left: 34px }
 .day b { font: italic 500 44px/1 var(--serif); letter-spacing: -1px; text-transform: uppercase }
 .day small { font: 400 17px var(--head); letter-spacing: 6px; color: var(--c, var(--gold)); text-transform: uppercase; margin-top: 8px }
-.what { position: relative; display: flex; align-items: center; padding-right: 300px; font: 400 36px/1.08 var(--head); letter-spacing: 4px; text-transform: uppercase }
-.what::before { content: ''; position: absolute; left: -22px; top: 36px; bottom: 36px; width: 1px; background: var(--line) }
-.card.hot { height: 214px; --c: var(--blue); border: 1px solid rgba(47, 107, 255, .7); border-top: 3px solid var(--blue); background: linear-gradient(110deg, #0f1a44, #080a14 70%);
+.what { position: relative; display: flex; align-items: center; padding-right: 300px; font: 500 36px/1.08 var(--head); letter-spacing: 4px; text-transform: uppercase }
+.what::before { content: ''; position: absolute; left: -22px; top: 30px; bottom: 30px; width: 1px; background: var(--line) }
+.card.hot { height: 196px; --c: var(--blue); border: 1px solid rgba(47, 107, 255, .7); border-top: 3px solid var(--blue); background: linear-gradient(110deg, #0f1a44, #080a14 70%);
   box-shadow: 0 0 0 1px rgba(47, 107, 255, .3), 0 0 60px rgba(47, 107, 255, .35), 0 20px 50px rgba(0, 0, 0, .6) }
-.card.hot .ph { width: 400px; background-size: contain; background-repeat: no-repeat; background-position: right center; filter: none }
+.card.hot .ph { width: 440px }
 .card.hot .tag { position: absolute; left: 34px; top: 20px; background: var(--red); color: #fff; font: 500 16px var(--head); letter-spacing: 4px; padding: 4px 12px; border-radius: 2px }
 .card.hot .day { padding-top: 28px }
-.card.hot .what { padding-top: 16px; font-size: 32px; padding-right: 330px }
+.card.hot .what { padding-top: 16px; font-size: 32px; padding-right: 360px }
 .card.hot .what em { font-style: normal; color: var(--gold2) }
 .muted .what { color: var(--dim) }
 .cta { position: absolute; left: 72px; right: 72px; bottom: 82px; height: 116px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
@@ -52,22 +54,22 @@ h1 em { font-style: inherit; color: var(--gold) }
 </style></head>
 <body>
 <div class="poster">
-  <div class="ghost">WINTER WINTER</div>
+  <div class="ghost" style="top:300px">WINTER WINTER</div>
   <svg class="arches" viewBox="0 0 1080 1920">
     <path d="M24 1960V150Q24 40 214 22" stroke="#d8b04a" opacity=".55"/><path d="M38 1960V164Q38 54 220 36" stroke="#2f6bff" opacity=".55"/><path d="M52 1960V178Q52 68 226 50" stroke="#e9dfc7" opacity=".4"/>
     <path d="M1056 1960V150Q1056 40 866 22" stroke="#d8b04a" opacity=".55"/><path d="M1042 1960V164Q1042 54 860 36" stroke="#2f6bff" opacity=".55"/><path d="M1028 1960V178Q1028 68 854 50" stroke="#e9dfc7" opacity=".4"/>
   </svg>
   <div class="grain"></div>
   <img class="logo" src="../assets/logo_winter.png" alt="Tekka Winter">
-  <h1><span>Programme</span><span>de la <em>semaine</em></span></h1>
+  <h1><span>Programme</span><span class="dl">DE LA</span><span><em>semaine</em></span></h1>
   <div class="pill"><i></i>Semaine Tekka Winter <small>· live 21h</small></div>
   <div class="list">
-    <div class="card"><div class="ph" style="background-image:url(img/mardi.jpg)"></div><div class="day"><b>Mardi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
-    <div class="card" style="--c:var(--blue)"><div class="ph" style="background-image:url(img/mercredi.jpg)"></div><div class="day"><b>Mercredi</b><small>Live</small></div><div class="what">React match Tekka Académie</div></div>
-    <div class="card"><div class="ph" style="background-image:url(img/jeudi.jpg)"></div><div class="day"><b>Jeudi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
-    <div class="card muted" style="--c:var(--cream)"><div class="ph" style="background-image:url(img/vendredi.jpg)"></div><div class="day"><b>Vendredi</b><small>Live</small></div><div class="what">À définir</div></div>
-    <div class="card hot"><div class="ph" style="background-image:url(img/samedi.jpg)"></div><span class="tag">À NE PAS RATER</span><div class="day"><b>Samedi</b><small>Live</small></div><div class="what"><span>Tirage au sort de la <em>Tekka Cup</em> + présentation du format</span></div></div>
-    <div class="card" style="--c:var(--red)"><div class="ph" style="background-image:url(img/dimanche.jpg)"></div><div class="day"><b>Dimanche</b><small>Live</small></div><div class="what">Tout est permis</div></div>
+    <div class="card"><div class="ph" style="background-image:url(img/mardi.jpg);background-position:center 28%"></div><div class="day"><b>Mardi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
+    <div class="card" style="--c:var(--blue)"><div class="ph" style="background-image:url(img/mercredi.jpg);background-position:center 41%"></div><div class="day"><b>Mercredi</b><small>Live</small></div><div class="what">React match Tekka Académie</div></div>
+    <div class="card"><div class="ph" style="background-image:url(img/jeudi.jpg);background-position:center 45%"></div><div class="day"><b>Jeudi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
+    <div class="card muted" style="--c:var(--cream)"><div class="ph" style="background-image:url(img/vendredi.jpg);background-position:center 52%"></div><div class="day"><b>Vendredi</b><small>Live</small></div><div class="what">À définir</div></div>
+    <div class="card hot"><div class="ph" style="background-image:url(img/samedi.jpg);background-position:center 42%"></div><span class="tag">À NE PAS RATER</span><div class="day"><b>Samedi</b><small>Live</small></div><div class="what"><span>Tirage au sort de la <em>Tekka Cup</em> + présentation du format</span></div></div>
+    <div class="card" style="--c:var(--red)"><div class="ph" style="background-image:url(img/dimanche.jpg);background-position:center 42%"></div><div class="day"><b>Dimanche</b><small>Live</small></div><div class="what">Tout est permis</div></div>
   </div>
   <div class="cta"><div class="l">En live sur Twitch<b>Teekkaa_</b></div><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#d8b04a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div></div>
 </div>
