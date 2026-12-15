@@ -1,33 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Montserrat:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..800&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Barlow:wght@400;500;600&display=swap');
 
 :root {
-  --deep: #02041c;
-  --navy: #060b4a;
-  --blue: #0d1fb0;
-  --royal: #1730e6;
-  --violet: #9d2bff;
-  --cyan: #22d3ee;
-  --pink: #ff2e9a;
-  --green: #2ef2a8;
-  --white: #f4f6ff;
-  --dim: rgba(220, 228, 255, .62);
-  --line: rgba(120, 150, 255, .28);
-  --cell: rgba(4, 10, 70, .72);
-  --head: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
-  --ui: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  /* DA Tekka Winter (Insta) : noir, bleu nuit, or, bleu roi, crème, rouge */
+  --deep: #060709;
+  --navy: #0b0e18;
+  --blue: #141a2e;
+  --royal: #2350e6;
+  --violet: #2f6bff;   /* bleu roi */
+  --cyan: #8fb0ff;     /* bleu clair */
+  --pink: #d8b04a;     /* or */
+  --green: #e9dfc7;    /* crème */
+  --red: #d9443a;
+  --gold: #d8b04a;
+  --cream: #e9dfc7;
+  --white: #f3efe6;
+  --dim: rgba(233, 223, 199, .58);
+  --line: rgba(233, 223, 199, .16);
+  --cell: rgba(14, 16, 24, .82);
+  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ui: 'Barlow', 'Segoe UI', Arial, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html, body { width: 100%; height: 100%; overflow: hidden; background: var(--deep); color: var(--white); font-family: var(--ui) }
 
 /* 1920x1080 stage, scaled to the window (1:1 in OBS) */
 .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
-  background: radial-gradient(120% 90% at 70% 20%, #1426c9 0%, #0a138a 32%, #050a4a 62%, #02041c 100%) }
+  background: radial-gradient(90% 70% at 50% -10%, #17224a 0%, #0c1024 45%, #060709 100%) }
 .bg-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
-.bg-lines path { fill: none; stroke-linecap: round; animation: drift 14s ease-in-out infinite alternate }
-.bg-lines path:nth-child(2n) { animation-duration: 19s }
-.bg-lines path:nth-child(3n) { animation-duration: 23s; animation-direction: alternate-reverse }
-@keyframes drift { from { transform: translate(0, 0) } to { transform: translate(-60px, 26px) } }
-.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0, 0, 10, .7) 100%) }
+.bg-lines path { fill: none; stroke-linecap: round }
+.bg-lines .run { stroke-dasharray: 120 2600; animation: run 7s linear infinite }
+.bg-lines .run:nth-of-type(2n) { animation-duration: 9s; animation-delay: -3s }
+@keyframes run { from { stroke-dashoffset: 2720 } to { stroke-dashoffset: 0 } }
+@keyframes drift { from { transform: translate(0, 0) } to { transform: translate(-40px, 16px) } }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0, 0, 0, .75) 100%) }
 
 /* brand corner */
 .brand { position: absolute; right: 56px; top: 44px; height: 64px; display: flex; align-items: center; gap: 18px; z-index: 5 }
@@ -36,34 +44,34 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--deep
 .handle { position: absolute; right: 56px; bottom: 36px; font: 600 22px var(--ui); color: var(--dim); letter-spacing: .5px; z-index: 5 }
 
 /* camera window: put the camera source ABOVE this browser source in OBS, sized to the frame */
-.cam { position: absolute; z-index: 4; border-radius: 14px; pointer-events: none }
-.cam::before { content: ''; position: absolute; inset: -4px; border-radius: 18px; padding: 4px;
-  background: linear-gradient(135deg, var(--violet), var(--cyan) 50%, var(--pink));
+.cam { position: absolute; z-index: 4; border-radius: 4px; pointer-events: none }
+.cam::before { content: ''; position: absolute; inset: -3px; border-radius: 6px; padding: 2px;
+  background: linear-gradient(135deg, var(--gold), var(--cream) 45%, var(--violet));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  box-shadow: 0 0 40px rgba(60, 120, 255, .45) }
-.cam .hole { position: absolute; inset: 0; border-radius: 14px; background: rgba(2, 4, 28, .55); display: grid; place-items: center;
-  font: 800 26px var(--head); letter-spacing: 4px; color: rgba(255, 255, 255, .25) }
-.cam .tag { position: absolute; left: 18px; top: -18px; background: var(--pink); color: #fff; font: 800 italic 20px var(--head);
-  padding: 4px 14px; border-radius: 6px; letter-spacing: 1px }
+  }
+.cam .hole { position: absolute; inset: 0; border-radius: 4px; background: rgba(6, 7, 9, .6); display: grid; place-items: center;
+  font: 400 24px var(--head); letter-spacing: 8px; color: rgba(233, 223, 199, .25) }
+.cam .tag { position: absolute; left: 18px; top: -15px; background: var(--red); color: #fff; font: 500 18px var(--head);
+  padding: 3px 12px; border-radius: 2px; letter-spacing: 3px }
 .cam .tag i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fff; margin-right: 8px; animation: blink 1.2s infinite }
 @keyframes blink { 50% { opacity: .2 } }
 
 /* headings */
-.kicker { font: 800 italic 34px var(--head); letter-spacing: 1px; color: var(--cyan); text-transform: uppercase }
-.title { font: 900 italic 118px/0.92 var(--head); text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 6px 30px rgba(0, 0, 40, .6) }
-.title b { color: var(--pink); font-weight: 900 }
-.pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 8px; background: rgba(255, 255, 255, .08);
-  border: 1px solid var(--line); font: 700 22px var(--ui) }
+.kicker { font: 500 28px var(--head); letter-spacing: 7px; color: var(--gold); text-transform: uppercase }
+.title { font: italic 500 104px/1 var(--serif); text-transform: uppercase; letter-spacing: -3px; text-shadow: 0 6px 30px rgba(0, 0, 0, .6) }
+.title b { color: var(--gold); font-weight: 500 }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 2px; background: rgba(233, 223, 199, .06);
+  border: 1px solid var(--line); font: 500 22px var(--head); letter-spacing: 2px; text-transform: uppercase }
 
 /* bars like the UCL pot headers */
-.pot { position: relative; background: var(--cell); border: 1px solid var(--line); border-radius: 4px }
-.pot::before { content: ''; position: absolute; left: -1px; right: -1px; top: -7px; height: 6px; background: var(--c, var(--violet)) }
+.pot { position: relative; background: var(--cell); border: 1px solid var(--line); border-radius: 2px }
+.pot::before { content: ''; position: absolute; left: -1px; right: -1px; top: -4px; height: 3px; background: var(--c, var(--violet)) }
 
 /* team emblem */
 .emb { display: inline-grid; place-items: center; position: relative; flex: none }
 .emb svg { width: 100%; height: 100%; overflow: visible }
 .emb .flag { position: absolute; right: -10%; top: -10%; width: 46%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
-  border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); background: #fff }
+  border: 2px solid var(--cream); box-shadow: 0 2px 10px rgba(0, 0, 0, .5); background: #fff }
 .emb .flag img { width: 100%; height: 100%; object-fit: cover }
 
 /* reveal animations */
@@ -79,10 +87,15 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--deep
 /* light sweep across the screen on transitions */
 .sweep { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden }
 .sweep i { position: absolute; top: -10%; bottom: -10%; width: 34%; transform: skewX(-18deg) translateX(-160%);
-  background: linear-gradient(90deg, transparent, var(--c, var(--cyan)), transparent); opacity: .9; mix-blend-mode: screen }
+  background: linear-gradient(90deg, transparent, var(--c, var(--gold)), transparent); opacity: .45; mix-blend-mode: screen }
 .sweep.go i { animation: sweep .9s cubic-bezier(.6, 0, .3, 1) forwards }
 .sweep.go i:nth-child(2) { animation-delay: .08s; --c: var(--violet) }
-.sweep.go i:nth-child(3) { animation-delay: .16s; --c: var(--pink) }
+.sweep.go i:nth-child(3) { animation-delay: .16s; --c: var(--cream) }
 @keyframes sweep { to { transform: skewX(-18deg) translateX(420%) } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important } }
+
+/* DA Insta : grosses lettres serif en fond (comme BRA / NOR sur les affiches) */
+.ghost-word { position: absolute; font: italic 500 420px/0.8 var(--serif); letter-spacing: -14px; color: rgba(233, 223, 199, .045); white-space: nowrap; pointer-events: none; text-transform: uppercase }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 500 }
+.spaced { font: 400 22px var(--head); letter-spacing: 7px; text-transform: uppercase; color: var(--dim) }

@@ -3,71 +3,56 @@
 <title>Tekka Winter · Attente</title>
 <link rel="stylesheet" href="assets/core.css">
 <style>
-.stage { background: radial-gradient(120% 100% at 65% 30%, #1a0a7a 0%, #0c0650 45%, #05022a 100%) }
-.art { position: absolute; inset: 0 }
-.blob { position: absolute; border-radius: 50%; filter: blur(2px) }
-.ball { position: absolute; left: 1060px; top: 120px; width: 620px; height: 620px; animation: roll 30s linear infinite }
-@keyframes roll { to { transform: rotate(360deg) } }
-.strip { position: absolute; top: 0; bottom: 0; overflow: hidden }
-.strip .art { animation: jit 6s steps(1) infinite }
-.strip:nth-child(2n) .art { animation-duration: 7.3s }
-.strip:nth-child(3n) .art { animation-duration: 5.1s }
-@keyframes jit { 0% { transform: translate(0, 0) } 12% { transform: translate(-26px, 40px) } 14% { transform: translate(18px, -20px) } 16% { transform: translate(0, 0) } 70% { transform: translate(0, 0) } 72% { transform: translate(30px, -30px) } 75% { transform: translate(0, 0) } }
-.s-a { filter: saturate(1.3) brightness(1.25) }
-.s-b { filter: hue-rotate(-28deg) brightness(1.4) contrast(1.2) }
-.s-c { filter: invert(1) hue-rotate(160deg) brightness(.9) }
-.stripbar { position: absolute; top: 0; bottom: 0; width: 6px; background: rgba(255, 255, 255, .7); mix-blend-mode: overlay }
-.ghost { position: absolute; left: 1120px; top: 170px; width: 520px; opacity: .18; animation: roll 60s linear infinite reverse }
-.winter { position: absolute; left: 110px; top: 70px; width: 420px; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, .6)); animation: inZoom 1s .2s both, float 6s 1.2s ease-in-out infinite alternate }
-@keyframes float { to { transform: translateY(14px) rotate(-1.5deg) } }
-.tekka { position: absolute; right: 60px; top: 46px; width: 120px; animation: inFade 1s .4s both }
-h1 { position: absolute; left: 120px; bottom: 210px; font: 900 italic 158px/0.9 var(--head); text-transform: uppercase; letter-spacing: -1px }
-h1 .row { display: block; animation: inLeft .8s both }
-h1 .row + .row { animation-delay: .15s }
-h1 span { transition: color .25s }
-h1 span.hot { color: #ff2ec4; text-shadow: 0 0 30px rgba(255, 46, 196, .5) }
-.cd { position: absolute; left: 124px; bottom: 120px; display: flex; align-items: baseline; gap: 22px; animation: inUp .8s .5s both }
-.cd small { font: 800 italic 40px var(--head); color: var(--dim); letter-spacing: 1px }
-.cd b { font: 900 italic 76px var(--head); color: #fff; min-width: 210px }
-.ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: rgba(5, 2, 40, .85); border-top: 2px solid #ff2ec4; overflow: hidden; display: flex; align-items: center }
-.ticker div { white-space: nowrap; font: 800 italic 30px var(--head); letter-spacing: 1px; animation: tick 40s linear infinite; padding-left: 100% }
-.ticker em { color: #ff2ec4; font-style: normal; margin: 0 26px }
+.ghost-word { animation: slide 60s linear infinite }
+@keyframes slide { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.top { position: absolute; left: 0; right: 0; top: 70px; display: flex; align-items: center; justify-content: center; gap: 34px; animation: inFade 1s .2s both }
+.top img { height: 96px; filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .6)) }
+.top .rule { width: 420px; height: 1px; background: linear-gradient(90deg, transparent, var(--violet)) }
+.top .rule.r { background: linear-gradient(90deg, var(--violet), transparent) }
+.tag { position: absolute; left: 0; right: 0; top: 228px; text-align: center }
+h1 { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font: italic 500 172px/0.98 var(--serif); text-transform: uppercase; letter-spacing: -5px }
+h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .06em 0; margin-top: -.12em }
+h1 .w i { display: inline-block; font-style: inherit; animation: rise 1.1s cubic-bezier(.2, .8, .2, 1) both }
+h1 .gold { color: var(--gold) }
+@keyframes rise { from { transform: translateY(105%) } }
+.vs { position: absolute; left: 0; right: 0; top: 690px; display: flex; justify-content: center; align-items: center; gap: 40px; font: 400 44px var(--head); letter-spacing: 10px; animation: inUp .9s 1s both }
+.vs .r { color: var(--red) } .vs .b { color: var(--violet) }
+.vs em { font: italic 500 40px var(--serif); color: var(--dim); letter-spacing: 0 }
+.cd { position: absolute; left: 0; right: 0; top: 790px; text-align: center; animation: inUp .9s 1.2s both }
+.cd small { display: block }
+.cd b { display: block; font: italic 500 96px/1.1 var(--serif); color: var(--cream); font-variant-numeric: tabular-nums }
+.ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: rgba(6, 7, 9, .92); border-top: 1px solid var(--line); overflow: hidden; display: flex; align-items: center }
+.ticker div { white-space: nowrap; font: 400 24px var(--head); letter-spacing: 6px; color: var(--cream); animation: tick 50s linear infinite; padding-left: 100% }
+.ticker em { color: var(--gold); font: italic 500 24px var(--serif); margin: 0 34px; letter-spacing: 0 }
 @keyframes tick { to { transform: translateX(-100%) } }
+.ticker .shine { position: absolute; left: 0; right: 0; top: -1px; height: 2px; padding: 0; animation: shine 5s linear infinite; background: linear-gradient(90deg, transparent, var(--gold), transparent); background-size: 40% 100%; background-repeat: no-repeat }
+@keyframes shine { from { background-position: -40% 0 } to { background-position: 140% 0 } }
 </style></head>
 <body>
 <div class="stage" id="st"></div>
 <script src="config.js"></script><script src="assets/core.js"></script>
 <script>
 {
-  const { T, Q, lines, cam, glitchText, esc } = TK;
-  const art = `<div class="art">
-    <div class="blob" style="left:980px;top:60px;width:760px;height:760px;background:radial-gradient(circle,#c02bff 0%,#7a17e8 45%,transparent 70%)"></div>
-    <div class="blob" style="left:60px;top:300px;width:420px;height:300px;background:radial-gradient(circle,#b52bff 0%,transparent 70%)"></div>
-    <div class="blob" style="left:1500px;top:640px;width:380px;height:320px;background:radial-gradient(circle,#ff2ec4 0%,transparent 70%)"></div>
-    <svg class="ball" viewBox="0 0 200 200"><defs><radialGradient id="bg" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd6f6"/><stop offset=".45" stop-color="#ff5ad9"/><stop offset="1" stop-color="#7a17e8"/></radialGradient></defs>
-      <circle cx="100" cy="100" r="96" fill="url(#bg)"/>
-      <g fill="#2a0a6e"><path d="M100 62l24 18-9 28H85l-9-28z"/><path d="M38 70l18-4 10 24-12 20-22-6z"/><path d="M162 70l-18-4-10 24 12 20 22-6z"/><path d="M72 160l8-22h40l8 22-28 18z"/><path d="M100 4l-16 22h32z"/></g>
-      <g stroke="#2a0a6e" stroke-width="3" fill="none"><path d="M100 62V26M124 80l20-14M76 80 56 66M85 108l-19 2M115 108l19 2M80 138l-12-28M120 138l12-28"/></g></svg>
-    <img class="ghost" src="assets/logo_tekka.png" alt="">
-  </div>`;
-  const cuts = [[300, 120, 's-a'], [560, 90, 's-b'], [1010, 150, 's-a'], [1230, 110, 's-c'], [1470, 180, 's-b']];
-  const strips = cuts.map(([x, w, c]) => `<div class="strip" style="left:${x}px;width:${w}px"><div class="art ${c}" style="left:${-x}px;width:1920px">${art.replace('<div class="art">', '<div>')}</div></div><div class="stripbar" style="left:${x}px"></div>`).join('');
+  const { T, Q, lines, cam, esc } = TK;
   const f = T.villes;
-  const tick = [T.nom, `${f.romilly.equipes.length + f.troyes.equipes.length} ÉQUIPES`, `${f.romilly.nom} · ${f.romilly.poule} / ${f.romilly.finale}`, `${f.troyes.nom} · ${f.troyes.poule} / ${f.troyes.finale}`, `GRANDE FINALE · ${T.grandeFinale.date.toUpperCase()} · ${T.grandeFinale.dotation} €`, T.twitch.toUpperCase()].map(esc).join('<em>///</em>');
+  const n = f.romilly.equipes.length + f.troyes.equipes.length;
+  const tick = [`${T.nom} · ${T.sousTitre}`, `${n} ÉQUIPES`, `${f.romilly.nom} · ${f.romilly.poule} / ${f.romilly.finale}`, `${f.troyes.nom} · ${f.troyes.poule} / ${f.troyes.finale}`,
+    `GRANDE FINALE · ${T.grandeFinale.date} · ${T.grandeFinale.lieu} · ${T.grandeFinale.dotation} €`, T.site, T.insta, T.twitch].map(x => esc(String(x).toUpperCase())).join('<em>—</em>');
+  const word = (s, d, cls = '') => `<span class="w"><i class="${cls}" style="animation-delay:${d}s">${esc(s)}</i></span>`;
   const min = parseFloat(Q.get('min') || '0');
-  document.getElementById('st').innerHTML = lines(7) + art + strips +
-    `<img class="winter" src="assets/logo_winter.png" alt="Tekka Winter"><img class="tekka" src="assets/logo_tekka.png" alt="Tekka">
-     <h1><span class="row" id="l1">${glitchText('LE LIVE VA BIENTÔT', 3)}</span><span class="row" id="l2">${glitchText('COMMENCER', 3)}</span></h1>
-     ${min ? '<div class="cd"><small>DÉBUT DU LIVE DANS</small><b id="cd">--:--</b></div>' : ''}
-     <div class="ticker"><div>${tick}<em>///</em>${tick}</div></div>` +
-    (Q.get('cam') === '1' ? cam(1290, 610, 520, 293) : '');
+  document.getElementById('st').innerHTML = lines(7) +
+    `<div class="ghost-word" style="left:0;top:330px">WINTER WINTER WINTER WINTER WINTER WINTER</div>
+     <div class="top"><div class="rule"></div><img src="assets/logo_winter.png" alt="Tekka Winter"><img src="assets/logo_tekka.png" alt="Tekka" style="height:86px"><div class="rule r"></div></div>
+     <div class="tag spaced in-fade" style="animation-delay:.5s">${esc(T.nom)} · ${esc(T.sousTitre)}</div>
+     <h1>${word('Le', .3)} ${word('live', .4)} ${word('va', .5)}<br>${word('bientôt', .65, 'gold')} ${word('commencer', .8)}</h1>
+     <div class="vs"><span class="r">${esc(f.romilly.nom)}</span><em>vs</em><span class="b">${esc(f.troyes.nom)}</span></div>
+     ${min ? '<div class="cd"><small class="spaced">Début du live dans</small><b id="cd">--:--</b></div>' : `<div class="cd"><small class="spaced">Qui sera le grand gagnant ?</small></div>`}
+     <div class="ticker"><div class="shine"></div><div>${tick}<em>—</em>${tick}</div></div>` +
+    (Q.get('cam') === '1' ? cam(1340, 640, 520, 293) : '');
   TK.fit();
-  // the pink letters move around like the Canal+ screen
-  const spans = [...document.querySelectorAll('h1 span:not(.row)')];
-  setInterval(() => { spans.forEach(s => s.classList.toggle('hot', Math.random() < .28)) }, 2200);
   if (min) {
     const end = Date.now() + min * 60000, el = document.getElementById('cd');
-    const up = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = s ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : 'GO !' };
+    const up = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = s ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : "C'est parti"; };
     up(); setInterval(up, 500);
   }
 }

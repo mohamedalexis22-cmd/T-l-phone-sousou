@@ -3,34 +3,33 @@
 <title>Tekka Winter · Affiches</title>
 <link rel="stylesheet" href="assets/core.css">
 <style>
-.rays { position: absolute; left: -200px; top: 0; width: 1300px; height: 1080px; opacity: .55 }
-.rays path { fill: none; stroke-width: 3; animation: drift 9s ease-in-out infinite alternate }
-.me { position: absolute; left: 110px; top: 170px; width: 820px; text-align: left }
-.me .kicker { margin-bottom: 26px }
-.me .nm { font: 900 italic 150px/0.88 var(--head); text-transform: uppercase; margin-top: 30px; letter-spacing: -1px;
-  text-shadow: 6px 6px 0 var(--c), 0 10px 40px rgba(0, 0, 30, .7) }
-.me .meta { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap }
-.list { position: absolute; left: 1010px; top: 130px; width: 800px }
-.list h3 { font: 900 italic 44px var(--head); margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline }
-.list h3 span { font: 700 20px var(--ui); color: var(--dim) }
-.opp { display: grid; grid-template-columns: 150px 90px 1fr; align-items: center; height: 104px; margin-bottom: 12px; background: var(--cell); border: 1px solid var(--line); border-radius: 4px; overflow: hidden }
-.opp .k { height: 100%; display: grid; place-items: center; font: 900 italic 30px var(--head); color: #02041c; background: var(--c) }
+.code { position: absolute; left: 90px; top: 40px; font: italic 500 400px/0.9 var(--serif); letter-spacing: -16px; color: var(--c); text-shadow: 0 20px 60px rgba(0, 0, 0, .5) }
+.eq { position: absolute; left: 110px; top: 470px; display: flex; align-items: center; gap: 30px }
+.eq .nm { font: 400 64px var(--head); letter-spacing: 12px; text-transform: uppercase }
+.meta { position: absolute; left: 110px; top: 640px; display: flex; gap: 12px; flex-wrap: wrap; width: 820px }
+.lbl { position: absolute; right: 70px; top: 150px; text-align: right; font: 400 18px var(--head); letter-spacing: 4px; color: var(--dim); line-height: 1.3 }
+.lbl b { display: block; color: var(--cream); font-weight: 500; font-size: 22px }
+.list { position: absolute; left: 1050px; top: 230px; width: 760px }
+.list h3 { font: italic 500 92px/1 var(--serif); color: var(--c); margin-bottom: 18px; letter-spacing: -2px }
+.list h3 span { display: block; font: 400 18px var(--head); letter-spacing: 6px; color: var(--dim); font-style: normal; margin-top: 8px }
+.opp { display: grid; grid-template-columns: 70px 64px 1fr; align-items: center; height: 76px; border-bottom: 1px solid var(--line) }
+.opp .k { font: italic 500 34px var(--serif); color: var(--bc) }
 .opp .e { display: grid; place-items: center }
-.opp .n { font: 900 italic 48px var(--head); text-transform: uppercase; padding-left: 8px }
-.opp.tbd .n { color: rgba(255, 255, 255, .3) }
-.bar { position: absolute; left: 110px; right: 640px; bottom: 60px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden }
-.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--violet), var(--cyan)) }
-.next { position: absolute; left: 110px; bottom: 82px; font: 700 22px var(--ui); color: var(--dim) }
-.next b { color: #fff; font: 800 italic 30px var(--head); margin-left: 8px; text-transform: uppercase }
+.opp .n { font: italic 400 46px var(--head); letter-spacing: 5px; text-transform: uppercase; padding-left: 16px }
+.opp.tbd .n { color: rgba(233, 223, 199, .3) }
+.bar { position: absolute; left: 110px; right: 1000px; bottom: 60px; height: 2px; background: rgba(233, 223, 199, .12); overflow: hidden }
+.bar i { display: block; height: 100%; width: 0; background: var(--gold) }
+.next { position: absolute; left: 110px; bottom: 78px; font: 400 18px var(--head); letter-spacing: 5px; color: var(--dim); text-transform: uppercase }
+.next b { color: var(--cream); font: italic 500 28px var(--serif); margin-left: 12px; letter-spacing: 0; text-transform: none }
 </style></head>
 <body>
 <div class="stage" id="st"></div>
 <script src="config.js"></script><script src="assets/core.js"></script>
 <script>
 {
-  const { T, Q, esc, lines, cam, brand, teams, teamEmblem, load, watch, opponents, sweep, K } = TK;
+  const { T, Q, esc, lines, cam, brand, teams, teamEmblem, load, watch, opponents, sweep, K, abbr } = TK;
   const st = document.getElementById('st');
-  st.innerHTML = lines(11) + `<svg class="rays" viewBox="0 0 1300 1080">${Array.from({ length: 14 }, (_, i) => `<path d="M${-100 + i * 40} 1100 C ${200 + i * 30} ${700 - i * 10}, ${60 + i * 50} ${300}, ${500 + i * 45} -40" stroke="${i % 2 ? '#22d3ee' : '#3b5bff'}" opacity="${(.15 + (i % 5) * .08).toFixed(2)}"/>`).join('')}</svg>`
+  st.innerHTML = lines(11)
     + brand(true) + '<div id="v"></div><div class="next" id="nx"></div><div class="bar"><i id="pb"></i></div>' + cam(1340, 700, 520, 293) + `<div class="handle">${esc(T.twitch)}</div>`;
   TK.fit();
   const V = document.getElementById('v'), pb = document.getElementById('pb'), nx = document.getElementById('nx');
@@ -44,18 +43,18 @@
     const after = order[(idx + 1) % order.length];
     sweep(st, city.couleur);
     setTimeout(() => {
-      V.innerHTML = `<div class="me" style="--c:${city.couleur}">
-          <div class="kicker in-left" style="color:${city.couleur}">${esc(city.nom)} · POULE UNIQUE · ${esc(city.poule.toUpperCase())}</div>
-          <div class="in-zoom" style="animation-delay:.15s">${teamEmblem(t, 260)}</div>
-          <div class="nm in-left" style="animation-delay:.3s">${esc(t.nom)}</div>
-          <div class="meta in-up" style="animation-delay:.5s"><span class="pill">${K} matchs le ${esc(city.poule)}</span><span class="pill">Top ${T.qualifies} = quarts</span></div></div>
-        <div class="list"><h3 class="in-left" style="animation-delay:.3s">SES ${K} ADVERSAIRES <span>${op.length < K ? 'tirage en cours' : 'tirage au sort'}</span></h3>
+      V.innerHTML = `<div style="--c:${city.couleur}">
+          <div class="code in-left">${esc(abbr(t))}</div>
+          <div class="eq in-up" style="animation-delay:.25s">${teamEmblem(t, 120)}<div class="nm">${esc(t.nom)}</div></div>
+          <div class="meta in-up" style="animation-delay:.45s"><span class="pill">${K} matchs · ${esc(city.poule)}</span><span class="pill">Top ${T.qualifies} = quarts</span></div>
+          <div class="lbl in-fade">Équipe<b>Tekka ${esc(city.nom.charAt(0) + city.nom.slice(1).toLowerCase())}</b></div>
+          <div class="list"><h3 class="in-left" style="animation-delay:.3s">Adversaires<span>${op.length < K ? 'Tirage en cours' : 'Poule unique · tirage au sort'}</span></h3>
           ${Array.from({ length: K }, (_, k) => {
-            const o = op[k], c = TK.COLORS[k];
+            const o = op[k], st2 = `--bc:${TK.COLORS[k]};animation-delay:${(.5 + k * .12).toFixed(2)}s`;
             return o === undefined
-              ? `<div class="opp tbd in-left" style="--c:${c};animation-delay:${(.5 + k * .15).toFixed(2)}s"><div class="k">MATCH ${k + 1}</div><div class="e"></div><div class="n">À TIRER</div></div>`
-              : `<div class="opp in-left" style="--c:${c};animation-delay:${(.5 + k * .15).toFixed(2)}s"><div class="k">MATCH ${k + 1}</div><div class="e">${teamEmblem(ts[o], 70)}</div><div class="n">${esc(ts[o].nom)}</div></div>`;
-          }).join('')}</div>`;
+              ? `<div class="opp tbd in-left" style="${st2}"><div class="k">0${k + 1}</div><div class="e"></div><div class="n">À tirer</div></div>`
+              : `<div class="opp in-left" style="${st2}"><div class="k">0${k + 1}</div><div class="e">${teamEmblem(ts[o], 52)}</div><div class="n">${esc(ts[o].nom)}</div></div>`;
+          }).join('')}</div></div>`;
       nx.innerHTML = `Prochaine équipe <b>${esc(after.nom)}</b>`;
     }, 260);
   }

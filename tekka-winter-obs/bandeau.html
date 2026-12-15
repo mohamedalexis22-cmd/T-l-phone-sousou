@@ -8,19 +8,21 @@ html, body { background: transparent !important }
 .box { position: absolute; width: 460px; filter: drop-shadow(0 12px 30px rgba(0, 0, 20, .55)) }
 .box.bl { left: 40px; bottom: 40px } .box.br { right: 40px; bottom: 40px }
 .box.tl { left: 40px; top: 40px } .box.tr { right: 40px; top: 40px }
-.hd { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px 14px; background: linear-gradient(90deg, #0a138a, #1426c9); border-top: 5px solid var(--c); overflow: hidden }
+.hd { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px; background: linear-gradient(90deg, #060709, #121a36); border-top: 2px solid var(--c); overflow: hidden }
+.hd .cd3 { position: absolute; right: 66px; top: -22px; font: italic 500 112px/1 var(--serif); color: var(--c); opacity: 0; letter-spacing: -4px; display: none }
+.hd > div:not(.cd3) { position: relative }
 .hd .logo { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); height: 54px; opacity: .9 }
-.hd .k { font: 800 italic 15px var(--head); letter-spacing: 1.5px; color: var(--c) }
-.hd .nm { font: 900 italic 40px/0.95 var(--head); text-transform: uppercase; white-space: nowrap }
+.hd .k { font: 400 14px var(--head); letter-spacing: 4px; color: var(--c) }
+.hd .nm { font: italic 500 38px/1.05 var(--serif); text-transform: uppercase; white-space: nowrap; letter-spacing: -1px }
 .pr { height: 3px; background: rgba(255, 255, 255, .12) } .pr i { display: block; height: 100%; width: 0; background: var(--c) }
-.rows { background: rgba(4, 8, 60, .92); padding: 6px 0 }
-.r { display: grid; grid-template-columns: 52px 1fr 86px; align-items: center; height: 46px; padding: 0 12px 0 10px }
-.r + .r { border-top: 1px solid rgba(120, 150, 255, .15) }
+.rows { background: rgba(6, 7, 9, .92); padding: 6px 0 }
+.r { display: grid; grid-template-columns: 52px 1fr 60px; align-items: center; height: 46px; padding: 0 12px 0 10px }
+.r + .r { border-top: 1px solid rgba(233, 223, 199, .15) }
 .r .e { display: grid; place-items: center }
-.r .n { font: 800 italic 27px var(--head); text-transform: uppercase; padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.r .b { justify-self: end; font: 900 italic 15px var(--head); letter-spacing: 1px; color: #02041c; background: var(--bc); padding: 5px 8px; border-radius: 2px }
+.r .n { font: italic 400 26px var(--head); letter-spacing: 3px; text-transform: uppercase; padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.r .b { justify-self: end; font: italic 500 20px var(--serif); color: var(--bc) }
 .r.tbd .n { color: rgba(255, 255, 255, .35) }
-.ft { display: flex; justify-content: space-between; padding: 6px 14px; background: rgba(2, 4, 28, .92); font: 700 13px var(--ui); color: var(--dim); letter-spacing: .5px }
+.ft { display: flex; justify-content: space-between; padding: 6px 14px; background: rgba(6, 7, 9, .96); border-top: 1px solid var(--line); font: 400 13px var(--head); color: var(--dim); letter-spacing: 3px; text-transform: uppercase }
 /* change d'équipe */
 .out .hd > *:not(.logo), .out .r { animation: rOut .35s ease-in both }
 .in .hd > *:not(.logo) { animation: rIn .5s cubic-bezier(.2, .9, .3, 1.2) both }
@@ -34,7 +36,7 @@ html, body { background: transparent !important }
 <script src="config.js"></script><script src="assets/core.js"></script>
 <script>
 {
-  const { T, Q, esc, teams, teamEmblem, load, watch, opponents, K, COLORS } = TK;
+  const { T, Q, esc, teams, teamEmblem, load, watch, opponents, K, COLORS, abbr } = TK;
   const st = document.getElementById('st');
   const pos = ['bl', 'br', 'tl', 'tr'].includes(Q.get('pos')) ? Q.get('pos') : 'bl';
   st.innerHTML = `<div class="box ${pos}" id="bx"></div>`;
@@ -47,15 +49,15 @@ html, body { background: transparent !important }
 
   function html(t) {
     const v = t.ville, city = T.villes[v], ts = teams(v), op = opponents(S[v].matches, t.i);
-    return `<div class="hd" style="--c:${city.couleur}">${teamEmblem(t, 56)}
+    return `<div class="hd" style="--c:${city.couleur}"><div class="cd3">${esc(abbr(t))}</div>${teamEmblem(t, 56)}
         <div><div class="k">${esc(city.nom)} · ${esc(city.poule.toUpperCase())}</div><div class="nm">${esc(t.nom)}</div></div>
         <img class="logo" src="assets/logo_tekka.png" alt=""></div>
       <div class="pr" style="--c:${city.couleur}"><i></i></div>
       <div class="rows">${Array.from({ length: K }, (_, k) => {
         const o = op[k], d = `animation-delay:${(.12 + k * .09).toFixed(2)}s;--bc:${COLORS[k]}`;
         return o === undefined
-          ? `<div class="r tbd" style="${d}"><div class="e"></div><div class="n">À tirer</div><div class="b">MATCH ${k + 1}</div></div>`
-          : `<div class="r" style="${d}"><div class="e">${teamEmblem(ts[o], 34)}</div><div class="n">${esc(ts[o].nom)}</div><div class="b">MATCH ${k + 1}</div></div>`;
+          ? `<div class="r tbd" style="${d}"><div class="e"></div><div class="n">À tirer</div><div class="b">0${k + 1}</div></div>`
+          : `<div class="r" style="${d}"><div class="e">${teamEmblem(ts[o], 34)}</div><div class="n">${esc(ts[o].nom)}</div><div class="b">0${k + 1}</div></div>`;
       }).join('')}</div>
       <div class="ft"><span>${esc(T.nom)} · SES ${K} ADVERSAIRES</span><span>${esc(T.twitch)}</span></div>`;
   }

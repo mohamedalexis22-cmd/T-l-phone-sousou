@@ -11,39 +11,39 @@
 .dots i.on { background: var(--cyan); width: 70px }
 .line-draw { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: draw 1.2s ease forwards }
 @keyframes draw { to { stroke-dashoffset: 0 } }
-.big { font: 900 italic 220px/0.85 var(--head) }
+.big { font: italic 500 120px/0.95 var(--serif); white-space: nowrap }
 .sub { font: 600 30px/1.35 var(--ui); color: var(--dim); max-width: 760px }
 .city { position: absolute; top: 330px; width: 560px; height: 520px; padding: 34px 36px }
-.city h3 { font: 900 italic 64px var(--head); letter-spacing: 1px }
-.city .n { position: absolute; right: 34px; top: 10px; font: 900 italic 150px var(--head); color: var(--c) }
+.city h3 { font: italic 500 64px var(--serif); letter-spacing: 1px }
+.city .n { position: absolute; right: 34px; top: 10px; font: italic 500 150px var(--serif); color: var(--c) }
 .city .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 14px; margin-top: 40px; justify-items: center }
 .city .grid div { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 700 18px var(--ui) }
 .tl { position: absolute; left: 120px; top: 380px; width: 1680px; height: 300px }
 .node { position: absolute; top: 0; width: 300px; transform: translateX(-50%); text-align: center }
-.node .d { font: 900 italic 46px var(--head); color: var(--c) }
+.node .d { font: italic 500 46px var(--serif); color: var(--c) }
 .node .dot { width: 34px; height: 34px; border-radius: 50%; margin: 18px auto; background: var(--c); box-shadow: 0 0 0 8px rgba(255, 255, 255, .08), 0 0 30px var(--c) }
-.node .w { font: 900 italic 40px var(--head); text-transform: uppercase }
+.node .w { font: italic 500 40px var(--head); text-transform: uppercase }
 .node .s { font: 600 22px var(--ui); color: var(--dim); margin-top: 4px }
 .table { position: absolute; left: 120px; top: 330px; width: 800px }
-.row { display: flex; align-items: center; height: 58px; margin-bottom: 8px; padding: 0 22px; gap: 20px; border-radius: 4px; background: var(--cell); border-left: 6px solid var(--c); font: 800 italic 34px var(--head) }
+.row { display: flex; align-items: center; height: 58px; margin-bottom: 8px; padding: 0 22px; gap: 20px; border-radius: 4px; background: var(--cell); border-left: 6px solid var(--c); font: italic 500 34px var(--head) }
 .row .bar { flex: 1; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .08); overflow: hidden }
 .row .bar i { display: block; height: 100%; background: var(--c); animation: grow 1s both }
 @keyframes grow { from { width: 0 } }
 .row .tag { font: 800 18px var(--ui); letter-spacing: .5px; color: var(--c); width: 150px; text-align: right }
-.verdict { position: absolute; left: 1000px; top: 360px; width: 320px }
+.verdict { position: absolute; left: 980px; top: 360px; width: 380px }
 .bracket { position: absolute; left: 100px; top: 320px; width: 1240px; height: 700px }
 .m { position: absolute; width: 270px; height: 104px; display: flex; flex-direction: column; justify-content: center; padding: 0 20px; gap: 6px }
-.m div { font: 800 italic 30px var(--head); display: flex; justify-content: space-between }
+.m div { font: italic 500 30px var(--head); display: flex; justify-content: space-between }
 .m div span { color: var(--dim); font-size: 24px }
 .trophy { position: absolute; display: grid; place-items: center; text-align: center }
-.vs { position: absolute; left: 50%; top: 470px; transform: translateX(-50%); font: 900 italic 190px var(--head); color: var(--pink); text-shadow: 0 0 60px rgba(255, 46, 154, .6) }
+.vs { position: absolute; left: 50%; top: 470px; transform: translateX(-50%); font: italic 500 190px var(--serif); color: var(--pink); text-shadow: none; letter-spacing: -6px }
 .champ { position: absolute; top: 280px; width: 560px; height: 370px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px }
-.champ b { font: 900 italic 66px/0.95 var(--head); text-align: center }
-.prize { position: absolute; left: 120px; top: 300px; font: 900 italic 300px/0.85 var(--head); background: linear-gradient(180deg, #fff 30%, #ffd23f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 10px 40px rgba(255, 210, 63, .35)) }
+.champ b { font: italic 500 52px/1 var(--serif); text-align: center }
+.prize { position: absolute; left: 120px; top: 300px; font: italic 500 200px/0.9 var(--serif); background: linear-gradient(180deg, #f3efe6 20%, #d8b04a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 10px 40px rgba(216, 176, 74, .35)) }
 .prog { position: absolute; left: 120px; top: 640px; display: flex; flex-wrap: wrap; gap: 14px; width: 1150px }
-.flow { position: absolute; left: 860px; top: 310px; display: flex; flex-direction: column; gap: 22px; width: 440px }
+.flow { position: absolute; left: 900px; top: 310px; display: flex; flex-direction: column; gap: 22px; width: 440px }
 .flow .pot { padding: 20px 26px }
-.flow .pot b { display: block; font: 900 italic 44px var(--head) }
+.flow .pot b { display: block; font: italic 500 34px var(--serif) }
 .flow .pot span { font: 600 22px var(--ui); color: var(--dim) }
 </style></head>
 <body>
@@ -66,9 +66,9 @@
 
   const SLIDES = [
     // 0 — intro
-    () => `<img src="assets/logo_winter.png" class="in-zoom" style="position:absolute;left:120px;top:250px;width:760px">
-      <div style="position:absolute;left:130px;top:620px"><div class="kicker in-left" style="animation-delay:.5s">LE TOURNOI</div>
-      <div class="title in-left" style="animation-delay:.65s">COMMENT <b>ÇA</b> MARCHE ?</div>
+    () => `<img src="assets/logo_winter.png" class="in-zoom" style="position:absolute;left:120px;top:150px;width:620px">
+      <div style="position:absolute;left:130px;top:470px"><div class="kicker in-left" style="animation-delay:.5s">LE TOURNOI</div>
+      <div class="title in-left" style="animation-delay:.65s">COMMENT <b>ÇA</b><br>MARCHE ?</div>
       <div class="sub in-up" style="margin-top:22px;animation-delay:.9s">${N} équipes, 2 villes, 1 grande finale à ${esc(F.lieu.toLowerCase().replace(/^./, c => c.toUpperCase()))} le ${esc(F.date)}.</div></div>`,
     // 1 — teams & cities
     () => head('LES ÉQUIPES', `${N} ÉQUIPES · <b>2</b> VILLES`) + cityCard('romilly', 120, .2) + cityCard('troyes', 740, .5),
@@ -79,11 +79,11 @@
         [R.finale, R.nom, 'Quarts · demis · finale', R.couleur],
         [Tr.poule, Tr.nom, 'Poule unique · ' + K + ' matchs', Tr.couleur],
         [Tr.finale, Tr.nom, 'Quarts · demis · finale', Tr.couleur],
-        [F.date, 'GRANDE FINALE', F.lieu.toLowerCase().replace(/^./, c => c.toUpperCase()) + ' · ' + F.dotation + ' €', '#ff2e9a'],
+        [F.date, 'GRANDE FINALE', F.lieu.toLowerCase().replace(/^./, c => c.toUpperCase()) + ' · ' + F.dotation + ' €', '#d8b04a'],
       ];
       return head('LE CALENDRIER', 'QUATRE WEEK-ENDS <b>DE</b> FOOT') + `<div class="tl">
         <svg style="position:absolute;left:0;top:98px;width:1680px;height:20px;overflow:visible"><path class="line-draw" d="M120 10H1560" stroke="url(#tlg)" stroke-width="6" stroke-linecap="round"/>
-        <defs><linearGradient id="tlg"><stop offset="0" stop-color="${R.couleur}"/><stop offset=".55" stop-color="${Tr.couleur}"/><stop offset="1" stop-color="#ff2e9a"/></linearGradient></defs></svg>
+        <defs><linearGradient id="tlg"><stop offset="0" stop-color="${R.couleur}"/><stop offset=".55" stop-color="${Tr.couleur}"/><stop offset="1" stop-color="#d8b04a"/></linearGradient></defs></svg>
         ${ev.map(([dt, w, s, c], i) => `<div class="node in-up" style="left:${120 + i * 360}px;--c:${c};${d(i, .5, .25)}"><div class="d">${esc(dt.toUpperCase())}</div><div class="dot"></div><div class="w">${esc(w)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>`;
     },
     // 3 — single league: 4 opponents each
@@ -93,8 +93,8 @@
       return head('LE SAMEDI', 'POULE <b>UNIQUE</b>') + `
         <div class="sub in-up" style="position:absolute;left:120px;top:330px;width:360px;${d(0, .4)}">Chaque équipe joue <b style="color:#fff">${K} matchs</b> contre ${K} adversaires différents.<br><br>Les adversaires sont <b style="color:#fff">tirés au sort en direct</b>, dans le bocal.</div>
         <svg style="position:absolute;inset:0;width:1920px;height:1080px">${pos.map(([x, y], i) => `<path class="line-draw" style="${d(i, .9, .2)}" d="M${cx} ${cy}L${cx + x} ${cy + y}" stroke="${TK.COLORS[i]}" stroke-width="4" stroke-dasharray="2000"/>`).join('')}</svg>
-        <div class="in-zoom" style="position:absolute;left:${cx - 90}px;top:${cy - 110}px;text-align:center;${d(0, .5)}">${teamEmblem(me, 180)}<div style="font:900 italic 44px var(--head);margin-top:6px">${esc(me.nom.toUpperCase())}</div></div>
-        ${opp.map((t, i) => `<div class="pot in-zoom" style="position:absolute;left:${cx + pos[i][0] - 120}px;top:${cy + pos[i][1] - 60}px;width:240px;padding:14px;display:flex;gap:14px;align-items:center;--c:${TK.COLORS[i]};${d(i, 1.1, .2)}">${teamEmblem(t, 70)}<div><div style="font:700 16px var(--ui);color:var(--dim)">MATCH ${i + 1}</div><div style="font:800 italic 32px var(--head)">${esc(t.nom.toUpperCase())}</div></div></div>`).join('')}`;
+        <div class="in-zoom" style="position:absolute;left:${cx - 90}px;top:${cy - 110}px;text-align:center;${d(0, .5)}">${teamEmblem(me, 180)}<div style="font: italic 500 44px var(--head);margin-top:6px">${esc(me.nom.toUpperCase())}</div></div>
+        ${opp.map((t, i) => `<div class="pot in-zoom" style="position:absolute;left:${cx + pos[i][0] - 120}px;top:${cy + pos[i][1] - 60}px;width:240px;padding:14px;display:flex;gap:14px;align-items:center;--c:${TK.COLORS[i]};${d(i, 1.1, .2)}">${teamEmblem(t, 70)}<div><div style="font:700 16px var(--ui);color:var(--dim)">MATCH ${i + 1}</div><div style="font: italic 500 32px var(--head)">${esc(t.nom.toUpperCase())}</div></div></div>`).join('')}`;
     },
     // 4 — one table, top 8 qualify
     () => {
@@ -111,10 +111,10 @@
       const qf = [[1, 8], [4, 5], [2, 7], [3, 6]];
       const X = [0, 400, 800], H = 104, y = i => 20 + i * 150, y2 = i => 95 + i * 300, y3 = 245;
       let svg = '', box = '';
-      qf.forEach(([a, b], i) => { box += `<div class="m pot in-left" style="left:${X[0]}px;top:${y(i)}px;--c:var(--violet);${d(i, .3, .12)}"><div><b>${a}<sup>${a > 1 ? 'e' : 'er'}</sup></b><span>QUART ${i + 1}</span></div><div><b>${b}<sup>e</sup></b></div></div>`; svg += `<path class="line-draw" style="${d(i, .9, .1)}" d="M${X[0] + 270} ${y(i) + H / 2}H${X[0] + 335}V${y2(i >> 1) + H / 2}H${X[1]}" stroke="#9d2bff" stroke-width="4" fill="none"/>` });
-      [0, 1].forEach(i => { box += `<div class="m pot in-left" style="left:${X[1]}px;top:${y2(i)}px;--c:var(--cyan);${d(i, 1.3, .15)}"><div>VAINQ. Q${i * 2 + 1} <span>DEMI ${i + 1}</span></div><div>VAINQ. Q${i * 2 + 2}</div></div>`; svg += `<path class="line-draw" style="${d(i, 1.7, .1)}" d="M${X[1] + 270} ${y2(i) + H / 2}H${X[1] + 335}V${y3 + H / 2}H${X[2]}" stroke="#22d3ee" stroke-width="4" fill="none"/>` });
+      qf.forEach(([a, b], i) => { box += `<div class="m pot in-left" style="left:${X[0]}px;top:${y(i)}px;--c:var(--violet);${d(i, .3, .12)}"><div><b>${a}<sup>${a > 1 ? 'e' : 'er'}</sup></b><span>QUART ${i + 1}</span></div><div><b>${b}<sup>e</sup></b></div></div>`; svg += `<path class="line-draw" style="${d(i, .9, .1)}" d="M${X[0] + 270} ${y(i) + H / 2}H${X[0] + 335}V${y2(i >> 1) + H / 2}H${X[1]}" stroke="#2f6bff" stroke-width="4" fill="none"/>` });
+      [0, 1].forEach(i => { box += `<div class="m pot in-left" style="left:${X[1]}px;top:${y2(i)}px;--c:var(--cyan);${d(i, 1.3, .15)}"><div>VAINQ. Q${i * 2 + 1} <span>DEMI ${i + 1}</span></div><div>VAINQ. Q${i * 2 + 2}</div></div>`; svg += `<path class="line-draw" style="${d(i, 1.7, .1)}" d="M${X[1] + 270} ${y2(i) + H / 2}H${X[1] + 335}V${y3 + H / 2}H${X[2]}" stroke="#8fb0ff" stroke-width="4" fill="none"/>` });
       box += `<div class="m pot in-zoom" style="left:${X[2]}px;top:${y3}px;--c:var(--pink);${d(0, 2.1)}"><div>VAINQ. D1 <span>FINALE</span></div><div>VAINQ. D2</div></div>`;
-      box += `<div class="trophy in-zoom" style="left:${X[2] + 40}px;top:${y3 + 140}px;width:190px;${d(0, 2.5)}">${emblem(10, 110, '', '#ffd23f')}<div style="font:900 italic 30px var(--head);margin-top:8px">CHAMPION<br>DE LA VILLE</div></div>`;
+      box += `<div class="trophy in-zoom" style="left:${X[2] + 40}px;top:${y3 + 140}px;width:190px;${d(0, 2.5)}">${emblem(10, 110, '', '#d8b04a')}<div style="font: italic 500 30px var(--head);margin-top:8px">CHAMPION<br>DE LA VILLE</div></div>`;
       return head('LE DIMANCHE', 'PHASE <b>FINALE</b>') + `<div class="bracket"><svg style="position:absolute;inset:0;width:1240px;height:700px;overflow:visible">${svg}</svg>${box}</div>`;
     },
     // 6 — two champions
@@ -126,7 +126,7 @@
     // 7 — final day & prize
     () => head(`${F.date.toUpperCase()} · ${F.lieu}`, 'LA GRANDE <b>FINALE</b>') +
       `<div class="prize in-zoom" style="${d(0, .4)}"><span data-count="${F.dotation}">0</span> €</div>
-       <div class="flow"><div class="pot in-left" style="--c:#8a90b8;${d(0, .8)}"><b>LEVER DE RIDEAU</b><span>${esc(F.leverDeRideau)}</span></div>
+       <div class="flow"><div class="pot in-left" style="--c:#8d877a;${d(0, .8)}"><b>LEVER DE RIDEAU</b><span>${esc(F.leverDeRideau)}</span></div>
        <div class="pot in-left" style="--c:var(--pink);${d(1, .8, .25)}"><b>GRANDE FINALE</b><span>${esc(R.nom)} vs ${esc(Tr.nom)} · ${F.dotation} €</span></div></div>
        <div class="prog">${F.programme.map((p, i) => `<span class="pill in-up" style="${d(i, 1.4, .12)}">${esc(p)}</span>`).join('')}</div>`,
     // 8 — to the draw

@@ -4,7 +4,10 @@
 // =====================================================================
 window.TEKKA = {
   nom: 'TEKKA WINTER',
+  sousTitre: 'TOURNOI DE FUTSAL',
   twitch: 'twitch.tv/teekkaa_',
+  site: 'TEKKAOFF.FR',
+  insta: '@tekka_academie',
   matchsParEquipe: 4,          // chaque équipe joue 4 matchs en poule unique
   qualifies: 8,                // les 8 premiers vont en quarts
   dureeAffiche: 60,            // secondes par équipe dans la scène "affiches"
@@ -12,40 +15,43 @@ window.TEKKA = {
   villes: {
     romilly: {
       nom: 'ROMILLY',
-      couleur: '#9D2BFF',
+      couleur: '#D9443A',
       poule: 'sam. 26 déc.',
       finale: 'dim. 27 déc.',
       // NOMS PROVISOIRES : remplace par les vraies équipes.
       // code = drapeau (code pays à 2 lettres, ou gb-eng, gb-sct...). Laisse '' si pas de drapeau.
+      // abbr = les 3 lettres en gros (comme sur les affiches Insta). Si absent : 3 premières lettres du nom.
+      // NOR et CHN (Romilly) viennent des affiches Insta. RDC : ville à confirmer.
       equipes: [
-        { nom: 'Brésil', code: 'br' },
-        { nom: 'Maroc', code: 'ma' },
-        { nom: 'Corée', code: 'kr' },
-        { nom: 'Chine', code: 'cn' },
-        { nom: 'Japon', code: 'jp' },
-        { nom: 'Sénégal', code: 'sn' },
-        { nom: 'Algérie', code: 'dz' },
-        { nom: 'Portugal', code: 'pt' },
-        { nom: 'Argentine', code: 'ar' },
+        { nom: 'Norvège', code: 'no', abbr: 'NOR' },
+        { nom: 'Chine', code: 'cn', abbr: 'CHN' },
+        { nom: 'RD Congo', code: 'cd', abbr: 'RDC' },
+        { nom: 'Maroc', code: 'ma', abbr: 'MAR' },
+        { nom: 'Japon', code: 'jp', abbr: 'JPN' },
+        { nom: 'Sénégal', code: 'sn', abbr: 'SEN' },
+        { nom: 'Algérie', code: 'dz', abbr: 'ALG' },
+        { nom: 'Portugal', code: 'pt', abbr: 'POR' },
+        { nom: 'Argentine', code: 'ar', abbr: 'ARG' },
       ],
     },
     troyes: {
       nom: 'TROYES',
-      couleur: '#22D3EE',
+      couleur: '#2F6BFF',
       poule: 'sam. 2 janv.',
       finale: 'dim. 3 janv.',
+      // COR, BRA et NOR (Troyes) viennent des affiches Insta, le reste est provisoire.
       equipes: [
-        { nom: 'France', code: 'fr' },
-        { nom: 'Espagne', code: 'es' },
-        { nom: 'Italie', code: 'it' },
-        { nom: 'Allemagne', code: 'de' },
-        { nom: 'Angleterre', code: 'gb-eng' },
-        { nom: 'Belgique', code: 'be' },
-        { nom: 'Pays-Bas', code: 'nl' },
-        { nom: "Côte d'Ivoire", code: 'ci' },
-        { nom: 'Cameroun', code: 'cm' },
-        { nom: 'Tunisie', code: 'tn' },
-        { nom: 'Mexique', code: 'mx' },
+        { nom: 'Corée', code: 'kr', abbr: 'COR' },
+        { nom: 'Brésil', code: 'br', abbr: 'BRA' },
+        { nom: 'Norvège', code: 'no', abbr: 'NOR' },
+        { nom: 'Allemagne', code: 'de', abbr: 'ALL' },
+        { nom: 'Angleterre', code: 'gb-eng', abbr: 'ANG' },
+        { nom: 'Belgique', code: 'be', abbr: 'BEL' },
+        { nom: 'France', code: 'fr', abbr: 'FRA' },
+        { nom: "Côte d'Ivoire", code: 'ci', abbr: 'CIV' },
+        { nom: 'Cameroun', code: 'cm', abbr: 'CMR' },
+        { nom: 'Tunisie', code: 'tn', abbr: 'TUN' },
+        { nom: 'Mexique', code: 'mx', abbr: 'MEX' },
       ],
     },
   },

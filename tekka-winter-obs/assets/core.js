@@ -1,7 +1,7 @@
 // Shared code for every Tekka Winter scene.
 (() => {
   const T = window.TEKKA;
-  const COLORS = ['#9d2bff', '#22d3ee', '#ff2e9a', '#2ef2a8'];
+  const COLORS = ['#d8b04a', '#2f6bff', '#e9dfc7', '#d9443a'];
   const Q = new URLSearchParams(location.search);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -13,22 +13,21 @@
   }
   addEventListener('resize', fit);
 
-  // ---------- background: Champions-League-like light curves
+  // ---------- background: arches fines sur les côtés, comme les affiches Insta
   function lines(seed = 1) {
-    let r = seed * 9301 + 49297;
-    const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-    let p = '';
-    for (let i = 0; i < 9; i++) {
-      const y0 = -200 + rnd() * 1400, y1 = -200 + rnd() * 1400, cx = 300 + rnd() * 1300, cy = -300 + rnd() * 1700;
-      const w = 1 + rnd() * 2.5, o = .18 + rnd() * .35;
-      p += `<path d="M-200 ${y0.toFixed(0)} Q ${cx.toFixed(0)} ${cy.toFixed(0)} 2120 ${y1.toFixed(0)}" stroke="url(#lg${i % 3})" stroke-width="${w.toFixed(1)}" opacity="${o.toFixed(2)}"/>`;
-    }
-    return `<svg class="bg-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none"><defs>
-      <linearGradient id="lg0"><stop offset="0" stop-color="#3b5bff" stop-opacity="0"/><stop offset=".5" stop-color="#7fa2ff"/><stop offset="1" stop-color="#3b5bff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="lg1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".6" stop-color="#22d3ee"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
-      <linearGradient id="lg2"><stop offset="0" stop-color="#9d2bff" stop-opacity="0"/><stop offset=".4" stop-color="#c07bff"/><stop offset="1" stop-color="#9d2bff" stop-opacity="0"/></linearGradient>
-      </defs>${p}</svg><div class="vignette"></div>`;
+    const side = (x0, dir) => {
+      const cols = ['#d8b04a', '#2f6bff', '#e9dfc7'];
+      return cols.map((c, k) => {
+        const x = x0 + dir * k * 14, top = 150 + k * 14, ctrl = 40 + k * 14, end = x0 + dir * (230 + k * 6);
+        const d = `M${x} 1120 V${top} Q${x} ${ctrl} ${end} ${ctrl - 20}`;
+        return `<path d="${d}" stroke="${c}" stroke-width="2" opacity=".45"/><path class="run" d="${d}" stroke="${c}" stroke-width="3" opacity=".9"/>`;
+      }).join('');
+    };
+    return `<svg class="bg-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none">${side(26, 1)}${side(1894, -1)}</svg><div class="grain"></div><div class="vignette"></div>`;
   }
+
+  // 3-letter code like the Insta posters (BRA, NOR, CHN...)
+  const abbr = t => (t.abbr || String(t.nom).normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3)).toUpperCase();
 
   // ---------- generated team emblems (outline crests, like the UCL draw icons)
   const SHAPES = [
@@ -49,8 +48,8 @@
     const c = color || COLORS[i % COLORS.length];
     const f = flag ? `<span class="flag"><img src="assets/flags/${esc(flag)}.svg" alt="" onerror="this.parentNode.remove()"></span>` : '';
     return `<span class="emb" style="width:${size}px;height:${size}px"><svg viewBox="0 0 100 100">
-      <path d="${a}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>
-      <path d="${b}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/></svg>${f}</span>`;
+      <path d="${a}" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="${b}" fill="none" stroke="#e9dfc7" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/></svg>${f}</span>`;
   }
 
   // ---------- teams
@@ -130,5 +129,5 @@
     s.classList.remove('go'); void s.offsetWidth; s.classList.add('go');
   }
 
-  window.TK = { T, Q, esc, fit, lines, emblem, teams, teamEmblem, cam, brand, load, save, watch, degrees, paired, feasible, refuse, randomPick, opponents, glitchText, sweep, COLORS, K };
+  window.TK = { abbr, T, Q, esc, fit, lines, emblem, teams, teamEmblem, cam, brand, load, save, watch, degrees, paired, feasible, refuse, randomPick, opponents, glitchText, sweep, COLORS, K };
 })();
