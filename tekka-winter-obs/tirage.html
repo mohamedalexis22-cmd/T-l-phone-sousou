@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekka Winter · Tirage au sort</title>
+<link rel="stylesheet" href="assets/core.css">
+<style>
+.head { position: absolute; left: 80px; top: 50px }
+.head .title { font-size: 84px }
+.count { position: absolute; left: 80px; top: 200px; font: 700 24px var(--ui); color: var(--dim) }
+.count b { color: #fff; font: 900 italic 40px var(--head); margin-right: 6px }
+/* the drawn team (left) */
+.ballot { position: absolute; left: 80px; top: 250px; width: 520px; height: 330px; padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center }
+.ballot .lab { font: 800 italic 28px var(--head); color: var(--cyan); letter-spacing: 1px }
+.ballot .nm { font: 900 italic 72px/0.95 var(--head); text-transform: uppercase; margin-top: 10px }
+.ballot .need { font: 700 22px var(--ui); color: var(--dim); margin-top: 10px }
+.ballot .empty { font: 800 italic 40px var(--head); color: rgba(255, 255, 255, .35) }
+.paper { animation: paper .9s cubic-bezier(.2, .9, .25, 1.2) both }
+@keyframes paper { 0% { opacity: 0; transform: translateY(80px) rotateX(80deg) scale(.6) } 60% { opacity: 1 } }
+/* grid of all teams x 4 matches */
+.grid { position: absolute; left: 660px; top: 120px; width: 1200px }
+.grid .hdr, .grid .tr { display: grid; grid-template-columns: 300px repeat(4, 1fr); gap: 6px; margin-bottom: 6px }
+.grid .hdr div { text-align: center; font: 800 italic 26px var(--head); padding: 8px 0; position: relative; background: var(--cell) }
+.grid .hdr div::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 5px; background: var(--c) }
+.grid .hdr div:first-child { background: var(--green); color: #031; }
+.grid .hdr div:first-child::before { display: none }
+.cellt { display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--cell); border: 1px solid var(--line); font: 800 italic 28px var(--head); text-transform: uppercase; transition: .3s; white-space: nowrap; overflow: hidden }
+.cellt.cur { background: linear-gradient(90deg, rgba(34, 211, 238, .35), rgba(4, 10, 70, .7)); border-color: var(--cyan); box-shadow: 0 0 24px rgba(34, 211, 238, .4) }
+.cellt.full { color: var(--green) }
+.slot { display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(4, 10, 70, .5); border: 1px solid var(--line); font: 800 italic 24px var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden }
+.slot.new { animation: land .9s cubic-bezier(.2, .9, .25, 1.3) both; background: rgba(255, 46, 154, .25); border-color: var(--pink) }
+@keyframes land { from { transform: scale(1.6); opacity: 0; filter: brightness(2) } }
+/* refusal banner */
+.ban { position: absolute; left: 80px; top: 600px; width: 520px; padding: 18px 22px; border-radius: 6px; background: rgba(255, 46, 154, .18); border: 2px solid var(--pink); font: 800 italic 30px/1.1 var(--head); animation: shake .5s }
+.ban small { display: block; font: 600 20px var(--ui); color: var(--dim); margin-top: 6px }
+.ban.ok { background: rgba(46, 242, 168, .14); border-color: var(--green) }
+@keyframes shake { 20%, 60% { transform: translateX(-10px) } 40%, 80% { transform: translateX(10px) } }
+.done { position: absolute; left: 660px; right: 320px; bottom: 30px; font-size: 34px !important; text-align: center; font: 900 italic 44px var(--head); color: var(--green); animation: inUp .8s both }
+/* operator panel (hidden on stream; press P in OBS "Interact") */
+#panel { position: fixed; right: 12px; bottom: 12px; width: 380px; z-index: 50; background: #0b0f2e; border: 1px solid #3a4590; border-radius: 12px; padding: 14px; font: 14px/1.4 var(--ui); color: #e8ecff; box-shadow: 0 10px 40px rgba(0, 0, 0, .6) }
+#panel h4 { font: 800 15px var(--ui); margin-bottom: 8px; display: flex; justify-content: space-between }
+#panel label { display: block; font-weight: 700; margin: 10px 0 4px }
+#panel select, #panel button { width: 100%; font: 15px var(--ui); padding: 10px; border-radius: 8px; border: 1px solid #3a4590; background: #151b4a; color: #fff; min-height: 44px }
+#panel button { cursor: pointer; font-weight: 700; margin-top: 6px }
+#panel button.go { background: #1730e6; border-color: #1730e6 }
+#panel button.warn { background: #3a0d26; border-color: #ff2e9a }
+#panel .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+#panel .hint { font-size: 12px; color: #9aa3d6; margin-top: 8px }
+#panel .err { color: #ff8cc6; font-weight: 700; margin-top: 6px; min-height: 18px }
+</style></head>
+<body>
+<div class="stage" id="st"></div>
+<div id="panel" hidden></div>
+<script src="config.js"></script><script src="assets/core.js"></script>
+<script>
+{
+  const { T, Q, esc, lines, cam, brand, teams, teamEmblem, load, save, watch, degrees, refuse, randomPick, opponents, sweep, K } = TK;
+  const st = document.getElementById('st'), panel = document.getElementById('panel');
+  st.innerHTML = lines(5) + brand(true) + '<div id="view"></div>' + cam(80, 770, 500, 281) + `<div class="handle">${esc(T.twitch)}</div>`;
+  TK.fit();
+  const view = document.getElementById('view');
+  let S = load(), lastKey = '', fresh = null;
+
+  function render() {
+    const v = S.ville, V = T.villes[v], ts = teams(v), n = ts.length, D = S[v], deg = degrees(n, D.matches);
+    const total = n * K / 2, done = D.matches.length, cur = D.current;
+    const lastM = D.matches[D.matches.length - 1];
+    let ballot;
+    if (cur !== null && cur !== undefined) {
+      const t = ts[cur];
+      ballot = `<div class="paper">${teamEmblem(t, 150)}</div><div class="lab">ÉQUIPE TIRÉE</div><div class="nm">${esc(t.nom)}</div><div class="need">${deg[cur] >= K ? 'Ses ' + K + ' matchs sont tirés' : 'Il lui manque ' + (K - deg[cur]) + ' adversaire' + (K - deg[cur] > 1 ? 's' : '')}</div>`;
+    } else ballot = done >= total ? `<div class="lab" style="font-size:40px;color:var(--green)">TIRAGE TERMINÉ</div>` : `<div class="empty">ON PLONGE LA MAIN<br>DANS LE BOCAL…</div>`;
+    const cols = ['MATCH 1', 'MATCH 2', 'MATCH 3', 'MATCH 4'].slice(0, K);
+    const rowH = Math.min(78, Math.floor((900 - 60) / n) - 6);
+    view.innerHTML = `<div class="head"><div class="kicker">TIRAGE AU SORT · POULE UNIQUE</div><div class="title" style="color:${V.couleur}">${esc(V.nom)}</div></div>
+      <div class="count"><b>${done}/${total}</b> matchs tirés · ${esc(V.poule)}</div>
+      <div class="ballot pot" style="--c:${V.couleur}">${ballot}</div>
+      ${D.msg ? `<div class="ban ${D.msg.ok ? 'ok' : ''}">${esc(D.msg.t)}<small>${esc(D.msg.s || '')}</small></div>` : ''}
+      <div class="grid"><div class="hdr"><div>${n} ÉQUIPES</div>${cols.map((c, i) => `<div style="--c:${TK.COLORS[i]}">${c}</div>`).join('')}</div>
+      ${ts.map((t, i) => {
+        const op = opponents(D.matches, i);
+        return `<div class="tr" style="height:${rowH}px"><div class="cellt ${i === cur ? 'cur' : ''} ${deg[i] >= K ? 'full' : ''}">${teamEmblem(t, rowH - 22)}${esc(t.nom)}</div>
+          ${cols.map((_, k) => { const o = op[k]; if (o === undefined) return '<div class="slot"></div>';
+            const isNew = fresh && lastM && ((lastM[0] === i && lastM[1] === o) || (lastM[1] === i && lastM[0] === o));
+            return `<div class="slot ${isNew ? 'new' : ''}">${teamEmblem(ts[o], rowH - 30)}${esc(ts[o].nom)}</div>` }).join('')}</div>`;
+      }).join('')}</div>
+      ${done >= total ? '<div class="done">LES ' + total + ' MATCHS SONT CONNUS · RENDEZ-VOUS SUR LE TERRAIN</div>' : ''}`;
+    fresh = null;
+    if (!panel.hidden) drawPanel();
+  }
+
+  // ---------- operator actions
+  function commit(msg) { S[S.ville].msg = msg; save(S); lastKey = JSON.stringify(load()); render() }
+  function pickTeam(i) { const D = S[S.ville]; D.current = i; fresh = 'team'; sweep(st, T.villes[S.ville].couleur); commit(null) }
+  function pickOpp(b) {
+    const v = S.ville, n = teams(v).length, D = S[v], a = D.current;
+    if (a === null || a === undefined) return;
+    const why = refuse(n, D.matches, a, b), nm = teams(v)[b].nom;
+    if (why) return commit({ t: nm.toUpperCase() + ' : ON REMET LE PAPIER', s: why });
+    D.matches.push([a, b]); fresh = 'match';
+    const deg = degrees(n, D.matches);
+    let m = { ok: true, t: teams(v)[a].nom.toUpperCase() + ' — ' + nm.toUpperCase(), s: 'Nouveau match' };
+    if (deg[a] >= K) { D.current = null; m.s = 'Ses ' + K + ' adversaires sont connus' }
+    commit(m);
+  }
+  function autoOne() {
+    const v = S.ville, ts = teams(v), n = ts.length, D = S[v];
+    let deg = degrees(n, D.matches);
+    if (D.current === null || D.current === undefined || deg[D.current] >= K) {
+      const left = ts.filter(t => deg[t.i] < K); if (!left.length) return;
+      return pickTeam(left[Math.floor(Math.random() * left.length)].i);
+    }
+    const b = randomPick(n, D.matches, D.current); if (b !== null) pickOpp(b);
+  }
+  function undo() { const D = S[S.ville]; const m = D.matches.pop(); if (m) D.current = m[0]; commit(null) }
+  let resetArmed = 0;
+  function reset(btn) {
+    if (Date.now() - resetArmed > 3000) { resetArmed = Date.now(); btn.textContent = 'Sûr ? Clique encore'; return }
+    S[S.ville] = { matches: [], current: null, msg: null }; commit(null);
+  }
+
+  function drawPanel() {
+    const v = S.ville, ts = teams(v), n = ts.length, D = S[v], deg = degrees(n, D.matches), cur = D.current;
+    const opts = ts.map(t => `<option value="${t.i}">${esc(t.nom)} (${deg[t.i]}/${K})</option>`).join('');
+    panel.innerHTML = `<h4>Régie du tirage <span>P = cacher</span></h4>
+      <div class="two"><button id="vr" class="${v === 'romilly' ? 'go' : ''}">${esc(T.villes.romilly.nom)}</button><button id="vt" class="${v === 'troyes' ? 'go' : ''}">${esc(T.villes.troyes.nom)}</button></div>
+      <label for="pt">1. Équipe sortie du bocal</label><select id="pt">${opts}</select><button id="bt" class="go">Afficher l'équipe</button>
+      <label for="po">2. Adversaire sorti du bocal${cur !== null && cur !== undefined ? ' pour ' + esc(ts[cur].nom) : ''}</label><select id="po">${opts}</select><button id="bo" class="go" ${cur === null || cur === undefined ? 'disabled' : ''}>Valider le match</button>
+      <div class="err">${D.msg && !D.msg.ok ? esc(D.msg.s) : ''}</div>
+      <div class="two"><button id="ba">Tirage auto (1 étape)</button><button id="bu">Annuler le dernier</button></div>
+      <div class="two"><button id="bf">Tout finir en auto</button><button id="bc">Effacer le message</button></div>
+      <button id="br" class="warn">Recommencer ${esc(T.villes[v].nom)}</button>
+      <div class="hint">L'écran refuse tout seul un papier impossible (même équipe, match déjà tiré, équipe complète, ou match qui bloquerait la fin du tirage). Raccourcis : A = auto, U = annuler.</div>`;
+    const $ = id => panel.querySelector('#' + id);
+    if (cur !== null && cur !== undefined) $('pt').value = cur;
+    $('vr').onclick = () => { S.ville = 'romilly'; commit(S.romilly.msg) };
+    $('vt').onclick = () => { S.ville = 'troyes'; commit(S.troyes.msg) };
+    $('bt').onclick = () => pickTeam(+$('pt').value);
+    $('bo').onclick = () => pickOpp(+$('po').value);
+    $('ba').onclick = autoOne; $('bu').onclick = undo;
+    $('bf').onclick = () => { let g = 0; while (S[S.ville].matches.length < n * K / 2 && g++ < 200) autoOne() };
+    $('bc').onclick = () => commit(null);
+    $('br').onclick = e => reset(e.target);
+  }
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return;
+    const k = e.key.toLowerCase();
+    if (k === 'p') { panel.hidden = !panel.hidden; render() }
+    else if (k === 'a') autoOne(); else if (k === 'u') undo();
+  });
+  if (Q.get('regie') === '1') panel.hidden = false;
+  if (Q.get('ville')) S.ville = Q.get('ville');
+  watch(s => { const key = JSON.stringify(s); if (key !== lastKey) { lastKey = key; S = s; if (Q.get('ville')) S.ville = Q.get('ville'); render() } });
+  render();
+}
+</script>
+</body></html>

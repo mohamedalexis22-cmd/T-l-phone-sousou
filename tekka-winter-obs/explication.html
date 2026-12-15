@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekka Winter · Explication</title>
+<link rel="stylesheet" href="assets/core.css">
+<style>
+.slide { position: absolute; inset: 0 }
+.head { position: absolute; left: 120px; top: 96px }
+.head .title { font-size: 104px; margin-top: 6px }
+.dots { position: absolute; left: 120px; bottom: 54px; display: flex; gap: 10px; z-index: 6 }
+.dots i { width: 34px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .2); transition: .4s }
+.dots i.on { background: var(--cyan); width: 70px }
+.line-draw { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: draw 1.2s ease forwards }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+.big { font: 900 italic 220px/0.85 var(--head) }
+.sub { font: 600 30px/1.35 var(--ui); color: var(--dim); max-width: 760px }
+.city { position: absolute; top: 330px; width: 560px; height: 520px; padding: 34px 36px }
+.city h3 { font: 900 italic 64px var(--head); letter-spacing: 1px }
+.city .n { position: absolute; right: 34px; top: 10px; font: 900 italic 150px var(--head); color: var(--c) }
+.city .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 14px; margin-top: 40px; justify-items: center }
+.city .grid div { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 700 18px var(--ui) }
+.tl { position: absolute; left: 120px; top: 380px; width: 1680px; height: 300px }
+.node { position: absolute; top: 0; width: 300px; transform: translateX(-50%); text-align: center }
+.node .d { font: 900 italic 46px var(--head); color: var(--c) }
+.node .dot { width: 34px; height: 34px; border-radius: 50%; margin: 18px auto; background: var(--c); box-shadow: 0 0 0 8px rgba(255, 255, 255, .08), 0 0 30px var(--c) }
+.node .w { font: 900 italic 40px var(--head); text-transform: uppercase }
+.node .s { font: 600 22px var(--ui); color: var(--dim); margin-top: 4px }
+.table { position: absolute; left: 120px; top: 330px; width: 800px }
+.row { display: flex; align-items: center; height: 58px; margin-bottom: 8px; padding: 0 22px; gap: 20px; border-radius: 4px; background: var(--cell); border-left: 6px solid var(--c); font: 800 italic 34px var(--head) }
+.row .bar { flex: 1; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .08); overflow: hidden }
+.row .bar i { display: block; height: 100%; background: var(--c); animation: grow 1s both }
+@keyframes grow { from { width: 0 } }
+.row .tag { font: 800 18px var(--ui); letter-spacing: .5px; color: var(--c); width: 150px; text-align: right }
+.verdict { position: absolute; left: 1000px; top: 360px; width: 320px }
+.bracket { position: absolute; left: 100px; top: 320px; width: 1240px; height: 700px }
+.m { position: absolute; width: 270px; height: 104px; display: flex; flex-direction: column; justify-content: center; padding: 0 20px; gap: 6px }
+.m div { font: 800 italic 30px var(--head); display: flex; justify-content: space-between }
+.m div span { color: var(--dim); font-size: 24px }
+.trophy { position: absolute; display: grid; place-items: center; text-align: center }
+.vs { position: absolute; left: 50%; top: 470px; transform: translateX(-50%); font: 900 italic 190px var(--head); color: var(--pink); text-shadow: 0 0 60px rgba(255, 46, 154, .6) }
+.champ { position: absolute; top: 280px; width: 560px; height: 370px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px }
+.champ b { font: 900 italic 66px/0.95 var(--head); text-align: center }
+.prize { position: absolute; left: 120px; top: 300px; font: 900 italic 300px/0.85 var(--head); background: linear-gradient(180deg, #fff 30%, #ffd23f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 10px 40px rgba(255, 210, 63, .35)) }
+.prog { position: absolute; left: 120px; top: 640px; display: flex; flex-wrap: wrap; gap: 14px; width: 1150px }
+.flow { position: absolute; left: 860px; top: 310px; display: flex; flex-direction: column; gap: 22px; width: 440px }
+.flow .pot { padding: 20px 26px }
+.flow .pot b { display: block; font: 900 italic 44px var(--head) }
+.flow .pot span { font: 600 22px var(--ui); color: var(--dim) }
+</style></head>
+<body>
+<div class="stage" id="st"></div>
+<script src="config.js"></script><script src="assets/core.js"></script>
+<script>
+{
+  const { T, Q, esc, lines, cam, brand, teams, teamEmblem, emblem, sweep } = TK;
+  const R = T.villes.romilly, Tr = T.villes.troyes, F = T.grandeFinale;
+  const nR = R.equipes.length, nT = Tr.equipes.length, N = nR + nT, K = T.matchsParEquipe, Qn = T.qualifies;
+  const head = (k, t) => `<div class="head"><div class="kicker in-left">${k}</div><div class="title in-left" style="animation-delay:.12s">${t}</div></div>`;
+  const d = (i, base = .3, step = .08) => `animation-delay:${(base + i * step).toFixed(2)}s`;
+
+  const cityCard = (key, x, delay) => {
+    const v = T.villes[key], ts = teams(key);
+    return `<div class="city pot in-up" style="left:${x}px;--c:${v.couleur};${d(0, delay)}"><h3>${esc(v.nom)}</h3>
+      <div class="n" data-count="${ts.length}">0</div>
+      <div class="grid">${ts.map((t, i) => `<div class="in-zoom" style="${d(i, delay + .4, .07)}">${teamEmblem(t, 64)}${esc(t.nom)}</div>`).join('')}</div></div>`;
+  };
+
+  const SLIDES = [
+    // 0 — intro
+    () => `<img src="assets/logo_winter.png" class="in-zoom" style="position:absolute;left:120px;top:250px;width:760px">
+      <div style="position:absolute;left:130px;top:620px"><div class="kicker in-left" style="animation-delay:.5s">LE TOURNOI</div>
+      <div class="title in-left" style="animation-delay:.65s">COMMENT <b>ÇA</b> MARCHE ?</div>
+      <div class="sub in-up" style="margin-top:22px;animation-delay:.9s">${N} équipes, 2 villes, 1 grande finale à ${esc(F.lieu.toLowerCase().replace(/^./, c => c.toUpperCase()))} le ${esc(F.date)}.</div></div>`,
+    // 1 — teams & cities
+    () => head('LES ÉQUIPES', `${N} ÉQUIPES · <b>2</b> VILLES`) + cityCard('romilly', 120, .2) + cityCard('troyes', 740, .5),
+    // 2 — calendar
+    () => {
+      const ev = [
+        [R.poule, R.nom, 'Poule unique · ' + K + ' matchs', R.couleur],
+        [R.finale, R.nom, 'Quarts · demis · finale', R.couleur],
+        [Tr.poule, Tr.nom, 'Poule unique · ' + K + ' matchs', Tr.couleur],
+        [Tr.finale, Tr.nom, 'Quarts · demis · finale', Tr.couleur],
+        [F.date, 'GRANDE FINALE', F.lieu.toLowerCase().replace(/^./, c => c.toUpperCase()) + ' · ' + F.dotation + ' €', '#ff2e9a'],
+      ];
+      return head('LE CALENDRIER', 'QUATRE WEEK-ENDS <b>DE</b> FOOT') + `<div class="tl">
+        <svg style="position:absolute;left:0;top:98px;width:1680px;height:20px;overflow:visible"><path class="line-draw" d="M120 10H1560" stroke="url(#tlg)" stroke-width="6" stroke-linecap="round"/>
+        <defs><linearGradient id="tlg"><stop offset="0" stop-color="${R.couleur}"/><stop offset=".55" stop-color="${Tr.couleur}"/><stop offset="1" stop-color="#ff2e9a"/></linearGradient></defs></svg>
+        ${ev.map(([dt, w, s, c], i) => `<div class="node in-up" style="left:${120 + i * 360}px;--c:${c};${d(i, .5, .25)}"><div class="d">${esc(dt.toUpperCase())}</div><div class="dot"></div><div class="w">${esc(w)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>`;
+    },
+    // 3 — single league: 4 opponents each
+    () => {
+      const ts = teams('romilly'), me = ts[0], opp = ts.slice(1, 5);
+      const cx = 930, cy = 500, pos = [[-300, -170], [300, -170], [-300, 180], [300, 180]];
+      return head('LE SAMEDI', 'POULE <b>UNIQUE</b>') + `
+        <div class="sub in-up" style="position:absolute;left:120px;top:330px;width:360px;${d(0, .4)}">Chaque équipe joue <b style="color:#fff">${K} matchs</b> contre ${K} adversaires différents.<br><br>Les adversaires sont <b style="color:#fff">tirés au sort en direct</b>, dans le bocal.</div>
+        <svg style="position:absolute;inset:0;width:1920px;height:1080px">${pos.map(([x, y], i) => `<path class="line-draw" style="${d(i, .9, .2)}" d="M${cx} ${cy}L${cx + x} ${cy + y}" stroke="${TK.COLORS[i]}" stroke-width="4" stroke-dasharray="2000"/>`).join('')}</svg>
+        <div class="in-zoom" style="position:absolute;left:${cx - 90}px;top:${cy - 110}px;text-align:center;${d(0, .5)}">${teamEmblem(me, 180)}<div style="font:900 italic 44px var(--head);margin-top:6px">${esc(me.nom.toUpperCase())}</div></div>
+        ${opp.map((t, i) => `<div class="pot in-zoom" style="position:absolute;left:${cx + pos[i][0] - 120}px;top:${cy + pos[i][1] - 60}px;width:240px;padding:14px;display:flex;gap:14px;align-items:center;--c:${TK.COLORS[i]};${d(i, 1.1, .2)}">${teamEmblem(t, 70)}<div><div style="font:700 16px var(--ui);color:var(--dim)">MATCH ${i + 1}</div><div style="font:800 italic 32px var(--head)">${esc(t.nom.toUpperCase())}</div></div></div>`).join('')}`;
+    },
+    // 4 — one table, top 8 qualify
+    () => {
+      const rows = Array.from({ length: nR }, (_, i) => i);
+      return head('LE CLASSEMENT', 'UN SEUL <b>CLASSEMENT</b>') + `<div class="table">${rows.map(i => {
+        const ok = i < Qn, c = ok ? 'var(--green)' : 'var(--pink)';
+        return `<div class="row in-left" style="--c:${c};${d(i, .3, .09)}"><span style="width:60px">${i + 1}${i ? 'e' : 'er'}</span><span class="bar"><i style="width:${96 - i * 9}%;${d(i, .6, .09)}"></i></span><span class="tag">${ok ? 'QUARTS' : 'ÉLIMINÉ'}</span></div>`;
+      }).join('')}</div>
+      <div class="verdict"><div class="pot in-up" style="--c:var(--green);padding:24px;${d(0, 1.3)}"><div class="big" style="font-size:120px;color:var(--green)">TOP ${Qn}</div><div class="sub" style="font-size:24px">qualifiés pour les quarts du dimanche</div></div>
+      <div class="sub in-up" style="font-size:22px;margin-top:26px;${d(1, 1.5)}">${esc(R.nom)} : ${nR} équipes, ${nR - Qn} éliminée${nR - Qn > 1 ? 's' : ''}<br>${esc(Tr.nom)} : ${nT} équipes, ${nT - Qn} éliminée${nT - Qn > 1 ? 's' : ''}</div></div>`;
+    },
+    // 5 — Sunday knockout bracket
+    () => {
+      const qf = [[1, 8], [4, 5], [2, 7], [3, 6]];
+      const X = [0, 400, 800], H = 104, y = i => 20 + i * 150, y2 = i => 95 + i * 300, y3 = 245;
+      let svg = '', box = '';
+      qf.forEach(([a, b], i) => { box += `<div class="m pot in-left" style="left:${X[0]}px;top:${y(i)}px;--c:var(--violet);${d(i, .3, .12)}"><div><b>${a}<sup>${a > 1 ? 'e' : 'er'}</sup></b><span>QUART ${i + 1}</span></div><div><b>${b}<sup>e</sup></b></div></div>`; svg += `<path class="line-draw" style="${d(i, .9, .1)}" d="M${X[0] + 270} ${y(i) + H / 2}H${X[0] + 335}V${y2(i >> 1) + H / 2}H${X[1]}" stroke="#9d2bff" stroke-width="4" fill="none"/>` });
+      [0, 1].forEach(i => { box += `<div class="m pot in-left" style="left:${X[1]}px;top:${y2(i)}px;--c:var(--cyan);${d(i, 1.3, .15)}"><div>VAINQ. Q${i * 2 + 1} <span>DEMI ${i + 1}</span></div><div>VAINQ. Q${i * 2 + 2}</div></div>`; svg += `<path class="line-draw" style="${d(i, 1.7, .1)}" d="M${X[1] + 270} ${y2(i) + H / 2}H${X[1] + 335}V${y3 + H / 2}H${X[2]}" stroke="#22d3ee" stroke-width="4" fill="none"/>` });
+      box += `<div class="m pot in-zoom" style="left:${X[2]}px;top:${y3}px;--c:var(--pink);${d(0, 2.1)}"><div>VAINQ. D1 <span>FINALE</span></div><div>VAINQ. D2</div></div>`;
+      box += `<div class="trophy in-zoom" style="left:${X[2] + 40}px;top:${y3 + 140}px;width:190px;${d(0, 2.5)}">${emblem(10, 110, '', '#ffd23f')}<div style="font:900 italic 30px var(--head);margin-top:8px">CHAMPION<br>DE LA VILLE</div></div>`;
+      return head('LE DIMANCHE', 'PHASE <b>FINALE</b>') + `<div class="bracket"><svg style="position:absolute;inset:0;width:1240px;height:700px;overflow:visible">${svg}</svg>${box}</div>`;
+    },
+    // 6 — two champions
+    () => head('ET APRÈS ?', 'LES DEUX <b>CHAMPIONS</b>') +
+      `<div class="champ pot in-left" style="left:120px;--c:${R.couleur};${d(0, .3)}">${emblem(10, 150, '', R.couleur)}<b>CHAMPION<br>DE ${esc(R.nom)}</b></div>
+       <div class="champ pot in-up" style="left:1240px;--c:${Tr.couleur};${d(0, .6)}">${emblem(10, 150, '', Tr.couleur)}<b>CHAMPION<br>DE ${esc(Tr.nom)}</b></div>
+       <div class="vs in-zoom" style="left:960px;top:360px;${d(0, 1)}">VS</div>
+       <div class="sub in-up" style="position:absolute;left:120px;top:800px;max-width:1100px;font-size:34px;color:#fff;${d(0, 1.3)}">Ils se retrouvent pour la <b style="color:var(--pink)">GRANDE FINALE</b> · ${esc(F.date)} · ${esc(F.lieu)}</div>`,
+    // 7 — final day & prize
+    () => head(`${F.date.toUpperCase()} · ${F.lieu}`, 'LA GRANDE <b>FINALE</b>') +
+      `<div class="prize in-zoom" style="${d(0, .4)}"><span data-count="${F.dotation}">0</span> €</div>
+       <div class="flow"><div class="pot in-left" style="--c:#8a90b8;${d(0, .8)}"><b>LEVER DE RIDEAU</b><span>${esc(F.leverDeRideau)}</span></div>
+       <div class="pot in-left" style="--c:var(--pink);${d(1, .8, .25)}"><b>GRANDE FINALE</b><span>${esc(R.nom)} vs ${esc(Tr.nom)} · ${F.dotation} €</span></div></div>
+       <div class="prog">${F.programme.map((p, i) => `<span class="pill in-up" style="${d(i, 1.4, .12)}">${esc(p)}</span>`).join('')}</div>`,
+    // 8 — to the draw
+    () => `<div style="position:absolute;left:120px;top:330px"><div class="kicker in-left">ON Y VA</div>
+      <div class="title in-left" style="font-size:150px;animation-delay:.15s">PLACE AU<br><b>TIRAGE</b> AU SORT</div></div>
+      <img src="assets/logo_winter.png" class="in-zoom" style="position:absolute;left:1180px;top:200px;width:560px;animation-delay:.4s">`,
+  ];
+
+  const st = document.getElementById('st');
+  st.innerHTML = lines(3) + brand(false) + `<div id="sl" class="slide"></div><div class="dots">${SLIDES.map(() => '<i></i>').join('')}</div>` + cam(1340, 700, 520, 293) + `<div class="handle">${esc(T.twitch)}</div>`;
+  TK.fit();
+  const sl = document.getElementById('sl'), dots = [...document.querySelectorAll('.dots i')];
+  let cur = -1;
+  const count = () => sl.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, t0 = performance.now();
+    const f = now => { const p = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f) };
+    setTimeout(() => requestAnimationFrame(f), 500);
+  });
+  function show(i) {
+    i = (i + SLIDES.length) % SLIDES.length; if (i === cur) return; cur = i;
+    sweep(st, TK.COLORS[i % 4]);
+    setTimeout(() => { sl.innerHTML = SLIDES[i](); dots.forEach((d, k) => d.classList.toggle('on', k === i)); count() }, 260);
+    try { localStorage.setItem('tekkaWinter.slide', i) } catch { }
+  }
+  addEventListener('keydown', e => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) show(cur + 1);
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) show(cur - 1);
+    else if (/^[1-9]$/.test(e.key)) show(+e.key - 1);
+  });
+  addEventListener('click', () => show(cur + 1));
+  show(+(Q.get('slide') || 1) - 1);
+  const auto = parseFloat(Q.get('auto') || '0');
+  if (auto) setInterval(() => show(cur + 1), auto * 1000);
+}
+</script>
+</body></html>

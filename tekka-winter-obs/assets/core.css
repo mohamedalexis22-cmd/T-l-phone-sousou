@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Montserrat:wght@500;600;700;800&display=swap');
+
+:root {
+  --deep: #02041c;
+  --navy: #060b4a;
+  --blue: #0d1fb0;
+  --royal: #1730e6;
+  --violet: #9d2bff;
+  --cyan: #22d3ee;
+  --pink: #ff2e9a;
+  --green: #2ef2a8;
+  --white: #f4f6ff;
+  --dim: rgba(220, 228, 255, .62);
+  --line: rgba(120, 150, 255, .28);
+  --cell: rgba(4, 10, 70, .72);
+  --head: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --ui: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--deep); color: var(--white); font-family: var(--ui) }
+
+/* 1920x1080 stage, scaled to the window (1:1 in OBS) */
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+  background: radial-gradient(120% 90% at 70% 20%, #1426c9 0%, #0a138a 32%, #050a4a 62%, #02041c 100%) }
+.bg-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.bg-lines path { fill: none; stroke-linecap: round; animation: drift 14s ease-in-out infinite alternate }
+.bg-lines path:nth-child(2n) { animation-duration: 19s }
+.bg-lines path:nth-child(3n) { animation-duration: 23s; animation-direction: alternate-reverse }
+@keyframes drift { from { transform: translate(0, 0) } to { transform: translate(-60px, 26px) } }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0, 0, 10, .7) 100%) }
+
+/* brand corner */
+.brand { position: absolute; right: 56px; top: 44px; height: 64px; display: flex; align-items: center; gap: 18px; z-index: 5 }
+.brand img { height: 64px; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .5)) }
+.brand .winter { height: 70px }
+.handle { position: absolute; right: 56px; bottom: 36px; font: 600 22px var(--ui); color: var(--dim); letter-spacing: .5px; z-index: 5 }
+
+/* camera window: put the camera source ABOVE this browser source in OBS, sized to the frame */
+.cam { position: absolute; z-index: 4; border-radius: 14px; pointer-events: none }
+.cam::before { content: ''; position: absolute; inset: -4px; border-radius: 18px; padding: 4px;
+  background: linear-gradient(135deg, var(--violet), var(--cyan) 50%, var(--pink));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  box-shadow: 0 0 40px rgba(60, 120, 255, .45) }
+.cam .hole { position: absolute; inset: 0; border-radius: 14px; background: rgba(2, 4, 28, .55); display: grid; place-items: center;
+  font: 800 26px var(--head); letter-spacing: 4px; color: rgba(255, 255, 255, .25) }
+.cam .tag { position: absolute; left: 18px; top: -18px; background: var(--pink); color: #fff; font: 800 italic 20px var(--head);
+  padding: 4px 14px; border-radius: 6px; letter-spacing: 1px }
+.cam .tag i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fff; margin-right: 8px; animation: blink 1.2s infinite }
+@keyframes blink { 50% { opacity: .2 } }
+
+/* headings */
+.kicker { font: 800 italic 34px var(--head); letter-spacing: 1px; color: var(--cyan); text-transform: uppercase }
+.title { font: 900 italic 118px/0.92 var(--head); text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 6px 30px rgba(0, 0, 40, .6) }
+.title b { color: var(--pink); font-weight: 900 }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 8px; background: rgba(255, 255, 255, .08);
+  border: 1px solid var(--line); font: 700 22px var(--ui) }
+
+/* bars like the UCL pot headers */
+.pot { position: relative; background: var(--cell); border: 1px solid var(--line); border-radius: 4px }
+.pot::before { content: ''; position: absolute; left: -1px; right: -1px; top: -7px; height: 6px; background: var(--c, var(--violet)) }
+
+/* team emblem */
+.emb { display: inline-grid; place-items: center; position: relative; flex: none }
+.emb svg { width: 100%; height: 100%; overflow: visible }
+.emb .flag { position: absolute; right: -10%; top: -10%; width: 46%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); background: #fff }
+.emb .flag img { width: 100%; height: 100%; object-fit: cover }
+
+/* reveal animations */
+.in-up { animation: inUp .7s cubic-bezier(.2, .9, .25, 1.15) both }
+.in-left { animation: inLeft .7s cubic-bezier(.2, .9, .25, 1) both }
+.in-zoom { animation: inZoom .8s cubic-bezier(.2, .9, .25, 1.2) both }
+.in-fade { animation: inFade .8s ease both }
+@keyframes inUp { from { opacity: 0; transform: translateY(60px) } }
+@keyframes inLeft { from { opacity: 0; transform: translateX(-120px) skewX(-8deg) } }
+@keyframes inZoom { from { opacity: 0; transform: scale(.4) } }
+@keyframes inFade { from { opacity: 0 } }
+
+/* light sweep across the screen on transitions */
+.sweep { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden }
+.sweep i { position: absolute; top: -10%; bottom: -10%; width: 34%; transform: skewX(-18deg) translateX(-160%);
+  background: linear-gradient(90deg, transparent, var(--c, var(--cyan)), transparent); opacity: .9; mix-blend-mode: screen }
+.sweep.go i { animation: sweep .9s cubic-bezier(.6, 0, .3, 1) forwards }
+.sweep.go i:nth-child(2) { animation-delay: .08s; --c: var(--violet) }
+.sweep.go i:nth-child(3) { animation-delay: .16s; --c: var(--pink) }
+@keyframes sweep { to { transform: skewX(-18deg) translateX(420%) } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important } }

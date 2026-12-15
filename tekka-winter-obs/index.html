@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tekka Winter OBS</title>
+<meta name="claude:search" content="Habillage de live pour un tournoi de foot : écran d'attente, présentation animée du tournoi, tirage au sort en direct et affiches de chaque équipe. Style soirée de tirage de Ligue des champions, bleu nuit avec traits de lumière. Pages 1920x1080 à mettre en sources navigateur dans OBS ou Streamlabs.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Montserrat:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#02041c radial-gradient(120% 80% at 80% 0%,#1426c9 0%,#060b4a 45%,#02041c 100%) fixed;color:#f4f6ff;font:16px/1.55 Montserrat,Arial,sans-serif}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.top img{height:90px}
+h1{font:900 italic clamp(44px,7vw,88px)/.95 'Barlow Condensed',Impact,sans-serif;margin:18px 0 10px;text-transform:uppercase}
+p{max-width:68ch;color:#c9d1ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+a.card{display:block;text-decoration:none;color:inherit;padding:22px;border-radius:6px;background:rgba(4,10,70,.72);border:1px solid rgba(120,150,255,.3);border-top:6px solid var(--c);min-height:44px}
+a.card:hover,a.card:focus-visible{outline:2px solid var(--c)}
+.card b{display:block;font:900 italic 38px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.card span{color:#aeb7ea;font-size:15px}
+h2{font:900 italic 44px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:48px 0 12px}
+ol{padding-left:1.3em;max-width:72ch}li{margin:8px 0}
+code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+</style>
+<div class="band">
+  <div class="top"><img src="assets/logo_winter.png" alt="Tekka Winter"><img src="assets/logo_tekka.png" alt="Tekka"></div>
+  <h1>Habillage du live</h1>
+  <p>Quatre scènes en 1920×1080, même DA « soirée de tirage ». Clique pour voir chaque scène en grand. Dans OBS, chaque page devient une source navigateur.</p>
+  <div class="grid">
+    <a class="card" style="--c:#ff2e9a" href="attente.html?min=5"><b>Attente</b><span>Le live va bientôt commencer, avec compte à rebours (<code>?min=5</code>).</span></a>
+    <a class="card" style="--c:#9d2bff" href="explication.html"><b>Explication</b><span>9 écrans animés. Flèche droite ou clic = écran suivant.</span></a>
+    <a class="card" style="--c:#22d3ee" href="tirage.html?regie=1"><b>Tirage au sort</b><span>Grille des 4 matchs de chaque équipe. Touche P = régie.</span></a>
+    <a class="card" style="--c:#2ef2a8" href="affiches.html?t=8"><b>Affiches</b><span>Chaque équipe et ses 4 adversaires, change toutes les minutes.</span></a>
+  </div>
+
+  <h2>Dans OBS ou Streamlabs</h2>
+  <ol>
+    <li>Ajoute une source <b>Navigateur</b>, coche <b>Fichier local</b> et choisis la page (ex. <code>tirage.html</code>). Largeur 1920, hauteur 1080.</li>
+    <li>Ajoute ta caméra <b>au-dessus</b> de la source navigateur et cale-la dans le cadre « CAMÉRA ». Pour enlever le cadre : décoche Fichier local et ajoute <code>?cam=0</code> à l'adresse.</li>
+    <li><b>Explication</b> : clic droit sur la source, <b>Interagir</b>, puis flèche droite ou clic pour passer à l'écran suivant. Défilement auto toutes les 20 s : <code>?auto=20</code>.</li>
+    <li><b>Tirage</b> : clic droit, <b>Interagir</b>, appuie sur <b>P</b> pour la régie (invisible sur le live tant qu'elle est fermée). Choisis la ville, l'équipe sortie du bocal, puis chaque adversaire tiré. Un papier impossible est refusé à l'écran et on le remet dans le bocal.</li>
+    <li><b>Affiches</b> : lit le tirage tout seul et passe à l'équipe suivante toutes les 60 s (<code>?t=60</code>, ou une seule ville : <code>?ville=troyes</code>).</li>
+    <li>Les noms d'équipes, dates et règles se changent dans <code>config.js</code>, puis clic droit sur la source, <b>Actualiser</b>.</li>
+  </ol>
+  <p style="font-size:14px">Noms d'équipes provisoires, à remplacer dans config.js.</p>
+</div>
