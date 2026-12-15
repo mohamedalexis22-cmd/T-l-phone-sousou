@@ -57,6 +57,26 @@ h1 em { font-style: inherit; font-size: 196px; background: linear-gradient(180de
 .card.hot .what { padding-right: 170px }
 .card.hot .hr { font-size: 70px }
 .day b { font: italic 800 50px/1 var(--head) !important; letter-spacing: 1px !important }
+
+/* samedi encore plus en avant */
+.list { gap: 16px }
+.card { height: 122px }
+.card .hr { font-size: 52px }
+.card.hot { height: 280px; margin: 10px -22px; transform: rotate(-1deg) !important; --c: var(--gold);
+  border: 2px solid #e3c06a; border-top: 2px solid #e3c06a;
+  background: radial-gradient(120% 140% at 85% 50%, rgba(216,176,74,.28), transparent 55%), linear-gradient(110deg, #13204f, #0a0f26 60%, #08090d);
+  box-shadow: 0 0 0 6px rgba(216,176,74,.12), 0 0 90px rgba(216,176,74,.45), 0 0 160px rgba(47,107,255,.35), 0 24px 60px rgba(0,0,0,.7) }
+.card.hot { grid-template-columns: 340px 1fr }
+.card.hot .tag { top: 26px; left: 38px; font: 700 20px var(--head); letter-spacing: 5px; padding: 6px 14px; box-shadow: 0 0 24px rgba(217,68,58,.6) }
+.card.hot .day { padding-left: 38px; padding-top: 40px }
+.card.hot .day b { font-size: 78px !important; color: #f3d98a; text-shadow: 0 0 30px rgba(216,176,74,.5) }
+.card.hot .day small { font-size: 20px; color: #e9dfc7 }
+.card.hot .what { padding-top: 34px; font: 600 40px/1.1 var(--head); letter-spacing: 3px; padding-right: 210px }
+.card.hot .what em { color: #f3d98a; font-weight: 800 }
+.card.hot .hr { font-size: 88px; color: #f3d98a; text-shadow: 0 0 26px rgba(216,176,74,.6) }
+.card.hot .what::before { top: 50px; bottom: 50px; background: rgba(216,176,74,.5) }
+.card.hot::after { content: '★ ÉVÉNEMENT ★'; position: absolute; right: 36px; top: 22px; font: 700 18px var(--head); letter-spacing: 6px; color: #f3d98a }
+.card.hot .hr { top: 30px }
 </style></head>
 <body>
 <div class="poster">
@@ -70,8 +90,8 @@ h1 em { font-style: inherit; font-size: 196px; background: linear-gradient(180de
   <h1><span>Programme</span><span class="dl">DE LA</span><span><em>semaine</em></span></h1>
   <div class="pill"><i></i>Semaine Tekka Winter <small>· live 21h</small></div>
   <div class="list">
-    <div class="card"><div class="hr">21H<small>Twitch</small></div><div class="day"><b>Mardi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
-    <div class="card" style="--c:var(--blue)"><div class="hr">21H<small>Twitch</small></div><div class="day"><b>Mercredi</b><small>Live</small></div><div class="what">React match Tekka Académie</div></div>
+    <div class="card"><div class="hr">21H<small>Twitch</small></div><div class="day"><b>Mardi</b><small>Ce soir</small></div><div class="what">React match Tekka Académie</div></div>
+    <div class="card" style="--c:var(--blue)"><div class="hr">21H<small>Twitch</small></div><div class="day"><b>Mercredi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
     <div class="card"><div class="hr">21H<small>Twitch</small></div><div class="day"><b>Jeudi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
     <div class="card muted" style="--c:var(--cream)"><div class="hr">21H<small>Twitch</small></div><div class="day"><b>Vendredi</b><small>Live</small></div><div class="what">À définir</div></div>
     <div class="card hot"><div class="hr">21H<small>Twitch</small></div><span class="tag">À NE PAS RATER</span><div class="day"><b>Samedi</b><small>Live</small></div><div class="what"><span>Tirage au sort de la <em>Tekka Cup</em> + présentation du format</span></div></div>
