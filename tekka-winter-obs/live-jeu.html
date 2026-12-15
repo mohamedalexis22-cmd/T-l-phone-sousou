@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" class="live-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekka · Live jeu</title>
+<link rel="stylesheet" href="assets/core.css">
+<style></style></head>
+<body>
+<div class="stage" id="st"></div>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script>
+<script>
+{
+  const { T, Q, esc } = TK;
+  const G = [64, 130, 1376, 774], C = [1480, 130, 400, 225], H = [1480, 420, 400, 498];
+  const t = LV.titre();
+  document.getElementById('st').innerHTML = LV.bg([G, C, H]) + LV.arches()
+    + `<div class="lv-brand" style="left:44px;top:26px"><img src="assets/logo_winter.png" alt="" style="height:76px"></div>`
+    + `<div class="lv-title" style="left:250px;top:34px;font-size:40px"><small>${t ? 'Ce soir' : esc(T.nom)}</small>${esc(t || T.sousTitre)}</div>`
+    + `<div class="lv-live" style="left:${C[0] + 14}px;top:${C[1] - 14}px;z-index:2"><i></i>LIVE</div>`
+    + `<div class="lv-lab" style="left:${H[0]}px;top:${H[1] - 28}px">Le chat</div>`
+    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k"><img src="assets/logo_tekka.png" alt="">TEKKA</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+  const j = document.createElement('div'); j.innerHTML = LV.jxHTML();
+  if (j.firstChild) { j.firstChild.style.cssText = 'right:40px;top:18px;padding:6px 16px 4px'; j.firstChild.querySelector('b').style.fontSize = '34px'; document.getElementById('st').appendChild(j.firstChild) }
+  TK.fit();
+  const tk = document.getElementById('tk'); if (tk) LV.ticker(tk);
+}
+</script>
+</body></html>

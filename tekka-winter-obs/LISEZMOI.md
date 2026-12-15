@@ -1,6 +1,15 @@
 # Tekka Winter : habillage OBS
 
-Ouvre `index.html` pour voir les 4 scènes et le guide.
+Ouvre `index.html` pour voir toutes les scènes et le guide.
+
+Lives de tous les jours (pages transparentes, à mettre TOUT EN HAUT, caméra/jeu en dessous) :
+- `live-cam.html` : discussion, caméra plein écran (`?titre=Débat foot`)
+- `live-jeu.html` : jeu ou écran partagé + cadre caméra + cadre chat
+- `pause.html` : on revient tout de suite (`?min=5`)
+- `fin.html` : fin du live (`?prochain=demain 21h`)
+Messages du bas et compte à rebours J-x : `config.js` (messages, calendrier).
+
+Tournoi :
 
 - `attente.html` : écran d'attente (`?min=5` = compte à rebours 5 min, `?cam=1` = cadre caméra)
 - `explication.html` : présentation animée en 9 écrans (flèche droite ou clic, `?auto=20` = défilement auto)

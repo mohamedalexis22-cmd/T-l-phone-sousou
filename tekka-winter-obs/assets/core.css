@@ -99,3 +99,28 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--deep
 .ghost-word { position: absolute; font: italic 500 420px/0.8 var(--serif); letter-spacing: -14px; color: rgba(233, 223, 199, .045); white-space: nowrap; pointer-events: none; text-transform: uppercase }
 .serif { font-family: var(--serif); font-style: italic; font-weight: 500 }
 .spaced { font: 400 22px var(--head); letter-spacing: 7px; text-transform: uppercase; color: var(--dim) }
+
+/* ---------- scènes de live (pages transparentes, à mettre TOUT EN HAUT dans OBS) */
+.live-page, .live-page body { background: transparent !important }
+.live-page .stage { background: none }
+.lv-bg { position: absolute; inset: 0; width: 1920px; height: 1080px }
+.lv-brand { position: absolute; left: 60px; top: 40px; display: flex; align-items: center; gap: 18px; animation: inFade 1s both }
+.lv-brand img { height: 74px; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .6)) }
+.lv-brand .tk { height: 64px }
+.lv-live { position: absolute; display: flex; align-items: center; gap: 10px; background: var(--red); color: #fff; font: 500 20px var(--head); letter-spacing: 4px; padding: 6px 14px 6px 12px; border-radius: 2px }
+.lv-live i { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: blink 1.2s infinite }
+.lv-title { position: absolute; font: italic 500 46px/1.05 var(--serif); text-shadow: 0 4px 20px rgba(0, 0, 0, .7) }
+.lv-title small { display: block; font: 400 16px var(--head); letter-spacing: 6px; color: var(--gold); font-style: normal; text-transform: uppercase; margin-bottom: 4px }
+.lv-jx { position: absolute; right: 60px; top: 40px; text-align: right; background: rgba(6, 7, 9, .78); border-top: 2px solid var(--gold); padding: 10px 18px 8px }
+.lv-jx .spaced { display: block; font-size: 15px; letter-spacing: 5px }
+.lv-jx b { font: italic 500 46px/1.05 var(--serif); color: var(--cream) }
+.lv-bar { position: absolute; height: 58px; display: flex; align-items: stretch; background: rgba(6, 7, 9, .9); border-top: 1px solid var(--line); overflow: hidden }
+.lv-bar .k { display: flex; align-items: center; gap: 12px; padding: 0 22px; background: var(--gold); color: #060709; font: 500 20px var(--head); letter-spacing: 4px; white-space: nowrap }
+.lv-bar .k img { height: 34px; filter: brightness(0) }
+.lv-bar .t { position: relative; flex: 1; display: flex; align-items: center; padding: 0 26px; font: 400 25px var(--head); letter-spacing: 6px; color: var(--cream); white-space: nowrap; overflow: hidden }
+.lv-bar .h { display: flex; align-items: center; padding: 0 22px; font: italic 500 24px var(--serif); color: var(--gold); border-left: 1px solid var(--line); white-space: nowrap }
+.lv-msg { display: inline-block; animation: msgIn .7s cubic-bezier(.2, .8, .2, 1) both }
+@keyframes msgIn { from { opacity: 0; transform: translateY(26px) } }
+.lv-bar::after { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent) no-repeat; background-size: 30% 100%; animation: shine 6s linear infinite }
+@keyframes shine { from { background-position: -40% 0 } to { background-position: 140% 0 } }
+.lv-lab { position: absolute; font: 400 15px var(--head); letter-spacing: 6px; color: var(--dim); text-transform: uppercase }

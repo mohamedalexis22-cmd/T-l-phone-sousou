@@ -26,16 +26,35 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;overflow-
 <div class="band">
   <div class="top"><img src="assets/logo_winter.png" alt="Tekka Winter"><img src="assets/logo_tekka.png" alt="Tekka"></div>
   <h1>Habillage du live</h1>
-  <p>Quatre scènes en 1920×1080, même DA « soirée de tirage ». Clique pour voir chaque scène en grand. Dans OBS, chaque page devient une source navigateur.</p>
+  <p>Toutes les scènes sont en 1920×1080, dans la DA Tekka Winter. Clique pour voir chaque scène en grand. Dans OBS, chaque page devient une source navigateur.</p>
+  <h2 style="margin-top:28px">Lives de tous les jours</h2>
   <div class="grid">
-    <a class="card" style="--c:#d8b04a" href="attente.html?min=5"><b>Attente</b><span>Le live va bientôt commencer, avec compte à rebours (<code>?min=5</code>).</span></a>
+    <a class="card" style="--c:#d8b04a" href="attente.html?min=5"><b>Début</b><span>Le live va bientôt commencer (<code>?min=5</code> = compte à rebours).</span></a>
+    <a class="card" style="--c:#d9443a" href="live-cam.html?titre=D%C3%A9bat%20foot"><b>Discussion</b><span>Caméra plein écran, logo, J-x du tournoi, messages qui défilent. Titre : <code>?titre=Débat foot</code>.</span></a>
+    <a class="card" style="--c:#2f6bff" href="live-jeu.html"><b>Jeu / écran</b><span>Grand cadre pour le jeu ou l'écran partagé, cadre caméra et cadre chat à droite.</span></a>
+    <a class="card" style="--c:#e9dfc7" href="pause.html?min=5"><b>Pause</b><span>On revient tout de suite (<code>?min=5</code> = compte à rebours).</span></a>
+    <a class="card" style="--c:#d8b04a" href="fin.html"><b>Fin du live</b><span>Merci d'être passés, prochain live (<code>?prochain=demain 21h</code>).</span></a>
+  </div>
+  <h2>Tournoi</h2>
+  <div class="grid">
     <a class="card" style="--c:#2f6bff" href="explication.html"><b>Explication</b><span>9 écrans animés. Flèche droite ou clic = écran suivant.</span></a>
     <a class="card" style="--c:#8fb0ff" href="tirage.html?regie=1"><b>Tirage au sort</b><span>Grille des 4 matchs de chaque équipe. Touche P = régie.</span></a>
     <a class="card" style="--c:#e9dfc7" href="affiches.html?t=8"><b>Affiches</b><span>Chaque équipe et ses 4 adversaires, change toutes les minutes.</span></a>
     <a class="card" style="--c:#d8b04a" href="bandeau.html?t=4"><b>Bandeau</b><span>Petit encart transparent dans un coin, à laisser sur tous les lives.</span></a>
   </div>
 
-  <h2>Dans OBS ou Streamlabs</h2>
+  <h2>Pour ce soir, en 5 minutes</h2>
+  <ol>
+    <li>Dézippe le dossier dans un endroit fixe (ex. Documents\tekka-winter-obs). Ne le déplace plus après.</li>
+    <li>Crée 5 scènes dans OBS : <b>Début</b>, <b>Discussion</b>, <b>Jeu</b>, <b>Pause</b>, <b>Fin</b>.</li>
+    <li>Dans chaque scène : <b>+</b> &gt; <b>Navigateur</b> &gt; coche <b>Fichier local</b> &gt; choisis la page (<code>attente.html</code>, <code>live-cam.html</code>, <code>live-jeu.html</code>, <code>pause.html</code>, <code>fin.html</code>) &gt; largeur 1920, hauteur 1080.</li>
+    <li><b>Discussion</b> : ta caméra en plein écran <b>en dessous</b>, la page navigateur <b>tout en haut</b> (elle est transparente au milieu).</li>
+    <li><b>Jeu</b> : ton jeu ou ta capture d'écran et ta caméra <b>en dessous</b> de la page, calés dans les cadres (le jeu à gauche, la caméra en haut à droite). Le cadre « Le chat » est transparent : mets dessous ton widget de chat (Streamlabs Chat Box ou la source chat de ton choix), ou laisse-le vide.</li>
+    <li>Pour le titre du soir : décoche « Fichier local » et mets l'adresse avec <code>?titre=</code> à la fin, ex. <code>file:///C:/Users/toi/Documents/tekka-winter-obs/live-cam.html?titre=Débat foot</code>.</li>
+    <li>Ajoute <code>bandeau.html</code> tout en haut des scènes Discussion et Jeu si tu veux les adversaires qui défilent (en haut à droite pour ne pas gêner le ticker : <code>?pos=tr</code>).</li>
+    <li>Les messages du bas et les dates du compte à rebours se changent dans <code>config.js</code>.</li>
+  </ol>
+  <h2>Scènes du tournoi</h2>
   <ol>
     <li>Ajoute une source <b>Navigateur</b>, coche <b>Fichier local</b> et choisis la page (ex. <code>tirage.html</code>). Largeur 1920, hauteur 1080.</li>
     <li>Ajoute ta caméra <b>au-dessus</b> de la source navigateur et cale-la dans le cadre « CAMÉRA ». Pour enlever le cadre : décoche Fichier local et ajoute <code>?cam=0</code> à l'adresse.</li>

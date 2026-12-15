@@ -8,6 +8,25 @@ window.TEKKA = {
   twitch: 'twitch.tv/teekkaa_',
   site: 'TEKKAOFF.FR',
   insta: '@tekka_academie',
+
+  // ---------- lives de tous les jours (scènes live-cam, live-jeu, pause, fin)
+  horaire: 'EN LIVE TOUS LES SOIRS À PARTIR DE 21H',
+  // messages qui défilent en bas de l'écran (un toutes les 8 secondes)
+  messages: [
+    'EN LIVE TOUS LES SOIRS À PARTIR DE 21H',
+    'TEKKA WINTER · TOURNOI DE FUTSAL · ROMILLY VS TROYES',
+    'INSCRIS TON ÉQUIPE SUR TEKKAOFF.FR',
+    '1 MAILLOT = 1 LANCER GAGNANT · TEKKAOFF.FR',
+    'GRANDE FINALE LE 10 JANVIER À ROMILLY · 1000 €',
+    'INSTA & TIKTOK : @TEKKA_ACADEMIE',
+    'FOLLOW LA CHAÎNE : TWITCH.TV/TEEKKAA_',
+  ],
+  // compte à rebours affiché en haut à droite (J-11 ROMILLY...)
+  calendrier: [
+    { nom: 'ROMILLY', date: '2026-12-26' },
+    { nom: 'TROYES', date: '2027-01-02' },
+    { nom: 'GRANDE FINALE', date: '2027-01-10' },
+  ],
   matchsParEquipe: 4,          // chaque équipe joue 4 matchs en poule unique
   qualifies: 8,                // les 8 premiers vont en quarts
   dureeAffiche: 60,            // secondes par équipe dans la scène "affiches"
