@@ -11,7 +11,7 @@ html, body { background: transparent !important }
 .hd { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px; background: linear-gradient(90deg, #060709, #121a36); border-top: 2px solid var(--c); overflow: hidden }
 .hd .cd3 { position: absolute; right: 66px; top: -22px; font: italic 500 112px/1 var(--serif); color: var(--c); opacity: 0; letter-spacing: -4px; display: none }
 .hd > div:not(.cd3) { position: relative }
-.hd .logo { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); height: 54px; opacity: .9 }
+.hd .logo { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); height: 38px; opacity: .9 }
 .hd .k { font: 400 14px var(--head); letter-spacing: 4px; color: var(--c) }
 .hd .nm { font: italic 500 38px/1.05 var(--serif); text-transform: uppercase; white-space: nowrap; letter-spacing: -1px }
 .pr { height: 3px; background: rgba(255, 255, 255, .12) } .pr i { display: block; height: 100%; width: 0; background: var(--c) }
@@ -51,7 +51,7 @@ html, body { background: transparent !important }
     const v = t.ville, city = T.villes[v], ts = teams(v), op = opponents(S[v].matches, t.i);
     return `<div class="hd" style="--c:${city.couleur}"><div class="cd3">${esc(abbr(t))}</div>${teamEmblem(t, 56)}
         <div><div class="k">${esc(city.nom)} · ${esc(city.poule.toUpperCase())}</div><div class="nm">${esc(t.nom)}</div></div>
-        <img class="logo" src="assets/logo_tekka.png" alt=""></div>
+        <img class="logo" src="assets/logo_winter.png" alt=""></div>
       <div class="pr" style="--c:${city.couleur}"><i></i></div>
       <div class="rows">${Array.from({ length: K }, (_, k) => {
         const o = op[k], d = `animation-delay:${(.12 + k * .09).toFixed(2)}s;--bc:${COLORS[k]}`;

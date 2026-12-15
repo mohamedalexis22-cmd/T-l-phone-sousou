@@ -22,11 +22,11 @@ h1 .gold { color: var(--gold) }
   const w = (s, d, c = '') => `<span class="w"><i class="${c}" style="animation-delay:${d}s">${esc(s)}</i></span>`;
   document.getElementById('st').innerHTML = TK.lines(3)
     + `<div class="ghost-word" style="left:-40px;top:360px;animation:slide 60s linear infinite">TEKKA TEKKA TEKKA TEKKA TEKKA TEKKA</div>`
-    + `<div class="top"><img src="assets/logo_winter.png" alt=""><img src="assets/logo_tekka.png" alt="" style="height:90px"></div>`
+    + `<div class="top"><img src="assets/logo_winter.png" alt=""></div>`
     + `<div class="sub spaced in-fade">Petite pause</div>`
     + `<h1>${w('On', .2)} ${w('revient', .35)}<br>${w('tout de', .5)} ${w('suite', .65, 'gold')}</h1>`
     + (Q.get('min') ? '<div class="cd" id="cd"></div>' : '')
-    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k"><img src="assets/logo_tekka.png" alt="">TEKKA</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k">TEKKA WINTER</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
   if (Q.get('min')) {
     const end = Date.now() + parseFloat(Q.get('min')) * 60000, el = document.getElementById('cd');
     const up = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = s ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : 'On est là'; };

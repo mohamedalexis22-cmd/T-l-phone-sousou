@@ -64,7 +64,7 @@
     if (Q.get('cam') === '0') return '';
     return `<div class="cam" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="hole">${label}</div><div class="tag"><i></i>LIVE</div></div>`;
   }
-  const brand = (both = true) => `<div class="brand">${both ? '<img class="winter" src="assets/logo_winter.png" alt="Tekka Winter">' : ''}<img src="assets/logo_tekka.png" alt="Tekka"></div>`;
+  const brand = () => `<div class="brand"><img class="winter" src="assets/logo_winter.png" alt="Tekka Winter"></div>`;
 
   // ---------- shared state (localStorage, shared by every browser source in OBS)
   const KEY = 'tekkaWinter.v1';

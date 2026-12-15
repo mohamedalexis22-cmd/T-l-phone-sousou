@@ -16,7 +16,7 @@
 .paper { animation: paper .9s cubic-bezier(.2, .9, .25, 1.2) both }
 @keyframes paper { 0% { opacity: 0; transform: translateY(80px) rotateX(80deg) scale(.6) } 60% { opacity: 1 } }
 /* grid of all teams x 4 matches */
-.grid { position: absolute; left: 660px; top: 120px; width: 1200px }
+.grid { position: absolute; left: 660px; top: 150px; width: 1200px }
 .grid .hdr, .grid .tr { display: grid; grid-template-columns: 300px repeat(4, 1fr); gap: 6px; margin-bottom: 6px }
 .grid .hdr div { text-align: center; font: italic 500 26px var(--head); padding: 8px 0; position: relative; background: var(--cell) }
 .grid .hdr div::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 5px; background: var(--c) }
@@ -69,7 +69,7 @@
       ballot = `<div class="paper">${teamEmblem(t, 150)}</div><div class="lab">ÉQUIPE TIRÉE</div><div class="nm">${esc(t.nom)}</div><div class="need">${deg[cur] >= K ? 'Ses ' + K + ' matchs sont tirés' : 'Il lui manque ' + (K - deg[cur]) + ' adversaire' + (K - deg[cur] > 1 ? 's' : '')}</div>`;
     } else ballot = done >= total ? `<div class="lab" style="font-size:40px;color:var(--green)">TIRAGE TERMINÉ</div>` : `<div class="empty">ON PLONGE LA MAIN<br>DANS LE BOCAL…</div>`;
     const cols = ['MATCH 1', 'MATCH 2', 'MATCH 3', 'MATCH 4'].slice(0, K);
-    const rowH = Math.min(78, Math.floor((900 - 60) / n) - 6);
+    const rowH = Math.min(74, Math.floor((860 - 60) / n) - 6);
     view.innerHTML = `<div class="head"><div class="kicker">TIRAGE AU SORT · POULE UNIQUE</div><div class="title" style="color:${V.couleur}">${esc(V.nom)}</div></div>
       <div class="count"><b>${done}/${total}</b> matchs tirés · ${esc(V.poule)}</div>
       <div class="ballot pot" style="--c:${V.couleur}">${ballot}</div>

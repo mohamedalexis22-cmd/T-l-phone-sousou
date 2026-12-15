@@ -25,11 +25,11 @@ h1 .gold { color: var(--gold) }
   const w = (s, d, c = '') => `<span class="w"><i class="${c}" style="animation-delay:${d}s">${esc(s)}</i></span>`;
   document.getElementById('st').innerHTML = TK.lines(3)
     + `<div class="ghost-word" style="left:-40px;top:360px;animation:slide 60s linear infinite">TEKKA TEKKA TEKKA TEKKA TEKKA TEKKA</div>`
-    + `<div class="top"><img src="assets/logo_winter.png" alt=""><img src="assets/logo_tekka.png" alt="" style="height:90px"></div>`
+    + `<div class="top"><img src="assets/logo_winter.png" alt=""></div>`
     + `<div class="sub spaced in-fade">Fin du live</div>`
     + `<h1>${w('Merci', .2)} ${w("d'être", .35)}<br>${w('passés', .5, 'gold')}</h1>`
     + `<div class="next"><span class="pill">Prochain live : <b>${esc(Q.get('prochain') || 'demain 21h')}</b></span><span class="pill">${esc(T.site)}</span><span class="pill">${esc(T.insta)}</span>${(() => { const d = document.createElement('div'); d.innerHTML = LV.jxHTML(); const b = d.querySelector('b'), s = d.querySelector('.spaced'); return b ? `<span class="pill">${esc(s.textContent)} : <b>${esc(b.textContent)}</b></span>` : '' })()}</div>`
-    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k"><img src="assets/logo_tekka.png" alt="">TEKKA</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k">TEKKA WINTER</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
 
   TK.fit();
   const tk = document.getElementById('tk'); if (tk) LV.ticker(tk);

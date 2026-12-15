@@ -38,9 +38,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--deep
 .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0, 0, 0, .75) 100%) }
 
 /* brand corner */
-.brand { position: absolute; right: 56px; top: 44px; height: 64px; display: flex; align-items: center; gap: 18px; z-index: 5 }
+.brand { position: absolute; right: 96px; top: 62px; height: 56px; display: flex; align-items: center; gap: 18px; z-index: 5 }
 .brand img { height: 64px; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .5)) }
-.brand .winter { height: 70px }
+.brand .winter { height: 56px }
 .handle { position: absolute; right: 56px; bottom: 36px; font: 600 22px var(--ui); color: var(--dim); letter-spacing: .5px; z-index: 5 }
 
 /* camera window: put the camera source ABOVE this browser source in OBS, sized to the frame */
