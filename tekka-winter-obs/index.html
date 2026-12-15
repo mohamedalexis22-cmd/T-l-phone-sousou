@@ -32,6 +32,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;overflow-
     <a class="card" style="--c:#9d2bff" href="explication.html"><b>Explication</b><span>9 écrans animés. Flèche droite ou clic = écran suivant.</span></a>
     <a class="card" style="--c:#22d3ee" href="tirage.html?regie=1"><b>Tirage au sort</b><span>Grille des 4 matchs de chaque équipe. Touche P = régie.</span></a>
     <a class="card" style="--c:#2ef2a8" href="affiches.html?t=8"><b>Affiches</b><span>Chaque équipe et ses 4 adversaires, change toutes les minutes.</span></a>
+    <a class="card" style="--c:#ffd23f" href="bandeau.html?t=4"><b>Bandeau</b><span>Petit encart transparent dans un coin, à laisser sur tous les lives.</span></a>
   </div>
 
   <h2>Dans OBS ou Streamlabs</h2>
@@ -41,6 +42,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;overflow-
     <li><b>Explication</b> : clic droit sur la source, <b>Interagir</b>, puis flèche droite ou clic pour passer à l'écran suivant. Défilement auto toutes les 20 s : <code>?auto=20</code>.</li>
     <li><b>Tirage</b> : clic droit, <b>Interagir</b>, appuie sur <b>P</b> pour la régie (invisible sur le live tant qu'elle est fermée). Choisis la ville, l'équipe sortie du bocal, puis chaque adversaire tiré. Un papier impossible est refusé à l'écran et on le remet dans le bocal.</li>
     <li><b>Affiches</b> : lit le tirage tout seul et passe à l'équipe suivante toutes les 60 s (<code>?t=60</code>, ou une seule ville : <code>?ville=troyes</code>).</li>
+    <li><b>Bandeau</b> : petit encart à fond transparent, à mettre par-dessus n'importe quelle scène (jeu, discussion...). Change d'équipe toutes les 12 s (<code>?t=12</code>). Coin : <code>?pos=bl</code> bas gauche, <code>br</code> bas droite, <code>tl</code> haut gauche, <code>tr</code> haut droite. Tu peux le réduire encore en le redimensionnant dans OBS.</li>
     <li>Les noms d'équipes, dates et règles se changent dans <code>config.js</code>, puis clic droit sur la source, <b>Actualiser</b>.</li>
   </ol>
   <p style="font-size:14px">Noms d'équipes provisoires, à remplacer dans config.js.</p>
