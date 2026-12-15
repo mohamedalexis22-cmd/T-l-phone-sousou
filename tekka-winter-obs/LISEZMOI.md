@@ -3,7 +3,7 @@
 Ouvre `index.html` pour voir toutes les scènes et le guide.
 
 Lives de tous les jours (pages transparentes, à mettre TOUT EN HAUT, caméra/jeu en dessous) :
-- `live-cam.html` : discussion, caméra plein écran (`?titre=Débat foot`)
+- `live-cam.html` : discussion, caméra plein écran. Thème du soir : Interagir > touche T (ou 1 à 5)
 - `live-jeu.html` : jeu ou écran partagé + cadre caméra + cadre chat
 - `pause.html` : on revient tout de suite (`?min=5`)
 - `fin.html` : fin du live (`?prochain=demain 21h`)

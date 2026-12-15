@@ -30,7 +30,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;overflow-
   <h2 style="margin-top:28px">Lives de tous les jours</h2>
   <div class="grid">
     <a class="card" style="--c:#d8b04a" href="attente.html?min=5"><b>Début</b><span>Le live va bientôt commencer (<code>?min=5</code> = compte à rebours).</span></a>
-    <a class="card" style="--c:#d9443a" href="live-cam.html?titre=D%C3%A9bat%20foot"><b>Discussion</b><span>Caméra plein écran, logo, J-x du tournoi, messages qui défilent. Titre : <code>?titre=Débat foot</code>.</span></a>
+    <a class="card" style="--c:#d9443a" href="live-cam.html"><b>Discussion</b><span>Caméra plein écran, logo, J-x du tournoi, messages qui défilent. Thème du soir : touche T dans Interagir.</span></a>
     <a class="card" style="--c:#2f6bff" href="live-jeu.html"><b>Jeu / écran</b><span>Grand cadre pour le jeu ou l'écran partagé, cadre caméra et cadre chat à droite.</span></a>
     <a class="card" style="--c:#e9dfc7" href="pause.html?min=5"><b>Pause</b><span>On revient tout de suite (<code>?min=5</code> = compte à rebours).</span></a>
     <a class="card" style="--c:#d8b04a" href="fin.html"><b>Fin du live</b><span>Merci d'être passés, prochain live (<code>?prochain=demain 21h</code>).</span></a>
@@ -50,7 +50,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;overflow-
     <li>Dans chaque scène : <b>+</b> &gt; <b>Navigateur</b> &gt; coche <b>Fichier local</b> &gt; choisis la page (<code>attente.html</code>, <code>live-cam.html</code>, <code>live-jeu.html</code>, <code>pause.html</code>, <code>fin.html</code>) &gt; largeur 1920, hauteur 1080.</li>
     <li><b>Discussion</b> : ta caméra en plein écran <b>en dessous</b>, la page navigateur <b>tout en haut</b> (elle est transparente au milieu).</li>
     <li><b>Jeu</b> : ton jeu ou ta capture d'écran et ta caméra <b>en dessous</b> de la page, calés dans les cadres (le jeu à gauche, la caméra en haut à droite). Le cadre « Le chat » est transparent : mets dessous ton widget de chat (Streamlabs Chat Box ou la source chat de ton choix), ou laisse-le vide.</li>
-    <li>Pour le titre du soir : décoche « Fichier local » et mets l'adresse avec <code>?titre=</code> à la fin, ex. <code>file:///C:/Users/toi/Documents/tekka-winter-obs/live-cam.html?titre=Débat foot</code>.</li>
+    <li><b>Changer le thème du live</b> (Présentation des équipes, React du match...) : clic droit sur la source Discussion ou Jeu &gt; <b>Interagir</b> &gt; touche <b>T</b>. Clique un thème prêt ou tape le tien, puis <b>Afficher</b>. Ça change sur toutes les scènes et ça reste pour le live suivant. Raccourci : touches <b>1</b> à <b>5</b> dans la fenêtre Interagir. La liste des thèmes se change dans <code>config.js</code> (<code>titres</code>).</li>
     <li>Ajoute <code>bandeau.html</code> tout en haut des scènes Discussion et Jeu si tu veux les adversaires qui défilent (en bas à droite : <code>?pos=br</code>, il se place au-dessus des messages du bas).</li>
     <li>Les messages du bas et les dates du compte à rebours se changent dans <code>config.js</code>.</li>
   </ol>

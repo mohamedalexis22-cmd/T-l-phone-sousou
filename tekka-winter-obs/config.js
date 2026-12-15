@@ -11,6 +11,14 @@ window.TEKKA = {
 
   // ---------- lives de tous les jours (scènes live-cam, live-jeu, pause, fin)
   horaire: 'EN LIVE TOUS LES SOIRS À PARTIR DE 21H',
+  // titres prêts à l'emploi pour le thème du live (touche T dans OBS > Interagir)
+  titres: [
+    'Présentation des équipes',
+    'React du match',
+    'Débat foot',
+    'Tirage au sort',
+    'Questions / réponses',
+  ],
   // messages qui défilent en bas de l'écran (un toutes les 8 secondes)
   messages: [
     'EN LIVE TOUS LES SOIRS À PARTIR DE 21H',
