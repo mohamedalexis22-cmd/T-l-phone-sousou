@@ -1,67 +1,74 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Programme de la semaine</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..800&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root { --or: #ff8a1f; --or2: #ffb25c; --ink: #0b0806; --txt: #f6efe7; --dim: rgba(246, 239, 231, .6) }
+:root { --gold: #d8b04a; --gold2: #ecd08a; --blue: #2f6bff; --cream: #e9dfc7; --red: #d9443a; --ink: #060709; --txt: #f3efe6; --dim: rgba(233, 223, 199, .58); --line: rgba(233, 223, 199, .16)
+  ; --serif: 'Bodoni Moda', Didot, Georgia, serif; --head: 'Barlow Condensed', 'Arial Narrow', sans-serif }
 * { box-sizing: border-box; margin: 0; padding: 0 }
-body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); color: var(--txt); font-family: 'Inter Tight', Arial, sans-serif }
+body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); color: var(--txt); font-family: Barlow, Arial, sans-serif }
 .poster { position: relative; width: 1080px; height: 1920px; overflow: hidden;
-  background: radial-gradient(70% 38% at 50% 0%, #6b3410 0%, #2a1408 45%, transparent 75%),
-              radial-gradient(60% 30% at 50% 100%, #4a240c 0%, transparent 70%),
-              linear-gradient(180deg, #1a0f08 0%, #0b0806 40%, #0b0806 100%) }
-.grain { position: absolute; inset: 0; opacity: .08; mix-blend-mode: overlay;
+  background: radial-gradient(90% 40% at 50% -6%, #1b2756 0%, #0c1024 50%, transparent 80%),
+              radial-gradient(70% 26% at 50% 104%, #121a3a 0%, transparent 75%), #060709 }
+.grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E") }
-.logo { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); height: 120px; filter: drop-shadow(0 8px 30px rgba(0, 0, 0, .6)) }
-h1 { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font-weight: 800; font-size: 118px; line-height: .98; letter-spacing: -.055em }
+.arches { position: absolute; inset: 0; width: 1080px; height: 1920px }
+.arches path { fill: none; stroke-width: 2 }
+.ghost { position: absolute; left: -30px; top: 250px; font: italic 500 330px/0.8 var(--serif); letter-spacing: -14px; color: rgba(233, 223, 199, .04); white-space: nowrap }
+.logo { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); height: 118px; filter: drop-shadow(0 8px 30px rgba(0, 0, 0, .6)) }
+h1 { position: absolute; left: 0; right: 0; top: 248px; text-align: center; font: italic 500 112px/0.98 var(--serif); letter-spacing: -4px; text-transform: uppercase }
 h1 span { display: block }
-h1 em { font-style: normal; color: var(--or); background: linear-gradient(180deg, var(--or2), var(--or) 60%, #e8620a); -webkit-background-clip: text; background-clip: text; color: transparent }
-.pill { position: absolute; left: 50%; top: 498px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 999px;
-  border: 1.5px solid rgba(246, 239, 231, .18); background: rgba(255, 255, 255, .04); font-size: 25px; font-weight: 600; white-space: nowrap }
-.pill i { width: 10px; height: 10px; border-radius: 50%; background: var(--or); box-shadow: 0 0 12px var(--or) }
-.pill small { font-size: 25px; font-weight: 500; color: var(--dim) }
-.list { position: absolute; left: 60px; right: 60px; top: 600px; display: flex; flex-direction: column; gap: 22px }
-.card { position: relative; height: 158px; border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 300px 1fr;
-  background: linear-gradient(110deg, #1c130c, #120c08); border: 2px solid rgba(255, 138, 31, .55); box-shadow: 0 14px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .4) }
-.card:nth-child(odd) { transform: rotate(-1.6deg) translateX(-6px) }
-.card:nth-child(even) { transform: rotate(1.4deg) translateX(8px) }
+h1 em { font-style: inherit; color: var(--gold) }
+.pill { position: absolute; left: 50%; top: 498px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 11px 26px; border-radius: 2px;
+  border: 1px solid var(--line); background: rgba(233, 223, 199, .04); font: 400 24px var(--head); letter-spacing: 7px; text-transform: uppercase; white-space: nowrap }
+.pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red) }
+.pill small { font: inherit; color: var(--dim) }
+.list { position: absolute; left: 72px; right: 72px; top: 600px; display: flex; flex-direction: column; gap: 22px }
+.card { position: relative; height: 158px; border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: 300px 1fr;
+  background: linear-gradient(110deg, #0e1222, #08090d); border: 1px solid var(--line); border-top: 3px solid var(--c, var(--gold)); box-shadow: 0 14px 40px rgba(0, 0, 0, .6) }
+.card:nth-child(odd) { transform: rotate(-1.4deg) translateX(-6px) }
+.card:nth-child(even) { transform: rotate(1.2deg) translateX(8px) }
 .card .ph { position: absolute; right: 0; top: 0; bottom: 0; width: 420px; background-size: cover; background-position: center;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); filter: saturate(.9) contrast(1.05) }
-.card .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28, 19, 12, .2), rgba(255, 138, 31, .10)) }
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 50%); mask-image: linear-gradient(90deg, transparent 0%, #000 50%); filter: grayscale(.3) contrast(1.05) }
 .day { position: relative; display: flex; flex-direction: column; justify-content: center; padding-left: 34px }
-.day b { font-size: 44px; font-weight: 800; letter-spacing: -.04em; text-transform: uppercase }
-.day small { font-size: 20px; font-weight: 600; color: var(--or); letter-spacing: .14em; text-transform: uppercase; margin-top: 2px }
-.what { position: relative; display: flex; align-items: center; padding-right: 300px; font-size: 38px; font-weight: 700; line-height: 1.04; letter-spacing: -.035em }
-.what::before { content: ''; position: absolute; left: -22px; top: 34px; bottom: 34px; width: 2px; background: rgba(246, 239, 231, .14) }
-.card.hot { height: 210px; border-color: var(--or); background: linear-gradient(110deg, #3a1d07, #1b0f07 70%);
-  box-shadow: 0 0 0 1px rgba(255, 138, 31, .5), 0 0 60px rgba(255, 138, 31, .35), 0 20px 50px rgba(0, 0, 0, .6) }
-.card.hot .ph { filter: hue-rotate(178deg) saturate(1.15); width: 400px; background-size: contain; background-repeat: no-repeat; background-position: right center }
-.card.hot .tag { position: absolute; left: 34px; top: 18px; background: var(--or); color: #1a0d03; font-size: 17px; font-weight: 800; letter-spacing: .12em; padding: 5px 12px; border-radius: 999px }
-.card.hot .day { padding-top: 26px }
-.card.hot .what { padding-top: 18px; font-size: 34px; padding-right: 330px }
-.card.hot .what em { font-style: normal; color: var(--or2) }
+.day b { font: italic 500 44px/1 var(--serif); letter-spacing: -1px; text-transform: uppercase }
+.day small { font: 400 17px var(--head); letter-spacing: 6px; color: var(--c, var(--gold)); text-transform: uppercase; margin-top: 8px }
+.what { position: relative; display: flex; align-items: center; padding-right: 300px; font: 400 36px/1.08 var(--head); letter-spacing: 4px; text-transform: uppercase }
+.what::before { content: ''; position: absolute; left: -22px; top: 36px; bottom: 36px; width: 1px; background: var(--line) }
+.card.hot { height: 214px; --c: var(--blue); border: 1px solid rgba(47, 107, 255, .7); border-top: 3px solid var(--blue); background: linear-gradient(110deg, #0f1a44, #080a14 70%);
+  box-shadow: 0 0 0 1px rgba(47, 107, 255, .3), 0 0 60px rgba(47, 107, 255, .35), 0 20px 50px rgba(0, 0, 0, .6) }
+.card.hot .ph { width: 400px; background-size: contain; background-repeat: no-repeat; background-position: right center; filter: none }
+.card.hot .tag { position: absolute; left: 34px; top: 20px; background: var(--red); color: #fff; font: 500 16px var(--head); letter-spacing: 4px; padding: 4px 12px; border-radius: 2px }
+.card.hot .day { padding-top: 28px }
+.card.hot .what { padding-top: 16px; font-size: 32px; padding-right: 330px }
+.card.hot .what em { font-style: normal; color: var(--gold2) }
 .muted .what { color: var(--dim) }
-.cta { position: absolute; left: 60px; right: 60px; bottom: 74px; height: 116px; border-radius: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
-  background: linear-gradient(180deg, #ff9a35, #f2730f); color: #1a0d03; box-shadow: 0 18px 50px rgba(255, 120, 20, .35) }
-.cta .l { font-size: 30px; font-weight: 700; letter-spacing: -.02em }
-.cta .l b { display: block; font-size: 46px; font-weight: 800; letter-spacing: -.04em; line-height: 1 }
-.cta .arrow { width: 64px; height: 64px; border-radius: 50%; background: #1a0d03; display: grid; place-items: center }
+.cta { position: absolute; left: 72px; right: 72px; bottom: 82px; height: 116px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
+  background: linear-gradient(180deg, #e3c06a, #c99a35); color: #060709; box-shadow: 0 18px 50px rgba(216, 176, 74, .25) }
+.cta .l { font: 500 22px var(--head); letter-spacing: 7px; text-transform: uppercase }
+.cta .l b { display: block; font: italic 600 52px/1 var(--serif); letter-spacing: -1px; text-transform: none; margin-top: 4px }
+.cta .arrow { width: 64px; height: 64px; border-radius: 50%; background: #060709; display: grid; place-items: center }
 .cta .arrow svg { width: 30px; height: 30px }
 </style></head>
 <body>
 <div class="poster">
+  <div class="ghost">WINTER WINTER</div>
+  <svg class="arches" viewBox="0 0 1080 1920">
+    <path d="M24 1960V150Q24 40 214 22" stroke="#d8b04a" opacity=".55"/><path d="M38 1960V164Q38 54 220 36" stroke="#2f6bff" opacity=".55"/><path d="M52 1960V178Q52 68 226 50" stroke="#e9dfc7" opacity=".4"/>
+    <path d="M1056 1960V150Q1056 40 866 22" stroke="#d8b04a" opacity=".55"/><path d="M1042 1960V164Q1042 54 860 36" stroke="#2f6bff" opacity=".55"/><path d="M1028 1960V178Q1028 68 854 50" stroke="#e9dfc7" opacity=".4"/>
+  </svg>
   <div class="grain"></div>
   <img class="logo" src="../assets/logo_winter.png" alt="Tekka Winter">
-  <h1><span>Le programme</span><span>de la <em>semaine</em></span></h1>
-  <div class="pill"><i></i>Semaine Tekka Winter <small>· en live à 21h</small></div>
+  <h1><span>Programme</span><span>de la <em>semaine</em></span></h1>
+  <div class="pill"><i></i>Semaine Tekka Winter <small>· live 21h</small></div>
   <div class="list">
     <div class="card"><div class="ph" style="background-image:url(img/mardi.jpg)"></div><div class="day"><b>Mardi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
-    <div class="card"><div class="ph" style="background-image:url(img/mercredi.jpg)"></div><div class="day"><b>Mercredi</b><small>Live</small></div><div class="what">React match Tekka Académie</div></div>
+    <div class="card" style="--c:var(--blue)"><div class="ph" style="background-image:url(img/mercredi.jpg)"></div><div class="day"><b>Mercredi</b><small>Live</small></div><div class="what">React match Tekka Académie</div></div>
     <div class="card"><div class="ph" style="background-image:url(img/jeudi.jpg)"></div><div class="day"><b>Jeudi</b><small>Live</small></div><div class="what">Découverte équipe</div></div>
-    <div class="card muted"><div class="ph" style="background-image:url(img/vendredi.jpg)"></div><div class="day"><b>Vendredi</b><small>Live</small></div><div class="what">À définir</div></div>
+    <div class="card muted" style="--c:var(--cream)"><div class="ph" style="background-image:url(img/vendredi.jpg)"></div><div class="day"><b>Vendredi</b><small>Live</small></div><div class="what">À définir</div></div>
     <div class="card hot"><div class="ph" style="background-image:url(img/samedi.jpg)"></div><span class="tag">À NE PAS RATER</span><div class="day"><b>Samedi</b><small>Live</small></div><div class="what"><span>Tirage au sort de la <em>Tekka Cup</em> + présentation du format</span></div></div>
-    <div class="card"><div class="ph" style="background-image:url(img/dimanche.jpg)"></div><div class="day"><b>Dimanche</b><small>Live</small></div><div class="what">Tout est permis</div></div>
+    <div class="card" style="--c:var(--red)"><div class="ph" style="background-image:url(img/dimanche.jpg)"></div><div class="day"><b>Dimanche</b><small>Live</small></div><div class="what">Tout est permis</div></div>
   </div>
-  <div class="cta"><div class="l">En live sur Twitch<b>Teekkaa_</b></div><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div></div>
+  <div class="cta"><div class="l">En live sur Twitch<b>Teekkaa_</b></div><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#d8b04a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div></div>
 </div>
 </body></html>
