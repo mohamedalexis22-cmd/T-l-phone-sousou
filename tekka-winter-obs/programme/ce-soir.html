@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Affiche ce soir</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..800&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root { --gold: #d8b04a; --gold2: #ecd08a; --blue: #2f6bff; --cream: #e9dfc7; --red: #d9443a; --ink: #060709; --txt: #f3efe6; --dim: rgba(233, 223, 199, .58); --line: rgba(233, 223, 199, .16)
+  ; --serif: 'Bodoni Moda', Didot, Georgia, serif; --head: 'Barlow Condensed', 'Arial Narrow', sans-serif }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); color: var(--txt); font-family: Barlow, Arial, sans-serif }
+.poster { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: radial-gradient(90% 40% at 50% -6%, #1b2756 0%, #0c1024 50%, transparent 80%),
+              radial-gradient(70% 26% at 50% 104%, #121a3a 0%, transparent 75%), #060709 }
+.grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E") }
+.arches { position: absolute; inset: 0; width: 1080px; height: 1920px }
+.arches path { fill: none; stroke-width: 2 }
+.ghost { position: absolute; left: -30px; top: 250px; font: italic 500 330px/0.8 var(--serif); letter-spacing: -14px; color: rgba(233, 223, 199, .04); white-space: nowrap }
+.logo { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); height: 118px; filter: drop-shadow(0 8px 30px rgba(0, 0, 0, .6)) }
+h1 { position: absolute; left: 0; right: 0; top: 236px; text-align: center; font: italic 900 172px/0.86 var(--head); letter-spacing: -2px; text-transform: uppercase; text-shadow: 0 10px 40px rgba(0, 0, 0, .8) }
+.date { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 600 30px var(--head); letter-spacing: 14px; color: var(--cream); text-transform: uppercase }
+.date i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 14px var(--red); margin-right: 14px; vertical-align: middle }
+.big { position: absolute; left: 0; right: 0; top: 400px; text-align: center; text-transform: uppercase; text-shadow: 0 10px 40px rgba(0,0,0,.8) }
+.big .cs { display: block; font: italic 900 250px/0.82 var(--head); letter-spacing: -4px }
+.big .h { display: block; font: italic 900 330px/0.86 var(--head); letter-spacing: -6px; margin-top: 6px;
+  background: linear-gradient(180deg, #f6e2a6 0%, #d8b04a 55%, #b8892a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 40px rgba(216,176,74,.45)) drop-shadow(0 10px 24px rgba(0,0,0,.8)) }
+.theme { position: absolute; left: 60px; right: 60px; top: 1030px; transform: rotate(-1.5deg); padding: 42px 30px 46px; text-align: center; border: 2px solid #e3c06a; border-radius: 4px;
+  background: radial-gradient(120% 140% at 50% 0%, rgba(216,176,74,.22), transparent 60%), linear-gradient(110deg, #13204f, #0a0f26 60%, #08090d);
+  box-shadow: 0 0 0 6px rgba(216,176,74,.12), 0 0 90px rgba(216,176,74,.35), 0 0 160px rgba(47,107,255,.3), 0 24px 60px rgba(0,0,0,.7) }
+.theme .k { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); background: var(--red); color: #fff; font: 700 22px var(--head); letter-spacing: 6px; padding: 7px 18px; border-radius: 2px; white-space: nowrap; box-shadow: 0 0 24px rgba(217,68,58,.6) }
+.theme b { display: block; font: italic 900 128px/0.9 var(--head); text-transform: uppercase; color: var(--txt) }
+.theme b em { font-style: inherit; color: #f3d98a; text-shadow: 0 0 30px rgba(216,176,74,.5) }
+.theme p { margin-top: 22px; font: 500 30px/1.3 var(--head); letter-spacing: 3px; color: var(--cream); text-transform: uppercase }
+.cta { position: absolute; left: 72px; right: 72px; top: 1470px; height: 124px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
+  background: linear-gradient(180deg, #e3c06a, #c99a35); color: #060709; box-shadow: 0 18px 50px rgba(216,176,74,.25) }
+.cta .l { font: 500 22px var(--head); letter-spacing: 7px; text-transform: uppercase }
+.cta .l b { display: block; font: italic 600 56px/1 var(--serif); letter-spacing: -1px; text-transform: none; margin-top: 4px }
+.cta .arrow { width: 66px; height: 66px; border-radius: 50%; background: #060709; display: grid; place-items: center }
+.cta .arrow svg { width: 30px; height: 30px }
+.logo { top: 150px; height: 140px }
+.big .h { color: #f2d27e; background: none; -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 0 34px rgba(216,176,74,.55), 0 4px 0 #8a6420, 0 12px 30px rgba(0,0,0,.85) }
+.theme { left: 76px; right: 76px; top: 1070px }
+.cta { top: 1530px }
+</style></head>
+<body>
+<div class="poster">
+  <div class="ghost" style="top:520px">WINTER WINTER</div>
+  <svg class="arches" viewBox="0 0 1080 1920">
+    <path d="M24 1960V150Q24 40 214 22" stroke="#d8b04a" opacity=".55"/><path d="M38 1960V164Q38 54 220 36" stroke="#2f6bff" opacity=".55"/><path d="M52 1960V178Q52 68 226 50" stroke="#e9dfc7" opacity=".4"/>
+    <path d="M1056 1960V150Q1056 40 866 22" stroke="#d8b04a" opacity=".55"/><path d="M1042 1960V164Q1042 54 860 36" stroke="#2f6bff" opacity=".55"/><path d="M1028 1960V178Q1028 68 854 50" stroke="#e9dfc7" opacity=".4"/>
+  </svg>
+  <div class="grain"></div>
+  <img class="logo" src="../assets/logo_winter.png" alt="Tekka Winter">
+  <div class="date"><i></i>Mardi 15 décembre</div>
+  <div class="big"><span class="cs">Ce soir</span><span class="h">21H</span></div>
+  <div class="theme"><span class="k">EN DIRECT SUR TWITCH</span><b>Découverte<br><em>équipe</em></b><p>On vous présente les équipes<br>de la Tekka Winter</p></div>
+  <div class="cta"><div class="l">Rejoins le live<b>twitch.tv/teekkaa_</b></div><div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#d8b04a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div></div>
+</div>
+</body></html>

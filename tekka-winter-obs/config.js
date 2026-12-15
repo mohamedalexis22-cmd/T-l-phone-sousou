@@ -23,8 +23,8 @@ titres: [
   // un thème choisi à la main avec la touche T remplace celui du jour, jusqu'au lendemain
   programme: {
     1: '',
-    2: 'React match Tekka Académie',
-    3: 'Découverte équipe',
+    2: 'Découverte équipe',
+    3: 'React match Tekka Académie',
     4: 'Découverte équipe',
     5: '',
     6: 'Tirage au sort de la Tekka Cup + présentation du format',
