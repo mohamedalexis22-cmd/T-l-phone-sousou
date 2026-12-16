@@ -81,7 +81,7 @@
     p.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { inp.value = b.dataset.t; apply(b.dataset.t) });
     inp.onkeydown = e => { if (e.key === 'Enter') { apply(inp.value.trim()); p.hidden = true } e.stopPropagation() };
     addEventListener('keydown', e => {
-      if (e.target.tagName === 'INPUT') return;
+      if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
       if (e.key.toLowerCase() === 't') { e.preventDefault(); p.hidden = !p.hidden; if (!p.hidden) { inp.value = titre(); inp.focus() } }
       else if (p.hidden && /^[1-9]$/.test(e.key) && T.titres && T.titres[+e.key - 1]) apply(T.titres[+e.key - 1]);
     });

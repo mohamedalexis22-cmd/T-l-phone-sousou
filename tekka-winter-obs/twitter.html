@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr" class="live-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekka · Live Twitter</title>
+<link rel="stylesheet" href="assets/core.css">
+<style>
+.xlab { position: absolute; display: flex; align-items: center; gap: 12px; font: 500 18px var(--head); letter-spacing: 6px; color: var(--cream); text-transform: uppercase }
+.xlab svg { width: 22px; height: 22px; fill: var(--cream) }
+.tw { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 56px 60px; background: radial-gradient(120% 90% at 100% 0%, rgba(216,176,74,.16), transparent 55%), linear-gradient(160deg, #111a3e, #080b18 70%);
+  border: 2px solid #e3c06a; border-radius: 6px; box-shadow: 0 0 60px rgba(216,176,74,.25), 0 30px 80px rgba(0,0,0,.7); animation: twIn .7s cubic-bezier(.2,.8,.2,1) both }
+.tw .who { display: flex; align-items: center; gap: 20px; margin-bottom: 34px }
+.tw .av { width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #d8b04a, #2f6bff); font: italic 800 44px var(--head); color: #060709 }
+.tw .nm { font: 700 40px/1.05 var(--head); color: var(--txt) }
+.tw .hd { font: 400 26px var(--head); letter-spacing: 2px; color: var(--dim); margin-top: 4px }
+.tw .xi { margin-left: auto; width: 46px; height: 46px; fill: var(--cream); opacity: .9 }
+.tw .tx { font: 500 50px/1.22 Barlow, Arial, sans-serif; color: var(--txt); white-space: pre-wrap; overflow-wrap: anywhere }
+.tw .tx.s { font-size: 40px } .tw .tx.xs { font-size: 32px }
+.tw .ft { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); font: 400 20px var(--head); letter-spacing: 6px; color: var(--gold); text-transform: uppercase }
+@keyframes twIn { from { opacity: 0; transform: translateY(30px) scale(.97) } }
+#xp { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 99; width: 620px; padding: 22px; background: #0c1024; border: 1px solid #d8b04a; border-radius: 6px; color: #f3efe6; font: 16px Barlow, Arial, sans-serif; display: none }
+#xp.on { display: block } #xp b { display: block; font: 700 18px Barlow; margin-bottom: 12px; color: #d8b04a }
+#xp input, #xp textarea { width: 100%; margin: 4px 0 10px; padding: 10px; background: #060709; color: #fff; border: 1px solid #333; border-radius: 4px; font: 16px Barlow, Arial }
+#xp textarea { height: 150px; resize: none }
+#xp button { padding: 10px 16px; margin-right: 8px; border: 0; border-radius: 4px; font: 600 15px Barlow; cursor: pointer; background: #d8b04a; color: #060709 }
+#xp button.g { background: #333; color: #fff }
+#xp small { display: block; margin-top: 10px; color: #999 }
+</style></head>
+<body>
+<div class="stage" id="st"></div>
+<div id="xp"><b>Tweet à l'écran (touche W pour fermer)</b>
+  Nom<input id="xn" placeholder="Tekka">
+  Pseudo<input id="xh" placeholder="@tekka_academie">
+  Texte du tweet<textarea id="xt" placeholder="Copie-colle le tweet ici"></textarea>
+  <button id="xok">Afficher</button><button class="g" id="xno">Retirer le tweet</button>
+  <small>Sans tweet affiché, le grand cadre est transparent : mets dessous une capture de ta fenêtre X.</small></div>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script>
+<script>
+{
+  const { T, esc } = TK;
+  const XLOGO = '<svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.8L18.9 2zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3z"/></svg>';
+  // X / Twitter (grand), caméra (haut droite), chat (bas droite)
+  const X = [64, 152, 1000, 846], C = [1120, 152, 736, 414], H = [1120, 622, 736, 376];
+  const st = document.getElementById('st');
+  st.innerHTML = LV.bg([X, C, H])
+    + `<div class="lv-brand" style="left:64px;top:24px"><img src="assets/logo_winter.png" alt="" style="height:78px"></div>`
+    + `<div id="lvt"></div>`
+    + `<div class="xlab" style="left:${X[0]}px;top:${X[1] - 34}px">${XLOGO}Sur X</div>`
+    + `<div id="tw"></div>`
+    + `<div class="lv-live" style="left:${C[0] + 14}px;top:${C[1] - 14}px;z-index:2"><i></i>LIVE</div>`
+    + `<div class="lv-lab" style="left:${H[0]}px;top:${H[1] - 28}px">Le chat</div>`
+    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k">TEKKA WINTER</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+  const j = document.createElement('div'); j.innerHTML = LV.jxHTML();
+  if (j.firstChild) { j.firstChild.style.cssText = 'right:64px;top:22px;padding:6px 16px 4px'; j.firstChild.querySelector('b').style.fontSize = '34px'; st.appendChild(j.firstChild) }
+  TK.fit();
+  LV.bindTitre(t => { document.getElementById('lvt').innerHTML = `<div class="lv-title in-fade" style="left:300px;top:30px;font-size:40px;white-space:nowrap;max-width:900px;overflow:hidden;text-overflow:ellipsis"><small>${t ? 'Ce soir' : esc(T.nom)}</small>${esc(t || 'On regarde ce qui se dit sur X')}</div>` });
+  const tk = document.getElementById('tk'); if (tk) LV.ticker(tk);
+
+  // ---------- tweet à l'écran (Interagir > touche W), partagé entre les sources
+  const KEY = 'tekkaWinter.tweet';
+  const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) { return null } };
+  const set = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY) } catch (e) {} draw() };
+  let last = null;
+  function draw() {
+    const v = get(), k = JSON.stringify(v); if (k === last) return; last = k;
+    const box = document.getElementById('tw');
+    if (!v || !v.t) { box.innerHTML = ''; return }
+    const n = v.n || 'Tekka', h = v.h ? (v.h[0] === '@' ? v.h : '@' + v.h) : '';
+    const sz = v.t.length > 260 ? 'xs' : v.t.length > 150 ? 's' : '';
+    box.innerHTML = `<div class="tw" style="left:${X[0]}px;top:${X[1]}px;width:${X[2]}px;height:${X[3]}px">
+      <div class="who"><div class="av">${esc(n.trim()[0] || 'T').toUpperCase()}</div><div><div class="nm">${esc(n)}</div><div class="hd">${esc(h)}</div></div><span class="xi">${XLOGO}</span></div>
+      <div class="tx ${sz}">${esc(v.t)}</div><div class="ft">On en parle en live · ${esc(T.twitch)}</div></div>`;
+  }
+  draw(); setInterval(draw, 800); addEventListener('storage', draw);
+  const xp = document.getElementById('xp'), xn = document.getElementById('xn'), xh = document.getElementById('xh'), xt = document.getElementById('xt');
+  addEventListener('keydown', e => {
+    if ((e.key === 'w' || e.key === 'W') && !(xp.classList.contains('on') && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) {
+      e.preventDefault(); const v = get() || {}; xn.value = v.n || ''; xh.value = v.h || ''; xt.value = v.t || '';
+      xp.classList.toggle('on'); if (xp.classList.contains('on')) xt.focus();
+    }
+    if (e.key === 'Escape') xp.classList.remove('on');
+  });
+  document.getElementById('xok').onclick = () => { set({ n: xn.value.trim(), h: xh.value.trim(), t: xt.value.trim() }); xp.classList.remove('on') };
+  document.getElementById('xno').onclick = () => { set(null); xp.classList.remove('on') };
+}
+</script>
+</body></html>
