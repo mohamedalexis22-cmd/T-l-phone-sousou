@@ -78,6 +78,7 @@
     }
     if (e.key === 'Escape') xp.classList.remove('on');
   });
+  [xn, xh, xt].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Escape') xp.classList.remove('on'); e.stopPropagation() }));
   document.getElementById('xok').onclick = () => { set({ n: xn.value.trim(), h: xh.value.trim(), t: xt.value.trim() }); xp.classList.remove('on') };
   document.getElementById('xno').onclick = () => { set(null); xp.classList.remove('on') };
 }
