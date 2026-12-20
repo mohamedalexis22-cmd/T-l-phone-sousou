@@ -8,6 +8,13 @@ window.TEKKA = {
   twitch: 'twitch.tv/teekkaa_',
   site: 'TEKKAOFF.FR',
   insta: '@tekka_academie',
+  // réseaux qui défilent dans le bandeau du bas (type : instagram, tiktok, twitch ou site)
+  reseaux: [
+    { type: 'instagram', nom: 'Instagram', compte: '@tekka_academie' },
+    { type: 'tiktok', nom: 'TikTok', compte: '@tekka_academie' },
+    { type: 'twitch', nom: 'Twitch', compte: 'twitch.tv/teekkaa_' },
+    { type: 'site', nom: 'Site', compte: 'tekkaoff.fr' },
+  ],
 
   // ---------- lives de tous les jours (scènes live-cam, live-jeu, pause, fin)
   horaire: 'EN LIVE TOUS LES SOIRS À PARTIR DE 21H',

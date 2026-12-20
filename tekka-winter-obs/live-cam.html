@@ -2,22 +2,22 @@
 <html lang="fr" class="live-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tekka · Live caméra</title>
 <link rel="stylesheet" href="assets/core.css">
-<style>.lv-title { animation-delay: .3s }</style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
+<style>.lv-title { animation-delay: .3s }</style><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
-<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script><script src="assets/score.js"></script>
 <script>
 {
   const { T, Q, esc } = TK;
   document.getElementById('st').innerHTML = LV.arches()
     + `<div class="lv-brand" style="left:84px;top:84px"><img src="assets/logo_winter.png" alt="Tekka Winter"></div>`
-    + `<div class="lv-live" style="left:88px;top:178px"><i></i>EN DIRECT</div>`
     + `<div id="lvt"></div>`
     + LV.jxHTML().replace('class="lv-jx"', 'class="lv-jx" style="right:84px;top:84px"')
-    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k">TEKKA WINTER</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k direct"><i></i>EN DIRECT</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
   TK.fit();
   LV.bindTitre(t => { document.getElementById('lvt').innerHTML = t ? `<div class="lv-title in-left" style="left:88px;bottom:100px;max-width:1100px"><small>Ce soir</small>${esc(t)}</div>` : '' });
   const tk = document.getElementById('tk'); if (tk) LV.ticker(tk);
+  SC.bindGoals(document.getElementById('st'));
 }
 </script>
 </body></html>

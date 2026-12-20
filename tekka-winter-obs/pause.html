@@ -12,10 +12,10 @@ h1 .gold { color: var(--gold) }
 .top { position: absolute; left: 0; right: 0; top: 70px; display: flex; justify-content: center; gap: 30px }
 .top img { height: 100px }
 .live-page .stage { background: radial-gradient(90% 70% at 50% -10%, #0a3681 0%, #051536 45%, #020619 100%) }
-@keyframes slide { to { transform: translateX(-50%) } }</style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
+@keyframes slide { to { transform: translateX(-50%) } }</style><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
-<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script><script src="assets/score.js"></script>
 <script>
 {
   const { T, Q, esc } = TK;
@@ -25,7 +25,7 @@ h1 .gold { color: var(--gold) }
     <div class="winter-hero in-up"><div class="wh-k">PAUSE</div><div class="wh-main">ON REVIENT <em>VITE</em></div><div class="wh-sub">Restez connectés</div></div>
     <div class="winter-band in-up" style="animation-delay:.6s"><span class="city-name">ROMILLY</span><div class="countdown">${Q.get('min') ? '<span id="cd"></span><small>REPRISE DU LIVE</small>' : 'VS'}</div><span class="city-name">TROYES</span></div>
     <div class="winter-footer">TWITCH / TEEKKAA_</div>
-    <div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k">TEKKA WINTER</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+    <div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k direct"><i></i>EN DIRECT</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
   if (Q.get('min')) {
     const end = Date.now() + parseFloat(Q.get('min')) * 60000, el = document.getElementById('cd');
     const up = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = s ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : 'On est là'; };
@@ -33,6 +33,7 @@ h1 .gold { color: var(--gold) }
   }
   TK.fit();
   const tk = document.getElementById('tk'); if (tk) LV.ticker(tk);
+  SC.bindGoals(document.getElementById('st'));
 }
 </script>
 </body></html>

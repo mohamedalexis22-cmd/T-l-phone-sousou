@@ -32,6 +32,7 @@
 
   // ticker : un message à la fois, change toutes les 8 s
   function ticker(el, list = T.messages) {
+    if (window.SC && list === T.messages) return SC.marquee(el);   // scores + réseaux + messages qui défilent
     let i = 0;
     const show = () => {
       el.innerHTML = `<span class="lv-msg">${esc(list[i % list.length])}</span>`; i++;

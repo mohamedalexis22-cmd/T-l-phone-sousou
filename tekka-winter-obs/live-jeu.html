@@ -2,10 +2,10 @@
 <html lang="fr" class="live-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tekka · Live jeu</title>
 <link rel="stylesheet" href="assets/core.css">
-<style></style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
+<style></style><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
-<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script><script src="assets/score.js"></script>
 <script>
 {
   const { T, Q, esc } = TK;
@@ -15,12 +15,13 @@
     + `<div id="lvt"></div>`
     + `<div class="lv-live" style="left:${C[0] + 14}px;top:${C[1] - 14}px;z-index:2"><i></i>LIVE</div>`
     + `<div class="lv-lab" style="left:${H[0]}px;top:${H[1] - 28}px">Le chat</div>`
-    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k">TEKKA WINTER</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k direct"><i></i>EN DIRECT</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
   const j = document.createElement('div'); j.innerHTML = LV.jxHTML();
   if (j.firstChild) { j.firstChild.style.cssText = 'right:40px;top:22px;padding:6px 16px 4px'; j.firstChild.querySelector('b').style.fontSize = '34px'; document.getElementById('st').appendChild(j.firstChild) }
   TK.fit();
   LV.bindTitre(t => { document.getElementById('lvt').innerHTML = `<div class="lv-title in-fade" style="left:300px;top:30px;font-size:40px;white-space:nowrap;max-width:1180px;overflow:hidden;text-overflow:ellipsis"><small>${t ? 'Ce soir' : esc(T.nom)}</small>${esc(t || T.sousTitre)}</div>` });
   const tk = document.getElementById('tk'); if (tk) LV.ticker(tk);
+  SC.bindGoals(document.getElementById('st'));
 }
 </script>
 </body></html>

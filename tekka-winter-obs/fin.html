@@ -15,10 +15,10 @@ h1 .gold { color: var(--gold) }
 .next { position: absolute; left: 0; right: 0; top: 690px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; animation: inUp .9s 1s both }
 .next .pill { font-size: 24px; padding: 12px 22px }
 .next .pill b { color: var(--gold); font-weight: 500 }
-@keyframes slide { to { transform: translateX(-50%) } }</style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
+@keyframes slide { to { transform: translateX(-50%) } }</style><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
-<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script><script src="assets/score.js"></script>
 <script>
 {
   const { T, Q, esc } = TK;
@@ -28,9 +28,10 @@ h1 .gold { color: var(--gold) }
     <div class="winter-hero in-up"><div class="wh-k">FIN DU LIVE</div><div class="wh-main">MERCI <em>À TOUS</em></div><div class="wh-sub">On se retrouve très bientôt</div></div>
     <div class="winter-band in-up" style="animation-delay:.7s;gap:28px"><div style="text-align:center"><div class="wh-k" style="font:600 20px var(--ui);letter-spacing:4px;color:#b4eeff">PROCHAIN LIVE</div><div class="countdown" style="font-size:60px;margin-top:12px">${esc(Q.get('prochain') || 'demain 21h')}</div></div></div>
     <div class="winter-footer">TEKKAOFF.FR  ·  @TEKKA_ACADEMIE</div>
-    <div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k">TEKKA WINTER</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+    <div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k direct"><i></i>EN DIRECT</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
   TK.fit();
   const tk = document.getElementById('tk'); if (tk) LV.ticker(tk);
+  SC.bindGoals(document.getElementById('st'));
 }
 </script>
 </body></html>

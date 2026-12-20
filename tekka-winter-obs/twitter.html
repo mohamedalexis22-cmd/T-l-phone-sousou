@@ -23,7 +23,7 @@
 #xp button { padding: 10px 16px; margin-right: 8px; border: 0; border-radius: 4px; font: 600 15px var(--ui); cursor: pointer; background: #a7eaff; color: #020619 }
 #xp button.g { background: #333; color: #fff }
 #xp small { display: block; margin-top: 10px; color: #999 }
-</style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
+</style><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
 <div id="xp"><b>Tweet à l'écran (touche W pour fermer)</b>
@@ -32,7 +32,7 @@
   Texte du tweet<textarea id="xt" placeholder="Copie-colle le tweet ici"></textarea>
   <button id="xok">Afficher</button><button class="g" id="xno">Retirer le tweet</button>
   <small>Sans tweet affiché, le grand cadre est transparent : mets dessous une capture de ta fenêtre X.</small></div>
-<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script><script src="assets/score.js"></script>
 <script>
 {
   const { T, esc } = TK;
@@ -47,12 +47,13 @@
     + `<div id="tw"></div>`
     + `<div class="lv-live" style="left:${C[0] + 14}px;top:${C[1] - 14}px;z-index:2"><i></i>LIVE</div>`
     + `<div class="lv-lab" style="left:${H[0]}px;top:${H[1] - 28}px">Le chat</div>`
-    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k">TEKKA WINTER</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k direct"><i></i>EN DIRECT</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
   const j = document.createElement('div'); j.innerHTML = LV.jxHTML();
   if (j.firstChild) { j.firstChild.style.cssText = 'right:64px;top:22px;padding:6px 16px 4px'; j.firstChild.querySelector('b').style.fontSize = '34px'; st.appendChild(j.firstChild) }
   TK.fit();
   LV.bindTitre(t => { document.getElementById('lvt').innerHTML = `<div class="lv-title in-fade" style="left:300px;top:30px;font-size:40px;white-space:nowrap;max-width:900px;overflow:hidden;text-overflow:ellipsis"><small>${t ? 'Ce soir' : esc(T.nom)}</small>${esc(t || 'On regarde ce qui se dit sur X')}</div>` });
   const tk = document.getElementById('tk'); if (tk) LV.ticker(tk);
+  SC.bindGoals(document.getElementById('st'));
 
   // ---------- tweet à l'écran (Interagir > touche W), partagé entre les sources
   const KEY = 'tekkaWinter.tweet';
