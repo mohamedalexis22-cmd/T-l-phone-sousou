@@ -5,25 +5,25 @@
 <style>
 .xlab { position: absolute; display: flex; align-items: center; gap: 12px; font: 500 18px var(--head); letter-spacing: 6px; color: var(--cream); text-transform: uppercase }
 .xlab svg { width: 22px; height: 22px; fill: var(--cream) }
-.tw { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 56px 60px; background: radial-gradient(120% 90% at 100% 0%, rgba(216,176,74,.16), transparent 55%), linear-gradient(160deg, #111a3e, #080b18 70%);
-  border: 2px solid #e3c06a; border-radius: 6px; box-shadow: 0 0 60px rgba(216,176,74,.25), 0 30px 80px rgba(0,0,0,.7); animation: twIn .7s cubic-bezier(.2,.8,.2,1) both }
+.tw { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 56px 60px; background: radial-gradient(120% 90% at 100% 0%, rgba(135,206,255,.16), transparent 55%), linear-gradient(160deg, #111a3e, #080b18 70%);
+  border: 2px solid #9eeaff; border-radius: 6px; box-shadow: 0 0 60px rgba(135,206,255,.25), 0 30px 80px rgba(0,0,0,.7); animation: twIn .7s cubic-bezier(.2,.8,.2,1) both }
 .tw .who { display: flex; align-items: center; gap: 20px; margin-bottom: 34px }
-.tw .av { width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #d8b04a, #2f6bff); font: italic 800 44px var(--head); color: #060709 }
+.tw .av { width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #a7eaff, #2188ff); font: normal 700 44px var(--head); color: #020619 }
 .tw .nm { font: 700 40px/1.05 var(--head); color: var(--txt) }
 .tw .hd { font: 400 26px var(--head); letter-spacing: 2px; color: var(--dim); margin-top: 4px }
 .tw .xi { margin-left: auto; width: 46px; height: 46px; fill: var(--cream); opacity: .9 }
-.tw .tx { font: 500 50px/1.22 Barlow, Arial, sans-serif; color: var(--txt); white-space: pre-wrap; overflow-wrap: anywhere }
+.tw .tx { font: 500 50px/1.22 var(--ui); color: var(--txt); white-space: pre-wrap; overflow-wrap: anywhere }
 .tw .tx.s { font-size: 40px } .tw .tx.xs { font-size: 32px }
 .tw .ft { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); font: 400 20px var(--head); letter-spacing: 6px; color: var(--gold); text-transform: uppercase }
 @keyframes twIn { from { opacity: 0; transform: translateY(30px) scale(.97) } }
-#xp { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 99; width: 620px; padding: 22px; background: #0c1024; border: 1px solid #d8b04a; border-radius: 6px; color: #f3efe6; font: 16px Barlow, Arial, sans-serif; display: none }
-#xp.on { display: block } #xp b { display: block; font: 700 18px Barlow; margin-bottom: 12px; color: #d8b04a }
-#xp input, #xp textarea { width: 100%; margin: 4px 0 10px; padding: 10px; background: #060709; color: #fff; border: 1px solid #333; border-radius: 4px; font: 16px Barlow, Arial }
+#xp { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 99; width: 620px; padding: 22px; background: #051536; border: 1px solid #a7eaff; border-radius: 6px; color: #f5fbff; font: 16px var(--ui); display: none }
+#xp.on { display: block } #xp b { display: block; font: 700 18px var(--ui); margin-bottom: 12px; color: #a7eaff }
+#xp input, #xp textarea { width: 100%; margin: 4px 0 10px; padding: 10px; background: #020619; color: #fff; border: 1px solid #333; border-radius: 4px; font: 16px var(--ui) }
 #xp textarea { height: 150px; resize: none }
-#xp button { padding: 10px 16px; margin-right: 8px; border: 0; border-radius: 4px; font: 600 15px Barlow; cursor: pointer; background: #d8b04a; color: #060709 }
+#xp button { padding: 10px 16px; margin-right: 8px; border: 0; border-radius: 4px; font: 600 15px var(--ui); cursor: pointer; background: #a7eaff; color: #020619 }
 #xp button.g { background: #333; color: #fff }
 #xp small { display: block; margin-top: 10px; color: #999 }
-</style></head>
+</style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
 <div id="xp"><b>Tweet à l'écran (touche W pour fermer)</b>
@@ -78,7 +78,6 @@
     }
     if (e.key === 'Escape') xp.classList.remove('on');
   });
-  [xn, xh, xt].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Escape') xp.classList.remove('on'); e.stopPropagation() }));
   document.getElementById('xok').onclick = () => { set({ n: xn.value.trim(), h: xh.value.trim(), t: xt.value.trim() }); xp.classList.remove('on') };
   document.getElementById('xno').onclick = () => { set(null); xp.classList.remove('on') };
 }

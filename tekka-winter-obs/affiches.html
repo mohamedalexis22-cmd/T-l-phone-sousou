@@ -3,25 +3,25 @@
 <title>Tekka Winter · Affiches</title>
 <link rel="stylesheet" href="assets/core.css">
 <style>
-.code { position: absolute; left: 90px; top: 40px; font: italic 500 400px/0.9 var(--serif); letter-spacing: -16px; color: var(--c); text-shadow: 0 20px 60px rgba(0, 0, 0, .5) }
+.code { position: absolute; left: 90px; top: 40px; font: normal 700 400px/0.9 var(--serif); letter-spacing: 1px; color: #c8efff; text-shadow: 0 0 35px #248cff,0 20px 60px rgba(0, 0, 0, .5) }
 .eq { position: absolute; left: 110px; top: 470px; display: flex; align-items: center; gap: 30px }
-.eq .nm { font: 400 64px var(--head); letter-spacing: 12px; text-transform: uppercase }
+.eq .nm { font: 700 60px var(--head); letter-spacing: 2px; text-transform: uppercase }
 .meta { position: absolute; left: 110px; top: 640px; display: flex; gap: 12px; flex-wrap: wrap; width: 820px }
 .lbl { position: absolute; right: 70px; top: 150px; text-align: right; font: 400 18px var(--head); letter-spacing: 4px; color: var(--dim); line-height: 1.3 }
 .lbl b { display: block; color: var(--cream); font-weight: 500; font-size: 22px }
 .list { position: absolute; left: 1050px; top: 230px; width: 760px }
-.list h3 { font: italic 500 92px/1 var(--serif); color: var(--c); margin-bottom: 18px; letter-spacing: -2px }
+.list h3 { font: normal 700 92px/1 var(--serif); color: #c8efff; margin-bottom: 18px; letter-spacing: -2px }
 .list h3 span { display: block; font: 400 18px var(--head); letter-spacing: 6px; color: var(--dim); font-style: normal; margin-top: 8px }
 .opp { display: grid; grid-template-columns: 70px 64px 1fr; align-items: center; height: 76px; border-bottom: 1px solid var(--line) }
-.opp .k { font: italic 500 34px var(--serif); color: var(--bc) }
+.opp .k { font: normal 700 34px var(--serif); color: var(--bc) }
 .opp .e { display: grid; place-items: center }
-.opp .n { font: italic 400 46px var(--head); letter-spacing: 5px; text-transform: uppercase; padding-left: 16px }
-.opp.tbd .n { color: rgba(233, 223, 199, .3) }
-.bar { position: absolute; left: 110px; right: 1000px; bottom: 60px; height: 2px; background: rgba(233, 223, 199, .12); overflow: hidden }
+.opp .n { font: normal 700 42px var(--head); letter-spacing: 1px; text-transform: uppercase; padding-left: 16px }
+.opp.tbd .n { color: rgba(220, 241, 255, .3) }
+.bar { position: absolute; left: 110px; right: 1000px; bottom: 60px; height: 2px; background: rgba(220, 241, 255, .12); overflow: hidden }
 .bar i { display: block; height: 100%; width: 0; background: var(--gold) }
 .next { position: absolute; left: 110px; bottom: 78px; font: 400 18px var(--head); letter-spacing: 5px; color: var(--dim); text-transform: uppercase }
-.next b { color: var(--cream); font: italic 500 28px var(--serif); margin-left: 12px; letter-spacing: 0; text-transform: none }
-</style></head>
+.next b { color: var(--cream); font: normal 700 28px var(--serif); margin-left: 12px; letter-spacing: 0; text-transform: none }
+</style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
 <script src="config.js"></script><script src="assets/core.js"></script>
@@ -45,7 +45,7 @@
     setTimeout(() => {
       V.innerHTML = `<div style="--c:${city.couleur}">
           <div class="code in-left">${esc(abbr(t))}</div>
-          <div class="eq in-up" style="animation-delay:.25s">${teamEmblem(t, 120)}<div class="nm">${esc(t.nom)}</div></div>
+          <div class="eq in-up" style="animation-delay:.25s">${teamEmblem(t, 140)}<div class="nm">${esc(t.nom)}</div></div>
           <div class="meta in-up" style="animation-delay:.45s"><span class="pill">${K} matchs · ${esc(city.poule)}</span><span class="pill">Top ${T.qualifies} = quarts</span></div>
           <div class="lbl in-fade">Équipe<b>Tekka ${esc(city.nom.charAt(0) + city.nom.slice(1).toLowerCase())}</b></div>
           <div class="list"><h3 class="in-left" style="animation-delay:.3s">Adversaires<span>${op.length < K ? 'Tirage en cours' : 'Poule unique · tirage au sort'}</span></h3>

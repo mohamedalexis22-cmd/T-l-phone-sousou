@@ -1,47 +1,53 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Tekka Winter OBS</title>
-<meta name="claude:search" content="Habillage de live pour un tournoi de foot : écran d'attente, présentation animée du tournoi, tirage au sort en direct et affiches de chaque équipe. Style soirée de tirage de Ligue des champions, bleu nuit avec traits de lumière. Pages 1920x1080 à mettre en sources navigateur dans OBS ou Streamlabs.">
+<meta name="claude:search" content="Habillage de live pour un tournoi de foot : écran d'attente, présentation animée du tournoi, tirage au sort en direct et affiches de chaque équipe. Style soirée de tirage de Ligue des champions, bleu électrique, givre, neige et aurores. Pages 1920x1080 à mettre en sources navigateur dans OBS ou Streamlabs.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Barlow+Condensed:wght@400;500&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#060709 radial-gradient(120% 80% at 80% 0%,#121a36 0%,#0c1024 45%,#060709 100%) fixed;color:#f3efe6;font:16px/1.55 Barlow,Arial,sans-serif}
+body{margin:0;background:#020619 radial-gradient(120% 80% at 80% 0%,#08275b 0%,#051536 45%,#020619 100%) fixed;color:#f5fbff;font:16px/1.55 'Tekka Text',Arial,sans-serif}
 .band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:auto}
 .top{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .top img{height:90px}
-h1{font:italic 500 clamp(44px,7vw,88px)/1 'Bodoni Moda',Georgia,serif;margin:18px 0 10px;text-transform:uppercase}
-p{max-width:68ch;color:#d9d1bf}
+h1{font: normal 700 clamp(44px,7vw,88px)/1 'Tekka Display','Arial Narrow',Arial,sans-serif;margin:18px 0 10px;text-transform:uppercase}
+p{max-width:68ch;color:#daeefe}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
 a.card{display:block;text-decoration:none;color:inherit;padding:22px;border-radius:6px;background:rgba(4,10,70,.72);border:1px solid rgba(120,150,255,.3);border-top:6px solid var(--c);min-height:44px}
 a.card:hover,a.card:focus-visible{outline:2px solid var(--c)}
-.card b{display:block;font:italic 500 34px/1.1 'Bodoni Moda',Georgia,serif;text-transform:uppercase}
-.card span{color:#a9a291;font-size:15px}
-h2{font:italic 500 40px/1.1 'Bodoni Moda',Georgia,serif;text-transform:uppercase;margin:48px 0 12px}
+.card b{display:block;font: normal 700 34px/1.1 'Tekka Display','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
+.card span{color:#a7beda;font-size:15px}
+h2{font: normal 700 40px/1.1 'Tekka Display','Arial Narrow',Arial,sans-serif;text-transform:uppercase;margin:48px 0 12px}
 ol{padding-left:1.3em;max-width:72ch}li{margin:8px 0}
 code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
-</style>
+body{background:radial-gradient(ellipse at 82% 0%,#0856a2,transparent 58%),radial-gradient(ellipse at 0% 40%,#0b2f6a,transparent 65%),#020619}h1{color:#e5f8ff;text-shadow:0 0 22px #248ee1}a.card{background:linear-gradient(125deg,#0b3472,#04142f);border-color:#488acd;border-top-color:var(--c)}.card span{color:#c3e1ff}</style><link rel="stylesheet" href="assets/lettering.css">
 <div class="band">
   <div class="top"><img src="assets/logo_winter.png" alt="Tekka Winter"></div>
   <h1>Habillage du live</h1>
-  <p>Toutes les scènes sont en 1920×1080, dans la DA Tekka Winter. Clique pour voir chaque scène en grand. Dans OBS, chaque page devient une source navigateur.</p>
+  <p>Toutes les scènes sont en 1920×1080, dans la DA glacée Tekka Winter. Clique pour voir chaque scène en grand. Dans OBS, chaque page devient une source navigateur.</p>
   <h2 style="margin-top:28px">Lives de tous les jours</h2>
   <div class="grid">
-    <a class="card" style="--c:#d8b04a" href="attente.html?min=5"><b>Début</b><span>Le live va bientôt commencer (<code>?min=5</code> = compte à rebours).</span></a>
-    <a class="card" style="--c:#d9443a" href="live-cam.html"><b>Discussion</b><span>Caméra plein écran, logo, J-x du tournoi, messages qui défilent. Thème du soir : touche T dans Interagir.</span></a>
-    <a class="card" style="--c:#2f6bff" href="live-jeu.html"><b>Jeu / écran</b><span>Grand cadre pour le jeu ou l'écran partagé, cadre caméra et cadre chat à droite.</span></a>
-    <a class="card" style="--c:#e9dfc7" href="twitter.html"><b>Twitter / X</b><span>Grand cadre pour ta fenêtre X, caméra et chat à droite. Touche W (Interagir) : afficher un tweet en grand.</span></a>
-    <a class="card" style="--c:#e9dfc7" href="pause.html?min=5"><b>Pause</b><span>On revient tout de suite (<code>?min=5</code> = compte à rebours).</span></a>
-    <a class="card" style="--c:#d8b04a" href="fin.html"><b>Fin du live</b><span>Merci d'être passés, prochain live (<code>?prochain=demain 21h</code>).</span></a>
+    <a class="card" style="--c:#a7eaff" href="attente.html?min=5"><b>Début</b><span>Le live va bientôt commencer (<code>?min=5</code> = compte à rebours).</span></a>
+    <a class="card" style="--c:#ed5970" href="live-cam.html"><b>Discussion</b><span>Caméra plein écran, logo, J-x du tournoi, messages qui défilent. Thème du soir : touche T dans Interagir.</span></a>
+    <a class="card" style="--c:#2188ff" href="live-jeu.html"><b>Jeu / écran</b><span>Grand cadre pour le jeu ou l'écran partagé, cadre caméra et cadre chat à droite.</span></a>
+    <a class="card" style="--c:#dff4ff" href="twitter.html"><b>Twitter / X</b><span>Grand cadre pour ta fenêtre X, caméra et chat à droite. Touche W (Interagir) : afficher un tweet en grand.</span></a>
+    <a class="card" style="--c:#dff4ff" href="pause.html?min=5"><b>Pause</b><span>On revient tout de suite (<code>?min=5</code> = compte à rebours).</span></a>
+    <a class="card" style="--c:#a7eaff" href="fin.html"><b>Fin du live</b><span>Merci d'être passés, prochain live (<code>?prochain=demain 21h</code>).</span></a>
   </div>
   <h2>Tournoi</h2>
   <div class="grid">
-    <a class="card" style="--c:#2f6bff" href="explication.html"><b>Explication</b><span>9 écrans animés. Flèche droite ou clic = écran suivant.</span></a>
-    <a class="card" style="--c:#8fb0ff" href="tirage.html?regie=1"><b>Tirage au sort</b><span>Grille des 4 matchs de chaque équipe. Touche P = régie.</span></a>
-    <a class="card" style="--c:#e9dfc7" href="affiches.html?t=8"><b>Affiches</b><span>Chaque équipe et ses 4 adversaires, change toutes les minutes.</span></a>
-    <a class="card" style="--c:#d8b04a" href="bandeau.html?t=4"><b>Bandeau</b><span>Petit encart transparent dans un coin, à laisser sur tous les lives.</span></a>
+    <a class="card" style="--c:#2188ff" href="explication.html"><b>Présentation complète</b><span>14 écrans dans l’ordre du live. Flèche droite ou clic = écran suivant.</span></a>
+    <a class="card" style="--c:#a7eaff" href="explication.html?slide=2"><b>Dates et équipes</b><span>Calendrier, Romilly et Troyes.</span></a>
+    <a class="card" style="--c:#a7eaff" href="explication.html?slide=4"><b>Phase de poules</b><span>10 min par match, 5 min de transition, barème puis qualifications.</span></a>
+    <a class="card" style="--c:#a7eaff" href="explication.html?slide=7"><b>Phase finale</b><span>15 min en quarts et demies ; finale de secteur 2 × 10 min.</span></a>
+    <a class="card" style="--c:#a7eaff" href="explication.html?slide=9"><b>Grande finale</b><span>10 janvier : 2 × 20 minutes.</span></a>
+    <a class="card" style="--c:#a7eaff" href="explication.html?slide=10"><b>Équipement &amp; accès</b><span>Tenues, cartes et vestiaires, puis discipline.</span></a>
+    <a class="card" style="--c:#66c9ff" href="explication.html?slide=12"><b>Règles du jeu</b><span>Remplacements, touches, gardien, tacles et chrono.</span></a>
+    <a class="card" style="--c:#ed5970" href="explication.html?slide=13"><b>Fautes &amp; cartons</b><span>Penalty, cartons et retour à 5 joueurs.</span></a>
+    <a class="card" style="--c:#8fb0ff" href="tirage.html?regie=1"><b>Tirage au sort</b><span>Tirage 100 % automatique avec animation et révélation de chaque match. Touche A = lancer / pause.</span></a>
+    <a class="card" style="--c:#dff4ff" href="affiches.html?t=8"><b>Affiches</b><span>Chaque équipe et ses 4 adversaires, change toutes les minutes.</span></a>
+    <a class="card" style="--c:#a7eaff" href="bandeau.html?t=4"><b>Bandeau</b><span>Petit encart transparent dans un coin, à laisser sur tous les lives.</span></a>
   </div>
 
   <h2>Pour ce soir, en 5 minutes</h2>
@@ -59,11 +65,11 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;overflow-
   <ol>
     <li>Ajoute une source <b>Navigateur</b>, coche <b>Fichier local</b> et choisis la page (ex. <code>tirage.html</code>). Largeur 1920, hauteur 1080.</li>
     <li>Ajoute ta caméra <b>au-dessus</b> de la source navigateur et cale-la dans le cadre « CAMÉRA ». Pour enlever le cadre : décoche Fichier local et ajoute <code>?cam=0</code> à l'adresse.</li>
-    <li><b>Explication</b> : clic droit sur la source, <b>Interagir</b>, puis flèche droite ou clic pour passer à l'écran suivant. Défilement auto toutes les 20 s : <code>?auto=20</code>.</li>
-    <li><b>Tirage</b> : clic droit, <b>Interagir</b>, appuie sur <b>P</b> pour la régie (invisible sur le live tant qu'elle est fermée). Choisis la ville, l'équipe sortie du bocal, puis chaque adversaire tiré. Un papier impossible est refusé à l'écran et on le remet dans le bocal.</li>
+    <li><b>Explication</b> : clic droit sur la source, <b>Interagir</b>, puis flèche droite ou clic pour passer à l'écran suivant. Raccourcis : 9 = grande finale, 0 = équipement et accès, Fin = place au tirage. Écrans 11 à 13 : discipline et règles du jeu. Défilement auto toutes les 20 s : <code>?auto=20</code>.</li>
+    <li><b>Tirage</b> : clic droit, <b>Interagir</b>, appuie sur <b>P</b> pour la régie (invisible sur le live tant qu'elle est fermée). Choisis la ville puis cache la régie. Appuie sur <b>A</b> pour lancer ou mettre en pause le tirage automatique. Chaque match se révèle après environ 4 secondes d’animation ; les résultats s’enregistrent tout seuls. <b>Espace</b> = tirer un seul match. Aucun doublon, 4 adversaires par équipe.</li>
     <li><b>Affiches</b> : lit le tirage tout seul et passe à l'équipe suivante toutes les 60 s (<code>?t=60</code>, ou une seule ville : <code>?ville=troyes</code>).</li>
     <li><b>Bandeau</b> : petit encart à fond transparent, à mettre par-dessus n'importe quelle scène (jeu, discussion...). Change d'équipe toutes les 12 s (<code>?t=12</code>). Coin : <code>?pos=bl</code> bas gauche, <code>br</code> bas droite, <code>tl</code> haut gauche, <code>tr</code> haut droite. Tu peux le réduire encore en le redimensionnant dans OBS.</li>
     <li>Les noms d'équipes, dates et règles se changent dans <code>config.js</code>, puis clic droit sur la source, <b>Actualiser</b>.</li>
   </ol>
-  <p style="font-size:14px">Noms d'équipes provisoires, à remplacer dans config.js.</p>
+  <p style="font-size:14px">23 équipes confirmées : 11 à Romilly et 12 à Troyes.</p>
 </div>

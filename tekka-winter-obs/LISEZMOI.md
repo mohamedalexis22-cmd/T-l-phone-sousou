@@ -1,6 +1,8 @@
-# Tekka Winter : habillage OBS
+# Tekka Winter : habillage OBS — édition givre & aurores
 
-Ouvre `index.html` pour voir toutes les scènes et le guide.
+Ouvre `index.html` pour voir toutes les scènes et le guide. Le fichier séparé `apercu-tekka-winter.html` permet de parcourir les scènes et d’essayer un tirage de démonstration sans toucher aux données du vrai tournoi.
+
+Toute la direction artistique est glacée : bleu électrique, givre, étoiles, neige, lumière cyan. Les zones de caméra, capture et chat restent transparentes dans les overlays OBS réels.
 
 Lives de tous les jours (pages transparentes, à mettre TOUT EN HAUT, caméra/jeu en dessous) :
 - `live-cam.html` : discussion, caméra plein écran. Thème du soir : Interagir > touche T (ou 1 à 5)
@@ -13,11 +15,38 @@ Messages du bas et compte à rebours J-x : `config.js` (messages, calendrier).
 Tournoi :
 
 - `attente.html` : écran d'attente (`?min=5` = compte à rebours 5 min, `?cam=1` = cadre caméra)
-- `explication.html` : présentation animée en 9 écrans (flèche droite ou clic, `?auto=20` = défilement auto)
-- `tirage.html` : tirage au sort en direct (Interagir, puis touche P pour la régie)
+- `explication.html` : présentation animée en 14 écrans (flèche droite ou clic, `?auto=20` = défilement auto)
+- Ordre du live : introduction (1), dates (2), équipes (3), poule unique (4), barème (5), qualifications (6), phase finale (7), champions (8), grande finale (9), équipement et accès (10), discipline (11), règles de jeu (12), fautes et cartons (13), place au tirage (14). Flèche gauche/droite pour naviguer, Fin pour aller au tirage.
+- `tirage.html` : tirage 100 % automatique et animé (Interagir, touche P pour choisir la ville ; A pour lancer / mettre en pause ; Espace pour un match)
 - `affiches.html` : chaque équipe et ses 4 adversaires, change toutes les 60 s (`?t=60`, `?ville=romilly`)
 - `bandeau.html` : petit encart transparent à laisser sur tous les lives, change d'équipe toutes les 12 s (`?t=12`, `?pos=bl|br|tl|tr`)
 
 Dans OBS : source Navigateur, Fichier local, 1920x1080. Caméra au-dessus, calée dans le cadre CAMÉRA.
 Équipes, dates et règles : `config.js`, puis Actualiser la source.
 Garder le dossier entier (assets/ et config.js à côté des pages).
+
+
+## Liste officielle (23 équipes)
+- Romilly (11) : Panama, Nigeria, Norvège, Chine, Mexique, Brésil, RD Congo, Japon, Portugal, Tekka 1, Tekka 2.
+- Troyes (12) : Panama, Norvège, Chine, Brésil, Maroc, Algérie, Canada, Suède, Corée du Sud, Portugal, France, Tekka.
+Les écussons proviennent des 16 logos transmis. Les deux Tekka de Romilly sont indépendantes (Tekka 1 / Tekka 2). Les résultats déjà enregistrés avec les 23 équipes sont conservés. Une remise à zéro de la ville se fait uniquement dans la régie, avec double confirmation. Les polices sont intégrées et fonctionnent hors ligne.
+
+## Tirage automatique
+
+1. Ouvre la régie (P) et choisis Romilly ou Troyes.
+2. Cache la régie (P), puis appuie sur A pour lancer. Le logo de l’adversaire défile pendant environ 3,7 secondes avant révélation. Chaque match reste affiché environ 1,9 seconde avant le suivant.
+3. A met en pause après la révélation en cours ; Espace tire un seul match. Une fois la ville terminée, choisis l’autre ville.
+4. 22 matchs à Romilly, 24 à Troyes. Chaque équipe rencontre 4 adversaires distincts. Les affiches et bandeaux lisent les résultats enregistrés.
+
+## Durée des matchs et règlement sportif
+
+- Poules du samedi : 10 min par match, 5 min entre deux matchs. Romilly : 22 matchs ; Troyes : 24 matchs.
+- Règlement Tekka : 5 contre 5, changements illimités, touches au pied à jouer rapidement sans délai fixe, passes au gardien autorisées, penalty à 6 m, cartons. Les corners, coups francs et sorties de but restent soumis à 4 secondes, ainsi que le jeu du gardien dans sa moitié.
+- Carton rouge : exclusion limitée au match en cours ; toute sanction supplémentaire relève du comité exécutif. L’équipe joue à 4 pendant 2 minutes ou jusqu’à un but encaissé avant ce délai, puis un remplaçant entre.
+- Temps courant, tacle glissé interdit hors gardien dans sa surface, penalty MLS (3 tentatives par équipe puis mort subite) en phase finale. Match nul autorisé en poule.
+- L’écran d’attente intègre l’affiche officielle intégrale transmise, sans modifier les visages ni les sponsors.
+
+## Durées des phases finales
+
+- Dimanche (Romilly et Troyes) : 4 quarts et 2 demies de 15 minutes ; finale de secteur en 2 × 10 minutes ; 5 minutes de transition entre matchs.
+- Grande finale du 10 janvier : 2 × 20 minutes.

@@ -1,60 +1,51 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tekka Winter · Attente</title>
-<link rel="stylesheet" href="assets/core.css">
+<title>Tekka Winter · Le live commence bientôt</title>
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/winter.css">
 <style>
-.ghost-word { animation: slide 60s linear infinite }
-@keyframes slide { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-.top { position: absolute; left: 0; right: 0; top: 70px; display: flex; align-items: center; justify-content: center; gap: 34px; animation: inFade 1s .2s both }
-.top img { height: 96px; filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .6)) }
-.top .rule { width: 420px; height: 1px; background: linear-gradient(90deg, transparent, var(--violet)) }
-.top .rule.r { background: linear-gradient(90deg, var(--violet), transparent) }
-.tag { position: absolute; left: 0; right: 0; top: 228px; text-align: center }
-h1 { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font: italic 500 172px/0.98 var(--serif); text-transform: uppercase; letter-spacing: -5px }
-h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .06em 0; margin-top: -.12em }
-h1 .w i { display: inline-block; font-style: inherit; animation: rise 1.1s cubic-bezier(.2, .8, .2, 1) both }
-h1 .gold { color: var(--gold) }
-@keyframes rise { from { transform: translateY(105%) } }
-.vs { position: absolute; left: 0; right: 0; top: 690px; display: flex; justify-content: center; align-items: center; gap: 40px; font: 400 44px var(--head); letter-spacing: 10px; animation: inUp .9s 1s both }
-.vs .r { color: var(--red) } .vs .b { color: var(--violet) }
-.vs em { font: italic 500 40px var(--serif); color: var(--dim); letter-spacing: 0 }
-.cd { position: absolute; left: 0; right: 0; top: 790px; text-align: center; animation: inUp .9s 1.2s both }
-.cd small { display: block }
-.cd b { display: block; font: italic 500 96px/1.1 var(--serif); color: var(--cream); font-variant-numeric: tabular-nums }
-.ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: rgba(6, 7, 9, .92); border-top: 1px solid var(--line); overflow: hidden; display: flex; align-items: center }
-.ticker div { white-space: nowrap; font: 400 24px var(--head); letter-spacing: 6px; color: var(--cream); animation: tick 50s linear infinite; padding-left: 100% }
-.ticker em { color: var(--gold); font: italic 500 24px var(--serif); margin: 0 34px; letter-spacing: 0 }
-@keyframes tick { to { transform: translateX(-100%) } }
-.ticker .shine { position: absolute; left: 0; right: 0; top: -1px; height: 2px; padding: 0; animation: shine 5s linear infinite; background: linear-gradient(90deg, transparent, var(--gold), transparent); background-size: 40% 100%; background-repeat: no-repeat }
-@keyframes shine { from { background-position: -40% 0 } to { background-position: 140% 0 } }
-</style></head>
+.wait-back{position:absolute;inset:0;background:radial-gradient(ellipse at 29% 42%,#1253b780,transparent 58%),linear-gradient(115deg,#020713 0%,#08285a 52%,#031021 100%);pointer-events:none}
+.wait-poster{position:absolute;z-index:2;left:92px;top:44px;width:794px;height:992px;overflow:hidden;box-shadow:0 12px 64px #010619ce,0 0 42px #67d9ff38;border:1px solid #90def75e}
+.wait-poster img{display:block;width:100%;height:100%;object-fit:contain}
+.wait-main{position:absolute;z-index:3;left:990px;right:85px;top:125px;display:flex;flex-direction:column;align-items:flex-start}
+.wait-live{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;font:700 24px/1 var(--ui);letter-spacing:2px;color:#c5f3ff;background:#0b285a99;border:1px solid #a7eaff66}
+.wait-live i{width:12px;height:12px;background:#a5efff;box-shadow:0 0 20px #5feaff;border-radius:50%;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
+.wait-main h1{font:700 118px/.94 var(--head);letter-spacing:1px;color:#f6fbff;margin:33px 0 22px;text-shadow:0 6px 24px #020e2e;text-transform:uppercase}
+.wait-main h1 span{display:block;color:#a7eaff}
+.wait-topic{font:700 36px/1.12 var(--head);color:#e8f9ff;text-transform:uppercase;letter-spacing:2px;border-left:4px solid #9de8ff;padding-left:22px}
+.wait-topic small{display:block;font:600 23px/1.25 var(--ui);letter-spacing:0;text-transform:none;color:#b9d8f6;margin-top:8px}
+.wait-count{margin-top:42px;width:100%;border-top:1px solid #73d5ff66;padding-top:24px}
+.wait-count .label{font:600 21px/1 var(--ui);letter-spacing:3px;text-transform:uppercase;color:#b9ddfa}
+.wait-count b{display:block;font:700 122px/.98 var(--head);font-variant-numeric:tabular-nums;color:#f4fcff;text-shadow:0 0 24px #62d9ff61;margin-top:8px}
+.wait-handle{position:absolute;left:990px;bottom:72px;z-index:3;font:700 27px/1 var(--ui);letter-spacing:.7px;color:#d7f0ff;display:flex;align-items:center;gap:16px}
+.wait-handle .sep{height:30px;width:1px;background:#75c3ff80}
+.wait-cam .wait-main{top:73px}
+.wait-cam .wait-main h1{font-size:98px;margin-top:20px;margin-bottom:15px}
+.wait-cam .wait-count{margin-top:22px;padding-top:14px}
+.wait-cam .wait-count b{font-size:88px}
+.wait-cam .wait-handle{bottom:42px}
+@media(prefers-reduced-motion:reduce){.wait-live i{animation:none}}
+</style><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
 <script src="config.js"></script><script src="assets/core.js"></script>
 <script>
 {
-  const { T, Q, lines, cam, esc } = TK;
-  const f = T.villes;
-  const n = f.romilly.equipes.length + f.troyes.equipes.length;
-  const tick = [`${T.nom} · ${T.sousTitre}`, `${n} ÉQUIPES`, `${f.romilly.nom} · ${f.romilly.poule} / ${f.romilly.finale}`, `${f.troyes.nom} · ${f.troyes.poule} / ${f.troyes.finale}`,
-    `GRANDE FINALE · ${T.grandeFinale.date} · ${T.grandeFinale.lieu} · ${T.grandeFinale.dotation} €`, T.site, T.insta, T.twitch].map(x => esc(String(x).toUpperCase())).join('<em>—</em>');
-  const word = (s, d, cls = '') => `<span class="w"><i class="${cls}" style="animation-delay:${d}s">${esc(s)}</i></span>`;
-  const min = parseFloat(Q.get('min') || '0');
-  document.getElementById('st').innerHTML = lines(7) +
-    `<div class="ghost-word" style="left:0;top:330px">WINTER WINTER WINTER WINTER WINTER WINTER</div>
-     <div class="top"><div class="rule"></div><img src="assets/logo_winter.png" alt="Tekka Winter"><div class="rule r"></div></div>
-     <div class="tag spaced in-fade" style="animation-delay:.5s">${esc(T.nom)} · ${esc(T.sousTitre)}</div>
-     <h1>${word('Le', .3)} ${word('live', .4)} ${word('va', .5)}<br>${word('bientôt', .65, 'gold')} ${word('commencer', .8)}</h1>
-     <div class="vs"><span class="r">${esc(f.romilly.nom)}</span><em>vs</em><span class="b">${esc(f.troyes.nom)}</span></div>
-     ${min ? '<div class="cd"><small class="spaced">Début du live dans</small><b id="cd">--:--</b></div>' : `<div class="cd"><small class="spaced">Qui sera le grand gagnant ?</small></div>`}
-     <div class="ticker"><div class="shine"></div><div>${tick}<em>—</em>${tick}</div></div>` +
-    (Q.get('cam') === '1' ? cam(1340, 640, 520, 293) : '');
-  TK.fit();
-  if (min) {
-    const end = Date.now() + min * 60000, el = document.getElementById('cd');
-    const up = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); el.textContent = s ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : "C'est parti"; };
-    up(); setInterval(up, 500);
-  }
+ const {T,Q,lines,cam,esc}=TK,st=document.getElementById('st');
+ const min=Math.max(0,Number(Q.get('min')||0)||0),withCam=Q.get('cam')==='1';
+ st.classList.toggle('wait-cam',withCam);
+ st.innerHTML=lines(7)+`<div class="wait-back"></div>
+   <div class="wait-poster in-fade"><img src="assets/affiche-waiting.webp" alt="Affiche officielle TEKKA WINTER : les joueurs, les dates, les sponsors et la récompense de 1 000 €"></div>
+   <div class="wait-main in-up"><div class="wait-live"><i></i> EN ATTENTE DU LIVE</div>
+   <h1>LE LIVE<br>COMMENCE <span>BIENTÔT</span></h1>
+   <div class="wait-topic">Tirage au sort<small>+ Présentation du format et du règlement</small></div>
+   <div class="wait-count"><div class="label">${min?'Début dans':'Rendez-vous'}</div><b id="cd">${min?'--:--':'20 H'}</b></div></div>
+   <div class="wait-handle">TWITCH / TEEKKAA_ <span class="sep"></span> @TEKKA_ACADEMIE</div>`
+   +(withCam?cam(1260,690,520,293):'');
+ TK.fit();
+ if(min){const end=Date.now()+min*60000,el=document.getElementById('cd');
+ const up=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=s?`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`:'C’EST PARTI';};
+ up();setInterval(up,500);}
 }
 </script>
 </body></html>

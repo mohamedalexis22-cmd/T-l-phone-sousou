@@ -1,0 +1,92 @@
+/* TEKKA WINTER — direction artistique aurore boréale, neige et givre. */
+:root{
+  --deep:#020619;--navy:#041431;--blue:#082d74;--royal:#1464ff;
+  --violet:#2188ff;--cyan:#9eeaff;--pink:#b7edff;--green:#d5f7ff;
+  --red:#ff6677;--gold:#a6e9ff;--cream:#e1f4ff;--white:#f5fbff;
+  --dim:rgba(222,240,255,.78);--line:rgba(126,199,255,.3);--cell:rgba(3,19,49,.92);
+  --txt:#f5fbff;--gold2:#e1f6ff;
+}
+.stage {
+  background:
+    radial-gradient(ellipse 42% 72% at 92% 38%,rgba(0,124,255,.4),transparent 74%),
+    radial-gradient(ellipse 44% 80% at 6% 45%,rgba(0,124,255,.43),transparent 78%),
+    radial-gradient(ellipse 80% 47% at 52% 102%,#063a9b 0%,rgba(9,43,117,.75) 35%,transparent 100%),
+    radial-gradient(ellipse 90% 64% at 48% -14%,#1176ce 0%,#071e52 56%,transparent 100%),
+    linear-gradient(160deg,#020619 1%,#071a4b 48%,#010615 100%) !important;
+}
+.live-page .stage{background:transparent!important}
+.live-page.full-winter .stage{background:
+    radial-gradient(ellipse 44% 65% at 91% 40%,rgba(0,148,255,.4),transparent 78%),
+    radial-gradient(ellipse 44% 65% at 9% 40%,rgba(0,148,255,.4),transparent 78%),
+    radial-gradient(ellipse 70% 50% at 50% 100%,#063a9b,transparent 90%),
+    radial-gradient(ellipse 100% 70% at 50% -18%,#1073c2,#061841 46%,#020619 85%)!important}
+.overlay-only .stage{background:transparent!important}
+.ice-frost{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.bg-lines{opacity:.13}
+.grain{opacity:.16;mix-blend-mode:screen}
+.vignette{background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(0,3,17,.6) 100%)}
+.aurora{position:absolute;inset:0;pointer-events:none;background:
+    conic-gradient(from 224deg at 18% 0%,transparent 0deg,rgba(0,186,255,.16) 12deg,transparent 28deg,rgba(102,238,255,.12) 34deg,transparent 49deg),
+    conic-gradient(from 109deg at 83% 0%,transparent 0deg,rgba(35,132,255,.18) 10deg,transparent 25deg,rgba(44,228,255,.14) 35deg,transparent 47deg);filter:blur(19px);opacity:.85}
+.title{color:#f5fbff;text-shadow:0 2px 0 #75baf0,0 0 25px rgba(58,160,255,.42),0 8px 24px rgba(0,0,0,.65)}
+.title b{color:#a7eaff;text-shadow:0 0 24px rgba(84,206,255,.46),0 5px 25px #050f36}
+.kicker,.spaced{color:#abeaff;text-shadow:0 0 18px rgba(31,160,255,.45)}
+.brand img,.top img,.lv-brand img,.logo{filter:drop-shadow(0 0 14px rgba(83,203,255,.56)) drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.pot,.rule{background:linear-gradient(125deg,rgba(8,44,106,.9),rgba(2,12,37,.96))!important;border-color:rgba(135,213,255,.45)!important;box-shadow:inset 0 0 32px rgba(28,114,237,.11),0 14px 35px rgba(0,0,0,.27)}
+.pot::before{background:linear-gradient(90deg,var(--c,var(--cyan)),#c9eeff 48%,transparent)!important;height:3px}
+.pill{color:#eaf9ff;background:rgba(6,47,114,.62);border-color:rgba(143,216,255,.43)}
+.cam::before{background:linear-gradient(135deg,#d9f9ff,#338dff 55%,#a7efff)!important}
+.cam .hole{background:rgba(2,7,23,.64);color:rgba(192,225,249,.4)}
+.cam .tag,.lv-live{background:linear-gradient(110deg,#c7f5ff,#80d3ff);color:#051b42;text-shadow:none;box-shadow:0 0 15px rgba(98,224,255,.34)}
+.cam .tag i,.lv-live i{background:#082c5a}
+.lv-bar{background:linear-gradient(90deg,rgba(2,10,32,.98),rgba(6,39,103,.94));border-color:#5db9ff}
+.lv-bar .k{background:linear-gradient(90deg,#d6f7ff,#7dcaff);color:#09224c}
+.lv-jx{background:rgba(4,22,58,.92);border-top-color:#b3edff;box-shadow:0 0 20px rgba(23,126,255,.25)}
+.lv-title{text-shadow:0 5px 22px #000b22,0 0 18px rgba(30,131,255,.35)}
+.lv-lab,.xlab{color:#b4edff}
+.ghost-word{color:rgba(110,193,255,.07)}
+.sweep i{background:linear-gradient(90deg,transparent,#61cfff,transparent)!important;opacity:.5}
+.emb svg{filter:drop-shadow(0 0 10px rgba(66,160,255,.35))}
+.rule h3,.rule p,.rule-aside p{color:#eaf8ff!important}
+.rule .status{color:var(--accent,#b0eaff)}
+.rule-aside .important{color:#b4eeff!important;border-color:rgba(158,234,255,.35)}
+.rules-grid .conduct {min-height:220px}
+.rule-delay .penalty,.rule-delay h3{color:#ff8795!important}
+.rule-delay .penalty{border-color:rgba(255,135,149,.4)}
+.points .point{background:rgba(36,98,173,.23)!important}
+.points .point small{font-weight:600}
+.ticker{background:rgba(2,12,36,.94)!important;border-color:#509fea!important}
+.winter-letterhead{position:absolute;top:56px;left:0;right:0;text-align:center;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
+.winter-letterhead img{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 0 17px #68dcff)}
+.winter-letterhead strong{font: normal 700 132px/.95 var(--serif);letter-spacing:-7px;color:#edfbff;text-shadow:0 0 36px #178bdb,2px 4px 0 #589cdb,0 10px 24px #020e2e;white-space:nowrap}
+.winter-letterhead strong i{font-style:inherit;color:#c1efff}
+.winter-hero{position:absolute;left:100px;right:100px;top:370px;text-align:center;z-index:2}
+.winter-hero .wh-k{font:600 27px/1 var(--ui);letter-spacing:7px;color:#a6e9ff;text-transform:uppercase;margin-bottom:22px}
+.winter-hero .wh-main{font:800 124px/.93 var(--head);letter-spacing:2px;text-transform:uppercase;color:#f5fbff;text-shadow:0 5px 0 rgba(26,104,197,.8),0 0 40px rgba(50,157,255,.58),0 12px 30px #020b26}
+.winter-hero .wh-main em{font-style:normal;color:#a9eaff}
+.winter-hero .wh-sub{font:600 34px/1.2 var(--ui);letter-spacing:5px;text-transform:uppercase;color:#d4f4ff;margin-top:22px}
+.winter-band{position:absolute;left:310px;right:310px;top:735px;height:150px;display:flex;align-items:center;justify-content:center;gap:60px;border-top:1px solid rgba(164,231,255,.65);border-bottom:1px solid rgba(164,231,255,.65);background:linear-gradient(90deg,transparent,rgba(5,36,95,.83),transparent);z-index:2}
+.winter-band .city-name{font:600 36px var(--head);letter-spacing:6px;color:#d3f4ff}
+.winter-band .countdown{font: normal 700 79px/.9 var(--serif);color:#edfbff;text-shadow:0 0 24px #59bfff;min-width:320px;text-align:center}
+.winter-band .countdown small{display:block;font:600 19px/1.2 var(--ui);color:#a9eaff;letter-spacing:3px;margin-top:10px}
+.winter-footer{position:absolute;left:100px;right:100px;bottom:110px;text-align:center;color:#b9eaff;font:600 27px var(--ui);letter-spacing:5px;z-index:2}
+
+
+/* Nouvelle typographie sportive : lisible même avec la compression Twitch. */
+:root{--serif:'Tekka Display','Arial Narrow',Arial,sans-serif;--head:'Tekka Display','Arial Narrow',Arial,sans-serif;--ui:'Tekka Text','Segoe UI',Arial,sans-serif;}
+.title{font-style:normal!important;font-weight:700!important;letter-spacing:1px!important;text-shadow:0 4px 8px #000b22,0 0 18px rgba(63,164,255,.25)}
+.title b{font-weight:700!important;color:#aff2ff;text-shadow:0 3px 8px #000b22}
+.kicker,.spaced{font-weight:700!important;letter-spacing:3px!important;color:#c1efff;text-shadow:0 2px 6px #000a23}
+.winter-letterhead strong{font:700 140px/.98 var(--head);letter-spacing:5px;text-shadow:0 5px 12px #020e2e,0 0 24px rgba(33,143,237,.45)}
+.winter-letterhead strong i{font-style:normal}
+.winter-hero .wh-main{font-weight:700;letter-spacing:1px}
+.winter-hero .wh-k,.winter-hero .wh-sub,.winter-footer{letter-spacing:2px}
+.winter-band .city-name{letter-spacing:2px;font-weight:700}
+.winter-band .countdown{font-weight:700}
+.sub{color:#f0f8ff!important;font-weight:600!important}
+.rule h3,.rule-aside h3{font-weight:700!important;letter-spacing:0}
+.rule p,.rule-aside p{font-weight:400!important;line-height:1.26}
+.points .point span{font-weight:700}
+.lv-title{font-weight:700;letter-spacing:.3px}
+.team-crest{display:inline-flex!important;align-items:center;justify-content:center;flex:none;overflow:visible;border:0;background:transparent;box-shadow:none;border-radius:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.team-crest img{display:block;max-width:100%;max-height:100%;object-fit:contain;padding:0;background:transparent;-webkit-mask-image:var(--crest-mask,none);mask-image:var(--crest-mask,none);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}

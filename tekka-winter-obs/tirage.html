@@ -6,149 +6,216 @@
 .head { position: absolute; left: 80px; top: 50px }
 .head .title { font-size: 80px; margin-top: 10px }
 .count { position: absolute; left: 80px; top: 196px; font: 700 24px var(--ui); color: var(--dim) }
-.count b { color: #fff; font: italic 500 40px var(--serif); margin-right: 6px }
-/* the drawn team (left) */
-.ballot { position: absolute; left: 80px; top: 250px; width: 520px; height: 330px; padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center }
-.ballot .lab { font: italic 500 28px var(--head); color: var(--cyan); letter-spacing: 1px }
-.ballot .nm { font: italic 500 72px/0.95 var(--serif); text-transform: uppercase; margin-top: 10px }
-.ballot .need { font: 700 22px var(--ui); color: var(--dim); margin-top: 10px }
-.ballot .empty { font: italic 500 40px var(--head); color: rgba(255, 255, 255, .35) }
-.paper { animation: paper .9s cubic-bezier(.2, .9, .25, 1.2) both }
-@keyframes paper { 0% { opacity: 0; transform: translateY(80px) rotateX(80deg) scale(.6) } 60% { opacity: 1 } }
+.count b { color: #fff; font: normal 700 40px var(--serif); margin-right: 6px }
+/* animated automatic match reveal, centered and clear of the camera */
+.brand{top:40px;right:76px;height:86px}
+.brand .winter{height:86px;width:auto;object-fit:contain}
+.ballot{position:absolute;left:80px;top:255px;width:520px;height:440px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;overflow:hidden}
+.ballot .draw-status{font:700 29px/1.1 var(--head);letter-spacing:1.6px;color:var(--cyan);display:flex;gap:12px;align-items:center}
+.draw-status i{width:11px;height:11px;border-radius:50%;background:#a7eaff;box-shadow:0 0 18px #65d8ff;animation:drawPulse 1s ease-in-out infinite}
+.draw-status.revealed{color:#dff4ff;text-shadow:0 0 18px #65d8ff}
+.draw-round{font:700 19px var(--ui);color:#c6e7ff;letter-spacing:2px}
+.match-pair{width:100%;display:grid;grid-template-columns:1fr 54px 1fr;align-items:center;gap:5px;margin:6px 0}
+.match-team{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.match-logo{width:158px;height:158px;display:grid;place-items:center;position:relative}
+.match-logo:before{content:'';position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle,#6bc9ff24,transparent 71%);pointer-events:none}
+.match-name{font:700 32px/1.05 var(--head);text-transform:uppercase;white-space:nowrap;color:#f5fbff}
+.match-vs{font:700 34px var(--head);color:#a7eaff;text-shadow:0 0 15px #1c8bff}
+.draw-caption{font:600 19px/1.2 var(--ui);color:#d4e9ff;min-height:25px}
+.draw-track{width:88%;height:5px;background:#a7eaff26;border-radius:5px;overflow:hidden;margin-top:8px}
+.draw-track>div{height:100%;background:linear-gradient(90deg,#2c88ff,#b9f4ff);box-shadow:0 0 10px #78e1ff;transition:width .12s linear}
+.rolling-team .match-logo{animation:rollLight .55s linear infinite}
+.rolling-team .match-name{color:#b4edff}
+@keyframes rollLight{50%{filter:brightness(1.3);transform:scale(.94)}}
+@keyframes drawPulse{50%{opacity:.42;transform:scale(.75)}}
+.match-reveal{width:100%;animation:matchReveal .65s cubic-bezier(.15,.82,.22,1) both}
+@keyframes matchReveal{from{transform:scale(.83);opacity:.2;filter:brightness(1.65)}to{transform:scale(1);opacity:1;filter:brightness(1)}}
+.draw-start-icon{font:700 133px/1 var(--head);color:#a7eaff;text-shadow:0 0 42px #48aaff;margin:8px}
+.draw-start{font:700 39px/1 var(--head);color:#f5fbff}
+.draw-error{position:absolute;left:80px;top:704px;width:520px;font:700 20px var(--ui);color:#ffb7b7;text-align:center}
+.slot.waiting{justify-content:center;color:#a7eaff;border-color:#84dfff;animation:drawPulse .85s infinite}
+.operator-state{font:700 15px var(--ui);color:#c4eaff;margin:12px 0 4px}
+#panel button:disabled{opacity:.42;cursor:default}
+@media(prefers-reduced-motion:reduce){.rolling-team .match-logo,.draw-status i,.slot.waiting{animation:none}.match-reveal{animation:none}}
 /* grid of all teams x 4 matches */
 .grid { position: absolute; left: 660px; top: 150px; width: 1200px }
 .grid .hdr, .grid .tr { display: grid; grid-template-columns: 300px repeat(4, 1fr); gap: 6px; margin-bottom: 6px }
-.grid .hdr div { text-align: center; font: italic 500 26px var(--head); padding: 8px 0; position: relative; background: var(--cell) }
+.grid .hdr div { text-align: center; font: normal 700 26px var(--head); padding: 8px 0; position: relative; background: var(--cell) }
 .grid .hdr div::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 5px; background: var(--c) }
-.grid .hdr div:first-child { background: var(--green); color: #031; }
+.grid .hdr div:first-child { background: var(--green); color: #06214b; }
 .grid .hdr div:first-child::before { display: none }
-.cellt { display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--cell); border: 1px solid var(--line); font: italic 500 28px var(--head); text-transform: uppercase; transition: .3s; white-space: nowrap; overflow: hidden }
+.cellt { display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--cell); border: 1px solid var(--line); font: normal 700 28px var(--head); text-transform: uppercase; transition: .3s; white-space: nowrap; overflow: hidden }
 .cellt.cur { background: linear-gradient(90deg, rgba(143, 176, 255, .35), rgba(14, 16, 24, .7)); border-color: var(--cyan); box-shadow: 0 0 24px rgba(143, 176, 255, .4) }
 .cellt.full { color: var(--green) }
-.slot { display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(14, 16, 24, .5); border: 1px solid var(--line); font: italic 500 24px var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden }
-.slot.new { animation: land .9s cubic-bezier(.2, .9, .25, 1.3) both; background: rgba(216, 176, 74, .25); border-color: var(--pink) }
+.slot { display: flex; align-items: center; justify-content: flex-start; padding:0 9px; gap:8px; background: rgba(14, 16, 24, .5); border: 1px solid var(--line); font: normal 700 25px var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden }
+.slot.new { animation: land .9s cubic-bezier(.2, .9, .25, 1.3) both; background: rgba(135, 206, 255, .25); border-color: var(--pink) }
 @keyframes land { from { transform: scale(1.6); opacity: 0; filter: brightness(2) } }
 /* refusal banner */
-.ban { position: absolute; left: 80px; top: 600px; width: 520px; padding: 18px 22px; border-radius: 6px; background: rgba(216, 176, 74, .18); border: 2px solid var(--pink); font: italic 500 30px/1.1 var(--head); animation: shake .5s }
+.ban { position: absolute; left: 80px; top: 600px; width: 520px; padding: 18px 22px; border-radius: 6px; background: rgba(135, 206, 255, .18); border: 2px solid var(--pink); font: normal 700 30px/1.1 var(--head); animation: shake .5s }
 .ban small { display: block; font: 600 20px var(--ui); color: var(--dim); margin-top: 6px }
-.ban.ok { background: rgba(233, 223, 199, .14); border-color: var(--green) }
+.ban.ok { background: rgba(220, 241, 255, .14); border-color: var(--green) }
 @keyframes shake { 20%, 60% { transform: translateX(-10px) } 40%, 80% { transform: translateX(10px) } }
-.done { position: absolute; left: 660px; right: 320px; bottom: 30px; font-size: 34px !important; text-align: center; font: italic 500 44px var(--serif); color: var(--green); animation: inUp .8s both }
+.done { position: absolute; left: 660px; right: 320px; bottom: 30px; font-size: 34px !important; text-align: center; font: normal 700 44px var(--serif); color: var(--green); animation: inUp .8s both }
 /* operator panel (hidden on stream; press P in OBS "Interact") */
-#panel { position: fixed; right: 12px; bottom: 12px; width: 380px; z-index: 50; background: #0b0c10; border: 1px solid #3a3f4f; border-radius: 12px; padding: 14px; font: 14px/1.4 var(--ui); color: #e8ecff; box-shadow: 0 10px 40px rgba(0, 0, 0, .6) }
+#panel { position: fixed; right: 12px; bottom: 12px; width: 380px; z-index: 50; background: #06152c; border: 1px solid #38639a; border-radius: 12px; padding: 14px; font: 14px/1.4 var(--ui); color: #e8ecff; box-shadow: 0 10px 40px rgba(0, 0, 0, .6) }
 #panel h4 { font: 800 15px var(--ui); margin-bottom: 8px; display: flex; justify-content: space-between }
 #panel label { display: block; font-weight: 700; margin: 10px 0 4px }
-#panel select, #panel button { width: 100%; font: 15px var(--ui); padding: 10px; border-radius: 8px; border: 1px solid #3a3f4f; background: #14161e; color: #fff; min-height: 44px }
+#panel select, #panel button { width: 100%; font: 15px var(--ui); padding: 10px; border-radius: 8px; border: 1px solid #38639a; background: #0b2148; color: #fff; min-height: 44px }
 #panel button { cursor: pointer; font-weight: 700; margin-top: 6px }
-#panel button.go { background: #2350e6; border-color: #2350e6 }
-#panel button.warn { background: #2a2008; border-color: #d8b04a }
+#panel button.go { background: #1464ff; border-color: #1464ff }
+#panel button.warn { background: #17263d; border-color: #a7eaff }
 #panel .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
-#panel .hint { font-size: 12px; color: #a9a291; margin-top: 8px }
-#panel .err { color: #e8c977; font-weight: 700; margin-top: 6px; min-height: 18px }
-</style></head>
+#panel .hint { font-size: 12px; color: #a7beda; margin-top: 8px }
+#panel .err { color: #a4e9ff; font-weight: 700; margin-top: 6px; min-height: 18px }
+</style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
 <div id="panel" hidden></div>
 <script src="config.js"></script><script src="assets/core.js"></script>
 <script>
 {
-  const { T, Q, esc, lines, cam, brand, teams, teamEmblem, load, save, watch, degrees, refuse, randomPick, opponents, sweep, K } = TK;
+  const { T, Q, esc, lines, cam, brand, teams, teamEmblem, load, save, watch, degrees, refuse, opponents, sweep, K } = TK;
   const st = document.getElementById('st'), panel = document.getElementById('panel');
   st.innerHTML = lines(5) + brand(true) + '<div id="view"></div>' + cam(80, 770, 500, 281) + `<div class="handle">${esc(T.twitch)}</div>`;
   TK.fit();
   const view = document.getElementById('view');
-  let S = load(), lastKey = '', fresh = null;
-
+  const fixedCity = ['romilly','troyes'].includes(Q.get('ville')) ? Q.get('ville') : null;
+  let S = load(), lastKey = '', fresh = null, spin = null, running = false, token = 0, resetArmed = 0, error = '';
+  let hold = false;
+  const SPIN_MS = 3700, HOLD_MS = 1900;
+  if (fixedCity) S.ville=fixedCity;
+  const random = arr => arr[Math.floor(Math.random()*arr.length)];
+  const data = () => S[S.ville];
+  const total = () => teams(S.ville).length*K/2;
+  const complete = () => data().matches.length>=total();
+  function pairCard(ts,a,b,rolling=false) {
+    return `<div class="match-pair">
+      <div class="match-team"><div class="match-logo">${teamEmblem(ts[a],146)}</div><div class="match-name">${esc(ts[a].nom)}</div></div>
+      <div class="match-vs">VS</div>
+      <div class="match-team ${rolling?'rolling-team':''}"><div class="match-logo" ${rolling?'id="roll-logo"':''}>${teamEmblem(ts[b],146)}</div><div class="match-name" ${rolling?'id="roll-name"':''}>${esc(ts[b].nom)}</div></div>
+      </div>`;
+  }
   function render() {
-    const v = S.ville, V = T.villes[v], ts = teams(v), n = ts.length, D = S[v], deg = degrees(n, D.matches);
-    const total = n * K / 2, done = D.matches.length, cur = D.current;
-    const lastM = D.matches[D.matches.length - 1];
+    const v=S.ville,V=T.villes[v],ts=teams(v),n=ts.length,D=S[v],deg=degrees(n,D.matches);
+    const max=n*K/2,done=D.matches.length,lastM=D.matches[done-1];
     let ballot;
-    if (cur !== null && cur !== undefined) {
-      const t = ts[cur];
-      ballot = `<div class="paper">${teamEmblem(t, 150)}</div><div class="lab">ÉQUIPE TIRÉE</div><div class="nm">${esc(t.nom)}</div><div class="need">${deg[cur] >= K ? 'Ses ' + K + ' matchs sont tirés' : 'Il lui manque ' + (K - deg[cur]) + ' adversaire' + (K - deg[cur] > 1 ? 's' : '')}</div>`;
-    } else ballot = done >= total ? `<div class="lab" style="font-size:40px;color:var(--green)">TIRAGE TERMINÉ</div>` : `<div class="empty">ON PLONGE LA MAIN<br>DANS LE BOCAL…</div>`;
-    const cols = ['MATCH 1', 'MATCH 2', 'MATCH 3', 'MATCH 4'].slice(0, K);
-    const rowH = Math.min(74, Math.floor((860 - 60) / n) - 6);
-    view.innerHTML = `<div class="head"><div class="kicker">TIRAGE AU SORT · POULE UNIQUE</div><div class="title" style="color:${V.couleur}">${esc(V.nom)}</div></div>
-      <div class="count"><b>${done}/${total}</b> matchs tirés · ${esc(V.poule)}</div>
-      <div class="ballot pot" style="--c:${V.couleur}">${ballot}</div>
-      ${D.msg ? `<div class="ban ${D.msg.ok ? 'ok' : ''}">${esc(D.msg.t)}<small>${esc(D.msg.s || '')}</small></div>` : ''}
-      <div class="grid"><div class="hdr"><div>${n} ÉQUIPES</div>${cols.map((c, i) => `<div style="--c:${TK.COLORS[i]}">${c}</div>`).join('')}</div>
-      ${ts.map((t, i) => {
-        const op = opponents(D.matches, i);
-        return `<div class="tr" style="height:${rowH}px"><div class="cellt ${i === cur ? 'cur' : ''} ${deg[i] >= K ? 'full' : ''}">${teamEmblem(t, rowH - 22)}${esc(t.nom)}</div>
-          ${cols.map((_, k) => { const o = op[k]; if (o === undefined) return '<div class="slot"></div>';
-            const isNew = fresh && lastM && ((lastM[0] === i && lastM[1] === o) || (lastM[1] === i && lastM[0] === o));
-            return `<div class="slot ${isNew ? 'new' : ''}">${teamEmblem(ts[o], rowH - 30)}${esc(ts[o].nom)}</div>` }).join('')}</div>`;
-      }).join('')}</div>
-      ${done >= total ? '<div class="done">LES ' + total + ' MATCHS SONT CONNUS · RENDEZ-VOUS SUR LE TERRAIN</div>' : ''}`;
-    fresh = null;
-    if (!panel.hidden) drawPanel();
-  }
-
-  // ---------- operator actions
-  function commit(msg) { S[S.ville].msg = msg; save(S); lastKey = JSON.stringify(load()); render() }
-  function pickTeam(i) { const D = S[S.ville]; D.current = i; fresh = 'team'; sweep(st, T.villes[S.ville].couleur); commit(null) }
-  function pickOpp(b) {
-    const v = S.ville, n = teams(v).length, D = S[v], a = D.current;
-    if (a === null || a === undefined) return;
-    const why = refuse(n, D.matches, a, b), nm = teams(v)[b].nom;
-    if (why) return commit({ t: nm.toUpperCase() + ' : ON REMET LE PAPIER', s: why });
-    D.matches.push([a, b]); fresh = 'match';
-    const deg = degrees(n, D.matches);
-    let m = { ok: true, t: teams(v)[a].nom.toUpperCase() + ' — ' + nm.toUpperCase(), s: 'Nouveau match' };
-    if (deg[a] >= K) { D.current = null; m.s = 'Ses ' + K + ' adversaires sont connus' }
-    commit(m);
-  }
-  function autoOne() {
-    const v = S.ville, ts = teams(v), n = ts.length, D = S[v];
-    let deg = degrees(n, D.matches);
-    if (D.current === null || D.current === undefined || deg[D.current] >= K) {
-      const left = ts.filter(t => deg[t.i] < K); if (!left.length) return;
-      return pickTeam(left[Math.floor(Math.random() * left.length)].i);
+    if(spin){
+      ballot=`<div class="draw-status"><i></i> TIRAGE EN COURS</div><div class="draw-round">MATCH ${done+1} / ${max}</div>${pairCard(ts,spin.a,spin.display,true)}
+      <div class="draw-caption">Recherche de l’adversaire…</div><div class="draw-track"><div id="roll-progress" style="width:0%"></div></div>`;
+    }else if(lastM){
+      ballot=`<div class="draw-status ${fresh?'revealed':''}">${done===max?'TIRAGE TERMINÉ':'MATCH CONFIRMÉ'}</div><div class="draw-round">MATCH ${done} / ${max}</div>
+      <div class="${fresh?'match-reveal':''}">${pairCard(ts,lastM[0],lastM[1])}</div>
+      <div class="draw-caption">${done===max?'Tous les adversaires sont connus':running?'Prochain match dans un instant…':'En attente du prochain match'}</div>
+      <div class="draw-track"><div style="width:${100*done/max}%"></div></div>`;
+    }else{
+      ballot=`<div class="draw-status">TIRAGE AUTOMATIQUE</div><div class="draw-start-icon">?</div><div class="draw-start">QUI AFFRONTERA QUI ?</div><div class="draw-caption">${n} équipes • ${K} adversaires chacune</div><div class="draw-track"><div style="width:0%"></div></div>`;
     }
-    const b = randomPick(n, D.matches, D.current); if (b !== null) pickOpp(b);
+    const cols=['MATCH 1','MATCH 2','MATCH 3','MATCH 4'].slice(0,K);
+    const rowH=Math.min(73,Math.floor((810-55)/n)-6);
+    view.innerHTML=`<div class="head"><div class="kicker">TIRAGE AU SORT · POULE UNIQUE</div><div class="title" style="color:var(--white)">${esc(V.nom)}</div></div>
+      <div class="count"><b>${done}/${max}</b> matchs tirés · ${esc(V.poule)}</div>
+      <div class="ballot pot ${spin?'is-spinning':''}" style="--c:${V.couleur}" aria-live="polite">${ballot}</div>
+      ${error?`<div class="draw-error">${esc(error)}</div>`:''}
+      <div class="grid"><div class="hdr"><div>${n} ÉQUIPES</div>${cols.map((c,i)=>`<div style="--c:${TK.COLORS[i]}">${c}</div>`).join('')}</div>
+      ${ts.map((t,i)=>{
+        const op=opponents(D.matches,i), active=spin&&spin.a===i;
+        return `<div class="tr" style="height:${rowH}px"><div class="cellt ${active?'cur':''} ${deg[i]>=K?'full':''}">${teamEmblem(t,rowH-12)}${esc(t.nom)}</div>
+        ${cols.map((_,k)=>{const o=op[k];if(o===undefined)return `<div class="slot ${active&&k===op.length?'waiting':''}">${active&&k===op.length?'…':''}</div>`;
+          const isNew=fresh&&lastM&&((lastM[0]===i&&lastM[1]===o)||(lastM[1]===i&&lastM[0]===o));
+          return `<div class="slot ${isNew?'new':''}">${teamEmblem(ts[o],rowH-18)}${esc(ts[o].nom)}</div>`;}).join('')}</div>`;
+      }).join('')}</div>
+      ${done>=max?`<div class="done">LES ${max} MATCHS SONT CONNUS</div>`:''}`;
+    fresh=null; syncPanel();
   }
-  function undo() { const D = S[S.ville]; const m = D.matches.pop(); if (m) D.current = m[0]; commit(null) }
-  let resetArmed = 0;
-  function reset(btn) {
-    if (Date.now() - resetArmed > 3000) { resetArmed = Date.now(); btn.textContent = 'Sûr ? Clique encore'; return }
-    S[S.ville] = { matches: [], current: null, msg: null }; commit(null);
+  function persist(){save(S);lastKey=JSON.stringify(load());}
+  // Only fully revealed matches enter the state shared by the results scenes.
+  function beginMatch(){
+    if(spin||complete()||hold)return;
+    const v=S.ville,ts=teams(v),D=S[v],n=ts.length,deg=degrees(n,D.matches);
+    const a=Number.isInteger(D.current)&&deg[D.current]<K?D.current:random(ts.filter(t=>deg[t.i]<K)).i;
+    const candidates=ts.filter(t=>!refuse(n,D.matches,a,t.i)).map(t=>t.i);
+    if(!candidates.length){running=false;error='Tirage interrompu : vérifie les résultats enregistrés.';render();return;}
+    const b=random(candidates), nowToken=++token;
+    spin={a,b,display:random(candidates),v,start:performance.now()};
+    error='';render();
+    const update=()=>{
+      if(nowToken!==token||!spin||spin.v!==S.ville)return;
+      const elapsed=performance.now()-spin.start, ratio=Math.min(1,elapsed/SPIN_MS);
+      if(ratio>=1){
+        // Recheck the fixture before committing. The animation never inserts fake opponents.
+        const latest=load();
+        if(JSON.stringify(latest[v].matches)!==JSON.stringify(D.matches)||refuse(n,D.matches,a,b)){spin=null;running=false;S=latest;if(fixedCity)S.ville=fixedCity;error='Le résultat a changé. Relance le tirage.';render();return;}
+        D.matches.push([a,b]);
+        D.current=degrees(n,D.matches)[a]<K?a:null;
+        D.msg={ok:true,t:ts[a].nom.toUpperCase()+' — '+ts[b].nom.toUpperCase(),s:'Nouveau match'};
+        spin=null;fresh='match';persist();hold=true;
+        if(complete())running=false;
+        render();sweep(st,T.villes[v].couleur);
+        setTimeout(()=>{if(nowToken!==token)return;hold=false;if(running&&!complete())beginMatch();else render();},HOLD_MS);
+        return;
+      }
+      const choices=candidates.filter(x=>x!==spin.display);
+      spin.display=choices.length?random(choices):candidates[0];
+      const logo=view.querySelector('#roll-logo'),name=view.querySelector('#roll-name'),progress=view.querySelector('#roll-progress');
+      if(logo&&name&&progress){logo.innerHTML=teamEmblem(ts[spin.display],146);name.textContent=ts[spin.display].nom;progress.style.width=(ratio*100)+'%';}
+      const next=Math.min(440,75+Math.round(365*ratio**2.5));
+      setTimeout(update,Math.min(next,Math.max(1,SPIN_MS-elapsed)));
+    };
+    setTimeout(update,90);
   }
-
-  function drawPanel() {
-    const v = S.ville, ts = teams(v), n = ts.length, D = S[v], deg = degrees(n, D.matches), cur = D.current;
-    const opts = ts.map(t => `<option value="${t.i}">${esc(t.nom)} (${deg[t.i]}/${K})</option>`).join('');
-    panel.innerHTML = `<h4>Régie du tirage <span>P = cacher</span></h4>
-      <div class="two"><button id="vr" class="${v === 'romilly' ? 'go' : ''}">${esc(T.villes.romilly.nom)}</button><button id="vt" class="${v === 'troyes' ? 'go' : ''}">${esc(T.villes.troyes.nom)}</button></div>
-      <label for="pt">1. Équipe sortie du bocal</label><select id="pt">${opts}</select><button id="bt" class="go">Afficher l'équipe</button>
-      <label for="po">2. Adversaire sorti du bocal${cur !== null && cur !== undefined ? ' pour ' + esc(ts[cur].nom) : ''}</label><select id="po">${opts}</select><button id="bo" class="go" ${cur === null || cur === undefined ? 'disabled' : ''}>Valider le match</button>
-      <div class="err">${D.msg && !D.msg.ok ? esc(D.msg.s) : ''}</div>
-      <div class="two"><button id="ba">Tirage auto (1 étape)</button><button id="bu">Annuler le dernier</button></div>
-      <div class="two"><button id="bf">Tout finir en auto</button><button id="bc">Effacer le message</button></div>
-      <button id="br" class="warn">Recommencer ${esc(T.villes[v].nom)}</button>
-      <div class="hint">L'écran refuse tout seul un papier impossible (même équipe, match déjà tiré, équipe complète, ou match qui bloquerait la fin du tirage). Raccourcis : A = auto, U = annuler.</div>`;
-    const $ = id => panel.querySelector('#' + id);
-    if (cur !== null && cur !== undefined) $('pt').value = cur;
-    $('vr').onclick = () => { S.ville = 'romilly'; commit(S.romilly.msg) };
-    $('vt').onclick = () => { S.ville = 'troyes'; commit(S.troyes.msg) };
-    $('bt').onclick = () => pickTeam(+$('pt').value);
-    $('bo').onclick = () => pickOpp(+$('po').value);
-    $('ba').onclick = autoOne; $('bu').onclick = undo;
-    $('bf').onclick = () => { let g = 0; while (S[S.ville].matches.length < n * K / 2 && g++ < 200) autoOne() };
-    $('bc').onclick = () => commit(null);
-    $('br').onclick = e => reset(e.target);
+  function toggleAuto(){
+    if(running){running=false;if(spin)syncPanel();else render();return;}
+    if(complete())return;
+    running=true;error='';
+    if(!spin&&!hold)beginMatch();else syncPanel();
   }
-  addEventListener('keydown', e => {
-    if (e.target.tagName === 'SELECT') return;
-    const k = e.key.toLowerCase();
-    if (k === 'p') { panel.hidden = !panel.hidden; render() }
-    else if (k === 'a') autoOne(); else if (k === 'u') undo();
+  function step(){
+    if(running||spin||hold||complete())return;
+    beginMatch();
+  }
+  function switchCity(v){
+    if(spin||running||hold||fixedCity||!T.villes[v]||v===S.ville)return;
+    token++;S.ville=v;resetArmed=0;error='';persist();render();
+  }
+  function reset(btn){
+    if(spin||running||hold)return;
+    if(Date.now()-resetArmed>3000){resetArmed=Date.now();if(btn)btn.textContent='Confirmer la remise à zéro';return;}
+    token++;resetArmed=0;S[S.ville]={matches:[],current:null,msg:null};persist();error='';render();
+  }
+  function syncPanel(){
+    if(panel.hidden)return;
+    const v=S.ville,busy=!!spin||running||hold,done=complete();
+    panel.innerHTML=`<h4>Régie du tirage <span>P = cacher</span></h4>
+      <div class="two"><button id="vr" class="${v==='romilly'?'go':''}" ${busy||fixedCity?'disabled':''}>Romilly</button><button id="vt" class="${v==='troyes'?'go':''}" ${busy||fixedCity?'disabled':''}>Troyes</button></div>
+      <div class="operator-state">${data().matches.length}/${total()} matchs • ${done?'Terminé':running?'Automatique':spin?'Révélation en cours':'En pause'}</div>
+      <button id="ba" class="go" ${done?'disabled':''}>${running?'Mettre en pause après ce match':'Lancer le tirage automatique'}</button>
+      <button id="bs" ${busy||done?'disabled':''}>Tirer un seul match</button>
+      <button id="br" class="warn" ${busy?'disabled':''}>Recommencer ${esc(T.villes[v].nom)}</button>
+      <div class="hint">A = lancer / pause · Espace = un match · P = afficher / cacher la régie. Chaque match est révélé après une animation, puis enregistré automatiquement. Aucun doublon, 4 adversaires par équipe.</div>`;
+    const $=id=>panel.querySelector('#'+id);
+    $('vr').onclick=()=>switchCity('romilly');$('vt').onclick=()=>switchCity('troyes');$('ba').onclick=toggleAuto;$('bs').onclick=step;$('br').onclick=e=>reset(e.target);
+  }
+  // Also lets the isolated in-chat demonstration use the real controls.
+  window.TekkaDraw={toggle:toggleAuto,step,state:()=>({running,spinning:!!spin,hold,done:complete(),count:data().matches.length,total:total()})};
+  addEventListener('keydown',e=>{
+    if(['SELECT','INPUT','TEXTAREA'].includes(e.target?.tagName)||e.repeat)return;
+    const k=e.key.toLowerCase();
+    if(k==='p'){panel.hidden=!panel.hidden;syncPanel();}
+    else if(k==='a'){e.preventDefault();toggleAuto();}
+    else if(k===' '){e.preventDefault();step();}
   });
-  if (Q.get('regie') === '1') panel.hidden = false;
-  if (Q.get('ville')) S.ville = Q.get('ville');
-  watch(s => { const key = JSON.stringify(s); if (key !== lastKey) { lastKey = key; S = s; if (Q.get('ville')) S.ville = Q.get('ville'); render() } });
+  if(Q.get('regie')==='1')panel.hidden=false;
+  watch(s=>{
+    const key=JSON.stringify(s);
+    if(key===lastKey)return;
+    lastKey=key;
+    if(fixedCity)s.ville=fixedCity;
+    // Ignore storage ticks that change nothing meaningful; never re-render the cycling logo.
+    const changed=s.ville!==S.ville||JSON.stringify(s[s.ville])!==JSON.stringify(S[S.ville]);
+    if(!changed)return;
+    if(spin||hold){token++;spin=null;hold=false;running=false;}
+    S=s;render();
+  });
   render();
 }
 </script>

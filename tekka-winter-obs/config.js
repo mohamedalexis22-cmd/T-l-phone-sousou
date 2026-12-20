@@ -15,7 +15,7 @@ window.TEKKA = {
 titres: [
     'Découverte équipe',
     'React match Tekka Académie',
-    'Tirage au sort de la Tekka Cup',
+    'Tirage au sort de la Tekka Winter',
     'Présentation du format',
     'Tout est permis',
   ],
@@ -27,7 +27,7 @@ titres: [
     3: 'React match Tekka Académie',
     4: 'Découverte équipe',
     5: '',
-    6: 'Tirage au sort de la Tekka Cup + présentation du format',
+    6: 'Tirage au sort de la Tekka Winter + présentation du format',
     0: 'Tout est permis',
   },
   // messages qui défilent en bas de l'écran (un toutes les 8 secondes)
@@ -47,49 +47,96 @@ titres: [
     { nom: 'GRANDE FINALE', date: '2027-01-10' },
   ],
   matchsParEquipe: 4,          // chaque équipe joue 4 matchs en poule unique
+  horairesPoules: { debut: 14 * 60, match: 10, transition: 5 }, // minutes ; un seul terrain
+  horairesFinales: { debut: 14 * 60, match: 15, transition: 5, finalePeriodes: 2, finaleMiTemps: 10 }, // quarts et demies, puis finale locale
+  dureeGrandeFinale: { periodes: 2, miTemps: 20 }, // grande finale du 10 janvier
+  futsal: {
+    jeu: [
+      { titre: '5 contre 5', texte: '4 joueurs de champ et 1 gardien par équipe. Pas de hors-jeu.' },
+      { titre: 'Changements illimités', texte: 'Remplacements à tout moment. Le joueur sort entièrement avant que son remplaçant entre.' },
+      { titre: 'Touches & remises en jeu', texte: 'Touche au pied, ballon sur la ligne : à jouer rapidement, sans délai fixe. Corners, coups francs et sorties de but : 4 secondes.' },
+      { titre: 'Gardien', texte: 'Sortie de but à la main. Les passes en retrait et les retours au gardien sont autorisés. 4 secondes pour jouer dans sa moitié.' },
+    ],
+    tacle: { titre: 'Tacle glissé interdit', texte: 'Règle Tekka : interdit aux joueurs de champ. Seul le gardien peut tacler dans sa propre surface.' },
+    fautes: [
+      { titre: 'Penalty classique · 6 m', texte: 'Faute passible d’un coup franc direct dans la surface = penalty à 6 mètres.' },
+      { titre: 'Carton jaune', texte: 'Avertissement. Deux jaunes dans le même match entraînent l’exclusion, comme un rouge direct.' },
+      { titre: 'Carton rouge', texte: 'Exclusion pour le match en cours uniquement. Aucune suspension automatique au match suivant. Toute sanction supplémentaire relève du comité exécutif.' },
+      { titre: 'Retour à 5 joueurs', texte: 'L’équipe joue à 4 pendant 2 minutes ou jusqu’à un but encaissé avant ce délai. Un remplaçant entre ; le joueur exclu ne revient pas.' },
+    ],
+    egalite: { titre: 'En cas d’égalité', poules: 'Match nul autorisé : 1 point par équipe.', finale: 'Penalty MLS : 3 tentatives par équipe, puis mort subite si l’égalité persiste.' },
+    chrono: { titre: 'Chrono en temps courant', texte: 'Le chrono continue de tourner lors des arrêts ordinaires. Arrêt uniquement sur penalty, blessure ou décision de l’arbitre.' },
+  },
   qualifies: 8,                // les 8 premiers vont en quarts
   dureeAffiche: 60,            // secondes par équipe dans la scène "affiches"
+
+  // Les deux écrans du règlement dans explication.html
+  reglement: {
+    equipement: [
+      { titre: 'Chaussures de salle', statut: 'OBLIGATOIRE', texte: 'Chaussures propres. Aucune semelle en gomme noire.' },
+      { titre: 'Protège-tibias', statut: 'FACULTATIF', texte: 'Si un joueur choisit de ne pas en porter, il assume ce choix et le risque de blessure.' },
+      { titre: 'Maillots', statut: 'OBLIGATOIRE', texte: 'Les maillots du tournoi seront remis aux joueurs le jour même.' },
+      { titre: 'Shorts', statut: 'PERSONNELS', texte: 'Aucun short fourni. Chaque joueur joue avec son propre short.' },
+    ],
+    vestiaires: {
+      titre: 'Vestiaires',
+      texte: 'Accès réservé aux joueurs, uniquement à l’heure attribuée.',
+      carte: 'Carte joueur obligatoire pour être identifié. Sans carte, pas d’accès.'
+    },
+    salle: [
+      { titre: 'Buvette & propreté', texte: 'Nourriture extérieure, sodas et jus venant de l’extérieur interdits. Buvette sur place pour faciliter le travail du staff et le nettoyage.' },
+      { titre: 'Cigarettes & puffs', texte: 'Cigarettes, puffs et autres dispositifs de vapotage interdits à l’intérieur de la salle.' },
+      { titre: 'Capitaine', texte: 'Chaque capitaine est responsable de son équipe et du matériel mis à disposition.' },
+      { titre: 'Respect', texte: 'Aucune insulte, sur le terrain comme en tribunes. Sanctions possibles, aggravées en cas de récidive.' },
+    ],
+    retard: { titre: 'Retards', texte: 'Plus de 15 minutes de retard sans avoir prévenu au moins 1 heure à l’avance.', points: -2 },
+    bareme: [
+      { resultat: 'Victoire', points: 3 },
+      { resultat: 'Match nul', points: 1 },
+      { resultat: 'Défaite', points: 0 },
+    ],
+  },
 
   villes: {
     romilly: {
       nom: 'ROMILLY',
-      couleur: '#D9443A',
+      couleur: '#f2879a',
       poule: 'sam. 26 déc.',
       finale: 'dim. 27 déc.',
-      // NOMS PROVISOIRES : remplace par les vraies équipes.
-      // code = drapeau (code pays à 2 lettres, ou gb-eng, gb-sct...). Laisse '' si pas de drapeau.
-      // abbr = les 3 lettres en gros (comme sur les affiches Insta). Si absent : 3 premières lettres du nom.
-      // NOR et CHN (Romilly) viennent des affiches Insta. RDC : ville à confirmer.
+      // Équipes confirmées pour Romilly (11).
       equipes: [
-        { nom: 'Norvège', code: 'no', abbr: 'NOR' },
-        { nom: 'Chine', code: 'cn', abbr: 'CHN' },
-        { nom: 'RD Congo', code: 'cd', abbr: 'RDC' },
-        { nom: 'Maroc', code: 'ma', abbr: 'MAR' },
-        { nom: 'Japon', code: 'jp', abbr: 'JPN' },
-        { nom: 'Sénégal', code: 'sn', abbr: 'SEN' },
-        { nom: 'Algérie', code: 'dz', abbr: 'ALG' },
-        { nom: 'Portugal', code: 'pt', abbr: 'POR' },
-        { nom: 'Argentine', code: 'ar', abbr: 'ARG' },
+        { nom: "Panama", code: 'pa', abbr: 'PAN', logo: 'assets/crests/pa.webp' },
+        { nom: "Nigeria", code: 'ng', abbr: 'NGA', logo: 'assets/crests/ng.webp' },
+        { nom: "Norvège", code: 'no', abbr: 'NOR', logo: 'assets/crests/no.webp' },
+        { nom: "Chine", code: 'cn', abbr: 'CHN', logo: 'assets/crests/cn.webp' },
+        { nom: "Mexique", code: 'mx', abbr: 'MEX', logo: 'assets/crests/mx.webp' },
+        { nom: "Brésil", code: 'br', abbr: 'BRA', logo: 'assets/crests/br.webp' },
+        { nom: "RD Congo", code: 'cd', abbr: 'RDC', logo: 'assets/crests/cd.webp' },
+        { nom: "Japon", code: 'jp', abbr: 'JPN', logo: 'assets/crests/jp.webp' },
+        { nom: "Portugal", code: 'pt', abbr: 'POR', logo: 'assets/crests/pt.webp' },
+        { nom: "Tekka 1", code: 'tk', abbr: 'TK1', logo: 'assets/crests/tk.webp' },
+        { nom: "Tekka 2", code: 'tk', abbr: 'TK2', logo: 'assets/crests/tk.webp' },
       ],
     },
     troyes: {
       nom: 'TROYES',
-      couleur: '#2F6BFF',
+      couleur: '#66c9ff',
       poule: 'sam. 2 janv.',
       finale: 'dim. 3 janv.',
-      // COR, BRA et NOR (Troyes) viennent des affiches Insta, le reste est provisoire.
+      // Équipes confirmées pour Troyes (12).
       equipes: [
-        { nom: 'Corée', code: 'kr', abbr: 'COR' },
-        { nom: 'Brésil', code: 'br', abbr: 'BRA' },
-        { nom: 'Norvège', code: 'no', abbr: 'NOR' },
-        { nom: 'Allemagne', code: 'de', abbr: 'ALL' },
-        { nom: 'Angleterre', code: 'gb-eng', abbr: 'ANG' },
-        { nom: 'Belgique', code: 'be', abbr: 'BEL' },
-        { nom: 'France', code: 'fr', abbr: 'FRA' },
-        { nom: "Côte d'Ivoire", code: 'ci', abbr: 'CIV' },
-        { nom: 'Cameroun', code: 'cm', abbr: 'CMR' },
-        { nom: 'Tunisie', code: 'tn', abbr: 'TUN' },
-        { nom: 'Mexique', code: 'mx', abbr: 'MEX' },
+        { nom: "Panama", code: 'pa', abbr: 'PAN', logo: 'assets/crests/pa.webp' },
+        { nom: "Norvège", code: 'no', abbr: 'NOR', logo: 'assets/crests/no.webp' },
+        { nom: "Chine", code: 'cn', abbr: 'CHN', logo: 'assets/crests/cn.webp' },
+        { nom: "Brésil", code: 'br', abbr: 'BRA', logo: 'assets/crests/br.webp' },
+        { nom: "Maroc", code: 'ma', abbr: 'MAR', logo: 'assets/crests/ma.webp' },
+        { nom: "Algérie", code: 'dz', abbr: 'ALG', logo: 'assets/crests/dz.webp' },
+        { nom: "Canada", code: 'ca', abbr: 'CAN', logo: 'assets/crests/ca.webp' },
+        { nom: "Suède", code: 'se', abbr: 'SUE', logo: 'assets/crests/se.webp' },
+        { nom: "Corée du Sud", code: 'kr', abbr: 'COR', logo: 'assets/crests/kr.webp' },
+        { nom: "Portugal", code: 'pt', abbr: 'POR', logo: 'assets/crests/pt.webp' },
+        { nom: "France", code: 'fr', abbr: 'FRA', logo: 'assets/crests/fr.webp' },
+        { nom: "Tekka", code: 'tk', abbr: 'TEK', logo: 'assets/crests/tk.webp' },
       ],
     },
   },

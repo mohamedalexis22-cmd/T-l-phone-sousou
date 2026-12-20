@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr" class="overlay-only"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tekka Winter · Bandeau adversaires</title>
 <link rel="stylesheet" href="assets/core.css">
 <style>
@@ -8,19 +8,19 @@ html, body { background: transparent !important }
 .box { position: absolute; width: 460px; filter: drop-shadow(0 12px 30px rgba(0, 0, 20, .55)) }
 .box.bl { left: 40px; bottom: 84px } .box.br { right: 40px; bottom: 84px }
 .box.tl { left: 40px; top: 40px } .box.tr { right: 40px; top: 40px }
-.hd { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px; background: linear-gradient(90deg, #060709, #121a36); border-top: 2px solid var(--c); overflow: hidden }
-.hd .cd3 { position: absolute; right: 66px; top: -22px; font: italic 500 112px/1 var(--serif); color: var(--c); opacity: 0; letter-spacing: -4px; display: none }
+.hd { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px; background: linear-gradient(90deg, #020619, #08275b); border-top: 2px solid var(--c); overflow: hidden }
+.hd .cd3 { position: absolute; right: 66px; top: -22px; font: normal 700 112px/1 var(--serif); color: var(--c); opacity: 0; letter-spacing: -4px; display: none }
 .hd > div:not(.cd3) { position: relative }
-.hd .logo { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); height: 38px; opacity: .9 }
+.hd .logo { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); height: 28px; opacity: .9 }
 .hd .k { font: 400 14px var(--head); letter-spacing: 4px; color: var(--c) }
-.hd .nm { font: italic 500 38px/1.05 var(--serif); text-transform: uppercase; white-space: nowrap; letter-spacing: -1px }
+.hd .nm { font: normal 700 32px/1.05 var(--head); text-transform: uppercase; white-space: nowrap; letter-spacing: -1px }
 .pr { height: 3px; background: rgba(255, 255, 255, .12) } .pr i { display: block; height: 100%; width: 0; background: var(--c) }
 .rows { background: rgba(6, 7, 9, .92); padding: 6px 0 }
 .r { display: grid; grid-template-columns: 52px 1fr 60px; align-items: center; height: 46px; padding: 0 12px 0 10px }
-.r + .r { border-top: 1px solid rgba(233, 223, 199, .15) }
+.r + .r { border-top: 1px solid rgba(220, 241, 255, .15) }
 .r .e { display: grid; place-items: center }
-.r .n { font: italic 400 26px var(--head); letter-spacing: 3px; text-transform: uppercase; padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.r .b { justify-self: end; font: italic 500 20px var(--serif); color: var(--bc) }
+.r .n { font: normal 700 26px var(--head); letter-spacing: .5px; text-transform: uppercase; padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.r .b { justify-self: end; font: normal 700 20px var(--serif); color: var(--bc) }
 .r.tbd .n { color: rgba(255, 255, 255, .35) }
 .ft { display: flex; justify-content: space-between; padding: 6px 14px; background: rgba(6, 7, 9, .96); border-top: 1px solid var(--line); font: 400 13px var(--head); color: var(--dim); letter-spacing: 3px; text-transform: uppercase }
 /* change d'équipe */
@@ -30,7 +30,7 @@ html, body { background: transparent !important }
 @keyframes rIn { from { opacity: 0; transform: translateX(-28px) } to { opacity: 1; transform: none } }
 @keyframes rOut { to { opacity: 0; transform: translateX(28px) } }
 .box.br .r, .box.tr .r { direction: ltr }
-</style></head>
+</style><link rel="stylesheet" href="assets/winter.css"><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
 <script src="config.js"></script><script src="assets/core.js"></script>

@@ -7,21 +7,14 @@
     const m = holes.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#000"/>`).join('');
     const frames = holes.map(([x, y, w, h], i) => `<rect x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${h + 6}" rx="6" fill="none" stroke="url(#fr)" stroke-width="2"/>`).join('');
     return `<svg class="lv-bg" viewBox="0 0 1920 1080"><defs>
-      <radialGradient id="bgg" cx=".5" cy="-.1" r="1.1"><stop offset="0" stop-color="#17224a"/><stop offset=".45" stop-color="#0c1024"/><stop offset="1" stop-color="#060709"/></radialGradient>
-      <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b04a"/><stop offset=".45" stop-color="#e9dfc7"/><stop offset="1" stop-color="#2f6bff"/></linearGradient>
+      <radialGradient id="bgg" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#1472c5"/><stop offset=".45" stop-color="#092b69"/><stop offset="1" stop-color="#020619"/></radialGradient>
+      <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7eaff"/><stop offset=".45" stop-color="#dff4ff"/><stop offset="1" stop-color="#2188ff"/></linearGradient>
       <mask id="holes"><rect width="1920" height="1080" fill="#fff"/>${m}</mask></defs>
-      ${opts.clear ? '' : '<rect width="1920" height="1080" fill="url(#bgg)" mask="url(#holes)"/>'}${opts.noFrames ? '' : frames}</svg>`;
+      ${opts.clear ? '' : '<rect width="1920" height="1080" fill="url(#bgg)" mask="url(#holes)"/>'}${opts.noFrames ? '' : frames}</svg>` + TK.frost('frame');
   }
 
   // arches fines sur les côtés (sans grain ni vignette, OK sur une caméra)
-  function arches(h = 1080) {
-    const side = (x0, dir) => ['#d8b04a', '#2f6bff', '#e9dfc7'].map((c, k) => {
-      const x = x0 + dir * k * 12, top = 130 + k * 12, ctrl = 34 + k * 12, end = x0 + dir * (200 + k * 6);
-      const d = `M${x} ${h + 40} V${top} Q${x} ${ctrl} ${end} ${ctrl - 16}`;
-      return `<path d="${d}" stroke="${c}" stroke-width="2" opacity=".55"/><path class="run" d="${d}" stroke="${c}" stroke-width="3"/>`;
-    }).join('');
-    return `<svg class="bg-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none">${side(22, 1)}${side(1898, -1)}</svg>`;
-  }
+  function arches(h = 1080) { return TK.frost('frame'); }
 
   // prochain rendez-vous du tournoi : "J-11 · ROMILLY"
   function jx() {
@@ -62,10 +55,10 @@
     up(); setInterval(up, 800); addEventListener('storage', up);
     // petit panneau, invisible sur le live tant qu'il est fermé
     const css = document.createElement('style');
-    css.textContent = `#lvp{position:fixed;right:20px;top:20px;z-index:99;width:420px;background:#0b0c10;border:1px solid #3a3f4f;border-top:3px solid #d8b04a;padding:16px;font:15px Barlow,Arial,sans-serif;color:#f3efe6;box-shadow:0 10px 40px #000}
-      #lvp h4{font:600 13px Barlow,Arial;letter-spacing:3px;color:#d8b04a;margin-bottom:10px}#lvp input{width:100%;padding:10px;font:16px Barlow,Arial;background:#14161e;color:#fff;border:1px solid #3a3f4f}
-      #lvp .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#lvp button{padding:8px 10px;min-height:38px;background:#14161e;color:#f3efe6;border:1px solid #3a3f4f;cursor:pointer;font:14px Barlow,Arial}
-      #lvp button.go{background:#d8b04a;color:#060709;border-color:#d8b04a;font-weight:600}#lvp small{display:block;margin-top:10px;color:#a9a291;font-size:12px}`;
+    css.textContent = `#lvp{position:fixed;right:20px;top:20px;z-index:99;width:420px;background:#06152c;border:1px solid #38639a;border-top:3px solid #a7eaff;padding:16px;font:15px var(--ui);color:#f5fbff;box-shadow:0 10px 40px #000}
+      #lvp h4{font:600 13px var(--ui);letter-spacing:3px;color:#a7eaff;margin-bottom:10px}#lvp input{width:100%;padding:10px;font:16px var(--ui);background:#0b2148;color:#fff;border:1px solid #38639a}
+      #lvp .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#lvp button{padding:8px 10px;min-height:38px;background:#0b2148;color:#f5fbff;border:1px solid #38639a;cursor:pointer;font:14px var(--ui)}
+      #lvp button.go{background:#a7eaff;color:#020619;border-color:#a7eaff;font-weight:600}#lvp small{display:block;margin-top:10px;color:#a7beda;font-size:12px}`;
     document.head.appendChild(css);
     const p = document.createElement('div'); p.id = 'lvp'; p.hidden = true;
     p.innerHTML = `<h4>THÈME DU LIVE · T = FERMER</h4><input id="lvi" placeholder="Ex : React du match PSG - OM">
