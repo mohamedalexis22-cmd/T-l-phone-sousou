@@ -12,7 +12,7 @@
   const st = document.getElementById('st');
   // overlay transparent : la caméra du terrain va EN DESSOUS de cette source
   st.innerHTML = SC.boardHTML()
-    + `<div class="st" id="tb" style="left:40px;top:200px"></div>`
+    + `<div class="st" id="tb" style="right:30px;top:150px"></div>`
     + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k direct"><i></i>EN DIRECT</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
   TK.fit();
   SC.bindBoard(st);

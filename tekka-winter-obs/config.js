@@ -107,7 +107,7 @@ titres: [
   villes: {
     romilly: {
       nom: 'ROMILLY',
-      couleur: '#f2879a',
+      couleur: '#e3263c',
       poule: 'sam. 26 déc.',
       finale: 'dim. 27 déc.',
       // Équipes confirmées pour Romilly (11).

@@ -74,20 +74,9 @@
     const L = s.live;
     if (L && L.a !== null && L.b !== null && L.a !== L.b) {
       const ts = teams(L.ville);
-      out.push(`<span class="mq-it now"><span class="mq-k"><i></i>En cours</span>${teamEmblem(ts[L.a], 34)}<b>${esc(abbr(ts[L.a]))}</b><em>${L.sa} – ${L.sb}</em><b>${esc(abbr(ts[L.b]))}</b>${teamEmblem(ts[L.b], 34)}</span>`);
+      out.push(`<span class="mq-it now"><span class="mq-k"><i></i>En cours</span>${teamEmblem(ts[L.a], 34)}<b>${esc(abbr(ts[L.a]))}</b><em>${L.sa} – ${L.sb}</em><b>${esc(abbr(ts[L.b]))}</b>${teamEmblem(ts[L.b], 34)}<span class="mq-v">${esc(T.villes[L.ville].nom)}</span></span>`);
     }
-    const lr = last(s);
-    if (lr.length) {
-      out.push(`<span class="mq-it lab">Derniers résultats</span>`);
-      lr.forEach(r => {
-        const ts = teams(r.ville), A = ts[r.a], B = ts[r.b]; if (!A || !B) return;
-        const wa = r.sa > r.sb ? ' w' : '', wb = r.sb > r.sa ? ' w' : '';
-        out.push(`<span class="mq-it res"><span class="mq-v">${esc(T.villes[r.ville].nom)}</span>${teamEmblem(A, 34)}<b class="${wa}">${esc(abbr(A))}</b><em>${r.sa} – ${r.sb}</em><b class="${wb}">${esc(abbr(B))}</b>${teamEmblem(B, 34)}</span>`);
-      });
-    }
-    out.push(`<span class="mq-it lab">Suivez la Tekka</span>`);
-    reseaux().forEach(r => out.push(`<span class="mq-it soc">${ICONS[r.type] || ICONS.site}<span class="mq-v">${esc(r.nom)}</span><b>${esc(r.compte)}</b></span>`));
-    (T.messages || []).forEach(m => out.push(`<span class="mq-it msg">${esc(m)}</span>`));
+    reseaux().forEach(r => out.push(`<span class="mq-it soc ${esc(r.type)}"><span class="mq-ic">${ICONS[r.type] || ICONS.site}</span><span class="mq-v">${esc(r.nom)}</span><b>${esc(r.compte)}</b></span>`));
     return out.join(sep) + sep;
   }
   function marquee(el, speed = 95) {
@@ -96,7 +85,9 @@
     const tr = el.firstChild;
     let cur = null, next = null;
     const apply = html => {
-      cur = html; tr.children[0].innerHTML = html; tr.children[1].innerHTML = html;
+      cur = html; tr.children[0].innerHTML = html;
+      const one = tr.children[0].offsetWidth || 1, n = Math.max(1, Math.ceil((el.offsetWidth || 1500) / one));
+      const full = html.repeat(n); tr.children[0].innerHTML = full; tr.children[1].innerHTML = full;
       requestAnimationFrame(() => { const w = tr.children[0].offsetWidth || 2000; tr.style.animationDuration = (w / speed) + 's' });
     };
     tr.addEventListener('animationiteration', () => { if (next && next !== cur) apply(next) });
@@ -106,7 +97,7 @@
   // ---------- tableau des scores (haut, centre, logo Tekka au milieu)
   function boardHTML() {
     return `<div class="sb" id="sb"><div class="sb-side a"><span class="sb-cr" id="sbca"></span><span class="sb-nm"><b id="sbna">—</b><small id="sbfa"></small></span><span class="sb-sc" id="sbsa">0</span></div>
-      <div class="sb-mid"><span class="sb-ring"></span><img src="assets/logo_tekka.png" alt="Tekka"></div>
+      <div class="sb-mid"><img src="assets/logo_winter.png" alt="Tekka Winter"></div>
       <div class="sb-side b"><span class="sb-sc" id="sbsb">0</span><span class="sb-nm"><b id="sbnb">—</b><small id="sbfb"></small></span><span class="sb-cr" id="sbcb"></span></div>
       <div class="sb-sub"><span id="sbv">TEKKA WINTER</span><span class="sb-clk" id="sbclk">00:00</span><span id="sbp">POULE</span></div></div>`;
   }
@@ -123,7 +114,7 @@
       const k = L.ville + L.a + '-' + L.b;
       if (k !== key) {
         key = k;
-        $('sbca').innerHTML = teamEmblem(A, 70); $('sbcb').innerHTML = teamEmblem(B, 70);
+        $('sbca').innerHTML = teamEmblem(A, 48); $('sbcb').innerHTML = teamEmblem(B, 48);
         $('sbna').textContent = abbr(A); $('sbnb').textContent = abbr(B);
         $('sbfa').textContent = A.nom; $('sbfb').textContent = B.nom;
         sb.style.setProperty('--vc', T.villes[L.ville].couleur || '#a7eaff');
@@ -154,7 +145,7 @@
         ${rows.map((r, i) => {
           const was = prevOrder[r.t.i], mv = was === undefined || was === i ? '' : was > i ? '<em class="up">▲</em>' : '<em class="dn">▼</em>';
           return `${i === q ? '<div class="st-q">Qualifiés pour les quarts</div>' : ''}<div class="st-r${i < q ? ' q' : ''}${r.live ? ' lv' : ''}" style="animation-delay:${(i * .03).toFixed(2)}s">
-          <span class="st-n">${i + 1}</span><span class="st-t">${teamEmblem(r.t, 30)}<b>${esc(r.t.nom)}</b>${mv}${r.ret ? `<small>${r.ret * RETARD} pts</small>` : ''}</span><span>${r.J}</span><span>${sign(r.diff)}</span><span class="st-p">${r.pts}</span></div>`;
+          <span class="st-n">${i + 1}</span><span class="st-t">${teamEmblem(r.t, 22)}<b>${esc(r.t.nom)}</b>${mv}${r.ret ? `<small>${r.ret * RETARD} pts</small>` : ''}</span><span>${r.J}</span><span>${sign(r.diff)}</span><span class="st-p">${r.pts}</span></div>`;
         }).join('')}`;
       prevOrder = Object.fromEntries(rows.map((r, i) => [r.t.i, i]));
     }

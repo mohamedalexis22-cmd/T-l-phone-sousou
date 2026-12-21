@@ -51,8 +51,8 @@
 .rule .status{color:var(--accent,#b0eaff)}
 .rule-aside .important{color:#b4eeff!important;border-color:rgba(158,234,255,.35)}
 .rules-grid .conduct {min-height:220px}
-.rule-delay .penalty,.rule-delay h3{color:#ff8795!important}
-.rule-delay .penalty{border-color:rgba(255,135,149,.4)}
+.rule-delay .penalty,.rule-delay h3{color:#ff4757!important}
+.rule-delay .penalty{border-color:rgba(227,38,60,.5)}
 .points .point{background:rgba(36,98,173,.23)!important}
 .points .point small{font-weight:600}
 .ticker{background:rgba(2,12,36,.94)!important;border-color:#509fea!important}

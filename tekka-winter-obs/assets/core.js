@@ -1,7 +1,7 @@
 // Shared code for every Tekka Winter scene.
 (() => {
   const T = window.TEKKA;
-  const COLORS = ['#a7eaff','#73b6ff','#dff4ff','#f2879a'];
+  const COLORS = ['#a7eaff','#73b6ff','#dff4ff','#e3263c'];
   const Q = new URLSearchParams(location.search);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

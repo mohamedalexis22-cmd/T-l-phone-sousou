@@ -192,7 +192,7 @@
     () => {
       const r=T.reglement;
       return head('FORMAT · LE SAMEDI','BARÈME <b>DES POINTS</b>') +
-        `<div class="points-showcase">${r.bareme.map((v,i)=>`<article class="rule in-up" style="--accent:${['#86f5b5','var(--cyan)','#ff8795'][i]};${d(i,.35,.15)}"><strong>${v.points}</strong><span>POINT${v.points===1?'':'S'}</span><h3>${esc(v.resultat)}</h3></article>`).join('')}</div>
+        `<div class="points-showcase">${r.bareme.map((v,i)=>`<article class="rule in-up" style="--accent:${['#86f5b5','var(--cyan)','#ff4757'][i]};${d(i,.35,.15)}"><strong>${v.points}</strong><span>POINT${v.points===1?'':'S'}</span><h3>${esc(v.resultat)}</h3></article>`).join('')}</div>
         <aside class="rule game-aside in-up" style="${d(0,.8)}"><h3>Classement unique</h3><p>Les points obtenus sur les ${K} matchs déterminent le classement dans chaque ville.</p><div class="separator"></div><p>Le match nul est autorisé en phase de poules.</p></aside>`;
     },
     // 6 — qualifications
@@ -269,7 +269,7 @@
     () => {
       const f=T.futsal;
       return `<div class="rules-head">${head('RÈGLEMENT SPORTIF','FAUTES &amp; <b>CARTONS</b>')}</div>
-        <div class="game-grid">${f.fautes.map((v,i)=>`<article class="rule game-rule in-up" style="--accent:${i===2?'#ff8795':i===1?'#f4d379':'var(--cyan)'};${d(i,.3,.1)}"><h3>${esc(v.titre)}</h3><p>${esc(v.texte)}</p></article>`).join('')}</div>`;
+        <div class="game-grid">${f.fautes.map((v,i)=>`<article class="rule game-rule in-up" style="--accent:${i===2?'#ff4757':i===1?'#f4d379':'var(--cyan)'};${d(i,.3,.1)}"><h3>${esc(v.titre)}</h3><p>${esc(v.texte)}</p></article>`).join('')}</div>`;
     },
     // 14 — place au tirage
     () => `<div class="draw-intro-hero">
