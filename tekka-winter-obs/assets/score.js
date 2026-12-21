@@ -95,8 +95,9 @@
   }
 
   // ---------- tableau des scores (haut, centre, logo Tekka au milieu)
+  const FLAKE = '<svg viewBox="-12 -12 24 24"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8.5 0-5.5 3-8.5M-3 8.5 0 5.5 3 8.5M-8.8-1.5-5.6-3.2-6.1-6.7M8.8 1.5 5.6 3.2 6.1 6.7M-8.8 1.5-5.6 3.2-6.1 6.7M8.8-1.5 5.6-3.2 6.1-6.7"/></g></svg>';
   function boardHTML() {
-    return `<div class="sb" id="sb"><div class="sb-side a"><span class="sb-cr" id="sbca"></span><span class="sb-nm"><b id="sbna">—</b><small id="sbfa"></small></span><span class="sb-sc" id="sbsa">0</span></div>
+    return `<div class="sb" id="sb"><i class="sb-flk l">${FLAKE}</i><i class="sb-flk r">${FLAKE}</i><i class="sb-flk s l">${FLAKE}</i><i class="sb-flk s r">${FLAKE}</i><div class="sb-side a"><span class="sb-cr" id="sbca"></span><span class="sb-nm"><b id="sbna">—</b><small id="sbfa"></small></span><span class="sb-sc" id="sbsa">0</span></div>
       <div class="sb-mid"><img src="assets/logo_winter.png" alt="Tekka Winter"></div>
       <div class="sb-side b"><span class="sb-sc" id="sbsb">0</span><span class="sb-nm"><b id="sbnb">—</b><small id="sbfb"></small></span><span class="sb-cr" id="sbcb"></span></div>
       <div class="sb-sub"><span id="sbv">TEKKA WINTER</span><span class="sb-dot"></span><span id="sbp">POULE</span></div></div>`;
