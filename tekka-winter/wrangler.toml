@@ -1,0 +1,32 @@
+name = "tekka-winter"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# Pages admin / scanner / carte joueur
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/c/*"]
+
+# Base de données (gratuite) — remplace database_id après `npx wrangler d1 create tekka-winter`
+[[d1_databases]]
+binding = "DB"
+database_name = "tekka-winter"
+database_id = "A-REMPLACER"
+
+# Toutes les minutes : crée les cartes Wallet en attente et change les couleurs selon les créneaux
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+TIMEZONE = "Europe/Paris"
+EVENT_NAME = "TEKKA WINTER"
+WW_API = "https://api.walletwallet.dev"
+# Limite d'opérations WalletWallet par mois (offre gratuite = 1000)
+WW_MONTHLY_LIMIT = "1000"
+
+# Secrets (jamais dans ce fichier) :
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put SCAN_PIN
+#   npx wrangler secret put SESSION_SECRET
+#   npx wrangler secret put WW_API_KEY

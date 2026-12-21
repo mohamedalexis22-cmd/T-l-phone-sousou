@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekka Winter — Admin</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+
+<div id="login" class="login hidden">
+  <form id="loginForm">
+    <div class="brand">TEKKA <span>WINTER</span></div>
+    <h1>Administration</h1>
+    <input id="pwd" type="password" placeholder="Mot de passe admin" autocomplete="current-password" required>
+    <button class="primary">Se connecter</button>
+    <div class="error" id="loginErr"></div>
+    <a class="small" href="/scan">→ Ouvrir le scanner</a>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brand">TEKKA <span>WINTER</span> <small class="muted">· accès vestiaire</small></div>
+    <div class="topActions">
+      <span class="muted small" id="clock"></span>
+      <a href="/scan" target="_blank"><button>📷 Scanner</button></a>
+      <button class="ghost" id="logout">Déconnexion</button>
+    </div>
+  </header>
+
+  <div id="warn" class="warn hidden"></div>
+
+  <section class="tiles">
+    <div class="tile"><div class="n" id="tActive">–</div><div class="l">joueurs en lice</div></div>
+    <div class="tile g"><div class="n" id="tGreen">–</div><div class="l">accès vestiaire maintenant</div></div>
+    <div class="tile"><div class="n" id="tCards">–</div><div class="l">cartes Wallet créées</div><div class="s" id="tCardsSub"></div></div>
+    <div class="tile"><div class="n" id="tOps">–</div><div class="l">opérations WalletWallet ce mois</div><div class="bar"><i id="tOpsBar"></i></div></div>
+  </section>
+
+  <section class="toolbar">
+    <input id="q" type="search" placeholder="Rechercher un joueur, une équipe, TW-042…">
+    <select id="fTeam"><option value="">Toutes les équipes</option></select>
+    <select id="fState">
+      <option value="">Tous</option>
+      <option value="active">En lice</option>
+      <option value="green">Accès vestiaire maintenant</option>
+      <option value="soon">Trop tôt</option>
+      <option value="noslot">Sans créneau</option>
+      <option value="nocard">Sans carte Wallet</option>
+      <option value="eliminated">Éliminés</option>
+    </select>
+    <span class="spacer"></span>
+    <button class="primary" id="bAdd">+ Joueur</button>
+    <button id="bImport">Importer CSV</button>
+    <button id="bExport">Exporter</button>
+    <button id="bSettings">⚙︎</button>
+  </section>
+
+  <section id="selbar" class="selbar hidden">
+    <b><span id="selCount">0</span> sélectionné(s)</b>
+    <button class="primary" id="sSlot">🕔 Ajouter un créneau</button>
+    <button id="sClear">Effacer créneaux</button>
+    <button id="sTeam">Équipe…</button>
+    <button id="sCards">💳 Créer cartes Wallet</button>
+    <button class="green" id="sGreen">Forcer vert</button>
+    <button class="red" id="sRed">Forcer rouge</button>
+    <button id="sAuto">Auto (créneau)</button>
+    <button id="sElim">Éliminer</button>
+    <button id="sReact">Réactiver</button>
+    <button class="ghost" id="sNone">✕</button>
+  </section>
+
+  <main class="layout">
+    <div class="tableWrap">
+      <table>
+        <thead><tr>
+          <th><input type="checkbox" id="checkAll"></th>
+          <th>Joueur</th><th>Équipe</th><th>Créneaux vestiaire</th><th>Maintenant</th><th>Carte</th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="muted small empty hidden" id="empty">Aucun joueur. Commence par « + Joueur » ou « Importer CSV ».</p>
+    </div>
+    <aside class="scans">
+      <h3>Derniers scans</h3>
+      <ul id="scanList"></ul>
+    </aside>
+  </main>
+</div>
+
+<!-- Ajouter / modifier -->
+<dialog id="dPlayer">
+  <h2 id="dPlayerTitle">Nouveau joueur</h2>
+  <form method="dialog" id="fPlayer">
+    <label>Nom / pseudo<input name="name" required maxlength="60"></label>
+    <div class="grid2">
+      <label>Équipe<input name="team" maxlength="40" list="teams"></label>
+      <label>Téléphone (pour WhatsApp)<input name="phone" maxlength="30" inputmode="tel"></label>
+    </div>
+    <div class="grid2" id="newSlot">
+      <label>Créneau : début<input name="start" type="datetime-local"></label>
+      <label>Créneau : fin<input name="end" type="datetime-local"></label>
+    </div>
+    <div class="row"><button value="cancel" formnovalidate class="ghost">Annuler</button><button class="primary" value="ok">Enregistrer</button></div>
+  </form>
+</dialog>
+<datalist id="teams"></datalist>
+
+<!-- Créneau groupé -->
+<dialog id="dSlot">
+  <h2>Créneau vestiaire pour <span id="dSlotN"></span> joueur(s)</h2>
+  <form method="dialog" id="fSlot">
+    <div class="grid2">
+      <label>Début<input name="start" type="datetime-local" required></label>
+      <label>Fin<input name="end" type="datetime-local" required></label>
+    </div>
+    <p class="muted small">En dehors de ce créneau, le scan sera <b style="color:var(--red)">rouge</b>. Un joueur peut avoir plusieurs créneaux (un par jour / par match).</p>
+    <p class="muted small">💡 Les créneaux sont écrits au dos de la carte Wallet : modifier les créneaux d'un joueur qui a déjà sa carte coûte 1 opération WalletWallet. Le mieux : mettre les créneaux <b>avant</b> de créer les cartes.</p>
+    <div class="row"><button value="cancel" formnovalidate class="ghost">Annuler</button><button class="primary" value="ok">Ajouter</button></div>
+  </form>
+</dialog>
+
+<!-- Import -->
+<dialog id="dImport">
+  <h2>Importer des joueurs</h2>
+  <form method="dialog" id="fImport">
+    <p class="muted small">Une ligne par joueur : <code>nom;équipe;téléphone;début;fin</code><br>
+      Début / fin facultatifs, format <code>2027-01-10 17:00</code> ou <code>10/01/2027 17:00</code>.<br>
+      Tu peux copier-coller directement depuis Excel / Google Sheets.</p>
+    <textarea name="csv" rows="10" placeholder="Karim;Les Loups;0612345678;2027-01-10 17:00;2027-01-10 17:30&#10;Yanis;Les Loups;;;"></textarea>
+    <input type="file" id="csvFile" accept=".csv,.txt">
+    <div class="row"><button value="cancel" formnovalidate class="ghost">Annuler</button><button class="primary" value="ok">Importer</button></div>
+  </form>
+</dialog>
+
+<!-- Réglages -->
+<dialog id="dSettings">
+  <h2>Réglages</h2>
+  <form method="dialog">
+    <label class="check"><input type="checkbox" id="autoColor"> <span><b>Couleur automatique des cartes Wallet</b><br>
+      <span class="muted small">Activé : la carte passe au vert au début du créneau et au rouge à la fin (≈ 2 opérations / joueur / créneau).<br>
+      Désactivé : la carte reste neutre, seul le scanner décide (aucune opération en plus).</span></span></label>
+    <div id="syncInfo" class="muted small"></div>
+    <div class="row"><button type="button" id="bSync">Synchroniser maintenant</button><button class="primary" value="ok">Fermer</button></div>
+  </form>
+</dialog>
+
+<script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+// Tekka Winter — cartes d'accès vestiaire
+// Worker Cloudflare : API admin + scanner + carte joueur + synchro Apple Wallet (WalletWallet)
+
+import { computeState, fmtSlot, fmtTime, zonedToUtc } from './time.js';
+
+const UA = 'tekka-winter-access/1.0';
+
+// ---------- utilitaires ----------
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
+const bad = (msg, status = 400) => json({ error: msg }, status);
+
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const b64u = (s) => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = (s) => atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+
+function randomToken() {
+  const b = new Uint8Array(16);
+  crypto.getRandomValues(b);
+  return hex(b);
+}
+async function sha256(s) {
+  return hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+}
+async function hmac(secret, msg) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
+}
+async function safeEqual(secret, a, b) {
+  // compare les HMAC pour éviter les fuites de timing
+  const [x, y] = await Promise.all([hmac(secret, String(a)), hmac(secret, String(b))]);
+  return x === y;
+}
+
+// ---------- sessions ----------
+async function makeSession(env, role) {
+  const payload = b64u(JSON.stringify({ r: role, exp: Date.now() + 1000 * 60 * 60 * 24 * 7 }));
+  return payload + '.' + (await hmac(env.SESSION_SECRET, payload));
+}
+async function readSession(env, request) {
+  const h = request.headers.get('authorization') || '';
+  const tok = h.startsWith('Bearer ') ? h.slice(7) : '';
+  const [payload, sig] = tok.split('.');
+  if (!payload || !sig) return null;
+  if ((await hmac(env.SESSION_SECRET, payload)) !== sig) return null;
+  try {
+    const s = JSON.parse(unb64u(payload));
+    return s.exp > Date.now() ? s.r : null;
+  } catch {
+    return null;
+  }
+}
+
+// ---------- base ----------
+async function getSettings(env) {
+  const { results } = await env.DB.prepare('SELECT key, value FROM settings').all();
+  const s = { auto_color: '1' };
+  for (const r of results) s[r.key] = r.value;
+  return s;
+}
+const setSetting = (env, key, value) =>
+  env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value')
+    .bind(key, String(value))
+    .run();
+
+const monthKey = (ts) => new Date(ts).toISOString().slice(0, 7);
+async function opsUsed(env) {
+  const r = await env.DB.prepare('SELECT ops FROM usage WHERE month=?').bind(monthKey(Date.now())).first();
+  return r ? r.ops : 0;
+}
+const addOp = (env) =>
+  env.DB.prepare('INSERT INTO usage(month,ops) VALUES(?,1) ON CONFLICT(month) DO UPDATE SET ops=ops+1')
+    .bind(monthKey(Date.now()))
+    .run();
+
+async function loadPlayers(env, where = '', binds = []) {
+  const { results: players } = await env.DB.prepare(`SELECT * FROM players ${where} ORDER BY team, name`).bind(...binds).all();
+  if (!players.length) return [];
+  const { results: slots } = await env.DB.prepare('SELECT * FROM slots ORDER BY start_ts').all();
+  const by = new Map(players.map((p) => [p.id, (p.slots = [])]));
+  for (const s of slots) by.get(s.player_id)?.push(s);
+  return players;
+}
+
+async function createPlayer(env, { name, team = '', phone = '' }) {
+  name = String(name || '').trim().slice(0, 60);
+  if (!name) throw new Error('nom manquant');
+  const token = randomToken();
+  const r = await env.DB.prepare('INSERT INTO players(code,token,name,team,phone,created_at) VALUES(?,?,?,?,?,?)')
+    .bind(token, token, name, String(team).trim().slice(0, 40), String(phone).trim().slice(0, 30), Date.now())
+    .run();
+  const id = r.meta.last_row_id;
+  await env.DB.prepare('UPDATE players SET code=? WHERE id=?').bind('TW-' + String(id).padStart(3, '0'), id).run();
+  return id;
+}
+
+// ---------- carte Apple Wallet ----------
+function buildPass(env, p, state, settings) {
+  const tz = env.TIMEZONE;
+  const auto = settings.auto_color !== '0';
+  const slotsText = p.slots.length ? p.slots.map((s) => fmtSlot(s, tz)).join('\n') : 'Pas encore de créneau';
+  const vestiaire = auto ? (state.color === 'green' ? '🟢 ACCÈS' : '🔴 PAS D’ACCÈS') : 'Voir créneau';
+  const back = [{ label: 'Créneaux vestiaire', value: slotsText }];
+  // (le détail n'est pas mis ici : il change à minuit et coûterait des opérations pour rien)
+  if (auto) back.push({ label: 'Statut', value: state.label });
+  if (settings.origin) back.push({ label: 'Carte en direct', value: settings.origin + '/c/' + p.token });
+  back.push({ label: 'Info', value: 'Présente ce QR code à l’entrée du vestiaire. C’est le scan qui fait foi.' });
+  return {
+    logoText: env.EVENT_NAME,
+    organizationName: env.EVENT_NAME,
+    description: `Carte d'accès ${env.EVENT_NAME}`,
+    colorPreset: auto ? state.color : 'dark',
+    barcodeValue: 'TW:' + p.token,
+    barcodeFormat: 'QR',
+    barcodeAltText: p.code,
+    headerFields: [{ label: 'CARTE', value: p.code }],
+    primaryFields: [{ label: 'JOUEUR', value: p.name }],
+    secondaryFields: [
+      { label: 'ÉQUIPE', value: p.team || '—' },
+      { label: 'VESTIAIRE', value: vestiaire, changeMessage: 'Vestiaire : %@' },
+    ],
+    backFields: back,
+    sharingProhibited: true,
+  };
+}
+
+async function ww(env, method, path, body) {
+  const res = await fetch(env.WW_API + path, {
+    method,
+    headers: {
+      authorization: 'Bearer ' + env.WW_API_KEY,
+      'content-type': 'application/json',
+      'user-agent': UA,
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let data = {};
+  try {
+    data = await res.json();
+  } catch {}
+  if (!res.ok) {
+    const e = new Error(data.error || data.reason || 'HTTP ' + res.status);
+    e.status = res.status;
+    e.reason = data.reason;
+    throw e;
+  }
+  return data;
+}
+
+// Crée / met à jour / révoque les cartes. Max `budget` appels par passage (limite Cloudflare gratuit = 50).
+async function syncWallet(env, budget = 40) {
+  if (!env.WW_API_KEY) return { skipped: 'clé WalletWallet absente' };
+  const settings = await getSettings(env);
+  const limit = Number(env.WW_MONTHLY_LIMIT || 1000);
+  let used = await opsUsed(env);
+  const now = Date.now();
+  const players = await loadPlayers(env);
+  const jobs = [];
+
+  for (const p of players) {
+    if (p.status === 'eliminated') {
+      if (p.ww_serial) jobs.push({ p, kind: 'revoke', prio: 3 });
+      continue;
+    }
+    const state = computeState(p, p.slots, now, env.TIMEZONE);
+    if (!p.ww_serial) {
+      if (p.want_card) jobs.push({ p, kind: 'create', state, prio: 2 });
+      continue;
+    }
+    const body = buildPass(env, p, state, settings);
+    const hash = await sha256(JSON.stringify(body));
+    if (hash !== p.ww_hash) jobs.push({ p, kind: 'update', body, hash, state, prio: state.color === 'green' ? 0 : 1 });
+  }
+  jobs.sort((a, b) => a.prio - b.prio);
+
+  const report = { created: 0, updated: 0, revoked: 0, errors: 0, pending: 0, quota: false };
+  for (const job of jobs) {
+    if (budget <= 0) {
+      report.pending++;
+      continue;
+    }
+    const { p } = job;
+    if (job.kind !== 'revoke' && used >= limit) {
+      report.quota = true;
+      report.pending++;
+      continue;
+    }
+    budget--;
+    try {
+      if (job.kind === 'revoke') {
+        await ww(env, 'DELETE', '/api/passes/' + encodeURIComponent(p.ww_serial)).catch((e) => {
+          if (e.status !== 404) throw e;
+        });
+        await env.DB.prepare('UPDATE players SET ww_serial=NULL, ww_share_url=NULL, ww_hash=NULL, ww_color=NULL, ww_error=NULL WHERE id=?')
+          .bind(p.id)
+          .run();
+        report.revoked++;
+      } else if (job.kind === 'create') {
+        const body = buildPass(env, p, job.state, settings);
+        const hash = await sha256(JSON.stringify(body));
+        const d = await ww(env, 'POST', '/api/passes', body);
+        await addOp(env);
+        used++;
+        await env.DB.prepare('UPDATE players SET ww_serial=?, ww_share_url=?, ww_hash=?, ww_color=?, ww_error=NULL WHERE id=?')
+          .bind(d.serialNumber, d.shareUrl || null, hash, body.colorPreset, p.id)
+          .run();
+        report.created++;
+      } else {
+        const d = await ww(env, 'PUT', '/api/passes/' + encodeURIComponent(p.ww_serial), job.body);
+        if (!d.unchanged) {
+          await addOp(env);
+          used++;
+        }
+        await env.DB.prepare('UPDATE players SET ww_hash=?, ww_color=?, ww_error=NULL WHERE id=?')
+          .bind(job.hash, job.body.colorPreset, p.id)
+          .run();
+        report.updated++;
+      }
+    } catch (e) {
+      report.errors++;
+      if (e.status === 429) report.quota = e.reason === 'monthly_limit';
+      await env.DB.prepare('UPDATE players SET ww_error=? WHERE id=?').bind(String(e.message).slice(0, 200), p.id).run();
+      if (e.status === 429 || e.status === 401) break;
+    }
+  }
+  report.at = now;
+  await setSetting(env, 'last_sync', JSON.stringify(report));
+  return report;
+}
+
+// ---------- vue joueur ----------
+function playerView(env, p, now) {
+  const state = computeState(p, p.slots, now, env.TIMEZONE);
+  return {
+    id: p.id,
+    code: p.code,
+    name: p.name,
+    team: p.team,
+    phone: p.phone,
+    status: p.status,
+    force: p.force,
+    token: p.token,
+    want_card: !!p.want_card,
+    card: p.ww_serial ? { share_url: p.ww_share_url, color: p.ww_color } : null,
+    card_error: p.ww_error,
+    slots: p.slots.map((s) => ({ id: s.id, start: s.start_ts, end: s.end_ts, text: fmtSlot(s, env.TIMEZONE) })),
+    state,
+  };
+}
+
+// "2027-01-10T17:00" ou "10/01/2027 17:00" -> ms UTC (heure de Paris)
+function parseLocal(str, tz) {
+  str = String(str || '').trim();
+  let m = str.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{1,2}):(\d{2})/);
+  if (m) return zonedToUtc(+m[1], +m[2], +m[3], +m[4], +m[5], tz);
+  m = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2})[:h](\d{2})/);
+  if (m) return zonedToUtc(+m[3], +m[2], +m[1], +m[4], +m[5], tz);
+  return NaN;
+}
+
+function parseCsv(text) {
+  const lines = String(text || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return [];
+  const sep = [';', '\t', ','].find((s) => lines[0].includes(s)) || ';';
+  const rows = lines.map((l) => l.split(sep).map((c) => c.trim().replace(/^"|"$/g, '')));
+  if (/^(nom|name|joueur)/i.test(rows[0][0])) rows.shift();
+  return rows;
+}
+
+// ---------- routes API ----------
+async function api(request, env, url) {
+  const path = url.pathname;
+  const method = request.method;
+  const body = method === 'GET' ? {} : await request.json().catch(() => ({}));
+  const now = Date.now();
+  const tz = env.TIMEZONE;
+
+  if (path === '/api/login' && method === 'POST') {
+    const role = body.role === 'scan' ? 'scan' : 'admin';
+    const expected = role === 'admin' ? env.ADMIN_PASSWORD : env.SCAN_PIN;
+    if (!expected || !env.SESSION_SECRET) return bad('Serveur pas configuré (secrets manquants)', 500);
+    const ok = (await safeEqual(env.SESSION_SECRET, body.password || '', expected)) ||
+      (role === 'scan' && env.ADMIN_PASSWORD && (await safeEqual(env.SESSION_SECRET, body.password || '', env.ADMIN_PASSWORD)));
+    if (!ok) {
+      await new Promise((r) => setTimeout(r, 800));
+      return bad('Mot de passe incorrect', 401);
+    }
+    return json({ token: await makeSession(env, role), role });
+  }
+
+  // Carte joueur publique (le token secret sert de clé)
+  let m = path.match(/^\/api\/card\/([a-f0-9]{32})$/);
+  if (m && method === 'GET') {
+    const [p] = await loadPlayers(env, 'WHERE token=?', [m[1]]);
+    if (!p) return bad('Carte inconnue', 404);
+    const v = playerView(env, p, now);
+    return json({
+      code: v.code, name: v.name, team: v.team, status: v.status, slots: v.slots.map((s) => s.text),
+      state: v.state, qr: 'TW:' + p.token, wallet_url: p.status === 'active' ? p.ww_share_url : null, event: env.EVENT_NAME,
+    });
+  }
+
+  const role = await readSession(env, request);
+  if (!role) return bad('Non connecté', 401);
+
+  // ---- scanner ----
+  if (path === '/api/scan' && method === 'POST') {
+    const raw = String(body.value || '').trim().slice(0, 200);
+    let p;
+    let t = raw.match(/^TW:([a-f0-9]{32})$/i) || raw.match(/^([a-f0-9]{32})$/i);
+    if (t) [p] = await loadPlayers(env, 'WHERE token=?', [t[1].toLowerCase()]);
+    else {
+      const c = raw.toUpperCase().replace(/\s/g, '').match(/^(?:TW-?)?(\d{1,4})$/);
+      if (c) [p] = await loadPlayers(env, 'WHERE code=?', ['TW-' + c[1].padStart(3, '0')]);
+    }
+    let result;
+    if (!p) result = { color: 'red', code: 'INCONNU', label: 'CARTE INCONNUE', detail: 'QR non reconnu — carte fausse ou supprimée' };
+    else result = computeState(p, p.slots, now, tz);
+    await env.DB.prepare('INSERT INTO scans(player_id,ts,color,code,detail,raw) VALUES(?,?,?,?,?,?)')
+      .bind(p ? p.id : null, now, result.color, result.code, result.detail || '', p ? '' : raw.slice(0, 60))
+      .run();
+    return json({ ...result, player: p ? { code: p.code, name: p.name, team: p.team, slots: p.slots.map((s) => fmtSlot(s, tz)) } : null, time: fmtTime(now, tz) });
+  }
+
+  if (role !== 'admin') return bad('Réservé à l’admin', 403);
+  if (!(await getSettings(env)).origin || url.searchParams.has('o')) await setSetting(env, 'origin', url.origin);
+
+  // ---- admin ----
+  if (path === '/api/state' && method === 'GET') {
+    const [players, settings, used, scans] = await Promise.all([
+      loadPlayers(env),
+      getSettings(env),
+      opsUsed(env),
+      env.DB.prepare(
+        `SELECT s.*, p.name, p.code AS pcode, p.team FROM scans s LEFT JOIN players p ON p.id=s.player_id ORDER BY s.ts DESC LIMIT 60`
+      ).all(),
+    ]);
+    if (settings.origin !== url.origin) await setSetting(env, 'origin', url.origin);
+    return json({
+      now,
+      tz,
+      players: players.map((p) => playerView(env, p, now)),
+      settings: { auto_color: settings.auto_color !== '0', has_key: !!env.WW_API_KEY, last_sync: settings.last_sync ? JSON.parse(settings.last_sync) : null },
+      usage: { used, limit: Number(env.WW_MONTHLY_LIMIT || 1000) },
+      scans: scans.results.map((s) => ({ ...s, time: fmtTime(s.ts, tz) })),
+    });
+  }
+
+  if (path === '/api/players' && method === 'POST') {
+    try {
+      if (body.start || body.end) checkSlot(body.start, body.end, tz);
+      const id = await createPlayer(env, body);
+      if (body.start && body.end) await addSlot(env, [id], body.start, body.end, tz);
+      return json({ id });
+    } catch (e) {
+      return bad(e.message);
+    }
+  }
+
+  if (path === '/api/import' && method === 'POST') {
+    const rows = parseCsv(body.csv);
+    const errors = [];
+    let added = 0;
+    for (const [i, r] of rows.entries()) {
+      const [name, team = '', phone = '', start = '', end = ''] = r;
+      try {
+        if (start || end) checkSlot(start, end, tz);
+        const id = await createPlayer(env, { name, team, phone });
+        if (start && end) await addSlot(env, [id], start, end, tz);
+        added++;
+      } catch (e) {
+        errors.push(`ligne ${i + 1} : ${e.message}`);
+      }
+    }
+    return json({ added, errors });
+  }
+
+  m = path.match(/^\/api\/players\/(\d+)$/);
+  if (m && method === 'PATCH') {
+    const f = {};
+    for (const k of ['name', 'team', 'phone']) if (typeof body[k] === 'string') f[k] = body[k].trim().slice(0, 60);
+    if (f.name === '') return bad('nom manquant');
+    const keys = Object.keys(f);
+    if (keys.length)
+      await env.DB.prepare(`UPDATE players SET ${keys.map((k) => k + '=?').join(',')} WHERE id=?`).bind(...keys.map((k) => f[k]), +m[1]).run();
+    return json({ ok: true });
+  }
+  if (m && method === 'DELETE') {
+    const p = await env.DB.prepare('SELECT * FROM players WHERE id=?').bind(+m[1]).first();
+    if (!p) return bad('introuvable', 404);
+    if (p.ww_serial && env.WW_API_KEY)
+      await ww(env, 'DELETE', '/api/passes/' + encodeURIComponent(p.ww_serial)).catch(() => {});
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM slots WHERE player_id=?').bind(p.id),
+      env.DB.prepare('UPDATE scans SET player_id=NULL, raw=? WHERE player_id=?').bind(p.code + ' (supprimé)', p.id),
+      env.DB.prepare('DELETE FROM players WHERE id=?').bind(p.id),
+    ]);
+    return json({ ok: true });
+  }
+
+  if (path === '/api/bulk' && method === 'POST') {
+    const ids = (body.ids || []).map(Number).filter(Boolean);
+    if (!ids.length) return bad('aucun joueur sélectionné');
+    const sqlFor = (q) => ({
+      eliminate: `UPDATE players SET status='eliminated', force='' WHERE id IN (${q})`,
+      reactivate: `UPDATE players SET status='active' WHERE id IN (${q})`,
+      force_green: `UPDATE players SET force='green' WHERE id IN (${q})`,
+      force_red: `UPDATE players SET force='red' WHERE id IN (${q})`,
+      force_auto: `UPDATE players SET force='' WHERE id IN (${q})`,
+      make_cards: `UPDATE players SET want_card=1 WHERE id IN (${q})`,
+      clear_slots: `DELETE FROM slots WHERE player_id IN (${q})`,
+      set_team: `UPDATE players SET team=? WHERE id IN (${q})`,
+    })[body.action];
+    if (body.action === 'add_slot') {
+      try {
+        await addSlot(env, ids, body.start, body.end, tz);
+      } catch (e) {
+        return bad(e.message);
+      }
+    } else if (sqlFor('?')) {
+      // D1 accepte 100 variables max par requête : on découpe
+      const stmts = [];
+      for (let i = 0; i < ids.length; i += 90) {
+        const chunk = ids.slice(i, i + 90);
+        const binds = body.action === 'set_team' ? [String(body.team || '').trim().slice(0, 40), ...chunk] : chunk;
+        stmts.push(env.DB.prepare(sqlFor(chunk.map(() => '?').join(','))).bind(...binds));
+      }
+      await env.DB.batch(stmts);
+    } else return bad('action inconnue');
+    return json({ ok: true, count: ids.length });
+  }
+
+  m = path.match(/^\/api\/slots\/(\d+)$/);
+  if (m && method === 'DELETE') {
+    await env.DB.prepare('DELETE FROM slots WHERE id=?').bind(+m[1]).run();
+    return json({ ok: true });
+  }
+
+  if (path === '/api/settings' && method === 'POST') {
+    if ('auto_color' in body) await setSetting(env, 'auto_color', body.auto_color ? '1' : '0');
+    return json({ ok: true });
+  }
+
+  if (path === '/api/sync' && method === 'POST') return json(await syncWallet(env));
+
+  if (path === '/api/export' && method === 'GET') {
+    const players = await loadPlayers(env);
+    const lines = ['code;nom;équipe;téléphone;statut;créneaux;lien carte wallet;carte en direct'];
+    for (const p of players)
+      lines.push(
+        [p.code, p.name, p.team, p.phone, p.status, p.slots.map((s) => fmtSlot(s, tz)).join(' | '), p.ww_share_url || '', url.origin + '/c/' + p.token]
+          .map((c) => String(c ?? '').replace(/;/g, ','))
+          .join(';')
+      );
+    return new Response('\ufeff' + lines.join('\n'), {
+      headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="tekka-winter-joueurs.csv"' },
+    });
+  }
+
+  return bad('Route inconnue', 404);
+}
+
+function checkSlot(start, end, tz) {
+  const s = parseLocal(start, tz);
+  const e = parseLocal(end, tz);
+  if (!Number.isFinite(s) || !Number.isFinite(e)) throw new Error('date invalide (format : 2027-01-10 17:00)');
+  if (e <= s) throw new Error('la fin doit être après le début');
+  return [s, e];
+}
+
+async function addSlot(env, ids, start, end, tz) {
+  const [s, e] = checkSlot(start, end, tz);
+  await env.DB.batch(ids.map((id) => env.DB.prepare('INSERT INTO slots(player_id,start_ts,end_ts) VALUES(?,?,?)').bind(id, s, e)));
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/')) {
+      try {
+        return await api(request, env, url);
+      } catch (e) {
+        console.error(e);
+        return bad('Erreur serveur : ' + e.message, 500);
+      }
+    }
+    if (/^\/c\/[a-f0-9]{32}$/.test(url.pathname)) return env.ASSETS.fetch(new Request(new URL('/card', url), request));
+    return env.ASSETS.fetch(request);
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(syncWallet(env));
+  },
+};
+
+export { syncWallet, buildPass, parseCsv, parseLocal };

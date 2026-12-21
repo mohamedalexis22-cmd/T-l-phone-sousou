@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tekka Winter">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="noindex">
+<title>Ma carte — Tekka Winter</title>
+<link rel="stylesheet" href="/app.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: calc(20px + env(safe-area-inset-top)) 16px 30px; gap: 16px; }
+  .card { width: min(380px, 100%); border-radius: 22px; padding: 20px; color: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.5); transition: background .4s; background: #2a3550; }
+  .card.green { background: linear-gradient(160deg, #22c873, #129a54); }
+  .card.red { background: linear-gradient(160deg, #ee5a5f, #b9282d); }
+  .head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; letter-spacing: .14em; font-size: 14px; }
+  .head small { font-family: ui-monospace, monospace; letter-spacing: 0; opacity: .85; }
+  .lbl { font-size: 11px; letter-spacing: .1em; opacity: .8; text-transform: uppercase; margin-top: 16px; }
+  .name { font-size: 30px; font-weight: 800; line-height: 1.1; }
+  .row { display: flex; gap: 24px; }
+  .status { margin-top: 18px; background: rgba(0,0,0,.18); border-radius: 14px; padding: 12px 14px; }
+  .status b { font-size: 22px; display: block; }
+  .qr { margin-top: 18px; background: #fff; border-radius: 14px; padding: 14px; display: grid; place-items: center; }
+  .qr img { width: 100%; max-width: 240px; image-rendering: pixelated; }
+  .qr small { color: #333; font-family: ui-monospace, monospace; margin-top: 6px; }
+  .slots { width: min(380px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .slots h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .slots ul { margin: 0; padding-left: 18px; }
+  .wallet { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; border: 1px solid #333; }
+  .tip { width: min(380px, 100%); text-align: center; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="head"><span id="event">TEKKA WINTER</span><small id="code"></small></div>
+    <div class="lbl">Joueur</div>
+    <div class="name" id="name">…</div>
+    <div class="row">
+      <div><div class="lbl">Équipe</div><div id="team"></div></div>
+    </div>
+    <div class="status"><span class="lbl" style="margin:0">Vestiaire</span><b id="label"></b><span id="detail"></span></div>
+    <div class="qr"><img id="qr" alt="QR code"><small id="code2"></small></div>
+  </div>
+
+  <a class="wallet hidden" id="wallet" href="#"> Ajouter à Apple Wallet</a>
+
+  <div class="slots"><h3>Mon passage au vestiaire</h3><ul id="slots"></ul></div>
+  <p class="tip muted small">La couleur se met à jour toute seule.<br>Astuce : Safari → Partager → « Sur l’écran d’accueil » pour garder ta carte.</p>
+
+<script src="/vendor/qrcode.js"></script>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const tok = location.pathname.split('/').pop();
+  let qrDone = false;
+  async function load() {
+    try {
+      const res = await fetch('/api/card/' + tok, { cache: 'no-store' });
+      if (!res.ok) throw new Error(res.status === 404 ? 'Carte introuvable ou supprimée.' : 'Erreur réseau');
+      const d = await res.json();
+      $('#card').className = 'card ' + d.state.color;
+      $('#event').textContent = d.event;
+      $('#code').textContent = $('#code2').textContent = d.code;
+      $('#name').textContent = d.name;
+      $('#team').textContent = d.team || '—';
+      $('#label').textContent = (d.state.color === 'green' ? '🟢 ' : '🔴 ') + d.state.label;
+      $('#detail').textContent = d.state.detail || '';
+      $('#slots').innerHTML = '';
+      for (const s of d.slots.length ? d.slots : ['Pas encore de créneau']) {
+        const li = document.createElement('li');
+        li.textContent = s;
+        $('#slots').append(li);
+      }
+      if (!qrDone) {
+        const q = qrcode(0, 'M');
+        q.addData(d.qr);
+        q.make();
+        $('#qr').src = q.createDataURL(8, 2);
+        qrDone = true;
+      }
+      if (d.wallet_url) {
+        $('#wallet').href = d.wallet_url;
+        $('#wallet').classList.remove('hidden');
+      } else $('#wallet').classList.add('hidden');
+    } catch (e) {
+      $('#name').textContent = e.message;
+    }
+  }
+  load();
+  setInterval(load, 30000);
+  document.addEventListener('visibilitychange', () => !document.hidden && load());
+</script>
+</body>
+</html>

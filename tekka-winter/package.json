@@ -1,0 +1,19 @@
+{
+  "name": "tekka-winter",
+  "version": "1.0.0",
+  "description": "Cartes d'accès vestiaire Tekka Winter (Apple Wallet + scanner + admin)",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute tekka-winter --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute tekka-winter --local --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.1"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "private": true
+}
