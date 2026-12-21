@@ -73,7 +73,7 @@ function matches(p) {
 function cardCell(p) {
   if (p.status === 'eliminated') return '<span class="pill grey">désactivée</span>';
   if (p.card_error) return `<span class="pill orange" title="${esc(p.card_error)}">⚠︎ erreur</span>`;
-  if (p.card) return `<span class="pill ${p.card.color === 'green' ? 'green' : p.card.color === 'red' ? 'red' : 'grey'}">💳 Wallet</span>`;
+  if (p.card) return '<span class="pill grey">💳 Wallet</span>';
   if (p.want_card) return '<span class="pill grey">en attente…</span>';
   return '<span class="muted small">—</span>';
 }

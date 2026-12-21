@@ -11,17 +11,25 @@
 <link rel="stylesheet" href="/app.css">
 <style>
   body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: calc(20px + env(safe-area-inset-top)) 16px 30px; gap: 16px; }
-  .card { width: min(380px, 100%); border-radius: 22px; padding: 20px; color: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.5); transition: background .4s; background: #2a3550; }
-  .card.green { background: linear-gradient(160deg, #22c873, #129a54); }
-  .card.red { background: linear-gradient(160deg, #ee5a5f, #b9282d); }
+  .card { width: min(380px, 100%); border-radius: 22px; padding: 20px; color: #fff; position: relative; overflow: hidden;
+    background: radial-gradient(120% 80% at 100% 0%, rgba(124,200,255,.16), transparent 60%), #050608;
+    border: 1px solid rgba(124,200,255,.35); box-shadow: 0 20px 50px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.03); }
+  .card::after { content: '❄'; position: absolute; right: -24px; top: 40px; font-size: 150px; line-height: 1; color: rgba(124,200,255,.07); pointer-events: none; }
+  .qr { position: relative; z-index: 1; }
+  .head span { color: var(--ice); }
+  .lbl { color: var(--ice); }
   .head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; letter-spacing: .14em; font-size: 14px; }
   .head small { font-family: ui-monospace, monospace; letter-spacing: 0; opacity: .85; }
-  .lbl { font-size: 11px; letter-spacing: .1em; opacity: .8; text-transform: uppercase; margin-top: 16px; }
+  .lbl { font-size: 11px; letter-spacing: .1em; opacity: .85; text-transform: uppercase; margin-top: 16px; }
   .name { font-size: 30px; font-weight: 800; line-height: 1.1; }
   .row { display: flex; gap: 24px; }
-  .status { margin-top: 18px; background: rgba(0,0,0,.18); border-radius: 14px; padding: 12px 14px; }
+  .status { margin-top: 18px; border-radius: 14px; padding: 12px 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03); transition: all .4s; }
+  .card.green .status { background: rgba(31,191,107,.15); border-color: var(--green); }
+  .card.red .status { background: rgba(229,72,77,.15); border-color: var(--red); }
+  .card.green .status b { color: var(--green); }
+  .card.red .status b { color: var(--red); }
   .status b { font-size: 22px; display: block; }
-  .qr { margin-top: 18px; background: #fff; border-radius: 14px; padding: 14px; display: grid; place-items: center; }
+  .qr { margin-top: 18px; background: #fff; border: 3px solid var(--ice); border-radius: 14px; padding: 14px; display: grid; place-items: center; }
   .qr img { width: 100%; max-width: 240px; image-rendering: pixelated; }
   .qr small { color: #333; font-family: ui-monospace, monospace; margin-top: 6px; }
   .slots { width: min(380px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
@@ -33,7 +41,7 @@
 </head>
 <body>
   <div class="card" id="card">
-    <div class="head"><span id="event">TEKKA WINTER</span><small id="code"></small></div>
+    <div class="head"><span>❄ <span id="event">TEKKA WINTER</span></span><small id="code"></small></div>
     <div class="lbl">Joueur</div>
     <div class="name" id="name">…</div>
     <div class="row">

@@ -111,10 +111,10 @@ function buildPass(env, p, state, settings) {
   if (settings.origin) back.push({ label: 'Carte en direct', value: settings.origin + '/c/' + p.token });
   back.push({ label: 'Info', value: 'Présente ce QR code à l’entrée du vestiaire. C’est le scan qui fait foi.' });
   return {
-    logoText: env.EVENT_NAME,
+    logoText: '❄ ' + env.EVENT_NAME + ' ❄',
     organizationName: env.EVENT_NAME,
     description: `Carte d'accès ${env.EVENT_NAME}`,
-    colorPreset: auto ? state.color : 'dark',
+    colorPreset: 'dark', // carte noire ; le statut 🟢/🔴 est dans le champ VESTIAIRE
     barcodeValue: 'TW:' + p.token,
     barcodeFormat: 'QR',
     barcodeAltText: p.code,
