@@ -20,74 +20,13 @@
   SC.marquee(document.getElementById('tk'));
   SC.bindGoals(st);
 
-  // ================= RÉGIE : OBS > clic droit sur la source > Interagir > touche R =================
-  const PHASES = ['Poule', 'Quart de finale', 'Demi-finale', 'Petite finale', 'Finale', 'Grande finale'];
-  const rg = document.createElement('div'); rg.id = 'rg'; rg.hidden = Q.get('regie') !== '1';
-  document.body.appendChild(rg);
+  // La régie est dans regie.html (source à part, jamais visible sur le live).
+  // Raccourcis invisibles quand même dispo ici via Interagir : 1 = but équipe 1, 2 = but équipe 2, C = classement.
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const ensure = s => { if (!s.live) s.live = { ville: s.ville || SC.VILLES[0], a: null, b: null, sa: 0, sb: 0, run: false, acc: 0, t0: null, phase: 'Poule', goal: null } };
-  const act = {
-    ville: v => SC.edit(s => { s.ville = v; ensure(s); if (s.live.ville !== v) Object.assign(s.live, { ville: v, a: null, b: null, sa: 0, sb: 0, goal: null }) }),
-    team: (k, v) => SC.edit(s => { ensure(s); s.live[k] = v === '' ? null : +v; s.live.sa = 0; s.live.sb = 0; s.live.goal = null }),
-    pick: (a, b) => SC.edit(s => { ensure(s); Object.assign(s.live, { a, b, sa: 0, sb: 0, run: false, acc: 0, t0: null, goal: null }) }),
-    phase: v => SC.edit(s => { ensure(s); s.live.phase = v }),
-    goal: side => SC.edit(s => { const L = s.live; if (!L || L.a === null || L.b === null) return; L['s' + side]++; L.goal = { side, ts: Date.now(), id: uid() } }),
-    minus: side => SC.edit(s => { const L = s.live; if (L && L['s' + side] > 0) L['s' + side]-- }),
-    clock: () => SC.edit(s => { ensure(s); const L = s.live; if (L.run) { L.acc = SC.elapsed(L); L.run = false; L.t0 = null } else { L.run = true; L.t0 = Date.now() } }),
-    clock0: () => SC.edit(s => { ensure(s); Object.assign(s.live, { acc: 0, t0: s.live.run ? Date.now() : null }) }),
-    end: () => SC.edit(s => { const L = s.live; if (!L || L.a === null || L.b === null || L.a === L.b) return;
-      s.res[L.ville].push({ a: L.a, b: L.b, sa: L.sa, sb: L.sb, phase: L.phase || 'Poule', ts: Date.now() });
-      Object.assign(L, { a: null, b: null, sa: 0, sb: 0, run: false, acc: 0, t0: null, goal: null }) }),
-    del: (v, ts) => SC.edit(s => { s.res[v] = s.res[v].filter(r => r.ts !== ts) }),
-    retard: (v, i, d) => SC.edit(s => { const p = s.pen[v]; p[i] = Math.max(0, (p[i] || 0) + d); if (!p[i]) delete p[i] }),
-    table: () => SC.edit(s => { s.table = s.table === false }),
-  };
-  function render(s) {
-    if (rg.hidden) return;
-    const L = s.live || {}, v = L.ville || s.ville || SC.VILLES[0], ts = teams(v);
-    const opt = (sel) => `<option value="">— choisir —</option>` + ts.map(t => `<option value="${t.i}"${sel === t.i ? ' selected' : ''}>${esc(t.nom)}</option>`).join('');
-    const played = (a, b) => s.res[v].some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
-    const drawn = ((TK.load()[v] || {}).matches || []).filter(([a, b]) => !played(a, b));
-    const A = ts[L.a], B = ts[L.b];
-    rg.innerHTML = `<h4>RÉGIE DU MATCH · R = FERMER</h4>
-      <div class="two"><select id="rv">${SC.VILLES.map(x => `<option value="${x}"${x === v ? ' selected' : ''}>${esc(T.villes[x].nom)}</option>`).join('')}</select>
-      <select id="rp">${PHASES.map(p => `<option${p === (L.phase || 'Poule') ? ' selected' : ''}>${p}</option>`).join('')}</select></div>
-      ${drawn.length ? `<h4>MATCHS DU TIRAGE PAS ENCORE JOUÉS</h4><div class="row tirage">${drawn.map(([a, b]) => `<button data-pick="${a},${b}">${esc(abbr(ts[a]))} – ${esc(abbr(ts[b]))}</button>`).join('')}</div>` : ''}
-      <h4>ÉQUIPES</h4><div class="two"><select id="ra">${opt(L.a)}</select><select id="rb">${opt(L.b)}</select></div>
-      <h4>SCORE</h4>
-      <div class="row"><button class="big go" data-goal="a">BUT ${A ? esc(abbr(A)) : 'ÉQUIPE 1'}</button><div class="sc">${L.sa || 0} – ${L.sb || 0}</div><button class="big go" data-goal="b">BUT ${B ? esc(abbr(B)) : 'ÉQUIPE 2'}</button></div>
-      <div class="row" style="margin-top:6px"><button data-minus="a">−1 ${A ? esc(abbr(A)) : ''}</button><span style="flex:1"></span><button data-minus="b">−1 ${B ? esc(abbr(B)) : ''}</button></div>
-      <h4>CHRONO</h4><div class="row"><button class="go" id="rc">${L.run ? 'Pause' : 'Lancer'}</button><button id="rc0">Remettre à 0</button><button id="rt">${s.table === false ? 'Afficher' : 'Cacher'} le classement</button></div>
-      <h4>FIN DU MATCH</h4><div class="row"><button class="go" id="re">Fin du match : enregistrer le résultat</button></div>
-      <small>Le résultat part dans le classement et dans le bandeau des derniers résultats. Seuls les matchs de poule comptent dans le classement.</small>
-      <h4>RETARD (+15 MIN SANS PRÉVENIR) : ${SC.RETARD} PTS</h4>
-      <div class="row"><select id="rr" style="flex:1">${opt(null)}</select><button class="red" id="rro">Retirer ${-SC.RETARD} pts</button></div>
-      <div class="list">${Object.entries(s.pen[v]).map(([i, n]) => `<div><span>${esc(ts[i] ? ts[i].nom : '?')} : ${n * SC.RETARD} pts</span><button data-unpen="${i}">Annuler</button></div>`).join('')}</div>
-      <h4>RÉSULTATS ENREGISTRÉS · ${esc(T.villes[v].nom)}</h4>
-      <div class="list">${s.res[v].slice().reverse().map(r => `<div><span>${esc(ts[r.a].nom)} <b>${r.sa} – ${r.sb}</b> ${esc(ts[r.b].nom)} <small style="display:inline">${esc(r.phase || 'Poule')}</small></span><button data-del="${r.ts}">Supprimer</button></div>`).join('') || '<small>Aucun match terminé pour l’instant.</small>'}</div>
-      <small>Raccourcis quand ce panneau est fermé : 1 = but équipe 1, 2 = but équipe 2, Espace = chrono, C = classement.</small>`;
-    rg.querySelector('#rv').onchange = e => act.ville(e.target.value);
-    rg.querySelector('#rp').onchange = e => act.phase(e.target.value);
-    rg.querySelector('#ra').onchange = e => act.team('a', e.target.value);
-    rg.querySelector('#rb').onchange = e => act.team('b', e.target.value);
-    rg.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { const [a, c] = b.dataset.pick.split(',').map(Number); act.pick(a, c) });
-    rg.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => act.goal(b.dataset.goal));
-    rg.querySelectorAll('[data-minus]').forEach(b => b.onclick = () => act.minus(b.dataset.minus));
-    rg.querySelector('#rc').onclick = act.clock; rg.querySelector('#rc0').onclick = act.clock0; rg.querySelector('#rt').onclick = act.table;
-    rg.querySelector('#re').onclick = () => { if (confirm('Enregistrer ce résultat et terminer le match ?')) act.end() };
-    rg.querySelector('#rro').onclick = () => { const i = rg.querySelector('#rr').value; if (i !== '') act.retard(v, +i, 1) };
-    rg.querySelectorAll('[data-unpen]').forEach(b => b.onclick = () => act.retard(v, +b.dataset.unpen, -1));
-    rg.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('Supprimer ce résultat ?')) act.del(v, +b.dataset.del) });
-  }
-  let S = SC.get(); SC.watch(s => { S = s; render(s) });
   addEventListener('keydown', e => {
-    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     const k = e.key.toLowerCase();
-    if (k === 'r') { e.preventDefault(); rg.hidden = !rg.hidden; render(SC.get()) }
-    else if (k === '1') act.goal('a');
-    else if (k === '2') act.goal('b');
-    else if (e.code === 'Space') { e.preventDefault(); act.clock() }
-    else if (k === 'c') act.table();
+    if (k === '1' || k === '2') SC.edit(s => { const L = s.live; if (!L || L.a === null || L.b === null) return; const side = k === '1' ? 'a' : 'b'; L['s' + side]++; L.goal = { side, ts: Date.now(), id: uid() } });
+    else if (k === 'c') SC.edit(s => { s.table = s.table === false });
   });
 }
 </script>

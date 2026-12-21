@@ -99,7 +99,7 @@
     return `<div class="sb" id="sb"><div class="sb-side a"><span class="sb-cr" id="sbca"></span><span class="sb-nm"><b id="sbna">—</b><small id="sbfa"></small></span><span class="sb-sc" id="sbsa">0</span></div>
       <div class="sb-mid"><img src="assets/logo_winter.png" alt="Tekka Winter"></div>
       <div class="sb-side b"><span class="sb-sc" id="sbsb">0</span><span class="sb-nm"><b id="sbnb">—</b><small id="sbfb"></small></span><span class="sb-cr" id="sbcb"></span></div>
-      <div class="sb-sub"><span id="sbv">TEKKA WINTER</span><span class="sb-clk" id="sbclk">00:00</span><span id="sbp">POULE</span></div></div>`;
+      <div class="sb-sub"><span id="sbv">TEKKA WINTER</span><span class="sb-dot"></span><span id="sbp">POULE</span></div></div>`;
   }
   function bindBoard(root) {
     const $ = id => root.querySelector('#' + id);
@@ -129,7 +129,6 @@
     }
     let S = get();
     watch(s => { S = s; draw(s) });
-    setInterval(() => { const L = S.live; $('sbclk').textContent = mmss(elapsed(L)); $('sbclk').classList.toggle('run', !!(L && L.run)) }, 250);
   }
 
   // ---------- classement compact (sur l'overlay du match)
