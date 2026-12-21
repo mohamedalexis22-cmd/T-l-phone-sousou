@@ -37,6 +37,9 @@ Une ligne par joueur : `nom;équipe;téléphone;début;fin` (téléphone, début
 Dates au format `2027-01-10 17:00` ou `10/01/2027 17:00`, à l'heure de Paris.
 On peut coller directement depuis Excel ou Google Sheets.
 
+## En ligne
+https://tekka-winter.tekka-winter.workers.dev (admin) · `/scan` (scanner)
+
 ## Mise en ligne (gratuit, Cloudflare Workers + D1)
 ```bash
 npm install
@@ -48,6 +51,7 @@ npx wrangler secret put SESSION_SECRET   # une longue chaîne aléatoire
 npx wrangler secret put WW_API_KEY       # clé WalletWallet (ww_live_…)
 npm run deploy
 ```
+Les pages de `public/` sont intégrées au worker par `build-assets.mjs` (lancé automatiquement par wrangler).
 La tâche planifiée (toutes les minutes) s'installe avec le déploiement.
 
 ## Test en local
@@ -60,5 +64,6 @@ npm run dev      # http://localhost:8787 ; déclencher la tâche : curl "http://
 ## Fichiers
 - `src/worker.js` : API, synchro WalletWallet, tâche planifiée
 - `src/time.js` : fuseau horaire et règle vert/rouge
+- `build-assets.mjs` : intègre `public/` dans le worker
 - `public/` : admin (`index.html`, `admin.js`), scanner (`scan.html`, `scan.js`), carte joueur (`card.html`)
 - `schema.sql` : base de données

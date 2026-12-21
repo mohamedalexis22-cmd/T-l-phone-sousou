@@ -1,18 +1,18 @@
 name = "tekka-winter"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
 
-# Pages admin / scanner / carte joueur
-[assets]
-directory = "./public"
-binding = "ASSETS"
-run_worker_first = ["/api/*", "/c/*"]
+# Les pages de public/ sont intégrées au worker avant chaque déploiement
+[build]
+command = "node build-assets.mjs"
 
-# Base de données (gratuite) — remplace database_id après `npx wrangler d1 create tekka-winter`
+# Base de données (gratuite)
 [[d1_databases]]
 binding = "DB"
 database_name = "tekka-winter"
-database_id = "A-REMPLACER"
+database_id = "8f70f7fc-d427-4a06-9504-f51f2b9c7cb9"
 
 # Toutes les minutes : crée les cartes Wallet en attente et change les couleurs selon les créneaux
 [triggers]

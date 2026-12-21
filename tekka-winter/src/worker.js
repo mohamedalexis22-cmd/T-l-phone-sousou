@@ -2,6 +2,7 @@
 // Worker Cloudflare : API admin + scanner + carte joueur + synchro Apple Wallet (WalletWallet)
 
 import { computeState, fmtSlot, fmtTime, zonedToUtc } from './time.js';
+import ASSETS from './assets.gen.js';
 
 const UA = 'tekka-winter-access/1.0';
 
@@ -488,8 +489,20 @@ export default {
         return bad('Erreur serveur : ' + e.message, 500);
       }
     }
-    if (/^\/c\/[a-f0-9]{32}$/.test(url.pathname)) return env.ASSETS.fetch(new Request(new URL('/card', url), request));
-    return env.ASSETS.fetch(request);
+    let path = url.pathname;
+    if (/^\/c\/[a-f0-9]{32}$/.test(path)) path = '/card.html';
+    else if (path === '/' || path === '/admin') path = '/index.html';
+    else if (!path.includes('.')) path += '.html';
+    const file = ASSETS[path];
+    if (!file) return new Response('Page introuvable', { status: 404 });
+    return new Response(file.body, {
+      headers: {
+        'content-type': file.type,
+        'cache-control': path.startsWith('/vendor/') ? 'public, max-age=86400' : 'no-cache',
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'no-referrer',
+      },
+    });
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(syncWallet(env));
