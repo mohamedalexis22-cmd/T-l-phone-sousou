@@ -1,0 +1,47 @@
+{%- comment -%} Prend les photos des produits, en alternant les maillots. {%- endcomment -%}
+{%- assign list = section.settings.collection.products | default: collections.all.products -%}
+{%- assign max = section.settings.per_product | minus: 1 -%}
+{%- assign total = 0 -%}
+{%- capture photos -%}
+  {%- for i in (0..max) -%}
+    {%- for product in list limit: 12 -%}
+      {%- assign photo = product.images[i] -%}
+      {%- if photo -%}
+        {%- assign total = total | plus: 1 -%}
+        {{ photo | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 45vw, 90vw', loading: 'eager', alt: photo.alt }}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="show" style="--time:{{ total | times: section.settings.seconds | at_least: 20 }}s">
+  <div class="show-view">
+    <div class="show-track">
+      <div class="show-set">{{ photos }}</div>
+      <div class="show-set" aria-hidden="true">{{ photos }}</div>
+    </div>
+  </div>
+  <div class="show-text">
+    <h1>{{ section.settings.title }}</h1>
+    <a class="btn" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button }}</a>
+  </div>
+  <button type="button" class="show-pause" aria-pressed="false">Pause</button>
+</section>
+<script>
+  document.querySelectorAll('.show-pause').forEach(function (b) {
+    b.onclick = function () {
+      var off = b.parentNode.classList.toggle('off');
+      b.setAttribute('aria-pressed', off);
+      b.textContent = off ? 'Lecture' : 'Pause';
+    };
+  });
+</script>
+{% schema %}
+{ "name": "Photos défilantes", "settings": [
+  { "type": "text", "id": "title", "label": "Titre", "default": "Tekka Winter" },
+  { "type": "text", "id": "button", "label": "Bouton", "default": "Voir le shop" },
+  { "type": "url", "id": "link", "label": "Lien du bouton", "info": "Vide : le shop." },
+  { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les maillots." },
+  { "type": "range", "id": "per_product", "label": "Photos par maillot", "min": 1, "max": 8, "step": 1, "default": 4 },
+  { "type": "range", "id": "seconds", "label": "Secondes par photo", "min": 3, "max": 15, "step": 1, "unit": "s", "default": 6 }
+], "presets": [{ "name": "Photos défilantes" }] }
+{% endschema %}
