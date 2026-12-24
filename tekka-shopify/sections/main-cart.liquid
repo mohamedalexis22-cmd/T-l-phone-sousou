@@ -1,0 +1,34 @@
+{%- if cart.item_count == 0 -%}
+<section class="page"><h1>Ton panier est vide</h1><a class="btn" href="{{ routes.all_products_collection_url }}">Voir le shop</a></section>
+{%- else -%}
+{%- assign chosen = cart.attributes['Livraison'] -%}
+{%- assign places = settings.places | newline_to_br | split: '<br />' -%}
+<section class="page"><h1>Panier</h1>
+  <form action="{{ routes.cart_url }}" method="post" id="order" class="checkout">
+    <div class="steps">
+      <div>{% render 'lines' %}</div>
+      <fieldset>
+        <legend>Livraison</legend>
+        <label class="opt"><input type="radio" name="attributes[Livraison]" id="l-relay" value="Mondial Relay" required data-relay{% if chosen == 'Mondial Relay' %} checked{% endif %}><span>Mondial Relay</span><b>{{ settings.relay_price }}</b></label>
+        {%- for place in places -%}{%- assign n = place | strip -%}{%- if n != blank -%}{%- assign v = 'Main propre à ' | append: n %}
+        <label class="opt"><input type="radio" name="attributes[Livraison]" id="l-{{ forloop.index }}" value="{{ v | escape }}"{% if chosen == v %} checked{% endif %}><span>{{ v | escape }}</span><b>Gratuit</b></label>
+        {%- endif -%}{%- endfor -%}
+        <div id="relay" data-brand="{{ settings.relay_brand | escape }}" hidden>
+          <p id="relay-help">Choisis ton Point Relais sur la carte.</p>
+          <div id="mr"></div>
+          <label class="field" for="relais">Ton Point Relais<input id="relais" name="attributes[Point Relais]" value="{{ cart.attributes['Point Relais'] | escape }}" placeholder="Nom, adresse, code postal et ville"></label>
+        </div>
+      </fieldset>
+    </div>
+    <aside>
+      <h2>Total</h2>
+      <div class="total big"><span>Sous-total</span><span>{{ cart.total_price | money }}</span></div>
+      <p class="dim">Garde le même mode de livraison à l'étape du paiement.</p>
+      <button class="btn wide" name="checkout" value="1">Passer au paiement</button>
+    </aside>
+  </form>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Page panier", "settings": [] }
+{% endschema %}

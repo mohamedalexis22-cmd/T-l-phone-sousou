@@ -1,0 +1,4 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Carte cadeau | {{ shop.name }}</title>{% render 'fonts' %}{{ 'theme.css' | asset_url | stylesheet_tag }}{{ content_for_header }}</head>
+<body><main class="page"><h1>Carte cadeau {{ gift_card.initial_value | money }}</h1><p>Solde : {{ gift_card.balance | money }}</p><p class="price">{{ gift_card.code | format_code }}</p><p style="margin-top:24px"><a class="btn" href="{{ shop.url }}">Voir le shop</a></p></main></body></html>

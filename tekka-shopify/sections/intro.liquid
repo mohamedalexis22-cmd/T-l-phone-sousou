@@ -1,0 +1,16 @@
+<section class="page drop">
+  {% render 'photo', image: section.settings.image, asset: 'detail.jpg', alt: 'Gros plan sur le logo Tekka Winter du Mexico Jersey', sizes: '(min-width: 760px) 50vw, 100vw' %}
+  <div>
+    <h2>{{ section.settings.title }}</h2>
+    <p>{{ section.settings.text }}</p>
+    {% render 'shipping' %}
+    <p style="margin-bottom:0"><a class="btn alt" href="/pages/lookbook">Voir le lookbook</a></p>
+  </div>
+</section>
+{% schema %}
+{ "name": "Photo et texte", "settings": [
+  { "type": "image_picker", "id": "image", "label": "Photo" },
+  { "type": "text", "id": "title", "label": "Titre", "default": "Entre football et streetwear" },
+  { "type": "textarea", "id": "text", "label": "Texte", "default": "Un maillot inspiré du Mexique, entre football et streetwear." }
+], "presets": [{ "name": "Photo et texte" }] }
+{% endschema %}

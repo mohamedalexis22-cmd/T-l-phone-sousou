@@ -1,0 +1,12 @@
+<section class="page">
+  <h1>{% if collection.handle == 'all' %}Shop{% else %}{{ collection.title }}{% endif %}</h1>
+  {% paginate collection.products by 24 %}
+    <div class="grid{% if collection.products_count == 1 %} solo{% endif %}">
+      {%- for product in collection.products -%}{% render 'card', product: product %}{%- else -%}<p class="dim">Aucun maillot pour l'instant.</p>{%- endfor -%}
+    </div>
+    {% if paginate.pages > 1 %}<div class="pager">{{ paginate | default_pagination }}</div>{% endif %}
+  {% endpaginate %}
+</section>
+{% schema %}
+{ "name": "Shop", "settings": [] }
+{% endschema %}

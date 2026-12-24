@@ -89,7 +89,7 @@ dialog::backdrop{background:#000b}
 .line{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
 .line img{width:84px;height:112px;object-fit:cover}
 .qty{display:flex;align-items:center;margin-top:8px}
-.qty button{width:44px;height:44px;background:none;border:1px solid #5a5a5a}.qty button:hover{border-color:var(--ink)}
+.qty :is(button,a){width:44px;height:44px;background:none;border:1px solid #5a5a5a}.qty :is(button,a):hover{border-color:var(--ink)}
 .qty span{width:40px;text-align:center}
 .total{display:flex;justify-content:space-between;padding:8px 0}.total.big{font-size:20px;font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:16px}
 .cart-foot{margin-top:auto;padding-top:16px;display:grid;gap:8px}
@@ -132,3 +132,21 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#0f0f0f;
 }
 @media(max-width:460px){.fields{grid-template-columns:minmax(0,1fr)}nav{gap:0;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Shopify */
+.qty a{display:grid;place-items:center;text-decoration:none}
+.buy{display:grid;gap:22px}.buy .btn:disabled{background:#1a1a1a;color:#a5a29b;border-color:var(--line);cursor:not-allowed}
+.rte>*+*{margin-top:14px}.rte ul{padding-left:18px}.text{max-width:760px}.text h1{margin-bottom:24px}
+.error{color:#ff9a8a}.ok{color:var(--sand);font-weight:700}
+.look-title.page{max-width:none;padding-bottom:20px}
+.ph{display:block;width:100%;background:#151515;fill:#444;aspect-ratio:4/5}
+.contact form{display:grid;gap:14px;margin-top:24px;justify-items:start}.contact .field{width:100%}
+textarea{width:100%;padding:10px 12px;background:#111;color:inherit;border:1px solid #5a5a5a;font:inherit;resize:vertical}
+.steps{display:grid;gap:36px}.steps .line:first-child{border-top:0;padding-top:0}
+aside p{margin:4px 0 16px}
+.pager{display:flex;gap:18px;justify-content:center;margin-top:40px}
+.searchbar{display:flex;gap:10px;align-items:end;margin-bottom:32px}.searchbar .field{flex:1}
+.gate{position:relative;min-height:100svh;display:grid;place-items:center;padding:24px 16px}
+.gate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.45}
+.gate>div{position:relative;width:min(400px,100%);display:grid;gap:18px;text-align:center;background:#000c;padding:28px 24px}
+.gate form{display:grid;gap:12px;text-align:left}.gate summary{cursor:pointer;min-height:44px;padding-top:10px}

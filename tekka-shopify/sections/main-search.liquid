@@ -1,0 +1,9 @@
+<section class="page"><h1>Recherche</h1>
+  <form action="{{ routes.search_url }}" class="searchbar"><label class="field" for="q">Ta recherche<input id="q" type="search" name="q" value="{{ search.terms | escape }}"></label><input type="hidden" name="type" value="product"><button class="btn">Chercher</button></form>
+  {% if search.performed %}{% paginate search.results by 24 %}<div class="grid">
+    {%- for item in search.results -%}{% if item.object_type == 'product' %}{% render 'card', product: item %}{% endif %}{%- else -%}<p class="dim">Aucun résultat.</p>{%- endfor -%}
+  </div>{% if paginate.pages > 1 %}<div class="pager">{{ paginate | default_pagination }}</div>{% endif %}{% endpaginate %}{% endif %}
+</section>
+{% schema %}
+{ "name": "Recherche", "settings": [] }
+{% endschema %}

@@ -1,0 +1,6 @@
+<section class="page"><h1>Collections</h1><div class="grid">
+  {%- for c in collections -%}<a class="card" href="{{ c.url }}"><span class="pics">{% render 'photo', image: c.featured_image, sizes: '33vw' %}</span><span class="row">{{ c.title }}</span></a>{%- endfor -%}
+</div></section>
+{% schema %}
+{ "name": "Collections", "settings": [] }
+{% endschema %}

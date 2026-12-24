@@ -1,0 +1,48 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Tekka Winter",
+    "theme_version": "1.0.0",
+    "theme_author": "Tekka Winter",
+    "theme_documentation_url": "https://help.shopify.com",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Livraison",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Ces textes sont affichés sur le site. Les vrais tarifs se règlent dans Paramètres > Expédition et livraison."
+      },
+      {
+        "type": "text",
+        "id": "relay_price",
+        "label": "Prix Mondial Relay affiché",
+        "default": "4,99 €"
+      },
+      {
+        "type": "textarea",
+        "id": "places",
+        "label": "Villes de main propre",
+        "info": "Une ville par ligne.",
+        "default": "Romilly\nTroyes"
+      },
+      {
+        "type": "text",
+        "id": "relay_brand",
+        "label": "Code enseigne Mondial Relay",
+        "info": "Vide : code de démo."
+      }
+    ]
+  },
+  {
+    "name": "Icône",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Icône de l'onglet"
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{%- if page.handle == 'lookbook' or template.name != 'page' -%}
+<section>
+  <h1 class="page look-title">{{ section.settings.title }}</h1>
+  <div class="look" data-set>
+    {%- for block in section.blocks -%}
+      {%- assign n = forloop.index -%}
+      {%- assign fallback = nil -%}{%- if n <= 3 -%}{%- assign fallback = 'look-' | append: n | append: '.jpg' -%}{%- endif -%}
+      {%- if block.settings.image -%}{%- assign big = block.settings.image | image_url: width: 2000 -%}{%- elsif fallback -%}{%- assign big = fallback | asset_url -%}{%- else -%}{%- assign big = '' -%}{%- endif -%}
+      <button type="button" data-view="{{ big }}" data-alt="{{ block.settings.image.alt | default: 'Photo de shooting Tekka Winter' | escape }}" {{ block.shopify_attributes }}>{% render 'photo', image: block.settings.image, asset: fallback, sizes: '(min-width: 760px) 34vw, 100vw' %}</button>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Lookbook", "max_blocks": 50, "settings": [ { "type": "text", "id": "title", "label": "Titre", "default": "Lookbook" } ],
+  "blocks": [ { "type": "photo", "name": "Photo", "settings": [ { "type": "image_picker", "id": "image", "label": "Photo" } ] } ],
+  "presets": [{ "name": "Lookbook", "blocks": [ { "type": "photo" }, { "type": "photo" }, { "type": "photo" } ] }] }
+{% endschema %}

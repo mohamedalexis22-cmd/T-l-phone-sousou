@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "intro": {
+      "type": "intro"
+    }
+  },
+  "order": [
+    "hero",
+    "intro"
+  ]
+}

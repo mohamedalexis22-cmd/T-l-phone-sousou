@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "main_page": {
+      "type": "main-page"
+    },
+    "lookbook": {
+      "type": "lookbook",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3"
+      ],
+      "settings": {
+        "title": "Lookbook"
+      }
+    },
+    "contact": {
+      "type": "contact"
+    }
+  },
+  "order": [
+    "main_page",
+    "lookbook",
+    "contact"
+  ]
+}

@@ -1,0 +1,37 @@
+<section class="page product">
+  <div class="gallery" tabindex="0" aria-label="Photos du maillot" data-set>
+    {%- for m in product.images -%}
+      <button type="button" data-view="{{ m | image_url: width: 2000 }}" data-alt="{{ m.alt | escape }}">{% if forloop.first %}{% render 'photo', image: m, sizes: '(min-width: 760px) 30vw, 86vw', loading: 'eager' %}{% else %}{% render 'photo', image: m, sizes: '(min-width: 760px) 30vw, 86vw', loading: 'lazy' %}{% endif %}</button>
+    {%- else -%}
+      {% render 'photo' %}
+    {%- endfor -%}
+  </div>
+  <div class="info">
+    <div>
+      <h1>{{ product.title }}</h1>
+      <p class="price">{{ product.price | money }}{% if product.compare_at_price > product.price %} <s class="dim">{{ product.compare_at_price | money }}</s>{% endif %}</p>
+    </div>
+    {% form 'product', product, id: 'add', class: 'buy' %}
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      {%- else -%}
+        <fieldset>
+          <legend>{{ product.options | join: ' / ' }}</legend>
+          <div class="sizes">
+            {%- for v in product.variants -%}
+              <label><input type="radio" name="id" id="v-{{ v.id }}" value="{{ v.id }}" required{% unless v.available %} disabled{% endunless %}{% if v.available and product.selected_variant.id == v.id %} checked{% endif %}><span>{{ v.title }}</span></label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endif -%}
+      <button class="btn wide"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Ajouter au panier{% else %}Épuisé{% endif %}</button>
+      <p class="error" role="alert"{% unless form.errors %} hidden{% endunless %}>{{ form.errors | default_errors }}</p>
+    {% endform %}
+    <div class="rte">{{ product.description }}</div>
+    {% render 'shipping' %}
+  </div>
+</section>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{ "name": "Fiche maillot", "settings": [] }
+{% endschema %}

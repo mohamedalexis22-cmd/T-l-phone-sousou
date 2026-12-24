@@ -1,0 +1,23 @@
+{%- if page.handle == 'contact' or template.name != 'page' -%}
+<section class="page contact">
+  <div>
+    <h1>Contact</h1>
+    <p>{{ section.settings.text }}</p>
+    {% form 'contact' %}
+      {%- if form.posted_successfully? -%}<p class="ok" role="status">Message envoyé. On te répond vite.</p>{%- endif -%}
+      {%- if form.errors -%}<div class="error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <label class="field" for="c-name">Prénom<input id="c-name" name="contact[name]" autocomplete="given-name" value="{{ form.name | escape }}"></label>
+      <label class="field" for="c-mail">E-mail<input id="c-mail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></label>
+      <label class="field" for="c-body">Message<textarea id="c-body" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea></label>
+      <button class="btn">Envoyer</button>
+    {% endform %}
+  </div>
+  {% render 'photo', image: section.settings.image, asset: 'look-3.jpg', sizes: '(min-width: 760px) 50vw, 100vw' %}
+</section>
+{%- endif -%}
+{% schema %}
+{ "name": "Contact", "settings": [
+  { "type": "textarea", "id": "text", "label": "Texte", "default": "Une question sur une taille, une commande ou une remise en main propre à Romilly ou Troyes ? Écris-nous." },
+  { "type": "image_picker", "id": "image", "label": "Photo" }
+], "presets": [{ "name": "Contact" }] }
+{% endschema %}

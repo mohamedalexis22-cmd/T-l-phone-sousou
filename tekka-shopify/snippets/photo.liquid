@@ -1,0 +1,8 @@
+{%- comment -%} image : photo choisie dans l'éditeur. asset : photo livrée avec le thème, utilisée sinon. {%- endcomment -%}
+{%- if image -%}
+  {{- image | image_url: width: 1600 | image_tag: widths: '400,700,1000,1400,1600', sizes: sizes, class: class, loading: loading -}}
+{%- elsif asset -%}
+  <img src="{{ asset | asset_url }}" alt="{{ alt | default: 'Photo de shooting Tekka Winter' | escape }}" width="1024" height="1536" class="{{ class }}" loading="{{ loading | default: 'lazy' }}">
+{%- else -%}
+  {{- 'image' | placeholder_svg_tag: 'ph' -}}
+{%- endif -%}

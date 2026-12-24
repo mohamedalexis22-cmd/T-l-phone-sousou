@@ -1,0 +1,19 @@
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="cart-head"><h2 id="cart-title">Panier</h2><button type="button" class="link" data-close>Fermer</button></div>
+  <div id="cart-body" data-items="{{ cart.item_count }}">
+    {%- if cart.item_count > 0 -%}
+      {% render 'lines' %}
+      <div class="cart-foot">
+        <div class="total big"><span>Sous-total</span><span>{{ cart.total_price | money }}</span></div>
+        <p class="dim">Livraison choisie à l'étape suivante.</p>
+        <a class="btn wide" href="{{ routes.cart_url }}">Commander</a>
+      </div>
+    {%- else -%}
+      <p class="dim">Ton panier est vide.</p>
+      <p style="margin-top:20px"><a class="btn" href="{{ routes.all_products_collection_url }}">Voir le shop</a></p>
+    {%- endif -%}
+  </div>
+</dialog>
+{% schema %}
+{ "name": "Panier latéral", "settings": [] }
+{% endschema %}

@@ -1,0 +1,16 @@
+{%- for item in cart.items -%}
+  <div class="line">
+    {% if item.image %}{{ item.image | image_url: width: 240 | image_tag: alt: '' }}{% else %}<span></span>{% endif %}
+    <div>
+      <a href="{{ item.url }}"><b>{{ item.product.title }}</b></a>
+      {% unless item.product.has_only_default_variant %}<br><span class="dim">Taille {{ item.variant.title }}</span>{% endunless %}
+      <div class="qty">
+        <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Retirer un article">−</a>
+        <span>{{ item.quantity }}</span>
+        <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Ajouter un article">+</a>
+      </div>
+    </div>
+    <b>{{ item.final_line_price | money }}</b>
+  </div>
+{%- endfor -%}
+<p class="error" data-cart-error role="alert" hidden></p>

@@ -1,0 +1,25 @@
+<header>
+  <a class="logo" href="{{ routes.root_url }}">
+    {%- if section.settings.logo -%}
+      {{ section.settings.logo | image_url: width: 800 | image_tag: alt: shop.name, loading: 'eager' }}
+    {%- else -%}
+      <img src="{{ 'logo.png' | asset_url }}" width="1000" height="373" alt="{{ shop.name | escape }}">
+    {%- endif -%}
+  </a>
+</header>
+<nav aria-label="Menu principal">
+  {%- if section.settings.menu.links.size > 0 -%}
+    {%- for l in section.settings.menu.links -%}<a href="{{ l.url }}"{% if l.active %} aria-current="page"{% endif %}>{{ l.title }}</a>{%- endfor -%}
+  {%- else -%}
+    <a href="{{ routes.all_products_collection_url }}"{% if template.name == 'product' or template.name == 'collection' %} aria-current="page"{% endif %}>Shop</a>
+    <a href="/pages/lookbook"{% if page.handle == 'lookbook' %} aria-current="page"{% endif %}>Lookbook</a>
+    <a href="/pages/contact"{% if page.handle == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+  {%- endif -%}
+  <a href="{{ routes.cart_url }}" id="open-cart">Panier (<span data-count>{{ cart.item_count }}</span>)</a>
+</nav>
+{% schema %}
+{ "name": "En-tête", "settings": [
+  { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Vide : le logo Tekka Winter blanc." },
+  { "type": "link_list", "id": "menu", "label": "Menu", "info": "Vide : Shop, Lookbook, Contact." }
+] }
+{% endschema %}

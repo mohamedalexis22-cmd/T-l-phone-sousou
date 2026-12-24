@@ -1,0 +1,5 @@
+<div class="ship">
+  <div><span>Mondial Relay</span><b>{{ settings.relay_price }}</b></div>
+  {%- assign places = settings.places | newline_to_br | split: '<br />' -%}
+  {%- for place in places -%}{%- assign n = place | strip -%}{%- if n != blank %}<div><span>Main propre à {{ n | escape }}</span><b>Gratuit</b></div>{% endif -%}{%- endfor -%}
+</div>

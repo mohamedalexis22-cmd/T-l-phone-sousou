@@ -1,0 +1,6 @@
+<a class="card" href="{{ product.url }}">
+  <span class="pics">
+    {%- for m in product.images limit: 2 -%}{% render 'photo', image: m, sizes: '(min-width: 760px) 33vw, 50vw', loading: 'lazy' %}{%- else -%}{% render 'photo' %}{%- endfor -%}
+  </span>
+  <span class="row"><span>{{ product.title }}</span><span>{% if product.available %}{{ product.price | money }}{% else %}Épuisé{% endif %}</span></span>
+</a>

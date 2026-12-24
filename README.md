@@ -72,8 +72,9 @@ Les polices manuscrites sont Parisienne (le corps de la lettre) et Pinyon Script
 ## Photos et vidéos
 Les photos, les vidéos et `piano.mp3` sont dans `media/` (miniatures dans `media/thumb/`).
 
-## La boutique Tekka Winter (`tekka/`)
-Site à part, à l'adresse `/tekka/`. Tout se règle dans `tekka/config.js` : maillots, prix, tailles, photos, contacts, PayPal, code enseigne Mondial Relay.
+## La boutique Tekka Winter (Shopify)
+- `tekka-shopify/` : le thème Shopify (à zipper puis importer dans Boutique en ligne > Thèmes).
+- `tekka-shopify-import/produits.csv` : le Mexico Jersey, à importer dans Produits.
 
 ## Mettre en ligne (GitHub Pages)
 À chaque push sur `main`, le site est publié automatiquement par `.github/workflows/pages.yml`.

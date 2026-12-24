@@ -1,0 +1,16 @@
+<footer>
+  <div>{{ section.settings.text }}</div>
+  <p>
+    {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}">Instagram</a><br>{%- endif -%}
+    {%- if section.settings.tiktok != blank -%}<a href="{{ section.settings.tiktok }}">TikTok</a>{%- endif -%}
+  </p>
+  {% if shop.policies.size > 0 %}<p>{% for p in shop.policies %}<a href="{{ p.url }}">{{ p.title }}</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>{% endif %}
+  <p>© {{ shop.name }}</p>
+</footer>
+{% schema %}
+{ "name": "Pied de page", "settings": [
+  { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Livraison Mondial Relay 4,99 €<br/>Main propre à Romilly et Troyes</p>" },
+  { "type": "url", "id": "instagram", "label": "Lien Instagram" },
+  { "type": "url", "id": "tiktok", "label": "Lien TikTok" }
+] }
+{% endschema %}
