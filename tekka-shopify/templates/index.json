@@ -1,1 +1,83 @@
-{"sections":{"show":{"type":"slideshow","settings":{"title":"Tekka Winter","button":"Voir le shop","per_product":4,"seconds":6}}},"order":["show"]}
+{
+  "sections": {
+    "show": {
+      "type": "slideshow",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-7.jpg"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/look-2.jpg"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-8.jpg"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-9.jpg"
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-6.jpg"
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/look-1.jpg"
+          }
+        },
+        "photo_7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-10.jpg"
+          }
+        },
+        "photo_8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/look-3.jpg"
+          }
+        },
+        "photo_9": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-11.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "photo_7",
+        "photo_8",
+        "photo_9"
+      ],
+      "settings": {
+        "title": "Tekka Winter",
+        "button": "Voir le shop",
+        "per_product": 4,
+        "seconds": 6
+      }
+    }
+  },
+  "order": [
+    "show"
+  ]
+}

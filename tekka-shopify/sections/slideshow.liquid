@@ -2,15 +2,30 @@
 {%- assign list = section.settings.collection.products | default: collections.all.products -%}
 {%- assign max = section.settings.per_product | minus: 1 -%}
 {%- assign total = 0 -%}
+{%- assign extras = section.blocks | where: 'type', 'photo' -%}
+{%- assign used = 0 -%}
 {%- capture photos -%}
   {%- for i in (0..max) -%}
     {%- for product in list limit: 12 -%}
       {%- assign photo = product.images[i] -%}
       {%- if photo -%}
         {%- assign total = total | plus: 1 -%}
-        {{ photo | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 45vw, 90vw', loading: 'eager', alt: photo.alt }}
+        {{ photo | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 30vw, 70vw', loading: 'eager', alt: photo.alt }}
+        {%- assign extra = extras[used].settings.image -%}
+        {%- assign used = used | plus: 1 -%}
+        {%- if extra -%}
+          {%- assign total = total | plus: 1 -%}
+          {{ extra | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 30vw, 70vw', loading: 'eager', alt: extra.alt }}
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
+  {%- endfor -%}
+  {%- for block in extras offset: used -%}
+    {%- assign extra = block.settings.image -%}
+    {%- if extra -%}
+      {%- assign total = total | plus: 1 -%}
+      {{ extra | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 30vw, 70vw', loading: 'eager', alt: extra.alt }}
+    {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
 <section class="show" style="--time:{{ total | times: section.settings.seconds | at_least: 20 }}s">
@@ -33,5 +48,5 @@
   { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les maillots." },
   { "type": "range", "id": "per_product", "label": "Photos par maillot", "min": 1, "max": 8, "step": 1, "default": 4 },
   { "type": "range", "id": "seconds", "label": "Secondes par photo", "min": 3, "max": 15, "step": 1, "unit": "s", "default": 6 }
-], "presets": [{ "name": "Photos défilantes" }] }
+], "max_blocks": 40, "blocks": [ { "type": "photo", "name": "Photo en plus", "settings": [ { "type": "image_picker", "id": "image", "label": "Photo" } ] } ], "presets": [{ "name": "Photos défilantes" }] }
 {% endschema %}

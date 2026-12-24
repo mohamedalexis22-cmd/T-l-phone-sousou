@@ -8,15 +8,21 @@
       "blocks": {
         "photo_1": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-7.jpg"
+          }
         },
         "photo_2": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-1.jpg"
+          }
         },
         "photo_3": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-8.jpg"
+          }
         },
         "photo_4": {
           "type": "photo",
@@ -39,13 +45,79 @@
         "photo_7": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-brasil-4.jpg"
+            "image": "shopify://shop_images/look-2.jpg"
           }
         },
         "photo_8": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/tekka-mexico-9.jpg"
+          }
+        },
+        "photo_9": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-3.jpg"
+          }
+        },
+        "photo_10": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-2.jpg"
+          }
+        },
+        "photo_11": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-6.jpg"
+          }
+        },
+        "photo_12": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-4.jpg"
+          }
+        },
+        "photo_13": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-brasil-4.jpg"
+          }
+        },
+        "photo_14": {
+          "type": "photo",
+          "settings": {
             "image": "shopify://shop_images/tekka-brasil-5.jpg"
+          }
+        },
+        "photo_15": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-5.jpg"
+          }
+        },
+        "photo_16": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/look-1.jpg"
+          }
+        },
+        "photo_17": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-10.jpg"
+          }
+        },
+        "photo_18": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/look-3.jpg"
+          }
+        },
+        "photo_19": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-11.jpg"
           }
         }
       },
@@ -57,7 +129,18 @@
         "photo_5",
         "photo_6",
         "photo_7",
-        "photo_8"
+        "photo_8",
+        "photo_9",
+        "photo_10",
+        "photo_11",
+        "photo_12",
+        "photo_13",
+        "photo_14",
+        "photo_15",
+        "photo_16",
+        "photo_17",
+        "photo_18",
+        "photo_19"
       ],
       "settings": {
         "title": "Lookbook"
