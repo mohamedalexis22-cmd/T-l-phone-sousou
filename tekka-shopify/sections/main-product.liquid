@@ -9,7 +9,7 @@
   <div class="info">
     <div>
       <h1>{{ product.title }}</h1>
-      <p class="price">{{ product.price | money }}{% if product.compare_at_price > product.price %} <s class="dim">{{ product.compare_at_price | money }}</s>{% endif %}</p>
+      <p class="price">{{ product.price | money_without_currency }} €{% if product.compare_at_price > product.price %} <s class="dim">{{ product.compare_at_price | money_without_currency }} €</s>{% endif %}</p>
     </div>
     {% form 'product', product, id: 'add', class: 'buy' %}
       {%- if product.has_only_default_variant -%}

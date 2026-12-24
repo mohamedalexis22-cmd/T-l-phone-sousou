@@ -4,7 +4,7 @@
     {%- if cart.item_count > 0 -%}
       {% render 'lines' %}
       <div class="cart-foot">
-        <div class="total big"><span>Sous-total</span><span>{{ cart.total_price | money }}</span></div>
+        <div class="total big"><span>Sous-total</span><span>{{ cart.total_price | money_without_currency }} €</span></div>
         <p class="dim">Livraison choisie à l'étape suivante.</p>
         <a class="btn wide" href="{{ routes.cart_url }}">Commander</a>
       </div>

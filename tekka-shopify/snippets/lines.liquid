@@ -10,7 +10,7 @@
         <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Ajouter un article">+</a>
       </div>
     </div>
-    <b>{{ item.final_line_price | money }}</b>
+    <b>{{ item.final_line_price | money_without_currency }} €</b>
   </div>
 {%- endfor -%}
 <p class="error" data-cart-error role="alert" hidden></p>

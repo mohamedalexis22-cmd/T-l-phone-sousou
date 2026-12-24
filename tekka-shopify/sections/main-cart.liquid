@@ -22,7 +22,7 @@
     </div>
     <aside>
       <h2>Total</h2>
-      <div class="total big"><span>Sous-total</span><span>{{ cart.total_price | money }}</span></div>
+      <div class="total big"><span>Sous-total</span><span>{{ cart.total_price | money_without_currency }} €</span></div>
       <p class="dim">Garde le même mode de livraison à l'étape du paiement.</p>
       <button class="btn wide" name="checkout" value="1">Passer au paiement</button>
     </aside>
