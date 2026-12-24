@@ -127,7 +127,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#0f0f0f;
   .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
   .gallery button{flex:0 0 86%;scroll-snap-align:start}
   .info,aside{position:static}
-  .look{grid-template-columns:minmax(0,1fr);padding:0}
+  .look{gap:4px;padding:4px}
   .page.product{padding-top:16px}
 }
 @media(max-width:460px){.fields{grid-template-columns:minmax(0,1fr)}nav{gap:0;justify-content:space-between}}

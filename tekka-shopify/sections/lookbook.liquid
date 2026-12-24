@@ -6,7 +6,7 @@
       {%- assign n = forloop.index -%}
       {%- assign fallback = nil -%}{%- if n <= 3 -%}{%- assign fallback = 'look-' | append: n | append: '.jpg' -%}{%- endif -%}
       {%- if block.settings.image -%}{%- assign big = block.settings.image | image_url: width: 2000 -%}{%- elsif fallback -%}{%- assign big = fallback | asset_url -%}{%- else -%}{%- assign big = '' -%}{%- endif -%}
-      <button type="button" data-view="{{ big }}" data-alt="{{ block.settings.image.alt | default: 'Photo de shooting Tekka Winter' | escape }}" {{ block.shopify_attributes }}>{% render 'photo', image: block.settings.image, asset: fallback, sizes: '(min-width: 760px) 34vw, 100vw' %}</button>
+      <button type="button" data-view="{{ big }}" data-alt="{{ block.settings.image.alt | default: 'Photo de shooting Tekka Winter' | escape }}" {{ block.shopify_attributes }}>{% render 'photo', image: block.settings.image, asset: fallback, sizes: '34vw' %}</button>
     {%- endfor -%}
   </div>
 </section>
