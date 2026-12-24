@@ -151,3 +151,5 @@ aside p{margin:4px 0 16px}
 .gate>div{position:relative;width:min(400px,100%);display:grid;gap:18px;text-align:center;background:#000c;padding:28px 24px}
 .gate form{display:grid;gap:12px;text-align:left}.gate summary{cursor:pointer;min-height:44px;padding-top:10px}
 @media(min-width:761px){.gallery>:first-child:nth-last-child(odd){grid-column:1/-1}}
+.gap{margin-bottom:clamp(20px,3vw,36px)}.grid.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .card img{aspect-ratio:2/3}
+.look button{height:100%}

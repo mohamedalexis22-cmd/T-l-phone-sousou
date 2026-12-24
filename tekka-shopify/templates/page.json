@@ -17,12 +17,47 @@
         "photo_3": {
           "type": "photo",
           "settings": {}
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-brasil-1.jpg"
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-brasil-2.jpg"
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-brasil-3.jpg"
+          }
+        },
+        "photo_7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-brasil-4.jpg"
+          }
+        },
+        "photo_8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-brasil-5.jpg"
+          }
         }
       },
       "block_order": [
         "photo_1",
         "photo_2",
-        "photo_3"
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6",
+        "photo_7",
+        "photo_8"
       ],
       "settings": {
         "title": "Lookbook"

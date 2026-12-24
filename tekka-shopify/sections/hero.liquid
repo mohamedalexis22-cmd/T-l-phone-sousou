@@ -1,18 +1,20 @@
-{%- assign p = section.settings.product | default: collections.all.products.first -%}
+{%- assign p = section.settings.product -%}
+{%- assign url = p.url | default: routes.all_products_collection_url -%}
+{%- assign price = p.price | default: collections.all.products.first.price -%}
 <section class="hero">
   {% render 'photo', image: section.settings.image_1, asset: 'look-1.jpg', sizes: '34vw', loading: 'eager' %}
   {% render 'photo', image: section.settings.image_2, asset: 'look-2.jpg', sizes: '(min-width: 760px) 34vw, 100vw', class: 'main', loading: 'eager' %}
   {% render 'photo', image: section.settings.image_3, asset: 'look-3.jpg', sizes: '34vw', loading: 'eager' %}
   <div>
-    <span><h1>{{ section.settings.title | default: p.title | default: shop.name }}</h1>{% if p %}<p>{{ p.price | money_without_currency }} €</p>{% endif %}</span>
-    <a class="btn" href="{{ p.url | default: routes.all_products_collection_url }}">{{ section.settings.button }}</a>
+    <span><h1>{{ section.settings.title | default: p.title | default: shop.name }}</h1>{% if price %}<p>{{ price | money_without_currency }} €</p>{% endif %}</span>
+    <a class="btn" href="{{ url }}">{{ section.settings.button }}</a>
   </div>
 </section>
 {% schema %}
 { "name": "Grande photo", "settings": [
-  { "type": "product", "id": "product", "label": "Maillot mis en avant", "info": "Vide : le premier de la boutique." },
+  { "type": "product", "id": "product", "label": "Maillot mis en avant", "info": "Vide : le bouton ouvre le shop." },
   { "type": "text", "id": "title", "label": "Titre", "info": "Vide : le nom du maillot." },
-  { "type": "text", "id": "button", "label": "Bouton", "default": "Voir le maillot" },
+  { "type": "text", "id": "button", "label": "Bouton", "default": "Voir le shop" },
   { "type": "image_picker", "id": "image_1", "label": "Photo de gauche" },
   { "type": "image_picker", "id": "image_2", "label": "Photo du milieu", "info": "La seule visible sur téléphone." },
   { "type": "image_picker", "id": "image_3", "label": "Photo de droite" }

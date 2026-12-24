@@ -1,0 +1,13 @@
+{%- assign list = section.settings.collection.products | default: collections.all.products -%}
+<section class="page">
+  <h2 class="gap">{{ section.settings.title }}</h2>
+  <div class="grid{% if list.size == 1 %} solo{% elsif list.size == 2 %} duo{% endif %}">
+    {%- for product in list limit: 6 -%}{% render 'card', product: product %}{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Maillots", "settings": [
+  { "type": "text", "id": "title", "label": "Titre", "default": "Les maillots" },
+  { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les maillots." }
+], "presets": [{ "name": "Maillots" }] }
+{% endschema %}
