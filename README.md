@@ -72,6 +72,9 @@ Les polices manuscrites sont Parisienne (le corps de la lettre) et Pinyon Script
 ## Photos et vidéos
 Les photos, les vidéos et `piano.mp3` sont dans `media/` (miniatures dans `media/thumb/`).
 
+## La boutique Tekka Winter (`tekka/`)
+Site à part, à l'adresse `/tekka/`. Tout se règle dans `tekka/config.js` : maillots, prix, tailles, photos, contacts, PayPal, code enseigne Mondial Relay.
+
 ## Mettre en ligne (GitHub Pages)
 À chaque push sur `main`, le site est publié automatiquement par `.github/workflows/pages.yml`.
 Il faut l'activer une fois : **Settings → Pages → Source : GitHub Actions**.
