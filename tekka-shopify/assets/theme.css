@@ -167,3 +167,5 @@ aside p{margin:4px 0 16px}
 .show-text h1{font-size:clamp(38px,5vw,68px)}
 .show-pause{position:absolute;right:var(--gut);top:14px;min-height:44px;padding:0 16px;background:#000a;border:1px solid #fff6;font-size:14px}
 @media(prefers-reduced-motion:reduce){.show-track{animation:none}.show-view{overflow-x:auto}.show-set+.show-set,.show-pause{display:none}}
+.card .row span+span{white-space:nowrap}
+@media(max-width:760px){.card .row{flex-direction:column;gap:4px;font-size:16px}}

@@ -1,1 +1,1 @@
-{"sections":{"show":{"type":"slideshow","settings":{"title":"Tekka Winter","button":"Voir le shop","per_product":4,"seconds":6}},"products":{"type":"products","settings":{"title":"Les maillots"}},"intro":{"type":"intro","settings":{"title":"Entre football et streetwear","text":"Livraison en Point Relais partout en France, ou remise en main propre."}}},"order":["show","products","intro"]}
+{"sections":{"show":{"type":"slideshow","settings":{"title":"Tekka Winter","button":"Voir le shop","per_product":4,"seconds":6}}},"order":["show"]}
