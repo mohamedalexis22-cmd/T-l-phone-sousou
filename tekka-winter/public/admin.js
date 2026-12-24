@@ -54,11 +54,14 @@ $('#logout').onclick = logout;
 const pill = (state) =>
   `<span class="pill ${state.color}" title="${esc(state.detail)}"><span class="dot"></span>${esc(state.label)}</span>`;
 
+// un joueur peut être dans plusieurs équipes : "Tekka Romilly / Suède"
+const teamsOf = (p) => (p.team || '').split(' / ').map((t) => t.trim()).filter(Boolean);
+
 function matches(p) {
   const q = $('#q').value.trim().toLowerCase();
   if (q && !`${p.name} ${p.team} ${p.code}`.toLowerCase().includes(q)) return false;
   const t = $('#fTeam').value;
-  if (t && p.team !== t) return false;
+  if (t && !teamsOf(p).includes(t)) return false;
   switch ($('#fState').value) {
     case 'active': return p.status === 'active';
     case 'eliminated': return p.status === 'eliminated';
@@ -101,7 +104,7 @@ function render() {
   $('#warn').classList.toggle('hidden', !warns.length);
 
   // équipes
-  const teams = [...new Set(players.map((p) => p.team).filter(Boolean))].sort();
+  const teams = [...new Set(players.flatMap(teamsOf))].sort((a, b) => a.localeCompare(b, 'fr'));
   const cur = $('#fTeam').value;
   $('#fTeam').innerHTML = '<option value="">Toutes les équipes</option>' + teams.map((t) => `<option ${t === cur ? 'selected' : ''}>${esc(t)}</option>`).join('');
   $('#teams').innerHTML = teams.map((t) => `<option value="${esc(t)}">`).join('');
