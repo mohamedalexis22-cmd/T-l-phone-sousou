@@ -45,3 +45,10 @@ CREATE TABLE IF NOT EXISTS settings (
   key    TEXT PRIMARY KEY,
   value  TEXT NOT NULL
 );
+
+-- Stand crêpes / eau : 1 article gratuit par joueur
+CREATE TABLE IF NOT EXISTS snacks (
+  player_id  INTEGER PRIMARY KEY,
+  item       TEXT NOT NULL,   -- crepe | eau
+  ts         INTEGER NOT NULL
+);

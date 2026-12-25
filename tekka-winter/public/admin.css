@@ -2,7 +2,7 @@
 .topActions { display: flex; gap: 8px; align-items: center; }
 .warn { margin: 14px 20px 0; padding: 12px 14px; border-radius: 10px; background: rgba(245,165,36,.12); color: var(--orange); border: 1px solid rgba(245,165,36,.3); }
 
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 20px 6px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 16px 20px 6px; }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .tile .n { font-size: 28px; font-weight: 800; }
 .tile.g .n { color: var(--green); }

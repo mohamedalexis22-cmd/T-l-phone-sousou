@@ -1,6 +1,8 @@
 // Tekka Winter — scanner vestiaire
 const $ = (s) => document.querySelector(s);
 const KEY = 'tw_scan';
+// vestiaire (scan.html) ou stand crêpes / eau (snack.html)
+const MODE = document.body.dataset.mode || 'vestiaire';
 let token = localStorage.getItem(KEY);
 let stream = null;
 let busy = false;
@@ -70,7 +72,8 @@ function beep(ok) {
 function show(r) {
   const el = $('#result');
   el.className = r.color;
-  $('#rIcon').textContent = r.color === 'green' ? '✅' : '⛔';
+  $('#rIcon').textContent = r.color === 'choice' ? '🎁' : r.color === 'green' ? '✅' : '⛔';
+  $('#rChoice')?.classList.toggle('hidden', r.color !== 'choice');
   $('#rLabel').textContent = r.label;
   $('#rWho').textContent = r.player ? `${r.player.name}` : '';
   const ts = r.player?.team_style;
@@ -91,15 +94,39 @@ function show(r) {
   $('#rDetail').textContent = r.detail || '';
   $('#rDetail').classList.toggle('hidden', !r.detail);
   $('#rSlots').textContent = r.player?.slots?.length ? 'Créneau(x) : ' + r.player.slots.join(' / ') : '';
-  beep(r.color === 'green');
   clearTimeout(hideTimer);
+  if (r.color === 'choice') {
+    // le bénévole choisit l'article : on attend (20 s max)
+    beep(true);
+    hideTimer = setTimeout(hide, 20000);
+    return;
+  }
+  beep(r.color === 'green');
   hideTimer = setTimeout(hide, r.color === 'green' ? 3500 : 6000);
 }
 function hide() {
   $('#result').className = 'hidden';
   busy = false;
+  pending = '';
 }
-$('#result').onclick = hide;
+$('#result').onclick = (e) => {
+  if ($('#result').classList.contains('choice') && !e.target.closest('[data-cancel]')) return;
+  hide();
+};
+let pending = '';
+document.querySelectorAll('[data-item]').forEach((b) =>
+  b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const value = pending;
+    if (!value) return;
+    pending = '';
+    try {
+      show(await call('POST', '/api/snack', { value, item: b.dataset.item }));
+    } catch (err) {
+      show({ color: 'red', label: 'ERREUR', detail: err.message + ' — vérifie la connexion' });
+    }
+  })
+);
 
 async function check(value) {
   if (busy) return;
@@ -109,7 +136,10 @@ async function check(value) {
   lastValue = value;
   lastAt = now;
   try {
-    show(await call('POST', '/api/scan', { value }));
+    if (MODE === 'snack') {
+      pending = value;
+      show(await call('POST', '/api/snack', { value }));
+    } else show(await call('POST', '/api/scan', { value }));
   } catch (e) {
     show({ color: 'red', label: 'ERREUR', detail: e.message + ' — vérifie la connexion' });
   }

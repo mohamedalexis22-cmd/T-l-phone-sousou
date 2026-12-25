@@ -99,6 +99,8 @@ function render() {
   $('#tCards').textContent = `${withCard} / ${active.length}`;
   $('#tCardsSub').textContent = waiting ? `${waiting} en cours de création (≈ 40 / min)` : '';
   $('#tOps').textContent = `${usage.used} / ${usage.limit}`;
+  $('#tSnack').textContent = data.snacks.crepe + data.snacks.eau;
+  $('#tSnackSub').textContent = `🥞 ${data.snacks.crepe} crêpe(s) · 💧 ${data.snacks.eau} eau(x)`;
   const pct = Math.min(100, (usage.used / usage.limit) * 100);
   const bar = $('#tOpsBar');
   bar.style.width = pct + '%';
@@ -129,7 +131,7 @@ function render() {
       const force = p.force ? ` <span class="pill grey" title="forcé par l'admin">forcé</span>` : '';
       return `<tr data-id="${p.id}" class="${selected.has(p.id) ? 'sel' : ''} ${p.status === 'eliminated' ? 'elim' : ''}">
         <td><input type="checkbox" data-check="${p.id}" ${selected.has(p.id) ? 'checked' : ''}></td>
-        <td><div class="name">${esc(p.name)}</div><div class="code">${esc(p.code)}</div></td>
+        <td><div class="name">${esc(p.name)}</div><div class="code">${esc(p.code)}${p.snack ? ` · <span title="déjà pris au stand">${p.snack.item === 'crepe' ? '🥞' : '💧'} ${esc(p.snack.time)}</span>` : ''}</div></td>
         <td>${p.team ? teamHtml(p) : '<span class="muted">—</span>'}</td>
         <td>${slots || '<span class="muted small">aucun</span>'}</td>
         <td>${pill(p.state)}${force}</td>
@@ -324,6 +326,8 @@ $('#sAuto').onclick = () => bulk('force_auto', {}, 'Retour au mode créneau');
 $('#sElim').onclick = () =>
   confirm(`Éliminer ${selected.size} joueur(s) ? Leur carte Wallet sera désactivée et le scan sera rouge.`) && bulk('eliminate', {}, 'Éliminé(s)');
 $('#sReact').onclick = () => bulk('reactivate', {}, 'Réactivé(s)');
+$('#sSnack').onclick = () =>
+  confirm(`Redonner droit à une crêpe / eau à ${selected.size} joueur(s) ?`) && bulk('snack_reset', {}, 'Droit à la crêpe / eau rendu');
 $('#sNone').onclick = () => {
   selected.clear();
   render();

@@ -312,16 +312,37 @@ async function api(request, env, url) {
   const role = await readSession(env, request);
   if (!role) return bad('Non connecté', 401);
 
+  // ---- stand crêpes / eau : 1 article gratuit par joueur ----
+  if (path === '/api/snack' && method === 'POST') {
+    const raw = String(body.value || '').trim().slice(0, 200);
+    const p = await findPlayer(env, raw);
+    const who = p && { code: p.code, name: p.name, team_style: playerTeam(p.team) };
+    if (!p) return json({ color: 'red', code: 'INCONNU', label: 'CARTE INCONNUE', detail: 'QR non reconnu — carte fausse ou supprimée' });
+    const item = body.item === 'crepe' || body.item === 'eau' ? body.item : null;
+    const NAMES = { crepe: '🥞 crêpe', eau: '💧 bouteille d’eau' };
+    let used = await env.DB.prepare('SELECT item, ts FROM snacks WHERE player_id=?').bind(p.id).first();
+    if (!used && item) {
+      // enregistrement atomique : un seul article même si deux scans arrivent en même temps
+      const r = await env.DB.prepare('INSERT INTO snacks(player_id,item,ts) VALUES(?,?,?) ON CONFLICT(player_id) DO NOTHING').bind(p.id, item, now).run();
+      if (r.meta.changes === 1) {
+        await env.DB.prepare('INSERT INTO scans(player_id,ts,color,code,detail,raw) VALUES(?,?,?,?,?,?)')
+          .bind(p.id, now, 'green', item === 'crepe' ? 'CREPE' : 'EAU', 'Stand : ' + NAMES[item] + ' donnée', '').run();
+        return json({ color: 'green', code: 'DONNE', label: item === 'crepe' ? 'CRÊPE OFFERTE' : 'EAU OFFERTE', detail: NAMES[item] + ' — c’est noté', player: who });
+      }
+      used = await env.DB.prepare('SELECT item, ts FROM snacks WHERE player_id=?').bind(p.id).first();
+    }
+    if (used) {
+      if (item) await env.DB.prepare('INSERT INTO scans(player_id,ts,color,code,detail,raw) VALUES(?,?,?,?,?,?)')
+        .bind(p.id, now, 'red', 'DEJA_PRIS', 'Stand : déjà pris', '').run();
+      return json({ color: 'red', code: 'DEJA_PRIS', label: 'DÉJÀ UTILISÉ', detail: `${NAMES[used.item]} déjà prise à ${fmtTime(used.ts, tz)}`, player: who });
+    }
+    return json({ color: 'choice', code: 'DISPO', label: 'À DROIT À 1 ARTICLE', detail: 'Crêpe ou bouteille d’eau ?', player: who });
+  }
+
   // ---- scanner ----
   if (path === '/api/scan' && method === 'POST') {
     const raw = String(body.value || '').trim().slice(0, 200);
-    let p;
-    let t = raw.match(/^TW:([a-f0-9]{32})$/i) || raw.match(/^([a-f0-9]{32})$/i);
-    if (t) [p] = await loadPlayers(env, 'WHERE token=?', [t[1].toLowerCase()]);
-    else {
-      const c = raw.toUpperCase().replace(/\s/g, '').match(/^(?:TW-?)?(\d{1,4})$/);
-      if (c) [p] = await loadPlayers(env, 'WHERE code=?', ['TW-' + c[1].padStart(3, '0')]);
-    }
+    const p = await findPlayer(env, raw);
     let result;
     if (!p) result = { color: 'red', code: 'INCONNU', label: 'CARTE INCONNUE', detail: 'QR non reconnu — carte fausse ou supprimée' };
     else result = computeState(p, p.slots, now, tz, graceOf(await getSettings(env)));
@@ -336,19 +357,22 @@ async function api(request, env, url) {
 
   // ---- admin ----
   if (path === '/api/state' && method === 'GET') {
-    const [players, settings, used, scans] = await Promise.all([
+    const [players, settings, used, scans, snacks] = await Promise.all([
       loadPlayers(env),
       getSettings(env),
       opsUsed(env),
       env.DB.prepare(
         `SELECT s.*, p.name, p.code AS pcode, p.team FROM scans s LEFT JOIN players p ON p.id=s.player_id ORDER BY s.ts DESC LIMIT 60`
       ).all(),
+      env.DB.prepare('SELECT player_id, item, ts FROM snacks').all(),
     ]);
+    const snackBy = new Map(snacks.results.map((x) => [x.player_id, { item: x.item, time: fmtTime(x.ts, tz) }]));
     if (settings.origin !== url.origin) await setSetting(env, 'origin', url.origin);
     return json({
       now,
       tz,
-      players: players.map((p) => playerView(env, p, now, graceOf(settings))),
+      players: players.map((p) => ({ ...playerView(env, p, now, graceOf(settings)), snack: snackBy.get(p.id) || null })),
+      snacks: { crepe: snacks.results.filter((x) => x.item === 'crepe').length, eau: snacks.results.filter((x) => x.item === 'eau').length },
       settings: { auto_color: settings.auto_color !== '0', grace_min: graceOf(settings), has_key: !!env.WW_API_KEY, last_sync: settings.last_sync ? JSON.parse(settings.last_sync) : null },
       usage: { used, limit: Number(env.WW_MONTHLY_LIMIT || 1000) },
       scans: scans.results.map((s) => ({ ...s, time: fmtTime(s.ts, tz) })),
@@ -401,6 +425,7 @@ async function api(request, env, url) {
       await ww(env, 'DELETE', '/api/passes/' + encodeURIComponent(p.ww_serial)).catch(() => {});
     await env.DB.batch([
       env.DB.prepare('DELETE FROM slots WHERE player_id=?').bind(p.id),
+      env.DB.prepare('DELETE FROM snacks WHERE player_id=?').bind(p.id),
       env.DB.prepare('UPDATE scans SET player_id=NULL, raw=? WHERE player_id=?').bind(p.code + ' (supprimé)', p.id),
       env.DB.prepare('DELETE FROM players WHERE id=?').bind(p.id),
     ]);
@@ -419,6 +444,7 @@ async function api(request, env, url) {
       make_cards: `UPDATE players SET want_card=1 WHERE id IN (${q})`,
       clear_slots: `DELETE FROM slots WHERE player_id IN (${q})`,
       set_team: `UPDATE players SET team=? WHERE id IN (${q})`,
+      snack_reset: `DELETE FROM snacks WHERE player_id IN (${q})`,
     })[body.action];
     if (body.action === 'add_slot') {
       try {
@@ -476,6 +502,18 @@ function checkSlot(start, end, tz) {
   if (!Number.isFinite(s) || !Number.isFinite(e)) throw new Error('date invalide (format : 2027-01-10 17:00)');
   if (e <= s) throw new Error('la fin doit être après le début');
   return [s, e];
+}
+
+// QR (TW:<token>), token seul ou numéro de carte (TW-042 / 42)
+async function findPlayer(env, raw) {
+  let p;
+  const t = raw.match(/^TW:([a-f0-9]{32})$/i) || raw.match(/^([a-f0-9]{32})$/i);
+  if (t) [p] = await loadPlayers(env, 'WHERE token=?', [t[1].toLowerCase()]);
+  else {
+    const c = raw.toUpperCase().replace(/\s/g, '').match(/^(?:TW-?)?(\d{1,4})$/);
+    if (c) [p] = await loadPlayers(env, 'WHERE code=?', ['TW-' + c[1].padStart(3, '0')]);
+  }
+  return p;
 }
 
 async function addSlot(env, ids, start, end, tz, label = '') {
