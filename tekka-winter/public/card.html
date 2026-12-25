@@ -14,7 +14,11 @@
   .card { width: min(380px, 100%); border-radius: 22px; padding: 20px; color: #fff; position: relative; overflow: hidden;
     background: radial-gradient(120% 80% at 100% 0%, rgba(124,200,255,.16), transparent 60%), #050608;
     border: 1px solid rgba(124,200,255,.35); box-shadow: 0 20px 50px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.03); }
-  .card::after { content: '❄'; position: absolute; right: -24px; top: 40px; font-size: 150px; line-height: 1; color: rgba(124,200,255,.07); pointer-events: none; }
+  .card { --c1: #7cc8ff; --c2: #ffffff; border-color: color-mix(in srgb, var(--c1) 55%, transparent); padding-top: 28px; }
+  .card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%); }
+  .card::after { content: '❄'; position: absolute; right: -24px; top: 40px; font-size: 150px; line-height: 1; color: color-mix(in srgb, var(--c1) 14%, transparent); pointer-events: none; }
+  .teamline { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+  .teamline .sw { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%); box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
   .qr { position: relative; z-index: 1; }
   .head span { color: var(--ice); }
   .lbl { color: var(--ice); }
@@ -29,7 +33,7 @@
   .card.green .status b { color: var(--green); }
   .card.red .status b { color: var(--red); }
   .status b { font-size: 22px; display: block; }
-  .qr { margin-top: 18px; background: #fff; border: 3px solid var(--ice); border-radius: 14px; padding: 14px; display: grid; place-items: center; }
+  .qr { margin-top: 18px; background: #fff; border: 4px solid var(--c1); box-shadow: 0 0 0 3px var(--c2); border-radius: 14px; padding: 14px; display: grid; place-items: center; }
   .qr img { width: 100%; max-width: 240px; image-rendering: pixelated; }
   .qr small { color: #333; font-family: ui-monospace, monospace; margin-top: 6px; }
   .slots { width: min(380px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
@@ -45,7 +49,7 @@
     <div class="lbl">Joueur</div>
     <div class="name" id="name">…</div>
     <div class="row">
-      <div><div class="lbl">Équipe</div><div id="team"></div></div>
+      <div><div class="lbl">Équipe</div><div class="teamline"><span class="sw"></span><span id="team"></span></div></div>
     </div>
     <div class="status"><span class="lbl" style="margin:0">Vestiaire</span><b id="label"></b><span id="detail"></span></div>
     <div class="qr"><img id="qr" alt="QR code"><small id="code2"></small></div>
@@ -70,7 +74,11 @@
       $('#event').textContent = d.event;
       $('#code').textContent = $('#code2').textContent = d.code;
       $('#name').textContent = d.name;
-      $('#team').textContent = d.team || '—';
+      $('#team').textContent = d.team_style ? d.team_style.label : d.team || '—';
+      if (d.team_style) {
+        $('#card').style.setProperty('--c1', d.team_style.colors[0]);
+        $('#card').style.setProperty('--c2', d.team_style.colors[1]);
+      }
       $('#label').textContent = (d.state.color === 'green' ? '🟢 ' : '🔴 ') + d.state.label;
       $('#detail').textContent = d.state.detail || '';
       $('#slots').innerHTML = '';

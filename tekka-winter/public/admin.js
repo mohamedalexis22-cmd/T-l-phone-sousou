@@ -57,6 +57,13 @@ const pill = (state) =>
 // un joueur peut être dans plusieurs équipes : "Tekka Romilly / Suède"
 const teamsOf = (p) => (p.team || '').split(' / ').map((t) => t.trim()).filter(Boolean);
 
+// équipe avec drapeaux et pastille 2 couleurs
+const teamHtml = (p) => {
+  const st = p.team_style;
+  const dot = `<span class="tdot" style="background:linear-gradient(90deg,${st.colors[0]} 50%,${st.colors[1]} 50%)"></span>`;
+  return dot + esc(st.label);
+};
+
 function matches(p) {
   const q = $('#q').value.trim().toLowerCase();
   if (q && !`${p.name} ${p.team} ${p.code}`.toLowerCase().includes(q)) return false;
@@ -123,7 +130,7 @@ function render() {
       return `<tr data-id="${p.id}" class="${selected.has(p.id) ? 'sel' : ''} ${p.status === 'eliminated' ? 'elim' : ''}">
         <td><input type="checkbox" data-check="${p.id}" ${selected.has(p.id) ? 'checked' : ''}></td>
         <td><div class="name">${esc(p.name)}</div><div class="code">${esc(p.code)}</div></td>
-        <td>${esc(p.team) || '<span class="muted">—</span>'}</td>
+        <td>${p.team ? teamHtml(p) : '<span class="muted">—</span>'}</td>
         <td>${slots || '<span class="muted small">aucun</span>'}</td>
         <td>${pill(p.state)}${force}</td>
         <td>${cardCell(p)}</td>
@@ -145,6 +152,7 @@ function render() {
       .join('') || '<li class="muted small">Aucun scan pour l’instant.</li>';
 
   $('#autoColor').checked = settings.auto_color;
+  if (document.activeElement !== $('#graceMin')) $('#graceMin').value = settings.grace_min;
   const ls = settings.last_sync;
   $('#syncInfo').textContent = ls
     ? `Dernière synchro Wallet : ${new Date(ls.at).toLocaleTimeString('fr-FR')} — ${ls.created} créée(s), ${ls.updated} mise(s) à jour, ${ls.revoked} désactivée(s), ${ls.errors} erreur(s)${ls.pending ? `, ${ls.pending} en attente` : ''}.`
@@ -294,7 +302,7 @@ $('#sSlot').onclick = () => {
 $('#dSlot').addEventListener('close', () => {
   if ($('#dSlot').returnValue !== 'ok') return;
   const f = $('#fSlot');
-  bulk('add_slot', { start: f.start.value, end: f.end.value }, 'Créneau ajouté');
+  bulk('add_slot', { start: f.start.value, end: f.end.value, label: f.label.value }, 'Créneau ajouté');
 });
 $('#sClear').onclick = () => confirm(`Effacer tous les créneaux de ${selected.size} joueur(s) ?`) && bulk('clear_slots', {}, 'Créneaux effacés');
 $('#sTeam').onclick = () => {
@@ -326,6 +334,11 @@ $('#bSettings').onclick = () => $('#dSettings').showModal();
 $('#autoColor').onchange = async (e) => {
   await call('POST', '/api/settings', { auto_color: e.target.checked });
   toast(e.target.checked ? 'Couleur automatique activée' : 'Couleur automatique désactivée');
+  refresh();
+};
+$('#graceMin').onchange = async (e) => {
+  await call('POST', '/api/settings', { grace_min: e.target.value });
+  toast(`Tolérance : ${e.target.value} min`);
   refresh();
 };
 $('#bSync').onclick = async () => {

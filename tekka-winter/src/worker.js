@@ -3,6 +3,7 @@
 
 import { computeState, fmtSlot, fmtTime, zonedToUtc } from './time.js';
 import ASSETS from './assets.gen.js';
+import { playerTeam } from './teams.js';
 
 const UA = 'tekka-winter-access/1.0';
 
@@ -59,7 +60,7 @@ async function readSession(env, request) {
 // ---------- base ----------
 async function getSettings(env) {
   const { results } = await env.DB.prepare('SELECT key, value FROM settings').all();
-  const s = { auto_color: '1' };
+  const s = { auto_color: '1', grace_min: '7' };
   for (const r of results) s[r.key] = r.value;
   return s;
 }
@@ -67,6 +68,8 @@ const setSetting = (env, key, value) =>
   env.DB.prepare('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value')
     .bind(key, String(value))
     .run();
+
+const graceOf = (settings) => Math.min(60, Math.max(0, Number(settings.grace_min) || 0));
 
 const monthKey = (ts) => new Date(ts).toISOString().slice(0, 7);
 async function opsUsed(env) {
@@ -104,7 +107,7 @@ function buildPass(env, p, state, settings) {
   const tz = env.TIMEZONE;
   const auto = settings.auto_color !== '0';
   const slotsText = p.slots.length ? p.slots.map((s) => fmtSlot(s, tz)).join('\n') : 'Pas encore de créneau';
-  const vestiaire = auto ? (state.color === 'green' ? '🟢 ACCÈS' : '🔴 PAS D’ACCÈS') : 'Voir créneau';
+  const vestiaire = auto ? (state.color === 'green' ? '🟢 ' + (state.room || 'ACCÈS') : '🔴 PAS D’ACCÈS') : 'Voir créneau';
   const back = [{ label: 'Créneaux vestiaire', value: slotsText }];
   // (le détail n'est pas mis ici : il change à minuit et coûterait des opérations pour rien)
   if (auto) back.push({ label: 'Statut', value: state.label });
@@ -121,7 +124,7 @@ function buildPass(env, p, state, settings) {
     headerFields: [{ label: 'CARTE', value: p.code }],
     primaryFields: [{ label: 'JOUEUR', value: p.name }],
     secondaryFields: [
-      { label: 'ÉQUIPE', value: p.team || '—' },
+      { label: 'ÉQUIPE', value: playerTeam(p.team).label },
       { label: 'VESTIAIRE', value: vestiaire, changeMessage: 'Vestiaire : %@' },
     ],
     backFields: back,
@@ -167,7 +170,7 @@ async function syncWallet(env, budget = 40) {
       if (p.ww_serial) jobs.push({ p, kind: 'revoke', prio: 3 });
       continue;
     }
-    const state = computeState(p, p.slots, now, env.TIMEZONE);
+    const state = computeState(p, p.slots, now, env.TIMEZONE, graceOf(settings));
     if (!p.ww_serial) {
       if (p.want_card) jobs.push({ p, kind: 'create', state, prio: 2 });
       continue;
@@ -234,13 +237,14 @@ async function syncWallet(env, budget = 40) {
 }
 
 // ---------- vue joueur ----------
-function playerView(env, p, now) {
-  const state = computeState(p, p.slots, now, env.TIMEZONE);
+function playerView(env, p, now, grace) {
+  const state = computeState(p, p.slots, now, env.TIMEZONE, grace);
   return {
     id: p.id,
     code: p.code,
     name: p.name,
     team: p.team,
+    team_style: playerTeam(p.team),
     phone: p.phone,
     status: p.status,
     force: p.force,
@@ -248,7 +252,7 @@ function playerView(env, p, now) {
     want_card: !!p.want_card,
     card: p.ww_serial ? { share_url: p.ww_share_url, color: p.ww_color } : null,
     card_error: p.ww_error,
-    slots: p.slots.map((s) => ({ id: s.id, start: s.start_ts, end: s.end_ts, text: fmtSlot(s, env.TIMEZONE) })),
+    slots: p.slots.map((s) => ({ id: s.id, start: s.start_ts, end: s.end_ts, label: s.label, text: fmtSlot(s, env.TIMEZONE) })),
     state,
   };
 }
@@ -298,9 +302,9 @@ async function api(request, env, url) {
   if (m && method === 'GET') {
     const [p] = await loadPlayers(env, 'WHERE token=?', [m[1]]);
     if (!p) return bad('Carte inconnue', 404);
-    const v = playerView(env, p, now);
+    const v = playerView(env, p, now, graceOf(await getSettings(env)));
     return json({
-      code: v.code, name: v.name, team: v.team, status: v.status, slots: v.slots.map((s) => s.text),
+      code: v.code, name: v.name, team: v.team, team_style: v.team_style, status: v.status, slots: v.slots.map((s) => s.text),
       state: v.state, qr: 'TW:' + p.token, wallet_url: p.status === 'active' ? p.ww_share_url : null, event: env.EVENT_NAME,
     });
   }
@@ -320,11 +324,11 @@ async function api(request, env, url) {
     }
     let result;
     if (!p) result = { color: 'red', code: 'INCONNU', label: 'CARTE INCONNUE', detail: 'QR non reconnu — carte fausse ou supprimée' };
-    else result = computeState(p, p.slots, now, tz);
+    else result = computeState(p, p.slots, now, tz, graceOf(await getSettings(env)));
     await env.DB.prepare('INSERT INTO scans(player_id,ts,color,code,detail,raw) VALUES(?,?,?,?,?,?)')
       .bind(p ? p.id : null, now, result.color, result.code, result.detail || '', p ? '' : raw.slice(0, 60))
       .run();
-    return json({ ...result, player: p ? { code: p.code, name: p.name, team: p.team, slots: p.slots.map((s) => fmtSlot(s, tz)) } : null, time: fmtTime(now, tz) });
+    return json({ ...result, player: p ? { code: p.code, name: p.name, team: p.team, team_style: playerTeam(p.team), slots: p.slots.map((s) => fmtSlot(s, tz)) } : null, time: fmtTime(now, tz) });
   }
 
   if (role !== 'admin') return bad('Réservé à l’admin', 403);
@@ -344,8 +348,8 @@ async function api(request, env, url) {
     return json({
       now,
       tz,
-      players: players.map((p) => playerView(env, p, now)),
-      settings: { auto_color: settings.auto_color !== '0', has_key: !!env.WW_API_KEY, last_sync: settings.last_sync ? JSON.parse(settings.last_sync) : null },
+      players: players.map((p) => playerView(env, p, now, graceOf(settings))),
+      settings: { auto_color: settings.auto_color !== '0', grace_min: graceOf(settings), has_key: !!env.WW_API_KEY, last_sync: settings.last_sync ? JSON.parse(settings.last_sync) : null },
       usage: { used, limit: Number(env.WW_MONTHLY_LIMIT || 1000) },
       scans: scans.results.map((s) => ({ ...s, time: fmtTime(s.ts, tz) })),
     });
@@ -418,7 +422,7 @@ async function api(request, env, url) {
     })[body.action];
     if (body.action === 'add_slot') {
       try {
-        await addSlot(env, ids, body.start, body.end, tz);
+        await addSlot(env, ids, body.start, body.end, tz, body.label);
       } catch (e) {
         return bad(e.message);
       }
@@ -443,6 +447,7 @@ async function api(request, env, url) {
 
   if (path === '/api/settings' && method === 'POST') {
     if ('auto_color' in body) await setSetting(env, 'auto_color', body.auto_color ? '1' : '0');
+    if ('grace_min' in body) await setSetting(env, 'grace_min', String(Math.min(60, Math.max(0, Math.round(Number(body.grace_min) || 0)))));
     return json({ ok: true });
   }
 
@@ -473,9 +478,10 @@ function checkSlot(start, end, tz) {
   return [s, e];
 }
 
-async function addSlot(env, ids, start, end, tz) {
+async function addSlot(env, ids, start, end, tz, label = '') {
   const [s, e] = checkSlot(start, end, tz);
-  await env.DB.batch(ids.map((id) => env.DB.prepare('INSERT INTO slots(player_id,start_ts,end_ts) VALUES(?,?,?)').bind(id, s, e)));
+  label = String(label || '').trim().slice(0, 40);
+  await env.DB.batch(ids.map((id) => env.DB.prepare('INSERT INTO slots(player_id,start_ts,end_ts,label) VALUES(?,?,?,?)').bind(id, s, e, label)));
 }
 
 export default {

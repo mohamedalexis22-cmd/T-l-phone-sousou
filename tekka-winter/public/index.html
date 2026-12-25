@@ -116,6 +116,7 @@
       <label>Début<input name="start" type="datetime-local" required></label>
       <label>Fin<input name="end" type="datetime-local" required></label>
     </div>
+    <label>Vestiaire / note (affiché sur la carte et au scan)<input name="label" maxlength="40" placeholder="ex. Vestiaire 3 · Habillage"></label>
     <p class="muted small">En dehors de ce créneau, le scan sera <b style="color:var(--red)">rouge</b>. Un joueur peut avoir plusieurs créneaux (un par jour / par match).</p>
     <p class="muted small">💡 Les créneaux sont écrits au dos de la carte Wallet : modifier les créneaux d'un joueur qui a déjà sa carte coûte 1 opération WalletWallet. Le mieux : mettre les créneaux <b>avant</b> de créer les cartes.</p>
     <div class="row"><button value="cancel" formnovalidate class="ghost">Annuler</button><button class="primary" value="ok">Ajouter</button></div>
@@ -142,6 +143,8 @@
     <label class="check"><input type="checkbox" id="autoColor"> <span><b>Statut automatique sur les cartes Wallet</b><br>
       <span class="muted small">Activé : la ligne « VESTIAIRE » de la carte (noire) passe à 🟢 ACCÈS au début du créneau et à 🔴 à la fin, avec une notification (≈ 2 opérations / joueur / créneau).<br>
       Désactivé : la carte affiche juste « Voir créneau », seul le scanner décide (aucune opération en plus).</span></span></label>
+    <label class="check"><span style="min-width:90px"><input type="number" id="graceMin" min="0" max="60" style="width:70px"> min</span>
+      <span><b>Tolérance</b><br><span class="muted small">Accepté autant de minutes avant le début et après la fin du créneau (ex. 7 : créneau 13h30 → accepté dès 13h23).</span></span></label>
     <div id="syncInfo" class="muted small"></div>
     <div class="row"><button type="button" id="bSync">Synchroniser maintenant</button><button class="primary" value="ok">Fermer</button></div>
   </form>

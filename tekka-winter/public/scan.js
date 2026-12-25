@@ -73,7 +73,21 @@ function show(r) {
   $('#rIcon').textContent = r.color === 'green' ? '✅' : '⛔';
   $('#rLabel').textContent = r.label;
   $('#rWho').textContent = r.player ? `${r.player.name}` : '';
-  $('#rTeam').textContent = r.player ? `${r.player.team ? r.player.team + ' · ' : ''}${r.player.code}` : '';
+  const ts = r.player?.team_style;
+  $('#rTeam').innerHTML = '';
+  $('#rTeam').classList.toggle('hidden', !r.player);
+  if (ts) {
+    $('#rTeam').style.setProperty('--c1', ts.colors[0]);
+    $('#rTeam').style.setProperty('--c2', ts.colors[1]);
+    const sw = document.createElement('span');
+    sw.className = 'sw';
+    $('#rTeam').append(sw, document.createTextNode(ts.label));
+  }
+  $('#rCode').textContent = r.player ? r.player.code : '';
+  // en vert : le numéro du vestiaire en très grand
+  const room = r.color === 'green' && r.room ? r.room.split(' · ')[0] : '';
+  $('#rRoom').textContent = room.toUpperCase();
+  $('#rRoom').classList.toggle('hidden', !room);
   $('#rDetail').textContent = r.detail || '';
   $('#rDetail').classList.toggle('hidden', !r.detail);
   $('#rSlots').textContent = r.player?.slots?.length ? 'Créneau(x) : ' + r.player.slots.join(' / ') : '';
