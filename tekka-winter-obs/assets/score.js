@@ -10,12 +10,12 @@
   const RETARD = (R.retard && R.retard.points) || -2;
 
   // ---------- état partagé
-  const blank = () => ({ live: null, res: Object.fromEntries(VILLES.map(v => [v, []])), pen: Object.fromEntries(VILLES.map(v => [v, {}])), table: true, t: 0 });
+  const blank = () => ({ live: null, res: Object.fromEntries(VILLES.map(v => [v, []])), pen: Object.fromEntries(VILLES.map(v => [v, {}])), adj: Object.fromEntries(VILLES.map(v => [v, {}])), table: true, t: 0 });
   function get() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY) || 'null'), b = blank();
       if (!s) return b;
-      return { ...b, ...s, res: { ...b.res, ...(s.res || {}) }, pen: { ...b.pen, ...(s.pen || {}) } };
+      return { ...b, ...s, res: { ...b.res, ...(s.res || {}) }, pen: { ...b.pen, ...(s.pen || {}) }, adj: { ...b.adj, ...(s.adj || {}) } };
     } catch (e) { return blank() }
   }
   function put(s) { s.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)) } catch (e) { } }
@@ -44,7 +44,9 @@
     const L = s.live;
     if (withLive && L && L.ville === ville && poule(L) && L.a !== null && L.b !== null && L.a !== L.b) add(L, true);
     Object.entries(s.pen[ville] || {}).forEach(([i, n]) => { if (rows[i]) rows[i].ret += n });
-    rows.forEach(r => { r.diff = r.BP - r.BC; r.pts = r.G * PV + r.N * PN + r.P * PD + r.ret * RETARD });
+    // corrections faites à la main dans la régie (classement modifiable)
+    Object.entries((s.adj || {})[ville] || {}).forEach(([i, a]) => { const r = rows[i]; if (!r) return; ['J', 'G', 'N', 'P', 'BP', 'BC'].forEach(k => r[k] += a[k] || 0); r.adjPts = a.pts || 0; r.adj = Object.values(a).some(x => x) });
+    rows.forEach(r => { r.diff = r.BP - r.BC; r.pts = r.G * PV + r.N * PN + r.P * PD + r.ret * RETARD + (r.adjPts || 0) });
     rows.sort((x, y) => y.pts - x.pts || y.diff - x.diff || y.BP - x.BP || x.t.nom.localeCompare(y.t.nom, 'fr'));
     return rows;
   }

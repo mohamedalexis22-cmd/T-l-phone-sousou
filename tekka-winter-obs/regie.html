@@ -10,6 +10,19 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
 .top h1 { font: 700 34px var(--head); letter-spacing: 3px; text-transform: uppercase; margin: 0 }
 .top p { margin: 0 0 0 auto; max-width: 520px; font-size: 13px; color: #a7beda }
 .grid { display: grid; grid-template-columns: minmax(360px, 560px) 1fr; gap: 20px; align-items: start }
+#wrap .ctab { display: flex; flex-direction: column; gap: 2px; margin-top: 8px }
+#wrap .cr { display: grid; grid-template-columns: 26px minmax(0, 1fr) repeat(6, 34px) 44px; align-items: center; gap: 2px; min-height: 36px; padding: 2px 8px; text-align: center; font: 600 14px var(--ui) }
+#wrap .cr.ch { font: 700 11px var(--ui); letter-spacing: 1px; color: #7fb3d8; min-height: 20px }
+#wrap .cr .tm { display: flex; align-items: center; gap: 6px; text-align: left; white-space: nowrap; overflow: hidden }
+#wrap .cr .tm i { font-style: normal; color: #ffd76a }
+#wrap .cr b { font: 700 18px var(--head) }
+#wrap .edbox { margin-top: 10px; padding: 12px; border: 2px solid #a7eaff; background: #0b2148 }
+#wrap .edh { display: flex; align-items: center; gap: 10px; margin-bottom: 8px }
+#wrap .edh b { font: 700 22px var(--head); flex: 1 }
+#wrap .ed { display: grid; grid-template-columns: 1fr 48px 60px 48px 110px; align-items: center; gap: 6px; padding: 3px 0 }
+#wrap .ed b { text-align: center; font: 700 24px var(--head) }
+#wrap .ed button { font: 700 22px var(--ui); min-height: 40px }
+#wrap .ed small { margin: 0; color: #ffd76a }
 #wrap .city { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 #wrap .city button { min-height: 64px; font: 700 26px var(--head); letter-spacing: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center }
 #wrap .city button small { font: 600 13px var(--ui); letter-spacing: 1px; margin-top: 2px; color: inherit; display: block }
@@ -45,11 +58,11 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
   document.getElementById('wrap').appendChild(rg);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const ensure = s => { if (!s.live) s.live = { ville: s.ville || SC.VILLES[0], a: null, b: null, sa: 0, sb: 0, run: false, acc: 0, t0: null, phase: 'Poule', goal: null } };
-  let armed = null, flash = '', flashT = 0;
+  let armed = null, flash = '', flashT = 0, edT = null;
   const say = m => { flash = m; clearTimeout(flashT); flashT = setTimeout(() => { flash = ''; render(SC.get()) }, 3500); render(SC.get()) };
   const twoStep = (btn, key, fn) => { if (!btn) return; btn.onclick = () => { if (armed === key) { armed = null; fn() } else { armed = key; render(SC.get()); setTimeout(() => { if (armed === key) { armed = null; render(SC.get()) } }, 4000) } } };
   const act = {
-    ville: v => SC.edit(s => { s.ville = v; ensure(s); if (s.live.ville !== v) Object.assign(s.live, { ville: v, a: null, b: null, sa: 0, sb: 0, goal: null }) }),
+    ville: v => SC.edit(s => { edT = null; s.ville = v; ensure(s); if (s.live.ville !== v) Object.assign(s.live, { ville: v, a: null, b: null, sa: 0, sb: 0, goal: null }) }),
     team: (k, v) => SC.edit(s => { ensure(s); s.live[k] = v === '' ? null : +v; s.live.sa = 0; s.live.sb = 0; s.live.goal = null }),
     pick: (a, b) => SC.edit(s => { ensure(s); Object.assign(s.live, { a, b, sa: 0, sb: 0, run: false, acc: 0, t0: null, goal: null }) }),
     phase: v => SC.edit(s => { ensure(s); s.live.phase = v }),
@@ -67,6 +80,8 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
     del: (v, ts) => { SC.edit(s => { s.res[v] = (s.res[v] || []).filter(r => r.ts !== ts) }); say('Résultat supprimé.') },
     retard: (v, i, d) => SC.edit(s => { const p = s.pen[v]; p[i] = Math.max(0, (p[i] || 0) + d); if (!p[i]) delete p[i] }),
     table: () => SC.edit(s => { s.table = s.table === false }),
+    adj: (v, i, k, d) => SC.edit(s => { if (!s.adj) s.adj = {}; if (!s.adj[v]) s.adj[v] = {}; const a = s.adj[v][i] || (s.adj[v][i] = {}); a[k] = (a[k] || 0) + d; if (!a[k]) delete a[k]; if (!Object.keys(a).length) delete s.adj[v][i] }),
+    adj0: (v, i) => SC.edit(s => { if (s.adj && s.adj[v]) delete s.adj[v][i] }),
   };
   function render(s) {
     const L = s.live || {}, v = L.ville || s.ville || SC.VILLES[0], ts = teams(v);
@@ -93,6 +108,16 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
       <small>Clique sur l’équipe en retard, puis encore une fois pour confirmer.</small>
       <div class="pk">${ts.map(t => `<button class="${armed === 'pen' + t.i ? 'arm' : ''}" data-pen="${t.i}">${TK.teamEmblem(t, 26)}<span>${armed === 'pen' + t.i ? SC.RETARD + ' pts ?' : esc(abbr(t))}</span></button>`).join('')}</div>
       <div class="list">${Object.entries(s.pen[v]).map(([i, n]) => `<div><span>${esc(ts[i] ? ts[i].nom : '?')} : ${n * SC.RETARD} pts</span><button data-unpen="${i}">Annuler</button></div>`).join('')}</div>
+      <h4>CLASSEMENT · ${esc(T.villes[v].nom)} · MODIFIABLE</h4>
+      <small>Le classement se calcule tout seul avec les résultats. Pour corriger à la main : clique sur une équipe, puis utilise − et +.</small>
+      <div class="ctab"><div class="cr ch"><span>#</span><span>Équipe</span><span>J</span><span>G</span><span>N</span><span>P</span><span>BP</span><span>BC</span><span>PTS</span></div>
+      ${SC.table(v, s, false).map((r, n) => `<button class="cr${edT === r.t.i ? ' on' : ''}" data-ed="${r.t.i}"><span>${n + 1}</span><span class="tm">${TK.teamEmblem(r.t, 22)}${esc(r.t.nom)}${r.adj ? ' <i>✎</i>' : ''}</span><span>${r.J}</span><span>${r.G}</span><span>${r.N}</span><span>${r.P}</span><span>${r.BP}</span><span>${r.BC}</span><b>${r.pts}</b></button>`).join('')}</div>
+      ${edT !== null && ts[edT] ? (() => { const r = SC.table(v, s, false).find(x => x.t.i === edT), a = ((s.adj || {})[v] || {})[edT] || {};
+        const st = (k, lab, val) => `<div class="ed"><span>${lab}</span><button data-adj="${k},-1">−</button><b>${val}</b><button data-adj="${k},1">+</button><small>${a[k] ? (a[k] > 0 ? '+' : '') + a[k] + ' à la main' : ''}</small></div>`;
+        return `<div class="edbox"><div class="edh">${TK.teamEmblem(ts[edT], 30)}<b>${esc(ts[edT].nom)}</b><button id="edx">Fermer</button></div>
+          ${st('pts', 'Points', r.pts)}${st('J', 'Matchs joués', r.J)}${st('G', 'Gagnés', r.G)}${st('N', 'Nuls', r.N)}${st('P', 'Perdus', r.P)}${st('BP', 'Buts pour', r.BP)}${st('BC', 'Buts contre', r.BC)}
+          <small>Changer « Gagnés » ou « Nuls » recalcule aussi les points (3 par victoire, 1 par nul). « Points » ajoute ou retire des points en plus.</small>
+          <div class="row" style="margin-top:8px"><button class="${armed === 'adj0' ? 'arm' : 'red'}" id="ed0">${armed === 'adj0' ? 'Clique encore pour annuler' : 'Annuler toutes les corrections de cette équipe'}</button></div></div>` })() : ''}
       <h4>RÉSULTATS ENREGISTRÉS · ${esc(T.villes[v].nom)}</h4>
       <div class="list">${s.res[v].slice().reverse().map(r => `<div><span>${esc(ts[r.a].nom)} <b>${r.sa} – ${r.sb}</b> ${esc(ts[r.b].nom)} <small style="display:inline">${esc(r.phase || 'Poule')}</small></span><button class="${armed === 'del' + r.ts ? 'red' : ''}" data-del="${r.ts}">${armed === 'del' + r.ts ? 'Confirmer' : 'Supprimer'}</button></div>`).join('') || '<small>Aucun match terminé pour l’instant.</small>'}</div>
       <small>Raccourcis clavier sur cette page : 1 = but équipe 1, 2 = but équipe 2, C = afficher/cacher le classement.</small>`;
@@ -106,6 +131,10 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
     twoStep(rg.querySelector('#re'), 'end', act.end);
     rg.querySelectorAll('[data-pen]').forEach(b => twoStep(b, 'pen' + b.dataset.pen, () => { act.retard(v, +b.dataset.pen, 1); say(`${ts[+b.dataset.pen].nom} : ${SC.RETARD} pts pour retard.`) }));
     rg.querySelectorAll('[data-unpen]').forEach(b => b.onclick = () => act.retard(v, +b.dataset.unpen, -1));
+    rg.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { edT = edT === +b.dataset.ed ? null : +b.dataset.ed; render(SC.get()) });
+    rg.querySelectorAll('[data-adj]').forEach(b => b.onclick = () => { const [k, d] = b.dataset.adj.split(','); act.adj(v, edT, k, +d) });
+    const edx = rg.querySelector('#edx'); if (edx) edx.onclick = () => { edT = null; render(SC.get()) };
+    twoStep(rg.querySelector('#ed0'), 'adj0', () => { act.adj0(v, edT); say('Corrections annulées.') });
     rg.querySelectorAll('[data-del]').forEach(b => twoStep(b, 'del' + b.dataset.del, () => act.del(v, +b.dataset.del)));
   }
   let S = SC.get(); SC.watch(s => { S = s; render(s) });
