@@ -78,6 +78,16 @@
       const ts = teams(L.ville);
       out.push(`<span class="mq-it now"><span class="mq-k"><i></i>En cours</span>${teamEmblem(ts[L.a], 34)}<b>${esc(abbr(ts[L.a]))}</b><em>${L.sa} – ${L.sb}</em><b>${esc(abbr(ts[L.b]))}</b>${teamEmblem(ts[L.b], 34)}<span class="mq-v">${esc(T.villes[L.ville].nom)}</span></span>`);
     }
+    // derniers résultats enregistrés (les plus récents d'abord)
+    const lr = last(s, 8);
+    if (lr.length) {
+      out.push(`<span class="mq-it lab">Derniers résultats</span>`);
+      lr.forEach(r => {
+        const ts = teams(r.ville), A = ts[r.a], B = ts[r.b]; if (!A || !B) return;
+        const wa = r.sa > r.sb ? ' w' : '', wb = r.sb > r.sa ? ' w' : '';
+        out.push(`<span class="mq-it res">${teamEmblem(A, 34)}<b class="${wa}">${esc(abbr(A))}</b><em>${r.sa} – ${r.sb}</em><b class="${wb}">${esc(abbr(B))}</b>${teamEmblem(B, 34)}<span class="mq-v">${esc(T.villes[r.ville].nom)}${r.phase && r.phase !== 'Poule' ? ' · ' + esc(r.phase) : ''}</span></span>`);
+      });
+    }
     reseaux().forEach(r => out.push(`<span class="mq-it soc ${esc(r.type)}"><span class="mq-ic">${ICONS[r.type] || ICONS.site}</span><span class="mq-v">${esc(r.nom)}</span><b>${esc(r.compte)}</b></span>`));
     return out.join(sep) + sep;
   }
