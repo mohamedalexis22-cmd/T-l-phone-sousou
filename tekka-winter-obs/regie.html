@@ -3,14 +3,21 @@
 <title>Tekka · Régie des matchs</title>
 <link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css">
 <style>
-html, body { overflow: auto; background: #020619 }
+html, body { height: auto; min-height: 100%; overflow: auto; background: #020619 }
 body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
 .top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px }
 .top img { height: 54px }
 .top h1 { font: 700 34px var(--head); letter-spacing: 3px; text-transform: uppercase; margin: 0 }
 .top p { margin: 0 0 0 auto; max-width: 520px; font-size: 13px; color: #a7beda }
 .grid { display: grid; grid-template-columns: minmax(360px, 560px) 1fr; gap: 20px; align-items: start }
-#wrap select.city { font: 700 24px var(--head); letter-spacing: 3px; min-height: 56px; border: 2px solid #a7eaff; background: #0b2a5c }
+#wrap .city { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+#wrap .city button { min-height: 64px; font: 700 26px var(--head); letter-spacing: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center }
+#wrap .city button small { font: 600 13px var(--ui); letter-spacing: 1px; margin-top: 2px; color: inherit; display: block }
+#wrap .pk { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px }
+#wrap .pk.ph { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) }
+#wrap .pk button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px 6px; font: 700 15px var(--ui) }
+#wrap .pk button:disabled { opacity: .3; cursor: default }
+#wrap button.on { background: #a7eaff; color: #020619; border-color: #a7eaff; font-weight: 700 }
 #wrap .flash { margin-top: 10px; padding: 10px 14px; background: #0f5a2e; border: 1px solid #5fe39a; font-weight: 700 }
 #wrap button.arm { background: #ffd76a; border-color: #ffd76a; color: #1b1200 }
 #wrap #rg { position: static; width: auto; max-height: none; right: auto; top: auto }
@@ -63,18 +70,19 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
   };
   function render(s) {
     const L = s.live || {}, v = L.ville || s.ville || SC.VILLES[0], ts = teams(v);
-    const opt = (sel) => `<option value="">— choisir —</option>` + ts.map(t => `<option value="${t.i}"${sel === t.i ? ' selected' : ''}>${esc(t.nom)}</option>`).join('');
+    const grp = (k, sel, other) => `<div class="pk">${ts.map(t => `<button class="${sel === t.i ? 'on' : ''}" data-team="${k},${t.i}"${other === t.i ? ' disabled' : ''}>${TK.teamEmblem(t, 26)}<span>${esc(abbr(t))}</span></button>`).join('')}</div>`;
     const played = (a, b) => s.res[v].some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
     const drawn = ((TK.load()[v] || {}).matches || []).filter(([a, b]) => !played(a, b));
     const A = ts[L.a], B = ts[L.b];
     rg.innerHTML = `<h4>VILLE DU TOURNOI</h4>
-      <select id="rv" class="city">${SC.VILLES.map(x => `<option value="${x}"${x === v ? ' selected' : ''}>${esc(T.villes[x].nom)} · ${esc(T.villes[x].poule)}</option>`).join('')}</select>
+      <div class="city">${SC.VILLES.map(x => `<button class="${x === v ? 'on' : ''}" data-ville="${x}">${esc(T.villes[x].nom)}<small>${esc(T.villes[x].poule)}</small></button>`).join('')}</div>
       <small>Change la ville du match, du classement et du tableau des scores en même temps.</small>
       ${flash ? `<div class="flash">${esc(flash)}</div>` : ''}
       <h4>PHASE</h4>
-      <select id="rp">${PHASES.map(p => `<option${p === (L.phase || 'Poule') ? ' selected' : ''}>${p}</option>`).join('')}</select>
+      <div class="pk ph">${PHASES.map(p => `<button class="${p === (L.phase || 'Poule') ? 'on' : ''}" data-phase="${p}">${p}</button>`).join('')}</div>
       ${drawn.length ? `<h4>MATCHS DU TIRAGE PAS ENCORE JOUÉS</h4><div class="row tirage">${drawn.map(([a, b]) => `<button data-pick="${a},${b}">${esc(abbr(ts[a]))} – ${esc(abbr(ts[b]))}</button>`).join('')}</div>` : ''}
-      <h4>ÉQUIPES</h4><div class="two"><select id="ra">${opt(L.a)}</select><select id="rb">${opt(L.b)}</select></div>
+      <h4>ÉQUIPE 1 ${A ? '· ' + esc(A.nom) : ''}</h4>${grp('a', L.a, L.b)}
+      <h4>ÉQUIPE 2 ${B ? '· ' + esc(B.nom) : ''}</h4>${grp('b', L.b, L.a)}
       <h4>SCORE</h4>
       <div class="row"><button class="big go" data-goal="a">BUT ${A ? esc(abbr(A)) : 'ÉQUIPE 1'}</button><div class="sc">${L.sa || 0} – ${L.sb || 0}</div><button class="big go" data-goal="b">BUT ${B ? esc(abbr(B)) : 'ÉQUIPE 2'}</button></div>
       <div class="row" style="margin-top:6px"><button data-minus="a">−1 ${A ? esc(abbr(A)) : ''}</button><span style="flex:1"></span><button data-minus="b">−1 ${B ? esc(abbr(B)) : ''}</button></div>
@@ -82,21 +90,21 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
       <h4>FIN DU MATCH</h4><div class="row"><button class="go${armed === 'end' ? ' arm' : ''}" id="re">${armed === 'end' ? `Clique encore pour enregistrer ${A && B ? esc(abbr(A)) + ' ' + (L.sa || 0) + ' – ' + (L.sb || 0) + ' ' + esc(abbr(B)) : ''}` : 'Fin du match : enregistrer le résultat'}</button></div>
       <small>Le résultat part dans le classement. Seuls les matchs de poule comptent dans le classement.</small>
       <h4>RETARD (+15 MIN SANS PRÉVENIR) : ${SC.RETARD} PTS</h4>
-      <div class="row"><select id="rr" style="flex:1">${opt(null)}</select><button class="red" id="rro">Retirer ${-SC.RETARD} pts</button></div>
+      <small>Clique sur l’équipe en retard, puis encore une fois pour confirmer.</small>
+      <div class="pk">${ts.map(t => `<button class="${armed === 'pen' + t.i ? 'arm' : ''}" data-pen="${t.i}">${TK.teamEmblem(t, 26)}<span>${armed === 'pen' + t.i ? SC.RETARD + ' pts ?' : esc(abbr(t))}</span></button>`).join('')}</div>
       <div class="list">${Object.entries(s.pen[v]).map(([i, n]) => `<div><span>${esc(ts[i] ? ts[i].nom : '?')} : ${n * SC.RETARD} pts</span><button data-unpen="${i}">Annuler</button></div>`).join('')}</div>
       <h4>RÉSULTATS ENREGISTRÉS · ${esc(T.villes[v].nom)}</h4>
       <div class="list">${s.res[v].slice().reverse().map(r => `<div><span>${esc(ts[r.a].nom)} <b>${r.sa} – ${r.sb}</b> ${esc(ts[r.b].nom)} <small style="display:inline">${esc(r.phase || 'Poule')}</small></span><button class="${armed === 'del' + r.ts ? 'red' : ''}" data-del="${r.ts}">${armed === 'del' + r.ts ? 'Confirmer' : 'Supprimer'}</button></div>`).join('') || '<small>Aucun match terminé pour l’instant.</small>'}</div>
       <small>Raccourcis clavier sur cette page : 1 = but équipe 1, 2 = but équipe 2, C = afficher/cacher le classement.</small>`;
-    rg.querySelector('#rv').onchange = e => act.ville(e.target.value);
-    rg.querySelector('#rp').onchange = e => act.phase(e.target.value);
-    rg.querySelector('#ra').onchange = e => act.team('a', e.target.value);
-    rg.querySelector('#rb').onchange = e => act.team('b', e.target.value);
+    rg.querySelectorAll('[data-ville]').forEach(b => b.onclick = () => act.ville(b.dataset.ville));
+    rg.querySelectorAll('[data-phase]').forEach(b => b.onclick = () => act.phase(b.dataset.phase));
+    rg.querySelectorAll('[data-team]').forEach(b => b.onclick = () => { const [k, i] = b.dataset.team.split(','); act.team(k, i) });
     rg.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { const [a, c] = b.dataset.pick.split(',').map(Number); act.pick(a, c) });
     rg.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => act.goal(b.dataset.goal));
     rg.querySelectorAll('[data-minus]').forEach(b => b.onclick = () => act.minus(b.dataset.minus));
     rg.querySelector('#rt').onclick = act.table;
     twoStep(rg.querySelector('#re'), 'end', act.end);
-    rg.querySelector('#rro').onclick = () => { const i = rg.querySelector('#rr').value; if (i !== '') act.retard(v, +i, 1) };
+    rg.querySelectorAll('[data-pen]').forEach(b => twoStep(b, 'pen' + b.dataset.pen, () => { act.retard(v, +b.dataset.pen, 1); say(`${ts[+b.dataset.pen].nom} : ${SC.RETARD} pts pour retard.`) }));
     rg.querySelectorAll('[data-unpen]').forEach(b => b.onclick = () => act.retard(v, +b.dataset.unpen, -1));
     rg.querySelectorAll('[data-del]').forEach(b => twoStep(b, 'del' + b.dataset.del, () => act.del(v, +b.dataset.del)));
   }
