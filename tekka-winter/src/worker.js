@@ -87,6 +87,9 @@ async function loadPlayers(env, where = '', binds = []) {
   const { results: slots } = await env.DB.prepare('SELECT * FROM slots ORDER BY start_ts').all();
   const by = new Map(players.map((p) => [p.id, (p.slots = [])]));
   for (const s of slots) by.get(s.player_id)?.push(s);
+  const { results: snacks } = await env.DB.prepare('SELECT player_id, item, ts FROM snacks').all();
+  const sn = new Map(snacks.map((x) => [x.player_id, x]));
+  for (const p of players) p.snack = sn.get(p.id) || null;
   return players;
 }
 
@@ -112,6 +115,12 @@ function buildPass(env, p, state, settings) {
   // (le détail n'est pas mis ici : il change à minuit et coûterait des opérations pour rien)
   if (auto) back.push({ label: 'Statut', value: state.label });
   if (settings.origin) back.push({ label: 'Carte en direct', value: settings.origin + '/c/' + p.token });
+  back.push({
+    label: 'Stand crêpes / eau',
+    value: p.snack
+      ? `Déjà pris : ${p.snack.item === 'crepe' ? '🥞 crêpe' : '💧 bouteille d’eau'} à ${fmtTime(p.snack.ts, tz)}`
+      : '🎁 1 crêpe OU 1 bouteille d’eau offerte : présente ce QR au stand',
+  });
   back.push({ label: 'Info', value: 'Présente ce QR code à l’entrée du vestiaire. C’est le scan qui fait foi.' });
   return {
     logoText: '❄ ' + env.EVENT_NAME + ' ❄',
@@ -121,7 +130,10 @@ function buildPass(env, p, state, settings) {
     barcodeValue: 'TW:' + p.token,
     barcodeFormat: 'QR',
     barcodeAltText: p.code,
-    headerFields: [{ label: 'CARTE', value: p.code }],
+    headerFields: [
+      { label: 'CRÊPE / EAU', value: p.snack ? (p.snack.item === 'crepe' ? '🥞 PRISE' : '💧 PRISE') : '🎁 1 OFFERTE', changeMessage: 'Stand : %@' },
+      { label: 'CARTE', value: p.code },
+    ],
     primaryFields: [{ label: 'JOUEUR', value: p.name }],
     secondaryFields: [
       { label: 'ÉQUIPE', value: playerTeam(p.team).label },
@@ -305,7 +317,8 @@ async function api(request, env, url) {
     const v = playerView(env, p, now, graceOf(await getSettings(env)));
     return json({
       code: v.code, name: v.name, team: v.team, team_style: v.team_style, status: v.status, slots: v.slots.map((s) => s.text),
-      state: v.state, qr: 'TW:' + p.token, wallet_url: p.status === 'active' ? p.ww_share_url : null, event: env.EVENT_NAME,
+      state: v.state, qr: 'TW:' + p.token,
+      snack: p.snack ? { item: p.snack.item, time: fmtTime(p.snack.ts, tz) } : null, wallet_url: p.status === 'active' ? p.ww_share_url : null, event: env.EVENT_NAME,
     });
   }
 

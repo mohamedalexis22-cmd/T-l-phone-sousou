@@ -40,6 +40,11 @@
   .slots h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
   .slots ul { margin: 0; padding-left: 18px; }
   .wallet { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; border: 1px solid #333; }
+  .snack { width: min(380px, 100%); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-size: 15px;
+    background: rgba(240,138,36,.12); border: 1px solid rgba(240,138,36,.5); }
+  .snack.used { background: var(--panel); border-color: var(--line); color: var(--muted); }
+  .snack b { display: block; font-size: 17px; color: var(--text); }
+  .snack .ic { font-size: 34px; }
   .tip { width: min(380px, 100%); text-align: center; }
 </style>
 </head>
@@ -58,6 +63,7 @@
   <a class="wallet hidden" id="wallet" href="#"> Ajouter à Apple Wallet</a>
 
   <div class="slots"><h3>Mon passage au vestiaire</h3><ul id="slots"></ul></div>
+  <div class="snack" id="snack"></div>
   <p class="tip muted small">La couleur se met à jour toute seule.<br>Astuce : Safari → Partager → « Sur l’écran d’accueil » pour garder ta carte.</p>
 
 <script src="/vendor/qrcode.js"></script>
@@ -94,6 +100,11 @@
         $('#qr').src = q.createDataURL(8, 2);
         qrDone = true;
       }
+      const sn = $('#snack');
+      sn.className = 'snack' + (d.snack ? ' used' : '');
+      sn.innerHTML = d.snack
+        ? `<span class="ic">${d.snack.item === 'crepe' ? '🥞' : '💧'}</span><span><b>${d.snack.item === 'crepe' ? 'Crêpe' : 'Bouteille d’eau'} déjà prise</b>au stand à ${d.snack.time}</span>`
+        : '<span class="ic">🎁</span><span><b>1 crêpe OU 1 bouteille d’eau offerte</b>Présente ton QR code au stand</span>';
       if (d.wallet_url) {
         $('#wallet').href = d.wallet_url;
         $('#wallet').classList.remove('hidden');
