@@ -71,15 +71,16 @@
    <div class="socrow">${SC.reseaux().map(r=>`<span class="soc ${esc(r.type)}"><span class="mq-ic">${SC.ICONS[r.type]||SC.ICONS.site}</span>${esc(r.compte)}</span>`).join('')}</div>`
    +(withCam?cam(1300,700,520,293):'');
  TK.fit();
- // compte à rebours : ?min=5, sinon jusqu'au coup d'envoi du jour
+ // compte à rebours : ?min=5, sinon jusqu'au coup d'envoi (prochaine date du calendrier, à l'heure du coup d'envoi)
  const el=document.getElementById('cd'),k=document.getElementById('cdk');
- const end=min?Date.now()+min*60000:(()=>{const d=new Date();d.setHours(hh,mm,0,0);return d.getTime()})();
+ const target=()=>{const d=next?new Date(next.d):new Date();d.setHours(hh,mm,0,0);return d.getTime()};
+ const end=min?Date.now()+min*60000:target();
+ const p2=n=>String(n).padStart(2,'0');
  const up=()=>{const s=Math.ceil((end-Date.now())/1000);
-   if(!min&&!isToday){k.textContent='';el.textContent='';return}
    if(s<=0){k.textContent='';el.textContent='C’EST PARTI';return}
-   const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+   const j=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
    k.textContent=min?'Début du live dans':'Coup d’envoi dans';
-   el.textContent=(h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+   el.textContent=(j?j+' j ':'')+(j||h?p2(h)+':':'')+p2(m)+':'+p2(x);};
  up();setInterval(up,500);
 }
 </script>
