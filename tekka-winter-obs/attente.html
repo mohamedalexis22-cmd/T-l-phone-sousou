@@ -1,51 +1,86 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tekka Winter · Le live commence bientôt</title>
-<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/winter.css">
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css">
 <style>
-.wait-back{position:absolute;inset:0;background:radial-gradient(ellipse at 29% 42%,#1253b780,transparent 58%),linear-gradient(115deg,#020713 0%,#08285a 52%,#031021 100%);pointer-events:none}
-.wait-poster{position:absolute;z-index:2;left:92px;top:44px;width:794px;height:992px;overflow:hidden;box-shadow:0 12px 64px #010619ce,0 0 42px #67d9ff38;border:1px solid #90def75e}
+.wait-back{position:absolute;inset:0;background:radial-gradient(ellipse at 24% 46%,#1253b780,transparent 58%),radial-gradient(ellipse at 78% 30%,#0a4bb04d,transparent 60%),linear-gradient(115deg,#020713 0%,#08285a 52%,#031021 100%);pointer-events:none}
+.wait-poster{position:absolute;z-index:2;left:86px;top:52px;width:752px;height:940px;overflow:hidden;border:1px solid #90def775;box-shadow:0 14px 64px #010619ce,0 0 46px #67d9ff40;animation:posterIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 .wait-poster img{display:block;width:100%;height:100%;object-fit:contain}
-.wait-main{position:absolute;z-index:3;left:990px;right:85px;top:125px;display:flex;flex-direction:column;align-items:flex-start}
-.wait-live{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;font:700 24px/1 var(--ui);letter-spacing:2px;color:#c5f3ff;background:#0b285a99;border:1px solid #a7eaff66}
-.wait-live i{width:12px;height:12px;background:#a5efff;box-shadow:0 0 20px #5feaff;border-radius:50%;animation:pulse 1.8s ease-in-out infinite}
+.wait-poster::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%;animation:sheen 7s ease-in-out 1.2s infinite}
+@keyframes posterIn{from{opacity:0;transform:translateX(-60px) scale(.97)}}
+@keyframes sheen{0%,70%{background-position:130% 0}100%{background-position:-130% 0}}
+.wm{position:absolute;z-index:3;left:920px;right:80px;top:70px;display:flex;flex-direction:column;align-items:flex-start}
+.wm .logo{height:96px;margin-bottom:26px;animation:inFade 1s both}
+.wait-live{display:inline-flex;align-items:center;gap:12px;padding:10px 18px;font:700 21px/1 var(--ui);letter-spacing:4px;color:#c5f3ff;background:#0b285a99;border:1px solid #a7eaff66;text-transform:uppercase;animation:inUp .8s .2s both}
+.wait-live i{width:11px;height:11px;background:#a5efff;box-shadow:0 0 20px #5feaff;border-radius:50%;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
-.wait-main h1{font:700 118px/.94 var(--head);letter-spacing:1px;color:#f6fbff;margin:33px 0 22px;text-shadow:0 6px 24px #020e2e;text-transform:uppercase}
-.wait-main h1 span{display:block;color:#a7eaff}
-.wait-topic{font:700 36px/1.12 var(--head);color:#e8f9ff;text-transform:uppercase;letter-spacing:2px;border-left:4px solid #9de8ff;padding-left:22px}
-.wait-topic small{display:block;font:600 23px/1.25 var(--ui);letter-spacing:0;text-transform:none;color:#b9d8f6;margin-top:8px}
-.wait-count{margin-top:42px;width:100%;border-top:1px solid #73d5ff66;padding-top:24px}
-.wait-count .label{font:600 21px/1 var(--ui);letter-spacing:3px;text-transform:uppercase;color:#b9ddfa}
-.wait-count b{display:block;font:700 122px/.98 var(--head);font-variant-numeric:tabular-nums;color:#f4fcff;text-shadow:0 0 24px #62d9ff61;margin-top:8px}
-.wait-handle{position:absolute;left:990px;bottom:72px;z-index:3;font:700 27px/1 var(--ui);letter-spacing:.7px;color:#d7f0ff;display:flex;align-items:center;gap:16px}
-.wait-handle .sep{height:30px;width:1px;background:#75c3ff80}
-.wait-cam .wait-main{top:73px}
-.wait-cam .wait-main h1{font-size:98px;margin-top:20px;margin-bottom:15px}
-.wait-cam .wait-count{margin-top:22px;padding-top:14px}
-.wait-cam .wait-count b{font-size:88px}
-.wait-cam .wait-handle{bottom:42px}
-@media(prefers-reduced-motion:reduce){.wait-live i{animation:none}}
+.wm h1{font:700 92px/.95 var(--head);letter-spacing:1px;color:#f6fbff;margin:24px 0 0;text-shadow:0 6px 24px #020e2e;text-transform:uppercase;animation:inUp .9s .35s both}
+.wm h1 span{color:#a7eaff}
+.kick{display:flex;align-items:flex-end;gap:34px;margin-top:30px;animation:inUp .9s .5s both}
+.kick .h{font:700 250px/.8 var(--head);letter-spacing:-4px;color:#f2fcff;text-shadow:0 0 40px rgba(90,205,255,.65),0 8px 0 #2a7fe0,0 18px 40px rgba(0,0,0,.6)}
+.kick .h small{font-size:.48em;letter-spacing:0;color:#a7eaff;margin-left:4px}
+.kick .side{padding-bottom:14px}
+.kick .k{font:700 20px/1 var(--ui);letter-spacing:5px;color:#a7d8f7;text-transform:uppercase}
+.kick .v{font:700 54px/1 var(--head);letter-spacing:3px;color:#fff;text-transform:uppercase;margin-top:10px}
+.kick .v em{font-style:normal;color:var(--vc,#a7eaff)}
+.kick .d{font:600 22px/1.2 var(--ui);color:#cfe6fb;margin-top:10px;text-transform:capitalize}
+.facts{display:flex;gap:14px;margin-top:34px;animation:inUp .9s .65s both}
+.facts div{padding:14px 20px;background:linear-gradient(125deg,rgba(8,44,106,.9),rgba(2,12,37,.96));border:1px solid rgba(135,213,255,.45);border-top:3px solid #a7eaff}
+.facts b{display:block;font:700 44px/1 var(--head);color:#fff}
+.facts span{display:block;font:600 15px/1.2 var(--ui);letter-spacing:3px;color:#a7d8f7;text-transform:uppercase;margin-top:6px}
+.facts .gold b{color:#a7eaff}
+.cdw{margin-top:30px;display:flex;align-items:center;gap:18px;animation:inUp .9s .8s both}
+.cdw .k{font:700 18px/1 var(--ui);letter-spacing:4px;color:#b9ddfa;text-transform:uppercase}
+.cdw b{font:700 58px/1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:2px;color:#fff;text-shadow:0 0 22px #62d9ff70}
+.socrow{position:absolute;z-index:3;left:920px;bottom:64px;display:flex;gap:26px;animation:inFade 1s 1s both}
+.socrow > span{display:flex;align-items:center;gap:10px;font:700 22px var(--head);letter-spacing:1px;color:#e1f4ff}
+.socrow .mq-ic{width:36px;height:36px}
+.wait-cam .facts{display:none}
+.wait-cam .kick .h{font-size:190px}
+@media(prefers-reduced-motion:reduce){.wait-live i,.wait-poster::after{animation:none}}
 </style><script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
-<script src="config.js"></script><script src="assets/core.js"></script>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/score.js"></script>
 <script>
 {
  const {T,Q,lines,cam,esc}=TK,st=document.getElementById('st');
  const min=Math.max(0,Number(Q.get('min')||0)||0),withCam=Q.get('cam')==='1';
  st.classList.toggle('wait-cam',withCam);
+ // heure du coup d'envoi : config.js > horairesPoules.debut (14 h), ou ?heure=14
+ const debut=Q.get('heure')?Math.round(parseFloat(Q.get('heure'))*60):((T.horairesPoules&&T.horairesPoules.debut)||14*60);
+ const hh=Math.floor(debut/60),mm=debut%60;
+ // prochaine date du calendrier (aujourd'hui compris)
+ const today=new Date();today.setHours(0,0,0,0);
+ const next=(T.calendrier||[]).map(c=>({...c,d:new Date(c.date+'T00:00:00')})).find(c=>c.d>=today);
+ const ville=next&&Object.keys(T.villes).find(v=>T.villes[v].nom===next.nom);
+ const isToday=!!next&&next.d.getTime()===today.getTime();
+ const dateTxt=next?(isToday?"Aujourd'hui":next.d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})):'';
+ const nb=ville?T.villes[ville].equipes.length:0, matchs=nb*(T.matchsParEquipe||4)/2;
  st.innerHTML=lines(7)+`<div class="wait-back"></div>
-   <div class="wait-poster in-fade"><img src="assets/affiche-waiting.webp" alt="Affiche officielle TEKKA WINTER : les joueurs, les dates, les sponsors et la récompense de 1 000 €"></div>
-   <div class="wait-main in-up"><div class="wait-live"><i></i> EN ATTENTE DU LIVE</div>
-   <h1>LE LIVE<br>COMMENCE <span>BIENTÔT</span></h1>
-   <div class="wait-topic">Tirage au sort<small>+ Présentation du format et du règlement</small></div>
-   <div class="wait-count"><div class="label">${min?'Début dans':'Rendez-vous'}</div><b id="cd">${min?'--:--':'20 H'}</b></div></div>
-   <div class="wait-handle">TWITCH / TEEKKAA_ <span class="sep"></span> @TEKKA_ACADEMIE</div>`
-   +(withCam?cam(1260,690,520,293):'');
+   <div class="wait-poster"><img src="assets/affiche-waiting.webp" alt="Affiche officielle TEKKA WINTER"></div>
+   <div class="wm">
+     <img class="logo" src="assets/logo_winter.png" alt="Tekka Winter">
+     <div class="wait-live"><i></i> En attente du live</div>
+     <h1>Le live commence <span>bientôt</span></h1>
+     <div class="kick" style="--vc:${ville?esc(T.villes[ville].couleur):'#a7eaff'}"><div class="h">${hh}H${mm?`<small>${String(mm).padStart(2,'0')}</small>`:''}</div>
+       <div class="side"><div class="k">Coup d'envoi</div><div class="v">${next?`${ville?'Poules · ':''}<em>${esc(next.nom)}</em>`:esc(T.nom)}</div><div class="d">${esc(dateTxt)}</div></div></div>
+     ${ville?`<div class="facts"><div><b>${nb}</b><span>Équipes</span></div><div><b>${matchs}</b><span>Matchs</span></div><div><b>${T.qualifies||8}</b><span>Qualifiés</span></div><div class="gold"><b>${(T.grandeFinale&&T.grandeFinale.dotation)||1000} €</b><span>Grande finale</span></div></div>`:''}
+     <div class="cdw"><span class="k" id="cdk"></span><b id="cd"></b></div>
+   </div>
+   <div class="socrow">${SC.reseaux().map(r=>`<span class="soc ${esc(r.type)}"><span class="mq-ic">${SC.ICONS[r.type]||SC.ICONS.site}</span>${esc(r.compte)}</span>`).join('')}</div>`
+   +(withCam?cam(1300,700,520,293):'');
  TK.fit();
- if(min){const end=Date.now()+min*60000,el=document.getElementById('cd');
- const up=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=s?`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`:'C’EST PARTI';};
- up();setInterval(up,500);}
+ // compte à rebours : ?min=5, sinon jusqu'au coup d'envoi du jour
+ const el=document.getElementById('cd'),k=document.getElementById('cdk');
+ const end=min?Date.now()+min*60000:(()=>{const d=new Date();d.setHours(hh,mm,0,0);return d.getTime()})();
+ const up=()=>{const s=Math.ceil((end-Date.now())/1000);
+   if(!min&&!isToday){k.textContent='';el.textContent='';return}
+   if(s<=0){k.textContent='';el.textContent='C’EST PARTI';return}
+   const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+   k.textContent=min?'Début du live dans':'Coup d’envoi dans';
+   el.textContent=(h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+ up();setInterval(up,500);
 }
 </script>
 </body></html>
