@@ -68,7 +68,7 @@
      ${ville?`<div class="facts"><div><b>${nb}</b><span>Équipes</span></div><div><b>${matchs}</b><span>Matchs</span></div><div><b>${T.qualifies||8}</b><span>Qualifiés</span></div><div class="gold"><b>${(T.grandeFinale&&T.grandeFinale.dotation)||1000} €</b><span>Grande finale</span></div></div>`:''}
      <div class="cdw"><span class="k" id="cdk"></span><b id="cd"></b></div>
    </div>
-   <div class="socrow">${SC.reseaux().map(r=>`<span class="soc ${esc(r.type)}"><span class="mq-ic">${SC.ICONS[r.type]||SC.ICONS.site}</span>${esc(r.compte)}</span>`).join('')}</div>`
+   <div class="socrow">${window.SC?SC.reseaux().map(r=>`<span class="soc ${esc(r.type)}"><span class="mq-ic">${SC.ICONS[r.type]||SC.ICONS.site}</span>${esc(r.compte)}</span>`).join(''):`<span>${esc(T.twitch)}</span><span>${esc(T.insta)}</span>`}</div>`
    +(withCam?cam(1300,700,520,293):'');
  TK.fit();
  // compte à rebours : ?min=5, sinon jusqu'au coup d'envoi (prochaine date du calendrier, à l'heure du coup d'envoi)
