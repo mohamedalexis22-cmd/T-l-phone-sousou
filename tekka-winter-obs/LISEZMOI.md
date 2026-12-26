@@ -21,7 +21,7 @@ Tournoi :
 - `affiches.html` : chaque équipe et ses 4 adversaires, change toutes les 60 s (`?t=60`, `?ville=romilly`)
 - `match.html` : overlay du match en direct (caméra du terrain EN DESSOUS). Tableau des scores en haut au centre avec le logo Tekka Winter, classement en temps réel à droite, animation « BUT ! » à chaque but, bandeau du bas avec le match en cours et les réseaux de la Tekka.
 - `regie.html` : la régie des matchs, à mettre dans une scène à part qui ne passe JAMAIS en live (ex. scène « Régie »). Clic droit sur la source > Interagir. Choisir la ville et le match, BUT pour chaque équipe, « Fin du match » pour enregistrer, retards −2 pts. Un aperçu montre ce que voient les spectateurs. Raccourcis : 1 = but équipe 1, 2 = but équipe 2, C = classement. `?classement=0` pour ne jamais afficher le classement.
-- `classement.html` : classement plein écran en temps réel (victoire 3, nul 1, défaite 0, retard −2). `?ville=romilly` pour une seule ville, sinon alterne toutes les 20 s.
+- `classement.html` : classement plein écran en temps réel (victoire 3, nul 1, défaite 0, retard −2). Suit la ville choisie dans la régie (menu « Ville du tournoi »). `?ville=romilly` pour forcer une ville, `?alterner=1` pour alterner les deux villes.
 - Toutes les scènes de live : « EN DIRECT » est maintenant en bas à gauche, et le bandeau du bas fait défiler le match en cours + les réseaux de la Tekka avec leurs logos (liste `reseaux` dans `config.js`).
 - `bandeau.html` : petit encart transparent à laisser sur tous les lives, change d'équipe toutes les 12 s (`?t=12`, `?pos=bl|br|tl|tr`)
 

@@ -47,10 +47,9 @@
   let S = SC.get(), alt = 0, lastKey = '';
   const ville = () => {
     if (fixed && T.villes[fixed]) return fixed;
-    if (S.live && S.live.ville && S.live.a !== null) return S.live.ville;
-    const withRes = SC.VILLES.filter(v => (S.res[v] || []).length);
-    const list = withRes.length ? withRes : [S.ville || SC.VILLES[0]];
-    return list[alt % list.length];
+    if (Q.get('alterner') === '1') { const withRes = SC.VILLES.filter(v => (S.res[v] || []).length); const list = withRes.length ? withRes : SC.VILLES; return list[alt % list.length] }
+    // suit la ville choisie dans la régie (menu « Ville du tournoi »)
+    return (S.live && S.live.ville) || S.ville || SC.VILLES[0];
   };
   function draw(force) {
     const v = ville(), rows = SC.table(v, S), q = T.qualifies || 8;
