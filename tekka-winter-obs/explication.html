@@ -221,7 +221,7 @@
       return head('FORMAT · LE DIMANCHE', 'PHASE <b>FINALE</b>') + `<div class="bracket"><svg style="position:absolute;inset:0;width:1240px;height:700px;overflow:visible">${svg}</svg>${box}</div>
         <aside class="rule final-timing in-up" style="${d(0,.35)}">
           <h3>7 MATCHS PAR VILLE</h3>
-          <div class="timing-row"><span>Quarts &amp; demies</span><strong>${t.match} MIN</strong></div>
+          <div class="timing-row"><span>Quarts &amp; demies</span><strong>${t.periodes ? t.periodes + ' × ' + t.miTemps : t.match} MIN</strong></div>
           <div class="timing-row"><span>Finale de secteur</span><strong>${t.finalePeriodes} × ${t.finaleMiTemps} MIN</strong></div>
           <div class="timing-row"><span>Transition</span><strong>${t.transition} MIN</strong></div>
           <div class="timing-note"><b>Égalité en phase finale</b><br>Penalty MLS : 3 tentatives par équipe, puis mort subite.</div>

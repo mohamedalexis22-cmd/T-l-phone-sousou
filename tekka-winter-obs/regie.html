@@ -109,9 +109,9 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
       <h4>PHASE</h4>
       <div class="pk ph">${PHASES.map(p => `<button class="${p === (L.phase || 'Poule') ? 'on' : ''}" data-phase="${p}">${p}</button>`).join('')}</div>
       ${(() => { const br = SC.bracket(v, s); const b = id => { const m = br[id], A2 = ts[m.ta], B2 = ts[m.tb], done = !!m.r;
-          const lab = `${esc(m.lab)}<small>${A2 ? esc(abbr(A2)) : esc(m.la)} – ${B2 ? esc(abbr(B2)) : esc(m.lb)}${done ? ` · ${m.r.sa}-${m.r.sb}${m.r.tab ? ' tab' : ''}` : ''}</small>`;
+          const lab = `${esc(m.lab)}${m.heure ? ' · ' + esc(m.heure) : ''}<small>${A2 ? esc(abbr(A2)) : esc(m.la)} – ${B2 ? esc(abbr(B2)) : esc(m.lb)}${done ? ` · ${m.r.sa}-${m.r.sb}${m.r.tab ? ' tab' : ''}` : ''}</small>`;
           return `<button class="ko${L.slot === id ? ' on' : ''}${done ? ' done' : ''}" data-slot="${id}"${m.ta === null || m.tb === null ? ' disabled' : ''}>${lab}</button>` };
-        return `<h4>PHASE FINALE · CLIQUE SUR UN MATCH</h4><div class="pk kob">${['QF1', 'QF2', 'QF3', 'QF4', 'SF1', 'SF2', 'F'].map(b).join('')}</div><small>Quarts : 1er–8e, 4e–5e, 2e–7e, 3e–6e du classement. Les demies et la finale se remplissent avec les vainqueurs.</small>` })()}
+        return `<h4>PHASE FINALE · CLIQUE SUR UN MATCH</h4><div class="pk kob">${['QF1', 'QF2', 'QF3', 'QF4', 'SF1', 'SF2', 'F'].map(b).join('')}</div><small>${SC.koConfig(v) ? 'Affiches et horaires réglés dans config.js (phaseFinale).' : 'Quarts : 1er–8e, 4e–5e, 2e–7e, 3e–6e du classement.'} Les demies et la finale se remplissent avec les vainqueurs.</small>` })()}
       ${(L.phase || 'Poule') === 'Poule' && drawn.length ? `<h4>MATCHS DU TIRAGE PAS ENCORE JOUÉS</h4><div class="row tirage">${drawn.map(([a, b]) => `<button data-pick="${a},${b}">${esc(abbr(ts[a]))} – ${esc(abbr(ts[b]))}</button>`).join('')}</div>` : ''}
       <h4>ÉQUIPE 1 ${A ? '· ' + esc(A.nom) : ''}</h4>${grp('a', L.a, L.b)}
       <h4>ÉQUIPE 2 ${B ? '· ' + esc(B.nom) : ''}</h4>${grp('b', L.b, L.a)}

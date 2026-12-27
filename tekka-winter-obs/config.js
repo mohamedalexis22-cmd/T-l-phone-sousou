@@ -55,7 +55,7 @@ titres: [
   ],
   matchsParEquipe: 4,          // chaque équipe joue 4 matchs en poule unique
   horairesPoules: { debut: 14 * 60, match: 10, transition: 5 }, // minutes ; un seul terrain
-  horairesFinales: { debut: 14 * 60, match: 15, transition: 5, finalePeriodes: 2, finaleMiTemps: 10 }, // quarts et demies, puis finale locale
+  horairesFinales: { debut: 14 * 60, match: 20, periodes: 2, miTemps: 10, transition: 5, finalePeriodes: 2, finaleMiTemps: 15 }, // quarts et demies 2 × 10, finale locale 2 × 15
   dureeGrandeFinale: { periodes: 2, miTemps: 20 }, // grande finale du 10 janvier
   futsal: {
     jeu: [
@@ -110,6 +110,18 @@ titres: [
       couleur: '#e3263c',
       poule: 'sam. 26 déc.',
       finale: 'dim. 27 déc.',
+      // Phase finale du dimanche : affiches des quarts (noms exacts des équipes ci-dessous) et horaires.
+      // Demie 1 = vainqueurs Q1 / Q2, demie 2 = vainqueurs Q3 / Q4. Sans cette partie, les quarts suivent le classement (1-8, 4-5, 2-7, 3-6).
+      phaseFinale: {
+        quarts: [
+          { a: 'Panama', b: 'Portugal', heure: '14h00' },
+          { a: 'Mexique', b: 'Brésil', heure: '14h30' },
+          { a: 'RD Congo', b: 'Chine', heure: '15h00' },
+          { a: 'Norvège', b: 'Tekka 2', heure: '15h30' },
+        ],
+        demies: ['16h15', '16h45'],
+        finale: '17h30',
+      },
       // Équipes confirmées pour Romilly (11).
       equipes: [
         { nom: "Panama", code: 'pa', abbr: 'PAN', logo: 'assets/crests/pa.webp' },

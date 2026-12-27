@@ -158,3 +158,5 @@
 .ko-tab { position: absolute; right: 50%; bottom: -1px; transform: translateX(50%); font: 700 8px var(--ui); letter-spacing: 1px; color: #ffd76a }
 .mq-it em.vs { background: transparent; color: #a7eaff; border: 1px solid rgba(167, 234, 255, .6); font-size: 18px; padding: 2px 8px }
 .gx-num { display: inline-block; margin-left: 14px; padding: 2px 14px; background: #a7eaff; color: #020619; border-radius: 3px; letter-spacing: 2px }
+
+.ko-h { font: 700 13px var(--ui); color: #a7eaff; letter-spacing: 1px }

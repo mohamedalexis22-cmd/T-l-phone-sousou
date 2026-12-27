@@ -19,6 +19,8 @@
 .card .lab { display: flex; justify-content: space-between; padding: 7px 14px 3px; font: 700 13px var(--ui); letter-spacing: 3px; color: #a7d8f7; text-transform: uppercase }
 .card .lab .live { color: #fff; background: #e3263c; padding: 1px 8px; letter-spacing: 2px }
 .card .lab .tab { color: #ffd76a }
+.dur { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font: 700 20px var(--ui); letter-spacing: 4px; color: #a7d8f7; text-transform: uppercase }
+.card .lab .hr { color: #fff; font-weight: 700 }
 .tm { display: grid; grid-template-columns: 46px minmax(0, 1fr) 52px; align-items: center; height: 56px; padding: 0 10px 0 12px; border-top: 1px solid rgba(150, 220, 255, .12) }
 .tm .nm { font: 700 28px var(--head); letter-spacing: 1px; color: #e1f4ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .tm .nm.ph2 { font: 600 17px var(--ui); letter-spacing: 1px; color: #7fb3d8 }
@@ -71,7 +73,7 @@
     const row = (t, l, sc, side) => { const w = done && m.w !== null && m.w === (side === 'a' ? m.ta : m.tb), lo = done && m.w !== null && !w;
       return `<div class="tm${w ? ' w' : ''}${lo ? ' l' : ''}"><span>${t ? teamEmblem(t, fin ? 46 : 40) : ''}</span><span class="nm${t ? '' : ' ph2'}">${t ? esc(t.nom) : esc(l)}</span><span class="sc">${r ? sc : ''}</span></div>` };
     const [x, y] = POS[m.id];
-    return `<div class="card${fin ? ' fin' : ''}${m.live ? ' lv' : ''}" style="left:${x}px;top:${y}px" data-id="${m.id}"><div class="lab"><span>${esc(m.lab)}</span>${m.live ? '<span class="live">EN COURS</span>' : m.r && m.r.tab ? '<span class="tab">TIRS AU BUT</span>' : ''}</div>
+    return `<div class="card${fin ? ' fin' : ''}${m.live ? ' lv' : ''}" style="left:${x}px;top:${y}px" data-id="${m.id}"><div class="lab"><span>${esc(m.lab)}${m.heure && !m.r ? ` · <b class="hr">${esc(m.heure)}</b>` : ''}</span>${m.live ? '<span class="live">EN COURS</span>' : m.r && m.r.tab ? '<span class="tab">TIRS AU BUT</span>' : ''}</div>
       ${row(A, m.la, r ? r.sa : '', 'a')}${row(B, m.lb, r ? r.sb : '', 'b')}</div>`;
   }
   function viewBracket(v) {
@@ -83,7 +85,8 @@
     return `<div class="view"><svg class="lines" viewBox="0 0 1920 1080">${link('QF1', 'SF1')}${link('QF2', 'SF1')}${link('SF1', 'F')}${link('QF3', 'SF2', true)}${link('QF4', 'SF2', true)}${link('SF2', 'F', true)}</svg>
       <div class="rnd" style="left:${X[0]}px;top:205px">Quarts</div><div class="rnd" style="left:${X[1]}px;top:385px">Demie</div><div class="rnd" style="left:${X[3]}px;top:385px">Demie</div><div class="rnd" style="left:${X[4]}px;top:205px">Quarts</div>
       <div class="cup" style="top:330px"><div class="k">${champ ? 'Champion' : 'Finale'}</div><div class="v">${champ ? `<em>${esc(champ.nom)}</em>` : esc(T.villes[v].nom)}</div></div>
-      ${['QF1', 'QF2', 'QF3', 'QF4', 'SF1', 'SF2'].map(id => card(br[id], ts)).join('')}${card(f, ts, true)}</div>`;
+      ${['QF1', 'QF2', 'QF3', 'QF4', 'SF1', 'SF2'].map(id => card(br[id], ts)).join('')}${card(f, ts, true)}
+      ${(T.horairesFinales || {}).periodes ? `<div class="dur">Quarts & demies ${T.horairesFinales.periodes} × ${T.horairesFinales.miTemps} min · Finale ${T.horairesFinales.finalePeriodes} × ${T.horairesFinales.finaleMiTemps} min · Égalité : tirs au but</div>` : ''}</div>`;
   }
   function viewScorers(v) {
     const list = SC.scorers(v, S).slice(0, 10);

@@ -68,16 +68,24 @@
     { id: 'F', phase: 'Finale', lab: 'Finale', a: { win: 'SF1' }, b: { win: 'SF2' } },
   ];
   const winner = r => r.sa > r.sb ? r.a : r.sb > r.sa ? r.b : r.tab === 'a' ? r.a : r.tab === 'b' ? r.b : null;
+  // affiches et horaires fixés dans config.js (villes.<ville>.phaseFinale), sinon calcul avec le classement
+  function koConfig(ville) {
+    const pf = (T.villes[ville] || {}).phaseFinale; if (!pf) return null;
+    const ts = teams(ville), find = n => { const t = ts.find(x => x.nom.toLowerCase() === String(n || '').toLowerCase()); return t ? t.i : null };
+    const q = (pf.quarts || []).map(m => ({ a: find(m.a), b: find(m.b), heure: m.heure || '' }));
+    return { q, heure: { QF1: (q[0] || {}).heure, QF2: (q[1] || {}).heure, QF3: (q[2] || {}).heure, QF4: (q[3] || {}).heure, SF1: (pf.demies || [])[0], SF2: (pf.demies || [])[1], F: pf.finale } };
+  }
   function bracket(ville, s = get()) {
-    const rows = table(ville, s, false), ready = rows.some(r => r.J > 0 || r.pts);
+    const rows = table(ville, s, false), ready = rows.some(r => r.J > 0 || r.pts), cfg = koConfig(ville);
     const res = (s.res[ville] || []).filter(r => r.slot);
     const L = s.live && s.live.ville === ville && s.live.slot ? s.live : null;
     const out = {};
     KO.forEach(k => {
-      const side = x => x.seed ? (ready && rows[x.seed - 1] ? rows[x.seed - 1].t.i : null) : (out[x.win] ? out[x.win].w : null);
+      const qi = { QF1: 0, QF2: 1, QF3: 2, QF4: 3 }[k.id], fixed = cfg && qi !== undefined && cfg.q[qi];
+      const side = x => x.seed ? (fixed ? (x === k.a ? fixed.a : fixed.b) : ready && rows[x.seed - 1] ? rows[x.seed - 1].t.i : null) : (out[x.win] ? out[x.win].w : null);
       const lab = x => x.seed ? (x.seed === 1 ? '1er' : x.seed + 'e') + ' de poule' : 'Vainqueur ' + KO.find(z => z.id === x.win).lab.toLowerCase();
       const r = res.filter(z => z.slot === k.id).pop() || null;
-      const m = { ...k, ta: side(k.a), tb: side(k.b), la: lab(k.a), lb: lab(k.b), r, live: L && L.slot === k.id ? L : null, w: null };
+      const m = { ...k, ta: side(k.a), tb: side(k.b), la: lab(k.a), lb: lab(k.b), r, live: L && L.slot === k.id ? L : null, w: null, heure: cfg ? cfg.heure[k.id] || '' : '' };
       if (r) { m.ta = r.a; m.tb = r.b; m.w = winner(r) } else if (m.live) { m.ta = L.a; m.tb = L.b }
       out[k.id] = m;
     });
@@ -97,7 +105,7 @@
     const isLive = (a, b) => L.ville === ville && ((L.a === a && L.b === b) || (L.a === b && L.b === a));
     if (L.phase && L.phase !== 'Poule') {
       const br = bracket(ville, s);
-      return KO.map(k => br[k.id]).filter(m => !m.r && !m.live && m.ta !== null && m.tb !== null && !isLive(m.ta, m.tb)).map(m => ({ ville, a: m.ta, b: m.tb, lab: m.lab }));
+      return KO.map(k => br[k.id]).filter(m => !m.r && !m.live && m.ta !== null && m.tb !== null && !isLive(m.ta, m.tb)).map(m => ({ ville, a: m.ta, b: m.tb, lab: m.heure ? m.lab + ' · ' + m.heure : m.lab }));
     }
     const played = (a, b) => (s.res[ville] || []).some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
     return ((TK.load()[ville] || {}).matches || []).filter(([a, b]) => ts[a] && ts[b] && !played(a, b) && !isLive(a, b)).slice(0, 6).map(([a, b]) => ({ ville, a, b, lab: 'Poule' }));
@@ -236,7 +244,7 @@
     const sa = r ? r.sa : '', sb = r ? r.sb : '';
     const nm = (t, l) => t ? `${teamEmblem(t, 20)}<b>${esc(abbr(t))}</b>` : `<i>${esc(l)}</i>`;
     const wa = m.w !== null && m.w === m.ta ? ' w' : '', wb = m.w !== null && m.w === m.tb ? ' w' : '';
-    return `<div class="ko-r${m.live ? ' lv' : ''}"><span class="ko-t${wa}">${nm(A, m.la)}</span><span class="ko-s">${r ? `${sa} – ${sb}` : 'VS'}</span><span class="ko-t r${wb}">${nm(B, m.lb)}</span>${m.r && m.r.tab ? '<small class="ko-tab">tab</small>' : ''}</div>`;
+    return `<div class="ko-r${m.live ? ' lv' : ''}"><span class="ko-t${wa}">${nm(A, m.la)}</span><span class="ko-s">${r ? `${sa} – ${sb}` : m.heure ? `<small class="ko-h">${esc(m.heure)}</small>` : 'VS'}</span><span class="ko-t r${wb}">${nm(B, m.lb)}</span>${m.r && m.r.tab ? '<small class="ko-tab">tab</small>' : ''}</div>`;
   }
   function panelBracket(ville, s) {
     const br = bracket(ville, s), ts = teams(ville);
@@ -289,5 +297,5 @@
     });
   }
 
-  window.SC = { KO, bracket, winner, scorers, upcoming, bindPanel, panelBracket, panelScorers, koRow, BALL, KEY, get, put, edit, watch, elapsed, mmss, table, last, items, marquee, boardHTML, bindBoard, bindTable, goalFX, bindGoals, reseaux, ICONS, VILLES, RETARD, sign };
+  window.SC = { koConfig, KO, bracket, winner, scorers, upcoming, bindPanel, panelBracket, panelScorers, koRow, BALL, KEY, get, put, edit, watch, elapsed, mmss, table, last, items, marquee, boardHTML, bindBoard, bindTable, goalFX, bindGoals, reseaux, ICONS, VILLES, RETARD, sign };
 })();
