@@ -135,3 +135,26 @@
 .sb-flk.s { width: 20px; height: 20px; opacity: .8 } .sb-flk.s.l { left: -26px; top: 30px } .sb-flk.s.r { right: -26px; top: 30px }
 @keyframes flk { to { transform: rotate(360deg) } }
 .st::before { content: ''; position: absolute; right: -10px; top: -14px; width: 28px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%23dff6ff' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8.5 0-5.5 3-8.5M-3 8.5 0 5.5 3 8.5M-8.8-1.5-5.6-3.2-6.1-6.7M8.8 1.5 5.6 3.2 6.1 6.7M-8.8 1.5-5.6 3.2-6.1 6.7M8.8-1.5 5.6-3.2 6.1-6.7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat; filter: drop-shadow(0 0 6px rgba(120, 220, 255, .9)) }
+
+/* ---------- panneau tournant : meilleurs buteurs + phase finale */
+.st[data-view] > *:not(.st-dots) { animation: stIn .5s both }
+.st-dots { display: flex; justify-content: center; gap: 6px; padding-top: 8px }
+.st-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(167, 234, 255, .3) }
+.st-dots i.on { background: #a7eaff; box-shadow: 0 0 6px #5fd0ff }
+.sc-r { grid-template-columns: 26px minmax(0, 1fr) 70px !important }
+.sc-num { font: 700 13px var(--ui); color: #020619; background: #a7eaff; padding: 1px 6px; border-radius: 2px; margin-left: 2px }
+.sc-g { display: flex !important; align-items: center; justify-content: flex-end; gap: 6px }
+.sc-g b { font: 700 18px var(--head); color: #fff }
+.ball { width: 16px; height: 16px; flex: none }
+.st-empty { padding: 14px 12px; font: 600 13px var(--ui); color: #9fd3f5; text-align: center }
+.ko-g { padding: 6px 12px 2px; font: 700 10px var(--ui); letter-spacing: 3px; color: #a7eaff; text-transform: uppercase }
+.ko-r { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: center; height: 30px; margin: 0 8px 3px; padding: 0 6px; background: rgba(4, 22, 58, .8); border: 1px solid rgba(150, 220, 255, .18); font: 600 13px var(--ui); color: #e1f4ff }
+.ko-r.lv { border-color: #e3263c; background: linear-gradient(90deg, rgba(227, 38, 60, .3), rgba(4, 22, 58, .8)) }
+.ko-t { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden }
+.ko-t.r { justify-content: flex-end; flex-direction: row-reverse }
+.ko-t i { font-style: normal; font-size: 10px; color: #7fb3d8; overflow: hidden; text-overflow: ellipsis }
+.ko-t.w b { color: #a7eaff; text-shadow: 0 0 8px rgba(120, 220, 255, .6) }
+.ko-s { text-align: center; font: 700 15px var(--head); color: #fff }
+.ko-tab { position: absolute; right: 50%; bottom: -1px; transform: translateX(50%); font: 700 8px var(--ui); letter-spacing: 1px; color: #ffd76a }
+.mq-it em.vs { background: transparent; color: #a7eaff; border: 1px solid rgba(167, 234, 255, .6); font-size: 18px; padding: 2px 8px }
+.gx-num { display: inline-block; margin-left: 14px; padding: 2px 14px; background: #a7eaff; color: #020619; border-radius: 3px; letter-spacing: 2px }

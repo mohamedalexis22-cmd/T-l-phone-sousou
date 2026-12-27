@@ -16,7 +16,7 @@
     + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k direct"><i></i>EN DIRECT</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
   TK.fit();
   SC.bindBoard(st);
-  if (Q.get('classement') !== '0') SC.bindTable(document.getElementById('tb'), Q.get('ville') ? { ville: Q.get('ville') } : {}); else document.getElementById('tb').remove();
+  if (Q.get('classement') !== '0') SC.bindPanel(document.getElementById('tb'), { ville: Q.get('ville') || undefined, every: parseFloat(Q.get('t')) || 15 }); else document.getElementById('tb').remove();
   SC.marquee(document.getElementById('tk'));
   SC.bindGoals(st);
 

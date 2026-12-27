@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr" class="live-page full-winter"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekka · Phase finale</title>
+<link rel="stylesheet" href="assets/core.css">
+<style>
+.live-page .stage { background: radial-gradient(90% 70% at 50% -10%, #0a3681 0%, #051536 45%, #020619 100%) }
+.ph { position: absolute; left: 0; right: 0; top: 34px; display: flex; align-items: center; justify-content: center; gap: 26px; z-index: 3 }
+.ph img { height: 92px }
+.ph .k { font: 600 19px var(--ui); letter-spacing: 6px; color: #a7d8f7; text-transform: uppercase }
+.ph h1 { font: 700 78px/1 var(--head); letter-spacing: 4px; color: #fff; text-transform: uppercase; text-shadow: 0 0 30px rgba(90, 200, 255, .5) }
+.ph h1 em { font-style: normal; color: var(--vc, #a7eaff) }
+.view { position: absolute; inset: 0; z-index: 2; animation: vIn .7s cubic-bezier(.2, .8, .2, 1) both }
+@keyframes vIn { from { opacity: 0; transform: translateY(30px) } }
+.lines { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none }
+.lines path { fill: none; stroke: rgba(167, 234, 255, .55); stroke-width: 3 }
+.lines path.won { stroke: #a7eaff; filter: drop-shadow(0 0 6px #5fd0ff) }
+.card { position: absolute; width: 330px; background: linear-gradient(125deg, rgba(8, 44, 106, .95), rgba(2, 12, 37, .97)); border: 1px solid rgba(135, 213, 255, .45); border-top: 3px solid #a7eaff; box-shadow: 0 14px 34px rgba(0, 0, 0, .45) }
+.card.lv { border-color: #e3263c; border-top-color: #e3263c; box-shadow: 0 0 30px rgba(227, 38, 60, .45) }
+.card .lab { display: flex; justify-content: space-between; padding: 7px 14px 3px; font: 700 13px var(--ui); letter-spacing: 3px; color: #a7d8f7; text-transform: uppercase }
+.card .lab .live { color: #fff; background: #e3263c; padding: 1px 8px; letter-spacing: 2px }
+.card .lab .tab { color: #ffd76a }
+.tm { display: grid; grid-template-columns: 46px minmax(0, 1fr) 52px; align-items: center; height: 56px; padding: 0 10px 0 12px; border-top: 1px solid rgba(150, 220, 255, .12) }
+.tm .nm { font: 700 28px var(--head); letter-spacing: 1px; color: #e1f4ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.tm .nm.ph2 { font: 600 17px var(--ui); letter-spacing: 1px; color: #7fb3d8 }
+.tm .sc { justify-self: end; min-width: 46px; text-align: center; font: 700 34px var(--head); color: #fff }
+.tm.w .nm { color: #a7eaff; text-shadow: 0 0 10px rgba(120, 220, 255, .55) }
+.tm.w .sc { color: #020619; background: linear-gradient(180deg, #f2fcff, #9fe0ff); border-radius: 3px }
+.tm.l { opacity: .55 }
+.card.fin { width: 380px; border-top-width: 4px }
+.card.fin .tm { height: 66px }
+.cup { position: absolute; left: 50%; transform: translateX(-50%); text-align: center }
+.cup .k { font: 700 18px var(--ui); letter-spacing: 6px; color: #a7d8f7; text-transform: uppercase }
+.cup .v { font: 700 54px/1 var(--head); letter-spacing: 3px; color: #fff; text-transform: uppercase; text-shadow: 0 0 24px rgba(120, 220, 255, .7); margin-top: 6px }
+.cup .v em { font-style: normal; color: #a7eaff }
+.rnd { position: absolute; width: 330px; text-align: center; font: 700 16px var(--ui); letter-spacing: 5px; color: #a7eaff; text-transform: uppercase }
+.scl { position: absolute; left: 200px; right: 200px; top: 200px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px }
+.scr { display: grid; grid-template-columns: 56px 52px minmax(0, 1fr) 90px 100px; align-items: center; height: 66px; padding: 0 18px; background: linear-gradient(90deg, rgba(8, 44, 106, .9), rgba(2, 12, 37, .9)); border: 1px solid rgba(135, 213, 255, .3); border-radius: 4px; animation: vIn .6s both }
+.scr.top { border-left: 4px solid #a7eaff }
+.scr .n { font: 700 34px var(--head); color: #fff }
+.scr .nm { font: 700 28px var(--head); color: #e1f4ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.scr .num { justify-self: start; font: 700 20px var(--ui); color: #020619; background: #a7eaff; padding: 3px 10px; border-radius: 3px }
+.scr .g { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font: 700 40px var(--head); color: #fff }
+.scr .g .ball { width: 26px; height: 26px }
+.empty { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font: 600 26px var(--ui); letter-spacing: 2px; color: #a7d8f7 }
+.dots { position: absolute; left: 0; right: 0; bottom: 78px; display: flex; justify-content: center; gap: 10px; z-index: 3 }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(167, 234, 255, .3) }
+.dots i.on { background: #a7eaff; box-shadow: 0 0 8px #5fd0ff }
+</style><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css"><script src="assets/frost.js"></script></head>
+<body>
+<div class="stage" id="st"></div>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script><script src="assets/score.js"></script>
+<script>
+{
+  const { T, Q, esc, teams, teamEmblem, abbr } = TK;
+  const st = document.getElementById('st');
+  st.innerHTML = TK.lines(4)
+    + `<div class="ph"><img src="assets/logo_winter.png" alt="Tekka Winter"><div><div class="k" id="pk"></div><h1 id="pt"></h1></div></div>`
+    + `<div id="vw"></div><div class="dots" id="dt"></div>`
+    + `<div class="lv-bar" style="left:0;right:0;bottom:0"><div class="k direct"><i></i>EN DIRECT</div><div class="t" id="tk"></div><div class="h">${esc(T.twitch)}</div></div>`;
+  TK.fit();
+  SC.marquee(document.getElementById('tk'));
+  SC.bindGoals(st);
+  const VIEWS = ['bracket', 'scorers'], per = (parseFloat(Q.get('t')) || 15) * 1000;
+  let S = SC.get(), i = 0, lastKey = '';
+  const ville = () => (Q.get('ville') && T.villes[Q.get('ville')]) ? Q.get('ville') : (S.live && S.live.ville) || S.ville || SC.VILLES[0];
+  // positions du tableau (5 colonnes : quarts | demie | finale | demie | quarts)
+  const X = [40, 410, 770, 1180, 1550], CH = 150;
+  const POS = { QF1: [X[0], 250], QF2: [X[0], 610], SF1: [X[1], 430], F: [X[2], 455], SF2: [X[3], 430], QF3: [X[4], 250], QF4: [X[4], 610] };
+  function card(m, ts, fin) {
+    const A = ts[m.ta], B = ts[m.tb], r = m.r || m.live, done = !!m.r;
+    const row = (t, l, sc, side) => { const w = done && m.w !== null && m.w === (side === 'a' ? m.ta : m.tb), lo = done && m.w !== null && !w;
+      return `<div class="tm${w ? ' w' : ''}${lo ? ' l' : ''}"><span>${t ? teamEmblem(t, fin ? 46 : 40) : ''}</span><span class="nm${t ? '' : ' ph2'}">${t ? esc(t.nom) : esc(l)}</span><span class="sc">${r ? sc : ''}</span></div>` };
+    const [x, y] = POS[m.id];
+    return `<div class="card${fin ? ' fin' : ''}${m.live ? ' lv' : ''}" style="left:${x}px;top:${y}px" data-id="${m.id}"><div class="lab"><span>${esc(m.lab)}</span>${m.live ? '<span class="live">EN COURS</span>' : m.r && m.r.tab ? '<span class="tab">TIRS AU BUT</span>' : ''}</div>
+      ${row(A, m.la, r ? r.sa : '', 'a')}${row(B, m.lb, r ? r.sb : '', 'b')}</div>`;
+  }
+  function viewBracket(v) {
+    const br = SC.bracket(v, S), ts = teams(v), f = br.F;
+    const champ = f.r && f.w !== null ? ts[f.w] : null;
+    const W = id => [POS[id][0] + (id === 'F' ? 380 : 330), POS[id][1] + CH / 2 + 10], E = id => [POS[id][0], POS[id][1] + CH / 2 + 10];
+    const link = (from, to, rightSide) => { const [x1, y1] = rightSide ? E(from) : W(from), [x2, y2] = rightSide ? W(to) : E(to), mx = (x1 + x2) / 2;
+      return `<path class="${br[from].w !== null && br[from].r ? 'won' : ''}" d="M${x1} ${y1}H${mx}V${y2}H${x2}"/>` };
+    return `<div class="view"><svg class="lines" viewBox="0 0 1920 1080">${link('QF1', 'SF1')}${link('QF2', 'SF1')}${link('SF1', 'F')}${link('QF3', 'SF2', true)}${link('QF4', 'SF2', true)}${link('SF2', 'F', true)}</svg>
+      <div class="rnd" style="left:${X[0]}px;top:205px">Quarts</div><div class="rnd" style="left:${X[1]}px;top:385px">Demie</div><div class="rnd" style="left:${X[3]}px;top:385px">Demie</div><div class="rnd" style="left:${X[4]}px;top:205px">Quarts</div>
+      <div class="cup" style="top:330px"><div class="k">${champ ? 'Champion' : 'Finale'}</div><div class="v">${champ ? `<em>${esc(champ.nom)}</em>` : esc(T.villes[v].nom)}</div></div>
+      ${['QF1', 'QF2', 'QF3', 'QF4', 'SF1', 'SF2'].map(id => card(br[id], ts)).join('')}${card(f, ts, true)}</div>`;
+  }
+  function viewScorers(v) {
+    const list = SC.scorers(v, S).slice(0, 10);
+    if (!list.length) return `<div class="view"><div class="empty">Les meilleurs buteurs s’affichent ici dès le premier but noté avec un numéro.</div></div>`;
+    return `<div class="view"><div class="scl">${list.map((x, k) => `<div class="scr${k < 3 ? ' top' : ''}" style="animation-delay:${(k * .06).toFixed(2)}s"><span class="n">${k + 1}</span><span>${teamEmblem(x.team, 40)}</span><span class="nm">${esc(x.team.nom)}</span><span class="num">N°${esc(x.num)}</span><span class="g">${SC.BALL}${x.n}</span></div>`).join('')}</div></div>`;
+  }
+  function draw(force) {
+    const v = ville(), view = VIEWS[i % VIEWS.length];
+    const html = view === 'scorers' ? viewScorers(v) : viewBracket(v);
+    const key = view + html; if (!force && key === lastKey) return; lastKey = key;
+    st.querySelector('.ph').style.setProperty('--vc', T.villes[v].couleur);
+    document.getElementById('pk').textContent = `${T.nom} · ${T.villes[v].nom}`;
+    document.getElementById('pt').innerHTML = view === 'scorers' ? 'Meilleurs <em>buteurs</em>' : 'Phase <em>finale</em>';
+    document.getElementById('vw').innerHTML = html;
+    document.getElementById('dt').innerHTML = VIEWS.map((x, k) => `<i class="${k === i % VIEWS.length ? 'on' : ''}"></i>`).join('');
+  }
+  SC.watch(s => { S = s; draw() });
+  setInterval(() => { i++; draw(true) }, per);
+}
+</script>
+</body></html>
