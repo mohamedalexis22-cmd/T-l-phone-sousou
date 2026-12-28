@@ -21,8 +21,10 @@
   </template>
   <script>
   {
-    const show = document.currentScript.closest('.show'), all = [...show.querySelector('template').content.querySelectorAll('img')];
+    const show = document.currentScript.closest('.show');
     const name = i => i.getAttribute('src').split('?')[0].split('/').pop(), team = i => name(i).split('-')[1] || '';
+    // Une photo présente sur deux maillots ne compte qu'une fois
+    const all = [...new Map([...show.querySelector('template').content.querySelectorAll('img')].map(i => [name(i), i])).values()];
     let seen = [];
     try { seen = JSON.parse(localStorage.getItem('tekka-vues')) || [] } catch {}
     // Mélange, puis les photos pas encore vues passent devant

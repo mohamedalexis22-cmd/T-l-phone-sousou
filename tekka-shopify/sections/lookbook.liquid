@@ -8,6 +8,7 @@
       {%- for photo in product.images -%}
         {%- assign name = photo | image_url: width: 100 | split: '?' | first | split: '/' | last | prepend: '|' | append: '|' -%}
         {%- unless known contains name -%}
+          {%- assign known = known | append: name -%}
           <button type="button" data-view="{{ photo | image_url: width: 2000 }}" data-alt="{{ photo.alt | default: product.title | escape }}">{% render 'photo', image: photo, sizes: '34vw' %}</button>
         {%- endunless -%}
       {%- endfor -%}
