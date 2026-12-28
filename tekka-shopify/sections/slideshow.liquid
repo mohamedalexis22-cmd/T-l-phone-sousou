@@ -1,40 +1,45 @@
-{%- comment -%} Prend les photos des produits, en alternant les maillots. {%- endcomment -%}
+{%- comment -%} Toutes les photos des maillots et les photos en plus. L'ordre et le choix sont tirés au sort à chaque visite. {%- endcomment -%}
 {%- assign list = section.settings.collection.products | default: collections.all.products -%}
-{%- assign max = section.settings.per_product | minus: 1 -%}
-{%- assign total = 0 -%}
-{%- assign extras = section.blocks | where: 'type', 'photo' -%}
-{%- assign used = 0 -%}
-{%- capture photos -%}
-  {%- for i in (0..max) -%}
-    {%- for product in list limit: 12 -%}
-      {%- assign photo = product.images[i] -%}
-      {%- if photo -%}
-        {%- assign total = total | plus: 1 -%}
-        {{ photo | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 30vw, 70vw', loading: 'eager', alt: photo.alt }}
-        {%- assign extra = extras[used].settings.image -%}
-        {%- assign used = used | plus: 1 -%}
-        {%- if extra -%}
-          {%- assign total = total | plus: 1 -%}
-          {{ extra | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 30vw, 70vw', loading: 'eager', alt: extra.alt }}
-        {%- endif -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endfor -%}
-  {%- for block in extras offset: used -%}
-    {%- assign extra = block.settings.image -%}
-    {%- if extra -%}
-      {%- assign total = total | plus: 1 -%}
-      {{ extra | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 30vw, 70vw', loading: 'eager', alt: extra.alt }}
-    {%- endif -%}
-  {%- endfor -%}
-{%- endcapture -%}
-<section class="show" style="--time:{{ total | times: section.settings.seconds | at_least: 20 }}s">
+<section class="show" style="--time:60s">
   <div class="show-view">
     <div class="show-track">
-      <div class="show-set">{{ photos }}</div>
-      <div class="show-set" aria-hidden="true">{{ photos }}</div>
+      <div class="show-set"></div>
+      <div class="show-set" aria-hidden="true"></div>
     </div>
   </div>
+  <template id="show-photos">
+    {%- for product in list limit: 24 -%}
+      {%- for photo in product.images limit: section.settings.per_product -%}
+        {{ photo | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 30vw, 70vw', loading: 'eager', alt: photo.alt }}
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.image -%}
+        {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 760px) 30vw, 70vw', loading: 'eager', alt: block.settings.image.alt }}
+      {%- endif -%}
+    {%- endfor -%}
+  </template>
+  <script>
+  {
+    const show = document.currentScript.closest('.show'), all = [...show.querySelector('template').content.querySelectorAll('img')];
+    const name = i => i.getAttribute('src').split('?')[0].split('/').pop(), team = i => name(i).split('-')[1] || '';
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem('tekka-vues')) || [] } catch {}
+    // Mélange, puis les photos pas encore vues passent devant
+    for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]] }
+    let pool = all.filter(i => !seen.includes(name(i)));
+    if (pool.length < {{ section.settings.count }}) { pool = pool.concat(all.filter(i => seen.includes(name(i)))); seen = [] }
+    // Jamais deux fois le même maillot à la suite, quand c'est possible
+    const pick = [];
+    while (pool.length && pick.length < {{ section.settings.count }}) {
+      const last = pick.length ? team(pick[pick.length - 1]) : '', k = pool.findIndex(i => team(i) !== last);
+      pick.push(pool.splice(Math.max(k, 0), 1)[0]);
+    }
+    try { localStorage.setItem('tekka-vues', JSON.stringify([...seen, ...pick.map(name)])) } catch {}
+    show.style.setProperty('--time', Math.max(20, pick.length * {{ section.settings.seconds }}) + 's');
+    show.querySelectorAll('.show-set').forEach(set => set.append(...pick.map(i => document.importNode(i, true))));
+  }
+  </script>
   <div class="show-text">
     <h1>{{ section.settings.title }}</h1>
     <a class="btn" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button }}</a>
@@ -46,7 +51,8 @@
   { "type": "text", "id": "button", "label": "Bouton", "default": "Voir le shop" },
   { "type": "url", "id": "link", "label": "Lien du bouton", "info": "Vide : le shop." },
   { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les maillots." },
-  { "type": "range", "id": "per_product", "label": "Photos par maillot", "min": 1, "max": 8, "step": 1, "default": 4 },
+  { "type": "range", "id": "per_product", "label": "Photos par maillot", "min": 1, "max": 10, "step": 1, "default": 10 },
+  { "type": "range", "id": "count", "label": "Photos par visite", "min": 6, "max": 24, "step": 1, "default": 14 },
   { "type": "range", "id": "seconds", "label": "Secondes par photo", "min": 3, "max": 15, "step": 1, "unit": "s", "default": 6 }
 ], "max_blocks": 40, "blocks": [ { "type": "photo", "name": "Photo en plus", "settings": [ { "type": "image_picker", "id": "image", "label": "Photo" } ] } ], "presets": [{ "name": "Photos défilantes" }] }
 {% endschema %}

@@ -86,8 +86,9 @@
       "settings": {
         "title": "Tekka Winter",
         "button": "Voir le shop",
-        "per_product": 3,
-        "seconds": 6
+        "per_product": 10,
+        "seconds": 6,
+        "count": 14
       }
     }
   },
