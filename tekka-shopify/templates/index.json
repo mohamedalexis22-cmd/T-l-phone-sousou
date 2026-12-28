@@ -75,12 +75,6 @@
             "image": "shopify://shop_images/tekka-romilly-4.jpg"
           }
         },
-        "photo_13": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tekka-romilly-6.jpg"
-          }
-        },
         "photo_14": {
           "type": "photo",
           "settings": {
@@ -107,7 +101,6 @@
         "photo_10",
         "photo_11",
         "photo_12",
-        "photo_13",
         "photo_14",
         "photo_15"
       ],
