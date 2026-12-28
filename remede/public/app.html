@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Petit remède</title>
+<meta name="theme-color" content="#ffdbe5">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Petit remède">
+<!--manifest-->
+<link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/kaisei-decol-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="doors" aria-hidden="true"><i></i><i></i><b id="doorseal"></b></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div id="app">
+  <main id="v-jour">
+    <div id="scene"></div>
+    <button id="gear" class="round" aria-label="Widget et réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+    <p id="bubble" role="status"></p>
+    <section id="counter"></section>
+    <section id="mine"></section>
+  </main>
+  <main id="v-mots" hidden>
+    <header><h1>Petits papiers</h1><p id="presence"></p><div id="umb"><div id="umbart"></div><div class="names"><b id="na"></b><i></i><b id="nb"></b></div></div></header>
+    <div id="thread" aria-live="polite"></div>
+    <form id="say"><textarea id="saytext" rows="1" maxlength="600" aria-label="Ton message" placeholder="Glisse un petit papier"></textarea><button class="round send" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>
+  </main>
+  <main id="v-armoire" hidden>
+    <header><h1>L'armoire</h1><p id="total"></p></header>
+    <div id="cabinet"><span class="plate">707</span><div class="crown"><button class="round" id="prev" aria-label="Mois précédent">‹</button><h2 id="month"></h2><button class="round" id="next" aria-label="Mois suivant">›</button></div><div id="drawers"></div><div class="feet"></div></div>
+    <section id="drawer" aria-live="polite"></section>
+  </main>
+  <nav aria-label="Navigation">
+    <button data-v="jour" aria-current="page"><span class="ic"></span>Aujourd'hui</button>
+    <button data-v="mots"><span class="ic"></span>Papiers<b id="badge" hidden></b></button>
+    <button data-v="armoire"><span class="ic"></span>L'armoire</button>
+  </nav>
+</div>
+<dialog id="compose" aria-labelledby="ctitle"><form method="dialog" id="cform">
+  <div class="bar"><h2 id="ctitle"></h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="seg" role="radiogroup" aria-label="Quel jour"><label><input type="radio" name="day" value="today" checked><span>Pour aujourd'hui</span></label><label><input type="radio" name="day" value="tomorrow"><span>Pour demain</span></label></div>
+  <p id="occasion" hidden></p>
+  <label class="f">Le mot<input id="fword" maxlength="28" autocomplete="off" enterkeyhint="next"></label>
+  <button type="button" id="idea" class="link">Donne-moi une idée</button>
+  <label class="f">Pourquoi ce mot<textarea id="fnote" rows="3" maxlength="400"></textarea></label>
+  <fieldset><legend>L'ingrédient</legend><div id="farts"></div></fieldset>
+  <label class="f">Posologie<input id="fdose" maxlength="60" autocomplete="off" placeholder="À prendre avant de dormir"></label>
+  <div id="doses" class="chips"></div>
+  <p class="err" id="cerr" role="alert"></p>
+  <button class="main" id="csend">Plier et cacheter</button>
+</form></dialog>
+<dialog id="settings" aria-labelledby="stitle"><div class="bar"><h2 id="stitle">Sur ton téléphone</h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div><div id="sbody"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

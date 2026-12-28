@@ -1,0 +1,19 @@
+name = "petit-remede"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[build]
+command = "node tools/bundle.cjs"
+watch_dir = "public"
+
+[triggers]
+crons = ["0 7 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "petit-remede"
+database_id = "84bea547-252c-4511-81fc-bc44c3302bec"
+
+[vars]
+ORIGIN = "https://petit-remede.tekka-winter.workers.dev"
