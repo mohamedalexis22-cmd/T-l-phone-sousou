@@ -1,7 +1,17 @@
 {%- if page.handle == 'lookbook' or template.name != 'page' -%}
 <section>
   <h1 class="page look-title">{{ section.settings.title }}</h1>
+  {%- comment -%} Les photos des maillots absentes de la liste passent devant (Shopify limite la liste à 50). {%- endcomment -%}
+  {%- capture known -%}|{% for block in section.blocks %}{% if block.settings.image %}{{ block.settings.image | image_url: width: 100 | split: '?' | first | split: '/' | last }}|{% endif %}{% endfor %}{%- endcapture -%}
   <div class="look" data-set>
+    {%- for product in collections.all.products limit: 24 -%}
+      {%- for photo in product.images -%}
+        {%- assign name = photo | image_url: width: 100 | split: '?' | first | split: '/' | last | prepend: '|' | append: '|' -%}
+        {%- unless known contains name -%}
+          <button type="button" data-view="{{ photo | image_url: width: 2000 }}" data-alt="{{ photo.alt | default: product.title | escape }}">{% render 'photo', image: photo, sizes: '34vw' %}</button>
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endfor -%}
     {%- for block in section.blocks -%}
       {%- assign n = forloop.index -%}
       {%- assign fallback = nil -%}{%- if n <= 3 -%}{%- assign fallback = 'look-' | append: n | append: '.jpg' -%}{%- endif -%}
