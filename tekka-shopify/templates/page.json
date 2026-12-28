@@ -257,21 +257,91 @@
           "settings": {
             "image": "shopify://shop_images/tekka-mexico-11.jpg"
           }
+        },
+        "photo_43": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-1.jpg"
+          }
+        },
+        "photo_44": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-5.jpg"
+          }
+        },
+        "photo_45": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-2.jpg"
+          }
+        },
+        "photo_46": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-10.jpg"
+          }
+        },
+        "photo_47": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-9.jpg"
+          }
+        },
+        "photo_48": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-8.jpg"
+          }
+        },
+        "photo_49": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-3.jpg"
+          }
+        },
+        "photo_50": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-6.jpg"
+          }
+        },
+        "photo_51": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-7.jpg"
+          }
+        },
+        "photo_52": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-4.jpg"
+          }
         }
       },
       "block_order": [
+        "photo_43",
+        "photo_44",
+        "photo_45",
         "photo_1",
         "photo_2",
         "photo_3",
         "photo_4",
         "photo_5",
         "photo_6",
+        "photo_46",
+        "photo_47",
+        "photo_48",
         "photo_7",
         "photo_8",
         "photo_9",
         "photo_10",
         "photo_11",
         "photo_12",
+        "photo_49",
+        "photo_50",
+        "photo_51",
+        "photo_52",
         "photo_13",
         "photo_14",
         "photo_15",

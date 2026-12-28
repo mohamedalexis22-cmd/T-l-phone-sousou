@@ -68,6 +68,30 @@
           "settings": {
             "image": "shopify://shop_images/tekka-mexico-11.jpg"
           }
+        },
+        "photo_12": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-4.jpg"
+          }
+        },
+        "photo_13": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-6.jpg"
+          }
+        },
+        "photo_14": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-7.jpg"
+          }
+        },
+        "photo_15": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-romilly-10.jpg"
+          }
         }
       },
       "block_order": [
@@ -81,7 +105,11 @@
         "photo_8",
         "photo_9",
         "photo_10",
-        "photo_11"
+        "photo_11",
+        "photo_12",
+        "photo_13",
+        "photo_14",
+        "photo_15"
       ],
       "settings": {
         "title": "Tekka Winter",
