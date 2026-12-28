@@ -1,0 +1,27 @@
+{%- assign list = section.settings.collection.products | default: collections.all.products -%}
+<section class="page home-shop" id="maillots">
+  <h2>{{ section.settings.title }}</h2>
+  <p class="dim">{{ section.settings.text }}</p>
+  <div class="grid">
+    {%- for product in list limit: 24 -%}
+      <div>
+        {% render 'card', product: product %}
+        {%- if product.available -%}
+          <form class="quick" method="post" action="{{ routes.cart_add_url }}">
+            {%- for v in product.variants -%}
+              <button name="id" value="{{ v.id }}" aria-label="Ajouter au panier : {{ product.title | escape }}{% unless product.has_only_default_variant %}, taille {{ v.title | escape }}{% endunless %}"{% unless v.available %} disabled{% endunless %}>{% if product.has_only_default_variant %}Ajouter{% else %}{{ v.title }}{% endif %}</button>
+            {%- endfor -%}
+            <p class="error" role="alert" hidden></p>
+          </form>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Maillots à acheter", "settings": [
+  { "type": "text", "id": "title", "label": "Titre", "default": "Les maillots" },
+  { "type": "text", "id": "text", "label": "Texte", "default": "Appuie sur ta taille pour l'ajouter au panier." },
+  { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les maillots." }
+], "presets": [{ "name": "Maillots à acheter" }] }
+{% endschema %}

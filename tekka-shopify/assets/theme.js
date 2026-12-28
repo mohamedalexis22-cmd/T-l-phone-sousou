@@ -28,6 +28,20 @@ $('#add')?.addEventListener('submit', async e => {
   btn.disabled = false;
 });
 
+/* ── Achat direct sur l'accueil ── */
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  if (!f.matches('.quick') || !e.submitter) return;
+  e.preventDefault();
+  const btn = e.submitter, err = f.querySelector('.error');
+  btn.disabled = true; err.hidden = true;
+  try {
+    const j = await post(R.add, { items: [{ id: Number(btn.value), quantity: 1 }], sections: 'cart-drawer' });
+    redraw(j.sections['cart-drawer']); drawer.showModal();
+  } catch (x) { err.textContent = x.message; err.hidden = false }
+  btn.disabled = false;
+});
+
 /* ── Photos en grand ── */
 let set = [], at = 0;
 const show = i => { at = (i + set.length) % set.length; const v = $('#viewer-img'); v.src = set[at].dataset.view; v.alt = set[at].dataset.alt };

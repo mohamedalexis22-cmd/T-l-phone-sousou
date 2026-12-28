@@ -191,3 +191,14 @@ aside p{margin:4px 0 16px}
 .gate-main{align-content:center;gap:20px;padding:24px clamp(24px,4vw,64px) 64px}
 .count b{font-size:clamp(56px,6vw,92px)}
 }
+
+/* Achat direct sur l'accueil */
+.home-shop{scroll-margin-top:16px}
+.home-shop h2{font-size:clamp(30px,4vw,52px)}
+.home-shop h2+.dim{margin:10px 0 28px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px;padding-top:12px}
+.quick button{height:46px;padding:0;background:none;color:var(--ink);border:1px solid #5a5a5a;font:inherit;font-weight:700;cursor:pointer}
+.quick button:hover,.quick button:active{background:var(--ink);color:#000;border-color:var(--ink)}
+.quick button:disabled{background:none;color:#777;border-color:var(--line);text-decoration:line-through;cursor:not-allowed}
+.quick .error{grid-column:1/-1;grid-row:2}
+.show .show-set img{height:clamp(340px,62svh,720px)}
