@@ -1,7 +1,10 @@
 {
   "sections": {
     "main_collection": {
-      "type": "main-collection"
+      "type": "main-collection",
+      "settings": {
+        "first": "tekka-romilly-jersey"
+      }
     }
   },
   "order": [

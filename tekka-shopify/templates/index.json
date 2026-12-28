@@ -116,7 +116,8 @@
       "type": "home-shop",
       "settings": {
         "title": "Les maillots",
-        "text": "Appuie sur ta taille pour l'ajouter au panier."
+        "text": "Appuie sur ta taille pour l'ajouter au panier.",
+        "first": "tekka-romilly-jersey"
       }
     }
   },

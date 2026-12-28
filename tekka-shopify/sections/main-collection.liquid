@@ -1,12 +1,20 @@
+{%- assign first = section.settings.first.handle -%}
+{%- assign items = '' -%}
 <section class="page">
   <h1>{% if collection.handle == 'all' %}Shop{% else %}{{ collection.title }}{% endif %}</h1>
   {% paginate collection.products by 24 %}
     <div class="grid{% if collection.products_count == 1 %} solo{% elsif collection.products_count == 2 or collection.products_count == 4 %} duo{% endif %}">
-      {%- for product in collection.products -%}{% render 'card', product: product %}{%- else -%}<p class="dim">Aucun maillot pour l'instant.</p>{%- endfor -%}
+      {%- for product in collection.products -%}
+        {%- capture item -%}{% render 'card', product: product %}{%- endcapture -%}
+        {%- if product.handle == first -%}{%- assign items = item | append: items -%}{%- else -%}{%- assign items = items | append: item -%}{%- endif -%}
+      {%- else -%}<p class="dim">Aucun maillot pour l'instant.</p>{%- endfor -%}
+      {{ items }}
     </div>
     {% if paginate.pages > 1 %}<div class="pager">{{ paginate | default_pagination }}</div>{% endif %}
   {% endpaginate %}
 </section>
 {% schema %}
-{ "name": "Shop", "settings": [] }
+{ "name": "Shop", "settings": [
+  { "type": "product", "id": "first", "label": "Maillot en premier" }
+] }
 {% endschema %}

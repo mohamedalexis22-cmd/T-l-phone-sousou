@@ -1,9 +1,12 @@
 {%- assign list = section.settings.collection.products | default: collections.all.products -%}
+{%- assign first = section.settings.first.handle -%}
+{%- assign items = '' -%}
 <section class="page home-shop" id="maillots">
   <h2>{{ section.settings.title }}</h2>
   <p class="dim">{{ section.settings.text }}</p>
   <div class="grid">
     {%- for product in list limit: 24 -%}
+      {%- capture item -%}
       <div>
         {% render 'card', product: product %}
         {%- if product.available -%}
@@ -15,13 +18,17 @@
           </form>
         {%- endif -%}
       </div>
+      {%- endcapture -%}
+      {%- if product.handle == first -%}{%- assign items = item | append: items -%}{%- else -%}{%- assign items = items | append: item -%}{%- endif -%}
     {%- endfor -%}
+    {{ items }}
   </div>
 </section>
 {% schema %}
 { "name": "Maillots à acheter", "settings": [
   { "type": "text", "id": "title", "label": "Titre", "default": "Les maillots" },
   { "type": "text", "id": "text", "label": "Texte", "default": "Appuie sur ta taille pour l'ajouter au panier." },
-  { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les maillots." }
+  { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les maillots." },
+  { "type": "product", "id": "first", "label": "Maillot en premier" }
 ], "presets": [{ "name": "Maillots à acheter" }] }
 {% endschema %}
