@@ -45,154 +45,214 @@
         "photo_7": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-1.jpg"
+            "image": "shopify://shop_images/tekka-maroc-2.jpg"
           }
         },
         "photo_8": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-8.jpg"
+            "image": "shopify://shop_images/tekka-mexico-1.jpg"
           }
         },
         "photo_9": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-rdc-1.jpg"
+            "image": "shopify://shop_images/tekka-mexico-8.jpg"
           }
         },
         "photo_10": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-duo-3.jpg"
+            "image": "shopify://shop_images/tekka-algerie-2.jpg"
           }
         },
         "photo_11": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-rdc-3.jpg"
+            "image": "shopify://shop_images/tekka-rdc-1.jpg"
           }
         },
         "photo_12": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-brasil-1.jpg"
+            "image": "shopify://shop_images/tekka-duo-3.jpg"
           }
         },
         "photo_13": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-brasil-2.jpg"
+            "image": "shopify://shop_images/tekka-maroc-3.jpg"
           }
         },
         "photo_14": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-brasil-3.jpg"
+            "image": "shopify://shop_images/tekka-rdc-3.jpg"
           }
         },
         "photo_15": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-coree-3.jpg"
+            "image": "shopify://shop_images/tekka-brasil-1.jpg"
           }
         },
         "photo_16": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-rdc-4.jpg"
+            "image": "shopify://shop_images/tekka-algerie-3.jpg"
           }
         },
         "photo_17": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-coree-2.jpg"
+            "image": "shopify://shop_images/tekka-brasil-2.jpg"
           }
         },
         "photo_18": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/look-2.jpg"
+            "image": "shopify://shop_images/tekka-brasil-3.jpg"
           }
         },
         "photo_19": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-9.jpg"
+            "image": "shopify://shop_images/tekka-maroc-4.jpg"
           }
         },
         "photo_20": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-3.jpg"
+            "image": "shopify://shop_images/tekka-coree-3.jpg"
           }
         },
         "photo_21": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-2.jpg"
+            "image": "shopify://shop_images/tekka-rdc-4.jpg"
           }
         },
         "photo_22": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-6.jpg"
+            "image": "shopify://shop_images/tekka-algerie-4.jpg"
           }
         },
         "photo_23": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-4.jpg"
+            "image": "shopify://shop_images/tekka-coree-2.jpg"
           }
         },
         "photo_24": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-duo-2.jpg"
+            "image": "shopify://shop_images/look-2.jpg"
           }
         },
         "photo_25": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-rdc-5.jpg"
+            "image": "shopify://shop_images/tekka-maroc-5.jpg"
           }
         },
         "photo_26": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-brasil-4.jpg"
+            "image": "shopify://shop_images/tekka-mexico-9.jpg"
           }
         },
         "photo_27": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-brasil-5.jpg"
+            "image": "shopify://shop_images/tekka-mexico-3.jpg"
           }
         },
         "photo_28": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-5.jpg"
+            "image": "shopify://shop_images/tekka-algerie-5.jpg"
           }
         },
         "photo_29": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/look-1.jpg"
+            "image": "shopify://shop_images/tekka-mexico-2.jpg"
           }
         },
         "photo_30": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tekka-mexico-10.jpg"
+            "image": "shopify://shop_images/tekka-mexico-6.jpg"
           }
         },
         "photo_31": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/look-3.jpg"
+            "image": "shopify://shop_images/tekka-maroc-6.jpg"
           }
         },
         "photo_32": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-4.jpg"
+          }
+        },
+        "photo_33": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-duo-2.jpg"
+          }
+        },
+        "photo_34": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-algerie-6.jpg"
+          }
+        },
+        "photo_35": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-rdc-5.jpg"
+          }
+        },
+        "photo_36": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-brasil-4.jpg"
+          }
+        },
+        "photo_37": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-brasil-5.jpg"
+          }
+        },
+        "photo_38": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-5.jpg"
+          }
+        },
+        "photo_39": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/look-1.jpg"
+          }
+        },
+        "photo_40": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tekka-mexico-10.jpg"
+          }
+        },
+        "photo_41": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/look-3.jpg"
+          }
+        },
+        "photo_42": {
           "type": "photo",
           "settings": {
             "image": "shopify://shop_images/tekka-mexico-11.jpg"
@@ -231,7 +291,17 @@
         "photo_29",
         "photo_30",
         "photo_31",
-        "photo_32"
+        "photo_32",
+        "photo_33",
+        "photo_34",
+        "photo_35",
+        "photo_36",
+        "photo_37",
+        "photo_38",
+        "photo_39",
+        "photo_40",
+        "photo_41",
+        "photo_42"
       ],
       "settings": {
         "title": "Lookbook"
