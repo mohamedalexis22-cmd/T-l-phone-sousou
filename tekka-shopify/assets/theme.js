@@ -22,7 +22,9 @@ $('#add')?.addEventListener('submit', async e => {
   const f = e.target, btn = f.querySelector('.btn'), err = f.querySelector('.error');
   btn.disabled = true; err.hidden = true;
   try {
-    const j = await post(R.add, { items: [{ id: Number(new FormData(f).get('id')), quantity: 1 }], sections: 'cart-drawer' });
+    const d = new FormData(f), properties = {};
+    for (const [k, v] of d) { const m = k.match(/^properties\[(.+)\]$/); if (m && v.trim()) properties[m[1]] = v.trim().toUpperCase() }
+    const j = await post(R.add, { items: [{ id: Number(d.get('id')), quantity: 1, properties }], sections: 'cart-drawer' });
     redraw(j.sections['cart-drawer']); drawer.showModal();
   } catch (x) { err.textContent = x.message; err.hidden = false }
   btn.disabled = false;

@@ -24,6 +24,13 @@
           </div>
         </fieldset>
       {%- endif -%}
+      <fieldset class="print">
+        <legend>Flocage au dos <span class="dim">gratuit, si tu veux</span></legend>
+        <div>
+          <label>Nom<input name="properties[Nom au dos]" maxlength="12" pattern="[\p{L} '.\-]*" title="12 lettres maximum" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <label>Numéro<input name="properties[Numéro]" maxlength="2" pattern="[0-9]*" title="Un numéro de 0 à 99" inputmode="numeric" autocomplete="off"></label>
+        </div>
+      </fieldset>
       <button class="btn wide"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Ajouter au panier{% else %}Épuisé{% endif %}</button>
       <p class="error" role="alert"{% unless form.errors %} hidden{% endunless %}>{{ form.errors | default_errors }}</p>
     {% endform %}

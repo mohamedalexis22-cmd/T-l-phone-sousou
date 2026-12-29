@@ -4,6 +4,7 @@
     <div>
       <a href="{{ item.url }}"><b>{{ item.product.title }}</b></a>
       {% unless item.product.has_only_default_variant %}<br><span class="dim">Taille {{ item.variant.title }}</span>{% endunless %}
+      {%- for p in item.properties -%}{%- assign hidden = p.first | slice: 0 -%}{%- if p.last != blank and hidden != '_' -%}<br><span class="dim">{{ p.first }} : {{ p.last | escape }}</span>{%- endif -%}{%- endfor -%}
       <div class="qty">
         <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Retirer un article">−</a>
         <span>{{ item.quantity }}</span>

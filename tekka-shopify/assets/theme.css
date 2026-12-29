@@ -136,6 +136,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#0f0f0f;
 /* Shopify */
 .qty a{display:grid;place-items:center;text-decoration:none}
 .buy{display:grid;gap:22px}.buy .btn:disabled{background:#1a1a1a;color:#a5a29b;border-color:var(--line);cursor:not-allowed}
+.print div{display:grid;grid-template-columns:1fr 96px;gap:10px}.print label{display:grid;gap:6px;font-weight:600}.print input{text-transform:uppercase}.print legend .dim{font-weight:400}
 .rte>*+*{margin-top:14px}.rte ul{padding-left:18px}.text{max-width:760px}.text h1{margin-bottom:24px}
 .error{color:#ff9a8a}.ok{color:var(--sand);font-weight:700}
 .look-title.page{max-width:none;padding-bottom:20px}
