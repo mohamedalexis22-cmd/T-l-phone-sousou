@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nos pronos Troyes</title>
+<meta name="claude:search" content="Tableau de pronostics à deux pour un live Twitch sur l'étape de Troyes d'un tournoi de futsal : les 24 matchs de poule avec un choix 1, N ou 2 pour chaque animateur, puis des catégories comme équipe surprise, équipe qui va flop, champion, meilleur joueur et meilleur match. Mode préparation pour remplir hors écran, puis révélation en direct. Bleu nuit et givre.">
+<style>
+@font-face{font-family:'Tekka Display';src:url('assets/tekka-display.woff') format('woff');font-weight:400 900}
+@font-face{font-family:'Tekka Text';src:url('assets/tekka-text.woff') format('woff');font-weight:400 500}
+@font-face{font-family:'Tekka Text';src:url('assets/tekka-text-bold.woff') format('woff');font-weight:600 900}
+:root{--ice:#a7eaff;--ink:#f5fbff;--dim:#a7d8f7;--red:#e3263c;--vio:#9146ff;--card:linear-gradient(125deg,rgba(8,44,106,.92),rgba(2,12,37,.96));--line:rgba(150,220,255,.3);--hd:'Tekka Display','Arial Narrow',Arial,sans-serif;--ui:'Tekka Text','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#020619;color:var(--ink);font-family:var(--ui)}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;padding:40px 70px;
+  background:radial-gradient(ellipse 44% 65% at 92% 40%,rgba(0,148,255,.3),transparent 78%),radial-gradient(ellipse 44% 65% at 8% 40%,rgba(0,148,255,.3),transparent 78%),radial-gradient(ellipse 100% 70% at 50% -18%,#1073c2,#061841 46%,#020619 85%)}
+header{display:flex;align-items:center;gap:22px}
+header img{height:64px}
+header h1{font:700 64px/1 var(--hd);letter-spacing:2px;text-transform:uppercase;text-shadow:0 0 26px rgba(90,200,255,.45)}
+header h1 em{font-style:normal;color:var(--ice)}
+.sp{flex:1}
+.btn{min-height:44px;padding:8px 16px;font:700 16px var(--ui);letter-spacing:1px;color:#fff;background:#0b2148;border:1px solid #38639a;cursor:pointer}
+.btn:hover{border-color:var(--ice)}.btn.on{background:var(--ice);color:#020619;border-color:var(--ice)}
+.btn.live{background:var(--red);border-color:var(--red)}
+.hosts{display:flex;gap:10px;margin-top:16px;align-items:center}
+.hosts label{font:700 14px var(--ui);letter-spacing:3px;color:var(--dim);text-transform:uppercase}
+.hosts input{width:220px;padding:6px 10px;font:700 26px var(--hd);text-transform:uppercase;color:#fff;background:rgba(4,22,58,.8);border:1px solid var(--line)}
+.hosts .a{border-left:5px solid var(--ice)}.hosts .b{border-left:5px solid var(--vio)}
+.tag{margin-left:auto;font:700 15px var(--ui);letter-spacing:2px;color:var(--dim)}
+/* matchs */
+.mg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+.m{position:relative;padding:10px 10px 8px;background:var(--card);border:1px solid var(--line)}
+.m.dis{border-color:#ffd23f;box-shadow:0 0 0 1px #ffd23f inset}
+.m .no{position:absolute;left:8px;top:6px;font:700 12px var(--ui);color:var(--dim)}
+.m .w{position:absolute;right:8px;top:6px;font:700 10px var(--ui);letter-spacing:1px;background:var(--red);padding:1px 6px}
+.m .c{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;margin-top:12px;text-align:center}
+.m img{width:44px;height:50px;object-fit:contain;margin:0 auto;display:block}
+.m .c b{display:block;font:700 18px var(--hd);text-transform:uppercase;margin-top:2px}
+.m .vs{font:700 14px var(--hd);color:var(--ice)}
+.pk{display:grid;grid-template-columns:78px repeat(3,1fr);gap:4px;margin-top:8px;align-items:center}
+.pk span{font:700 11px var(--ui);letter-spacing:0;color:var(--dim);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk.a span{border-left:3px solid var(--ice);padding-left:4px}.pk.b span{border-left:3px solid var(--vio);padding-left:4px}
+.o{min-height:30px;font:700 16px var(--hd);color:#cfe6fb;background:rgba(4,22,58,.9);border:1px solid rgba(150,220,255,.2);cursor:pointer}
+.pk.a .o.on{background:var(--ice);color:#020619;border-color:var(--ice)}
+.pk.b .o.on{background:var(--vio);color:#fff;border-color:var(--vio)}
+.o.q{color:transparent;background:repeating-linear-gradient(135deg,rgba(4,22,58,.9) 0 8px,rgba(12,44,96,.9) 8px 16px)}
+.legend{margin-top:12px;font:600 15px var(--ui);color:var(--dim)}
+.legend b{color:#ffd23f}
+.sum{display:flex;gap:14px;margin-top:10px}
+.sum div{padding:8px 16px;background:var(--card);border:1px solid var(--line);font:700 22px var(--hd)}
+.sum span{font:700 13px var(--ui);letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-right:8px}
+/* catégories */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.cat{display:grid;grid-template-columns:220px 1fr 1fr auto;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ice);min-height:120px}
+.cat .h{font:700 30px/1.02 var(--hd);text-transform:uppercase}
+.cat .h small{display:block;margin-top:4px;font:600 13px var(--ui);letter-spacing:0;text-transform:none;color:var(--dim)}
+.ans{display:flex;align-items:center;gap:10px;height:92px;padding:8px 12px;background:rgba(4,22,58,.9);border:1px solid rgba(150,220,255,.2);cursor:pointer;overflow:hidden}
+.ans.a{border-top:3px solid var(--ice)}.ans.b{border-top:3px solid var(--vio)}
+.ans .who{font:700 11px var(--ui);letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.ans .v{font:700 28px/1 var(--hd);text-transform:uppercase}
+.ans img{width:56px;height:62px;object-fit:contain;flex:none}
+.ans .mi{display:flex;align-items:center;gap:4px}.ans .mi img{width:40px;height:44px}
+.ans input{width:100%;min-width:0;padding:4px 6px;font:700 26px var(--hd);text-transform:uppercase;color:#fff;background:transparent;border:1px solid var(--line)}
+.ans.hid{background:repeating-linear-gradient(135deg,rgba(4,22,58,.9) 0 12px,rgba(12,44,96,.9) 12px 24px);cursor:default}
+.ans.hid *{visibility:hidden}
+.ans.flip{animation:flip .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+.ans.same{box-shadow:0 0 0 2px #3ddc84 inset}
+.rv{min-width:110px}
+/* sélecteur */
+.pick{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(2,6,25,.82)}
+.pick.on{display:flex}
+.pbox{width:1500px;padding:24px 28px;background:#071a44;border:2px solid var(--ice)}
+.pbox h3{font:700 34px var(--hd);text-transform:uppercase;margin-bottom:14px}
+.pbox .tg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.pbox .mgl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pbox button{display:flex;align-items:center;gap:10px;justify-content:center;min-height:70px;padding:6px 10px;font:700 22px var(--hd);text-transform:uppercase;color:#fff;background:#0b2148;border:1px solid #38639a;cursor:pointer}
+.pbox button:hover{border-color:var(--ice)}
+.pbox img{width:46px;height:52px;object-fit:contain}
+.pbox .mgl img{width:32px;height:36px}
+.pbox .x{margin-top:14px;display:flex;gap:10px;justify-content:flex-end}
+.view{display:none}.view.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.view.on,.ans.flip{animation:none}}
+</style></head>
+<body>
+<div class="stage" id="st">
+  <header><img src="assets/logo_winter.png" alt="Tekka Winter"><h1 id="ttl"></h1><span class="sp"></span>
+    <button class="btn" data-tab="matchs">Les 24 matchs</button><button class="btn" data-tab="cats">Nos pronos</button><button class="btn" id="mode"></button></header>
+  <div class="hosts"><label>Animateurs</label><input class="a" id="na" aria-label="Animateur 1"><input class="b" id="nb" aria-label="Animateur 2"><span class="tag" id="tag"></span></div>
+  <div class="view" id="v-matchs"></div>
+  <div class="view" id="v-cats"></div>
+  <div class="pick" id="pick"><div class="pbox" id="pbox"></div></div>
+</div>
+<script>
+{
+  const TEAMS = [['Panama','PAN','pa'],['Norvège','NOR','no'],['Chine','CHN','cn'],['Brésil','BRA','br'],['Maroc','MAR','ma'],['Algérie','ALG','dz'],['Canada','CAN','ca'],['Suède','SUE','se'],['Corée du Sud','COR','kr'],['Portugal','POR','pt'],['France','FRA','fr'],['Tekka','TEK','tk']].map(([nom,ab,c])=>({nom,ab,img:`assets/crests/${c}.webp`}));
+  const T = n => TEAMS.find(t => t.nom === n);
+  const MATCHS = [['Panama','Suède'],['Panama','Maroc'],['Panama','Chine'],['Panama','Canada'],['Norvège','Suède'],['Norvège','Maroc'],['Norvège','Canada'],['Norvège','Tekka'],['Chine','Suède'],['Chine','Maroc'],['Chine','Corée du Sud'],['Brésil','Suède'],['Brésil','Portugal'],['Brésil','Algérie'],['Brésil','France'],['Maroc','Tekka'],['Algérie','Canada'],['Algérie','Tekka'],['Algérie','France'],['Canada','Corée du Sud'],['Corée du Sud','Portugal'],['Corée du Sud','France'],['Portugal','Tekka'],['Portugal','France']];
+  const WATCH = ['Brésil|France','Brésil|Algérie','Norvège|Tekka','Chine|Corée du Sud','Panama|Maroc'];
+  const CATS = [
+    ['surprise', 'Équipe surprise', 'Celle qu’on n’attend pas', 'team'],
+    ['flop', 'Équipe qui va flop', 'Favorite… sur le papier', 'team'],
+    ['decoit', 'La plus décevante', 'Celle qui va nous décevoir', 'team'],
+    ['nulle', 'La plus nulle', 'La lanterne rouge', 'team'],
+    ['nuls', 'Roi du match nul', 'Celle qui fera le plus de nuls', 'team'],
+    ['champion', 'Notre champion', 'Champion de Troyes', 'team'],
+    ['joueur', 'Meilleur joueur', 'Tape son nom', 'text'],
+    ['match', 'Meilleur match', 'Le match à ne pas rater', 'match'],
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const img = t => `<img src="${t.img}" alt="Écusson ${esc(t.nom)}">`;
+  const KEY = 'tekkaPronosTroyes';
+  let S = { na: 'Tekka', nb: 'Mossès', live: false, m: {}, c: {}, rm: {}, rc: {}, tab: 'matchs' };
+  try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || 'null') || {}) } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} };
+  const $ = id => document.getElementById(id);
+  let flipNow = null;
+
+  // ---------- les 24 matchs : 1 / N / 2 pour chaque animateur
+  function drawMatchs() {
+    const vis = i => !S.live || S.rm[i] || S.rm.all;
+    const lab = ['1', 'N', '2'];
+    let same = 0, diff = 0, full = 0;
+    $('v-matchs').innerHTML = `<div class="mg">${MATCHS.map(([x, y], i) => {
+      const p = S.m[i] || {}, show = vis(i), A = T(x), B = T(y), w = WATCH.includes(x + '|' + y);
+      if (p.a !== undefined && p.b !== undefined) { full++; p.a === p.b ? same++ : diff++ }
+      const row = k => `<div class="pk ${k}"><span>${esc(k === 'a' ? S.na : S.nb)}</span>${lab.map(l => `<button class="o${p[k] === l && show ? ' on' : ''}${show ? '' : ' q'}" data-m="${i}|${k}|${l}">${l}</button>`).join('')}</div>`;
+      return `<div class="m${show && p.a && p.b && p.a !== p.b ? ' dis' : ''}" data-rev="${i}"><span class="no">n°${i + 1}</span>${w ? '<span class="w">À SURVEILLER</span>' : ''}
+        <div class="c"><div>${img(A)}<b>${esc(A.ab)}</b></div><span class="vs">VS</span><div>${img(B)}<b>${esc(B.ab)}</b></div></div>${row('a')}${row('b')}</div>` }).join('')}</div>
+      <div class="sum"><div><span>D’accord</span>${S.live && !S.rm.all ? '?' : same}</div><div><span>Pas d’accord</span>${S.live && !S.rm.all ? '?' : diff}</div><div><span>Remplis</span>${full} / 24</div>
+      ${S.live ? `<button class="btn on" id="revall">${S.rm.all ? 'Tout masquer' : 'Tout révéler'}</button>` : ''}</div>
+      <div class="legend">1 = victoire de l’équipe de gauche · N = match nul · 2 = victoire de l’équipe de droite. <b>Cadre jaune</b> = vous n’êtes pas d’accord. ${S.live ? 'En direct : clique sur le numéro d’un match pour le révéler.' : 'Préparation : remplissez sans montrer l’écran, puis passez « En direct ».'}</div>`;
+  }
+  // ---------- catégories
+  function ansHTML(c, k) {
+    const v = (S.c[c[0]] || {})[k], hid = S.live && !S.rc[c[0]] && !S.rc.all;
+    let inner = `<div><div class="who">${esc(k === 'a' ? S.na : S.nb)}</div><div class="v" style="color:var(--dim)">${S.live ? '—' : 'Choisir'}</div></div>`;
+    if (c[3] === 'text') inner = `<div style="flex:1;min-width:0"><div class="who">${esc(k === 'a' ? S.na : S.nb)}</div>${S.live ? `<div class="v">${esc(v || '—')}</div>` : `<input data-txt="${c[0]}|${k}" value="${esc(v || '')}" placeholder="Nom du joueur" aria-label="Meilleur joueur">`}</div>`;
+    else if (v !== undefined && v !== null && v !== '') {
+      if (c[3] === 'team') { const t = T(v); inner = `${img(t)}<div><div class="who">${esc(k === 'a' ? S.na : S.nb)}</div><div class="v">${esc(t.nom)}</div></div>` }
+      else { const [x, y] = MATCHS[v]; inner = `<div class="mi">${img(T(x))}${img(T(y))}</div><div><div class="who">${esc(k === 'a' ? S.na : S.nb)} · match n°${+v + 1}</div><div class="v" style="font-size:22px">${esc(x)} – ${esc(y)}</div></div>` }
+    }
+    const other = (S.c[c[0]] || {})[k === 'a' ? 'b' : 'a'], same = !hid && v !== undefined && v !== '' && String(v).toLowerCase() === String(other || '').toLowerCase();
+    return `<div class="ans ${k}${hid ? ' hid' : ''}${same ? ' same' : ''}${flipNow === c[0] ? ' flip' : ''}" ${c[3] !== 'text' && !S.live ? `data-pick="${c[0]}|${k}"` : ''}>${inner}</div>`;
+  }
+  function drawCats() {
+    $('v-cats').innerHTML = `<div class="cg">${CATS.map(c => `<div class="cat"><div class="h">${c[1]}<small>${c[2]}</small></div>${ansHTML(c, 'a')}${ansHTML(c, 'b')}
+      ${S.live ? `<button class="btn rv${S.rc[c[0]] || S.rc.all ? '' : ' live'}" data-rc="${c[0]}">${S.rc[c[0]] || S.rc.all ? 'Révélé' : 'Révéler'}</button>` : '<span></span>'}</div>`).join('')}</div>
+      <div class="sum">${S.live ? `<button class="btn on" id="rcall">${S.rc.all ? 'Tout masquer' : 'Tout révéler'}</button>` : ''}</div>
+      <div class="legend">${S.live ? 'En direct : « Révéler » montre les deux réponses d’une catégorie. Contour vert = même réponse.' : 'Préparation : clique sur une case pour choisir, ou tape le nom du meilleur joueur. Remplissez sans montrer l’écran, puis passez « En direct ».'}</div>`;
+    flipNow = null;
+  }
+  function draw() {
+    $('ttl').innerHTML = S.tab === 'cats' ? 'Nos <em>pronos</em> · Troyes' : 'Nos pronos · <em>les 24 matchs</em>';
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
+    $('v-matchs').classList.toggle('on', S.tab === 'matchs'); $('v-cats').classList.toggle('on', S.tab === 'cats');
+    $('mode').textContent = S.live ? '● En direct' : 'Préparation'; $('mode').className = 'btn' + (S.live ? ' live' : '');
+    $('tag').textContent = S.live ? 'Réponses cachées jusqu’à la révélation' : 'Mode préparation : ne pas montrer cet écran';
+    $('na').value = S.na; $('nb').value = S.nb;
+    S.tab === 'cats' ? drawCats() : drawMatchs();
+    if (location.hash.slice(1) !== S.tab) history.replaceState(null, '', '#' + S.tab);
+  }
+  // ---------- sélecteur d'équipe ou de match
+  let target = null;
+  function openPick(cat, k) {
+    target = [cat, k]; const c = CATS.find(x => x[0] === cat);
+    $('pbox').innerHTML = `<h3>${c[1]} · ${esc(k === 'a' ? S.na : S.nb)}</h3>` + (c[3] === 'team'
+      ? `<div class="tg">${TEAMS.map(t => `<button data-val="${esc(t.nom)}">${img(t)}${esc(t.nom)}</button>`).join('')}</div>`
+      : `<div class="mgl">${MATCHS.map(([x, y], i) => `<button data-val="${i}">${img(T(x))}${esc(T(x).ab)} – ${esc(T(y).ab)}${img(T(y))}</button>`).join('')}</div>`)
+      + `<div class="x"><button class="btn" data-val="">Effacer</button><button class="btn" id="pclose">Fermer</button></div>`;
+    $('pick').classList.add('on');
+  }
+  $('pick').addEventListener('click', e => {
+    const b = e.target.closest('[data-val]');
+    if (b && target) { const [cat, k] = target; S.c[cat] = S.c[cat] || {}; S.c[cat][k] = b.dataset.val === '' ? '' : (CATS.find(x => x[0] === cat)[3] === 'match' ? +b.dataset.val : b.dataset.val); save() }
+    if (b || e.target.id === 'pclose' || e.target === $('pick')) { $('pick').classList.remove('on'); target = null; draw() }
+  });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]'); if (t) { S.tab = t.dataset.tab; save(); return draw() }
+    if (e.target.id === 'mode') { S.live = !S.live; if (!S.live) { S.rm = {}; S.rc = {} } save(); return draw() }
+    if (e.target.id === 'revall') { S.rm = S.rm.all ? {} : { all: 1 }; save(); return draw() }
+    if (e.target.id === 'rcall') { S.rc = S.rc.all ? {} : { all: 1 }; save(); return draw() }
+    const o = e.target.closest('[data-m]');
+    if (o) { if (S.live) return; const [i, k, l] = o.dataset.m.split('|'); S.m[i] = S.m[i] || {}; S.m[i][k] = S.m[i][k] === l ? undefined : l; save(); return draw() }
+    const rv = e.target.closest('.m .no'); if (rv && S.live) { const i = rv.closest('[data-rev]').dataset.rev; S.rm[i] = !S.rm[i]; save(); return draw() }
+    const rc = e.target.closest('[data-rc]'); if (rc) { const k = rc.dataset.rc; S.rc[k] = !S.rc[k]; if (S.rc[k]) flipNow = k; save(); return draw() }
+    const p = e.target.closest('[data-pick]'); if (p) { const [c, k] = p.dataset.pick.split('|'); openPick(c, k) }
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'na' || e.target.id === 'nb') { S[e.target.id] = e.target.value; save(); return }
+    const d = e.target.dataset.txt; if (d) { const [c, k] = d.split('|'); S.c[c] = S.c[c] || {}; S.c[c][k] = e.target.value; save() }
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'na' || e.target.id === 'nb') draw() });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { $('pick').classList.remove('on'); target = null } });
+  const h = location.hash.slice(1); if (h === 'matchs' || h === 'cats') S.tab = h;
+  addEventListener('hashchange', () => { const x = location.hash.slice(1); if ((x === 'matchs' || x === 'cats') && x !== S.tab) { S.tab = x; draw() } });
+  const st = $('st'), fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); st.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})` };
+  addEventListener('resize', fit); fit(); draw();
+}
+</script>
+</body></html>
