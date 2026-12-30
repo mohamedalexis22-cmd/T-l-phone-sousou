@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Troyes : présentation</title>
+<meta name="claude:search" content="Écrans à montrer pendant un live Twitch de présentation d'un tournoi de futsal à Troyes : question d'ouverture, retour sur l'étape précédente, format, les 12 équipes et leurs adversaires, les matchs à surveiller, un tableau de pronostics à remplir à deux puis à révéler, et l'écran de fin. Style bleu nuit et givre, défilement au clavier.">
+<style>
+@font-face{font-family:'Tekka Display';src:url('assets/tekka-display.woff') format('woff');font-weight:400 900}
+@font-face{font-family:'Tekka Text';src:url('assets/tekka-text.woff') format('woff');font-weight:400 500}
+@font-face{font-family:'Tekka Text';src:url('assets/tekka-text-bold.woff') format('woff');font-weight:600 900}
+:root{--ice:#a7eaff;--ice2:#dff4ff;--red:#e3263c;--ink:#f5fbff;--dim:#a7d8f7;--card:linear-gradient(125deg,rgba(8,44,106,.92),rgba(2,12,37,.96));--line:rgba(150,220,255,.35);--hd:'Tekka Display','Arial Narrow',Arial,sans-serif;--ui:'Tekka Text','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#020619;color:var(--ink);font-family:var(--ui)}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:radial-gradient(ellipse 44% 65% at 92% 40%,rgba(0,148,255,.35),transparent 78%),radial-gradient(ellipse 44% 65% at 8% 40%,rgba(0,148,255,.35),transparent 78%),radial-gradient(ellipse 100% 70% at 50% -18%,#1073c2,#061841 46%,#020619 85%)}
+.snow{position:absolute;inset:0;pointer-events:none}
+.slide{position:absolute;inset:0;display:none;padding:70px 110px}
+.slide.on{display:block;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.top{display:flex;align-items:center;gap:22px}
+.top img{height:70px}
+.top .k{font:700 18px var(--ui);letter-spacing:6px;color:var(--dim);text-transform:uppercase}
+.sec{display:inline-block;margin-top:34px;padding:6px 16px;background:var(--red);font:700 18px var(--ui);letter-spacing:4px;text-transform:uppercase}
+h1{font:700 110px/.95 var(--hd);letter-spacing:2px;text-transform:uppercase;margin-top:18px;text-shadow:0 0 30px rgba(90,200,255,.45)}
+h1 em,h2 em{font-style:normal;color:var(--ice)}
+h2{font:700 76px/1 var(--hd);letter-spacing:2px;text-transform:uppercase;margin-top:16px}
+.lead{font:600 30px/1.35 var(--ui);color:var(--ice2);margin-top:22px;max-width:1300px}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.pt{padding:26px 30px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ice);font:700 38px/1.1 var(--hd);letter-spacing:1px;text-transform:uppercase}
+.pt small{display:block;margin-top:10px;font:600 20px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--dim)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.num{padding:24px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ice);text-align:center}
+.num b{display:block;font:700 110px/1 var(--hd);color:#fff;text-shadow:0 0 24px rgba(120,220,255,.5)}
+.num span{font:700 20px var(--ui);letter-spacing:4px;color:var(--dim);text-transform:uppercase}
+.path{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:center;margin-top:26px}
+.step{padding:22px 26px;background:var(--card);border:1px solid var(--line);min-height:150px}
+.step .d{font:700 18px var(--ui);letter-spacing:4px;color:var(--ice);text-transform:uppercase}
+.step .t{font:700 40px/1.05 var(--hd);text-transform:uppercase;margin-top:8px}
+.step .s{font:600 19px/1.3 var(--ui);color:var(--dim);margin-top:6px}
+.step.gold{border:2px solid var(--ice);box-shadow:0 0 40px rgba(120,220,255,.3)}
+.arrow{text-align:center;font:700 50px var(--hd);color:var(--ice)}
+.tw{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:12px 22px;background:#9146ff;font:700 30px var(--hd);letter-spacing:1px}
+.tw svg{width:34px;height:34px}
+.hook{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
+.hook img{height:150px;margin-bottom:30px}
+.hook .q{font:700 120px/1 var(--hd);text-transform:uppercase;max-width:1650px;text-shadow:0 0 40px rgba(90,200,255,.5)}
+.hook .q em{font-style:normal;color:var(--ice)}
+.hook .s{margin-top:34px;font:700 24px var(--ui);letter-spacing:6px;color:var(--dim);text-transform:uppercase}
+.crest{display:block;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(0,0,0,.5))}
+.grid12{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:40px}
+.g{padding:20px 10px;background:var(--card);border:1px solid var(--line);text-align:center;cursor:pointer}
+.g:hover{border-color:var(--ice)}
+.g img{width:110px;height:120px;margin:0 auto}
+.g b{display:block;margin-top:12px;font:700 30px var(--hd);text-transform:uppercase}
+.team{display:grid;grid-template-columns:640px 1fr;gap:60px;margin-top:20px;height:820px}
+.tl{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tl .ab{font:700 230px/.8 var(--hd);color:rgba(167,234,255,.12);letter-spacing:6px;position:absolute;left:120px;top:150px;pointer-events:none}
+.tl img{width:380px;height:420px;position:relative}
+.tl .nm{position:relative;font:700 96px/1 var(--hd);text-transform:uppercase;margin-top:18px;text-shadow:0 0 30px rgba(90,200,255,.45)}
+.tl .ct{position:relative;margin-top:10px;font:700 20px var(--ui);letter-spacing:5px;color:var(--dim);text-transform:uppercase}
+.tr{display:flex;flex-direction:column;justify-content:center}
+.tr h3{font:700 22px var(--ui);letter-spacing:6px;color:var(--ice);text-transform:uppercase;margin-bottom:14px}
+.opp{display:grid;grid-template-columns:110px 70px 1fr;align-items:center;gap:18px;height:96px;margin-bottom:12px;padding:0 24px;background:var(--card);border:1px solid var(--line)}
+.opp .n{font:700 16px var(--ui);letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.opp .n b{display:block;font:700 34px var(--hd);color:#fff;letter-spacing:1px}
+.opp img{width:62px;height:70px}
+.opp .o{font:700 46px var(--hd);text-transform:uppercase}
+.watch-tag{display:inline-block;margin-left:12px;padding:2px 10px;background:var(--red);font:700 14px var(--ui);letter-spacing:2px;vertical-align:middle}
+.avis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.av{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:rgba(4,22,58,.85);border:1px dashed var(--line);cursor:pointer;user-select:none}
+.av .h{font:700 20px var(--ui);letter-spacing:3px;color:var(--dim);text-transform:uppercase}
+.av .v{font:700 34px var(--hd);text-transform:uppercase;color:#fff}
+.av.q{border:2px solid #3ddc84}.av.q .v{color:#7dffb0}
+.av.m{border:2px solid #ffd23f}.av.m .v{color:#ffe27a}
+.av.e{border:2px solid var(--red)}.av.e .v{color:#ff6b7b}
+.duels{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.du{padding:26px 14px 22px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);text-align:center}
+.du .c{display:flex;justify-content:center;align-items:center;gap:10px}
+.du img{width:96px;height:106px}
+.du .vs{font:700 30px var(--hd);color:var(--ice)}
+.du b{display:block;margin-top:14px;font:700 30px/1.1 var(--hd);text-transform:uppercase}
+.du small{display:block;margin-top:8px;font:700 15px var(--ui);letter-spacing:3px;color:var(--dim);text-transform:uppercase}
+.bonus{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:40px;margin-top:34px;padding:26px 40px;background:linear-gradient(110deg,rgba(145,70,255,.35),rgba(2,12,37,.9));border:2px solid #9146ff}
+.bonus .c{display:flex;align-items:center;gap:16px}
+.bonus img{width:100px;height:110px}
+.bonus .vs{font:700 34px var(--hd);color:#c49bff}
+.bonus .t{font:700 50px/1.05 var(--hd);text-transform:uppercase}
+.bonus .t small{display:block;margin-top:8px;font:700 20px var(--ui);letter-spacing:3px;color:#d9c4ff}
+/* pronostics */
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:18px}
+.col{padding:18px 22px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ice)}
+.col.b{border-top-color:#9146ff}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ch input{flex:1;min-width:0;padding:6px 10px;font:700 30px var(--hd);text-transform:uppercase;color:#fff;background:transparent;border:1px solid transparent}
+.ch input:focus{border-color:var(--line);outline:none}
+.btn{padding:8px 14px;min-height:40px;font:700 15px var(--ui);letter-spacing:1px;color:#fff;background:#0b2148;border:1px solid #38639a;cursor:pointer}
+.btn:hover{border-color:var(--ice)}.btn.on{background:var(--ice);color:#020619;border-color:var(--ice)}
+.rk{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:6px}
+.r{display:grid;grid-template-columns:34px 40px 1fr;align-items:center;gap:8px;height:46px;padding:0 10px;background:rgba(4,22,58,.85);border:1px solid rgba(150,220,255,.15);font:700 24px var(--hd);text-transform:uppercase;cursor:pointer}
+.r .i{font:700 18px var(--ui);color:var(--dim)}
+.r img{width:34px;height:38px}
+.r.q{border-left:4px solid #3ddc84}.r.e{border-left:4px solid var(--red);opacity:.85}
+.r.empty{color:rgba(167,216,247,.35);cursor:default}
+.r.hid span,.r.hid img{visibility:hidden}.r.hid{background:repeating-linear-gradient(135deg,rgba(4,22,58,.9) 0 12px,rgba(10,40,90,.9) 12px 24px)}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pool .btn{display:flex;align-items:center;gap:6px;padding:4px 10px}
+.pool img{width:24px;height:28px}
+.ex{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.x{padding:8px 10px;background:rgba(4,22,58,.85);border:1px solid rgba(150,220,255,.15);cursor:pointer;min-height:84px}
+.x .h{font:700 13px var(--ui);letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.x .v{margin-top:4px;font:700 24px/1.05 var(--hd);text-transform:uppercase;color:#fff}
+.x.hid .v{visibility:hidden}
+.x.sel{border-color:var(--ice);box-shadow:0 0 0 2px var(--ice) inset}
+.hint{margin-top:8px;font:600 15px var(--ui);color:var(--dim)}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
+.end img{height:160px}
+.end .d{display:flex;gap:24px;margin-top:40px}
+.end .d div{padding:22px 40px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ice)}
+.end .d b{display:block;font:700 70px/1 var(--hd)}
+.end .d span{font:700 20px var(--ui);letter-spacing:4px;color:var(--dim);text-transform:uppercase}
+/* navigation (hors image utile) */
+.nav{position:fixed;right:14px;bottom:12px;z-index:9;display:flex;align-items:center;gap:8px;font:600 13px var(--ui);color:var(--dim);opacity:.25;transition:opacity .3s}
+.nav:hover{opacity:1}
+.nav button{width:40px;height:40px;font:700 18px var(--ui);color:#fff;background:#0b2148;border:1px solid #38639a;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.slide.on{animation:none}}
+</style></head>
+<body>
+<div class="stage" id="st"><canvas class="snow" id="snow" width="1920" height="1080"></canvas><div id="slides"></div></div>
+<div class="nav"><button id="prev" aria-label="Écran précédent">‹</button><span id="cnt"></span><button id="next" aria-label="Écran suivant">›</button></div>
+<script>
+{
+  // ---------- données Troyes (équipes et 24 matchs officiels, dans l'ordre du jour)
+  const TEAMS = [['Panama','PAN','pa'],['Norvège','NOR','no'],['Chine','CHN','cn'],['Brésil','BRA','br'],['Maroc','MAR','ma'],['Algérie','ALG','dz'],['Canada','CAN','ca'],['Suède','SUE','se'],['Corée du Sud','COR','kr'],['Portugal','POR','pt'],['France','FRA','fr'],['Tekka','TEK','tk']].map(([nom,ab,c])=>({nom,ab,img:`assets/crests/${c}.webp`}));
+  const T = n => TEAMS.find(t => t.nom === n);
+  const MATCHS = [['Panama','Suède'],['Panama','Maroc'],['Panama','Chine'],['Panama','Canada'],['Norvège','Suède'],['Norvège','Maroc'],['Norvège','Canada'],['Norvège','Tekka'],['Chine','Suède'],['Chine','Maroc'],['Chine','Corée du Sud'],['Brésil','Suède'],['Brésil','Portugal'],['Brésil','Algérie'],['Brésil','France'],['Maroc','Tekka'],['Algérie','Canada'],['Algérie','Tekka'],['Algérie','France'],['Canada','Corée du Sud'],['Corée du Sud','Portugal'],['Corée du Sud','France'],['Portugal','Tekka'],['Portugal','France']];
+  const WATCH = [['Brésil','France'],['Brésil','Algérie'],['Norvège','Tekka'],['Chine','Corée du Sud'],['Panama','Maroc']];
+  const isWatch = (a,b) => WATCH.some(([x,y]) => (x===a&&y===b)||(x===b&&y===a));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const img = (t, cls='crest') => `<img class="${cls}" src="${t.img}" alt="Écusson ${esc(t.nom)}">`;
+  const TOP = k => `<div class="top"><img src="assets/logo_winter.png" alt="Tekka Winter"><span class="k">${k}</span></div>`;
+  const TW = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M4.3 2 3 5.4V19h4.6v3h2.6l3-3h3.7l5.1-5.1V2zm16 11-3 3h-4.6l-3 3v-3H5.9V3.8h14.4zM17 7h-1.8v5.2H17zm-4.9 0h-1.8v5.2h1.8z"/></svg>';
+
+  // ---------- état (avis et pronostics), gardé dans ce navigateur
+  const KEY = 'tekkaLiveTroyes';
+  let S = { avis: {}, prono: { a: { nom: 'Tekka', rank: [], hid: true, ex: {} }, b: { nom: 'Mossès', rank: [], hid: true, ex: {} } }, pick: null };
+  try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) S = Object.assign(S, v) } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} };
+
+  // ---------- écrans
+  const slides = [];
+  // 0 · question d'ouverture
+  slides.push(() => `<div class="hook"><img src="assets/logo_winter.png" alt="Tekka Winter"><div class="q">Après Romilly, quelle équipe de <em>Troyes</em> est capable d’aller chercher les <em>1 000 €</em> ?</div><div class="s">Réponds dans le chat</div></div>`);
+  // 1 · retour sur Romilly
+  slides.push(() => `${TOP('Tekka Winter · Partie 1 · 10 min')}<span class="sec">Retour sur</span><h1>Romilly</h1>
+    <div class="pts"><div class="pt">Les surprises<small>Les équipes qu’on n’attendait pas</small></div><div class="pt">Les meilleurs joueurs<small>Ceux qui ont marqué le tournoi</small></div><div class="pt">Les plus beaux matchs<small>Les rencontres à retenir</small></div><div class="pt">L’organisation<small>Le bilan et ce qui change à Troyes</small></div></div>`);
+  // 2 · présentation de Troyes
+  slides.push(() => `${TOP('Tekka Winter · Partie 2 · 10 min')}<span class="sec">Prochaine étape</span><h1><em>Troyes</em> · samedi 2 janvier</h1>
+    <div class="nums"><div class="num"><b>12</b><span>Équipes</span></div><div class="num"><b>24</b><span>Matchs</span></div><div class="num"><b>4</b><span>Matchs par équipe</span></div><div class="num"><b>8</b><span>Qualifiés</span></div></div>
+    <div class="path"><div class="step"><div class="d">Samedi 2 janvier</div><div class="t">Poule unique</div><div class="s">4 matchs par équipe</div></div><div class="arrow">›</div>
+      <div class="step"><div class="d">Dimanche 3 janvier</div><div class="t">Quarts, demies, finale</div><div class="s">Les 8 premiers</div></div><div class="arrow">›</div>
+      <div class="step gold"><div class="d">10 janvier · Romilly</div><div class="t">Grande finale · 1 000 €</div><div class="s">Champion de Troyes contre champion de Romilly</div></div></div>
+    <div class="tw">${TW}En direct sur twitch.tv/teekkaa_</div>`);
+  // 3 · les 12 équipes
+  slides.push(() => `${TOP('Tekka Winter · Partie 3 · 25 min')}<span class="sec">Présentation</span><h1>Les <em>12 équipes</em> de Troyes</h1>
+    <div class="grid12">${TEAMS.map((t,i)=>`<div class="g" data-go="${4+i}">${img(t)}<b>${esc(t.nom)}</b></div>`).join('')}</div>`);
+  // 4-15 · une équipe par écran
+  const AV = [['', 'À donner'], ['q', 'Qualifiée'], ['m', 'Ça se joue'], ['e', 'Éliminée']];
+  TEAMS.forEach((t, k) => slides.push(() => {
+    const opp = MATCHS.map((m, i) => ({ m, i })).filter(({ m }) => m.includes(t.nom)).map(({ m, i }) => ({ o: T(m[0] === t.nom ? m[1] : m[0]), n: i + 1, w: isWatch(m[0], m[1]) }));
+    const a = S.avis[t.nom] || {};
+    const av = (h, who) => { const v = a[who] || 0; return `<div class="av ${AV[v][0]}" data-avis="${esc(t.nom)}|${who}"><span class="h">${esc(S.prono[who].nom)}</span><span class="v">${AV[v][1]}</span></div>` };
+    return `${TOP(`Les 12 équipes · ${k + 1} / 12`)}<div class="team"><div class="tl"><div class="ab">${t.ab}</div>${img(t)}<div class="nm">${esc(t.nom)}</div><div class="ct">Tekka Winter · Troyes</div></div>
+      <div class="tr"><h3>Ses 4 adversaires samedi</h3>${opp.map(x => `<div class="opp"><span class="n">Match<b>n°${x.n}</b></span>${img(x.o)}<span class="o">${esc(x.o.nom)}${x.w ? '<span class="watch-tag">À surveiller</span>' : ''}</span></div>`).join('')}
+      <h3 style="margin-top:20px">Chances de qualification · votre avis</h3><div class="avis">${av('', 'a')}${av('', 'b')}</div></div></div>`;
+  }));
+  // 16 · matchs à surveiller
+  slides.push(() => `${TOP('Tekka Winter · Partie 4 · 10 min')}<span class="sec">Samedi 2 janvier</span><h1>Les matchs à <em>surveiller</em></h1>
+    <div class="duels">${WATCH.map(([x, y]) => { const n = MATCHS.findIndex(m => (m[0]===x&&m[1]===y)||(m[0]===y&&m[1]===x)) + 1; return `<div class="du"><div class="c">${img(T(x))}<span class="vs">VS</span>${img(T(y))}</div><b>${esc(x)}<br>${esc(y)}</b><small>Match n°${n}</small></div>` }).join('')}</div>
+    <div class="bonus"><div class="c">${img(T('Maroc'))}<span class="vs">VS</span>${img(T('Algérie'))}</div><div class="t">Maroc – Algérie : pas en poule<small>Question au chat : vous voulez ce duel en phase finale ?</small></div></div>`);
+  // 17 · pronostics
+  slides.push(() => {
+    const EX = [['surprise', 'Équipe surprise'], ['sous', 'La plus sous-estimée'], ['finale', 'Finale rêvée'], ['champion', 'Champion de Troyes']];
+    const col = w => { const P = S.prono[w], picking = S.pick && S.pick.startsWith(w + '|'), left = picking ? TEAMS : TEAMS.filter(t => !P.rank.includes(t.nom));
+      const slot = i => { const n = P.rank[i], t = n && T(n), cls = i < 8 ? 'q' : 'e';
+        return t ? `<div class="r ${cls}${P.hid ? ' hid' : ''}" data-unrank="${w}|${i}" title="Cliquer pour retirer"><span class="i">${i + 1}</span>${img(t)}<span>${esc(t.nom)}</span></div>` : `<div class="r empty ${cls}"><span class="i">${i + 1}</span><span></span><span>—</span></div>` };
+      return `<div class="col ${w}"><div class="ch"><input value="${esc(P.nom)}" data-name="${w}" aria-label="Nom"><button class="btn${P.hid ? '' : ' on'}" data-hide="${w}">${P.hid ? 'Révéler' : 'Masquer'}</button><button class="btn" data-reset="${w}">Effacer</button></div>
+        ${picking ? '<div class="hint" style="margin:6px 0 0;color:#a7eaff">Choisis l’équipe pour la case sélectionnée :</div>' : ''}${left.length ? `<div class="pool">${left.map(t => `<button class="btn" data-rank="${w}|${esc(t.nom)}">${img(t)}${esc(t.ab)}</button>`).join('')}</div>` : ''}
+        <div class="rk">${Array.from({ length: 12 }, (_, i) => slot(i)).join('')}</div>
+        <div class="ex">${EX.map(([k, h]) => `<div class="x${P.hid ? ' hid' : ''}${S.pick === w + '|' + k ? ' sel' : ''}" data-ex="${w}|${k}"><div class="h">${h}</div><div class="v">${esc(P.ex[k] || '—')}</div></div>`).join('')}</div></div>` };
+    return `${TOP('Tekka Winter · Partie 5 · 15 min')}<h2>Vos <em>pronostics</em> · Troyes</h2>
+      <div class="pb">${col('a')}${col('b')}</div>
+      <div class="hint">Classez en cliquant les équipes dans l’ordre (1 → 12) : vert = vos 8 qualifiés, rouge = vos 4 éliminés. Pour les cases du bas, cliquez la case puis une équipe en haut (2 équipes pour la finale). Tout reste masqué jusqu’à « Révéler ». Le chat départage les désaccords.</div>`;
+  });
+  // 18 · fin
+  slides.push(() => `<div class="end"><img src="assets/logo_winter.png" alt="Tekka Winter"><h1 style="margin-top:20px">Rendez-vous à <em>Troyes</em></h1>
+    <div class="d"><div><b>Sam. 2 janv.</b><span>Poule unique</span></div><div><b>Dim. 3 janv.</b><span>Phase finale</span></div><div><b>10 janv.</b><span>Grande finale · 1 000 €</span></div></div>
+    <div class="tw">${TW}twitch.tv/teekkaa_</div><div class="lead" style="text-align:center">Merci aux joueurs et aux supporters.</div></div>`);
+
+  // ---------- affichage
+  const box = document.getElementById('slides');
+  let cur = 0; try { cur = Math.min(slides.length - 1, +sessionStorage.getItem(KEY + '.cur') || 0) } catch (e) {}
+  const routes = ['ouverture', 'romilly', 'troyes', 'equipes', ...TEAMS.map(t => 'equipe-' + t.ab.toLowerCase()), 'matchs', 'pronostics', 'fin'];
+  const h = location.hash.slice(1); if (routes.includes(h)) cur = routes.indexOf(h);
+  function show(i, keep) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    box.innerHTML = `<section class="slide on">${slides[cur]()}</section>`;
+    if (keep) box.firstChild.style.animation = 'none';
+    document.getElementById('cnt').textContent = (cur + 1) + ' / ' + slides.length;
+    try { sessionStorage.setItem(KEY + '.cur', cur) } catch (e) {}
+    if (location.hash.slice(1) !== routes[cur]) history.replaceState(null, '', '#' + routes[cur]);
+  }
+  const redraw = () => { save(); show(cur, true) };
+  box.addEventListener('click', e => {
+    const d = e.target.closest('[data-go],[data-avis],[data-rank],[data-unrank],[data-hide],[data-reset],[data-ex]'); if (!d) return;
+    if (d.dataset.go) return show(+d.dataset.go);
+    if (d.dataset.avis) { const [n, w] = d.dataset.avis.split('|'); const a = S.avis[n] = S.avis[n] || {}; a[w] = ((a[w] || 0) + 1) % 4; return redraw() }
+    if (d.dataset.hide) { const P = S.prono[d.dataset.hide]; P.hid = !P.hid; return redraw() }
+    if (d.dataset.reset) { const P = S.prono[d.dataset.reset]; P.rank = []; P.ex = {}; S.pick = null; return redraw() }
+    if (d.dataset.ex) { S.pick = S.pick === d.dataset.ex ? null : d.dataset.ex; return redraw() }
+    if (d.dataset.unrank) { const [w, i] = d.dataset.unrank.split('|'); S.prono[w].rank.splice(+i, 1); return redraw() }
+    if (d.dataset.rank) { const [w, n] = d.dataset.rank.split('|'), P = S.prono[w];
+      if (S.pick && S.pick.startsWith(w + '|')) { const k = S.pick.split('|')[1];
+        if (k === 'finale') { const cur2 = P.ex.finale && !P.ex.finale.includes(' – ') ? P.ex.finale : ''; P.ex.finale = cur2 ? cur2 + ' – ' + n : n; if (cur2) S.pick = null }
+        else { P.ex[k] = n; S.pick = null }
+        return redraw() }
+      if (P.rank.length < 12) P.rank.push(n); return redraw() }
+  });
+  box.addEventListener('input', e => { const w = e.target.dataset.name; if (w) { S.prono[w].nom = e.target.value; save() } });
+  addEventListener('keydown', e => {
+    if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1) }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1) }
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+  });
+  addEventListener('hashchange', () => { const i = routes.indexOf(location.hash.slice(1)); if (i >= 0 && i !== cur) show(i) });
+  document.getElementById('prev').onclick = () => show(cur - 1);
+  document.getElementById('next').onclick = () => show(cur + 1);
+  // ---------- mise à l'échelle 1920 × 1080
+  const st = document.getElementById('st');
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); st.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})` };
+  addEventListener('resize', fit); fit();
+  // ---------- neige légère
+  const c = document.getElementById('snow').getContext('2d'), fl = Array.from({ length: 140 }, () => ({ x: Math.random() * 1920, y: Math.random() * 1080, r: .6 + Math.random() * 2.2, v: .3 + Math.random() * .8, d: Math.random() * 6 }));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function snow(t) { c.clearRect(0, 0, 1920, 1080); fl.forEach(f => { if (!still) { f.y += f.v; f.x += Math.sin(t / 2000 + f.d) * .3; if (f.y > 1085) { f.y = -5; f.x = Math.random() * 1920 } } c.beginPath(); c.arc(f.x, f.y, f.r, 0, 7); c.fillStyle = 'rgba(200,236,255,.55)'; c.fill() }); if (!still) requestAnimationFrame(snow) })(0);
+  show(cur);
+}
+</script>
+</body></html>

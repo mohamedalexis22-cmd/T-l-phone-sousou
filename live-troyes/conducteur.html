@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conducteur du live</title>
+<meta name="claude:search" content="Feuille de route d'un live Twitch d'1 h 15 pour présenter l'étape de Troyes d'un tournoi de futsal : six parties minutées avec les points à aborder, un chrono par partie et le temps total. À lire sur un téléphone ou un deuxième écran pendant le direct.">
+<style>
+@font-face{font-family:'Tekka Display';src:url('assets/tekka-display.woff') format('woff');font-weight:400 900}
+@font-face{font-family:'Tekka Text';src:url('assets/tekka-text.woff') format('woff');font-weight:400 500}
+@font-face{font-family:'Tekka Text';src:url('assets/tekka-text-bold.woff') format('woff');font-weight:600 900}
+:root{color-scheme:dark;--bg:#04102a;--card:#0a1f47;--ink:#f5fbff;--dim:#a7c6e4;--ice:#a7eaff;--red:#e3263c;--ok:#3ddc84}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:radial-gradient(120% 60% at 50% -10%,#0c3a86,var(--bg) 60%) fixed;color:var(--ink);font:16px/1.5 'Tekka Text','Segoe UI',Arial,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:16px 16px 120px}
+header{display:flex;align-items:center;gap:14px;padding:8px 0 4px}
+header img{height:46px}
+h1{font:700 34px/1.05 'Tekka Display','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
+.sub{color:var(--dim);font-size:15px}
+.hook{margin:16px 0;padding:16px 18px;background:linear-gradient(110deg,#9146ff55,var(--card));border:2px solid #9146ff;border-radius:6px}
+.hook b{display:block;font-size:13px;letter-spacing:2px;color:#d9c4ff;text-transform:uppercase}
+.hook p{margin-top:4px;font:700 22px/1.2 'Tekka Display','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 -16px;padding:10px 16px;background:rgba(4,16,42,.96);border-bottom:1px solid #1d3c70}
+.bar .tot{font:700 28px 'Tekka Display','Arial Narrow',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bar .lab{font-size:13px;color:var(--dim)}
+.bar .grow{flex:1}
+button{min-height:44px;padding:8px 14px;font:700 15px 'Tekka Text',Arial,sans-serif;color:#fff;background:#0b2148;border:1px solid #38639a;border-radius:4px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+button.go{background:var(--ice);color:#04102a;border-color:var(--ice)}
+.seg{margin-top:14px;padding:16px 18px;background:var(--card);border:1px solid #1d3c70;border-left:5px solid #38639a;border-radius:6px}
+.seg.on{border-left-color:var(--ice);box-shadow:0 0 0 1px var(--ice)}
+.seg.done{opacity:.55}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ice);color:#04102a;font-weight:700}
+.sh h2{flex:1 1 calc(100% - 50px);font:700 24px/1.1 'Tekka Display','Arial Narrow',Arial,sans-serif;text-transform:uppercase}
+.sh .d{font-size:14px;color:var(--dim);margin-left:46px}
+.sh .clock{margin-left:auto}
+.clock{font:700 30px 'Tekka Display','Arial Narrow',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.clock.over{color:#ff6b7b}
+.seg ul{margin:10px 0 0 20px}
+.seg li{margin:4px 0}
+.scr{margin-top:8px;font-size:13px;color:var(--dim)}
+.scr a{color:var(--ice)}
+.note{margin-top:8px;padding:8px 12px;background:#2a1530;border-left:3px solid #ffd23f;font-size:14px}
+.prog{height:6px;margin-top:10px;background:#12305f;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ice)}
+.prog i.over{background:var(--red)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main>
+<header><img src="assets/logo_winter.png" alt="Tekka Winter"><div><h1>Conducteur · live de ce soir</h1><div class="sub">1 h 15 · présentation de Troyes · pour les animateurs, ne pas montrer à l’écran</div></div></header>
+<div class="hook"><b>Première phrase du live</b><p>« Après Romilly, quelle équipe de Troyes est capable d’aller chercher les 1 000 € ? »</p></div>
+<div class="bar"><div><div class="lab">Temps total</div><div class="tot" id="tot">00:00 / 75:00</div></div><span class="grow"></span><button class="go" id="run">Démarrer</button><button id="nx">Partie suivante</button><button id="rs">Remettre à zéro</button></div>
+<div id="list"></div>
+</main>
+<script>
+{
+  const SEG = [
+    { t: 'Retour sur Romilly', min: 10, ecran: 'romilly', pts: ['Les surprises, les meilleurs joueurs et les plus beaux matchs.', 'Le bilan de l’organisation et ce qui va changer à Troyes.', 'Un mot sur le communiqué, puis retour au sportif.'] },
+    { t: 'Présentation de Troyes', min: 10, ecran: 'troyes', pts: ['Samedi 2 janvier : 12 équipes, 24 matchs, 4 rencontres par équipe.', 'Les 8 premiers accèdent aux quarts le dimanche 3 janvier.', 'Le vainqueur de Troyes affronte le champion de Romilly le 10 janvier pour les 1 000 €.', 'Annoncer la diffusion Twitch.'], note: 'Confirmer les horaires et les durées entre vous avant de les annoncer : ils ne sont pas sur l’écran.' },
+    { t: 'Présentation des 12 équipes', min: 25, ecran: 'equipes', pts: ['Pour chaque équipe : montrer le maillot et l’effectif si disponible.', 'Ses quatre adversaires sont à l’écran (avec les matchs à surveiller).', 'Chacun donne son avis sur ses chances de qualification : cliquez sur votre case (Qualifiée / Ça se joue / Éliminée).', 'Environ 2 minutes par équipe.'] },
+    { t: 'Les matchs à surveiller', min: 10, ecran: 'matchs', pts: ['Brésil – France', 'Brésil – Algérie', 'Norvège – Tekka', 'Chine – Corée du Sud', 'Panama – Maroc', 'Maroc – Algérie n’est pas en poule : demandez au chat s’il veut ce duel en phase finale.'] },
+    { t: 'Vos pronostics avec Mossès', min: 15, ecran: 'pronostics', pts: ['Chacun remplit son classement de 1 à 12 sans regarder celui de l’autre (colonnes masquées).', 'Vos 8 qualifiés et vos 4 éliminés.', 'L’équipe surprise et la plus sous-estimée.', 'L’affiche de finale rêvée.', 'Votre champion de Troyes.', 'Révélez en direct ; le chat départage vos désaccords.'] },
+    { t: 'Fin du live', min: 5, ecran: 'fin', pts: ['Rendez-vous en direct sur twitch.tv/teekkaa_ les 2 et 3 janvier.', 'Remercier les joueurs et les supporters.'] },
+  ];
+  const KEY = 'tekkaConducteur';
+  let st = { cur: 0, run: false, t0: 0, acc: 0, seg: {} };
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || 'null') || {}) } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) {} };
+  const now = () => Date.now();
+  const total = () => st.acc + (st.run ? now() - st.t0 : 0);
+  const segT = i => (st.seg[i] || 0) + (st.run && st.cur === i ? now() - st.t0 : 0);
+  const mm = ms => { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') };
+  const list = document.getElementById('list');
+  list.innerHTML = SEG.map((g, i) => `<section class="seg" id="s${i}"><div class="sh"><span class="n">${i + 1}</span><h2>${g.t}</h2><span class="d">${g.min} min</span><span class="clock" id="c${i}">00:00</span><button data-go="${i}">C’est parti</button></div>
+    <ul>${g.pts.map(p => `<li>${p}</li>`).join('')}</ul>${g.note ? `<div class="note">${g.note}</div>` : ''}
+    <div class="scr">Écran à montrer : <a href="index.html#${g.ecran}" target="_blank" rel="noopener">${g.ecran}</a></div><div class="prog"><i id="p${i}"></i></div></section>`).join('');
+  const bank = () => { if (st.run) { const d = now() - st.t0; st.seg[st.cur] = (st.seg[st.cur] || 0) + d; st.acc += d; st.t0 = now() } };
+  function go(i) { bank(); st.cur = i; if (!st.run) { st.run = true; st.t0 = now() } save(); draw() }
+  function draw() {
+    const T = total(); document.getElementById('tot').textContent = mm(T) + ' / 75:00';
+    document.getElementById('run').textContent = st.run ? 'Pause' : (T ? 'Reprendre' : 'Démarrer');
+    SEG.forEach((g, i) => { const t = segT(i), lim = g.min * 60000, el = document.getElementById('s' + i);
+      el.classList.toggle('on', i === st.cur); el.classList.toggle('done', i < st.cur);
+      const c = document.getElementById('c' + i); c.textContent = mm(t); c.classList.toggle('over', t > lim);
+      const p = document.getElementById('p' + i); p.style.width = Math.min(100, t * 100 / lim) + '%'; p.classList.toggle('over', t > lim) });
+  }
+  document.getElementById('run').onclick = () => { if (st.run) { bank(); st.run = false } else { st.run = true; st.t0 = now() } save(); draw() };
+  document.getElementById('nx').onclick = () => { if (st.cur < SEG.length - 1) go(st.cur + 1) };
+  document.getElementById('rs').onclick = () => { if (document.getElementById('rs').dataset.arm) { st = { cur: 0, run: false, t0: 0, acc: 0, seg: {} }; save(); draw(); delete document.getElementById('rs').dataset.arm; document.getElementById('rs').textContent = 'Remettre à zéro' } else { document.getElementById('rs').dataset.arm = 1; document.getElementById('rs').textContent = 'Confirmer la remise à zéro'; setTimeout(() => { delete document.getElementById('rs').dataset.arm; document.getElementById('rs').textContent = 'Remettre à zéro' }, 4000) } };
+  list.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go) });
+  setInterval(draw, 500); draw();
+}
+</script>
+</body></html>
