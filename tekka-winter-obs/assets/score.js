@@ -94,7 +94,7 @@
   // ---------- meilleurs buteurs (numéro de maillot noté à chaque but dans la régie)
   function scorers(ville, s = get()) {
     const m = {}, ts = teams(ville);
-    const add = (t, num) => { if (num === null || num === undefined || num === '' || !ts[t]) return; const k = t + '-' + num; (m[k] = m[k] || { t, num: String(num), n: 0, team: ts[t] }).n++ };
+    const add = (t, num) => { if (num === null || num === undefined || num === '' || !ts[t]) return; const k = t + '-' + num; (m[k] = m[k] || { t, num: String(num), n: 0, team: ts[t], nom: playerName(s, ville, t, num) }).n++ };
     (s.res[ville] || []).forEach(r => (r.goals || []).forEach(g => add(g.t, g.num)));
     const L = s.live; if (L && L.ville === ville) (L.goals || []).forEach(g => add(g.side === 'a' ? L.a : L.b, g.num));
     return Object.values(m).sort((a, b) => b.n - a.n || a.team.nom.localeCompare(b.team.nom, 'fr') || a.num - b.num);
@@ -109,6 +109,33 @@
     }
     const played = (a, b) => (s.res[ville] || []).some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
     return ((TK.load()[ville] || {}).matches || []).filter(([a, b]) => ts[a] && ts[b] && !played(a, b) && !isLive(a, b)).slice(0, 6).map(([a, b]) => ({ ville, a, b, lab: 'Poule' }));
+  }
+
+  // ---------- compositions (saisies dans la régie : une ligne par joueur « numéro nom »)
+  function roster(s, ville, t) {
+    const txt = (((s.compo || {})[ville] || {})[t]) || '';
+    return txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^#?(\d{1,2})\s*[-.:)]?\s*(.*)$/); return m ? { num: m[1], nom: m[2].trim() } : { num: '', nom: l } });
+  }
+  const playerName = (s, ville, t, num) => { if (num === null || num === undefined || num === '') return ''; const p = roster(s, ville, t).find(p => p.num === String(num)); return p ? p.nom : '' };
+  // ---------- qualifié / éliminé (poule) : Q = sûr d'être dans le top 8, E = ne peut plus y entrer
+  function status(ville, s = get()) {
+    const rows = table(ville, s, false), K = T.matchsParEquipe || 4, q = T.qualifies || 8, out = {};
+    if (!rows.some(r => r.J > 0)) return out;
+    const max = r => r.pts + Math.max(0, K - r.J) * PV;
+    rows.forEach(r => {
+      const others = rows.filter(o => o !== r);
+      if (others.filter(o => max(o) >= r.pts).length < q) out[r.t.i] = 'Q';
+      else if (others.filter(o => o.pts > max(r)).length >= q) out[r.t.i] = 'E';
+    });
+    return out;
+  }
+  // durée d'une période selon la phase (config.js)
+  function periode(phase) {
+    const hp = T.horairesPoules || {}, hf = T.horairesFinales || {}, gf = T.dureeGrandeFinale || {};
+    if (!phase || phase === 'Poule') return { n: 1, min: hp.match || 10 };
+    if (phase === 'Grande finale') return { n: gf.periodes || 2, min: gf.miTemps || 20 };
+    if (phase === 'Finale') return { n: hf.finalePeriodes || 2, min: hf.finaleMiTemps || 15 };
+    return { n: hf.periodes || 2, min: hf.miTemps || 10 };
   }
 
   // ---------- réseaux sociaux (config.js > reseaux)
@@ -280,7 +307,7 @@
     }
     fx.innerHTML = `<div class="gx-flash"></div><div class="gx-band"></div><div class="gx-shards">${shards}</div>
       <div class="gx-main"><div class="gx-cr">${teamEmblem(t, 190)}</div><div class="gx-txt"><div class="gx-but">BUT<span>!</span></div>
-      <div class="gx-team">${esc(t.nom)}${L.goal.num !== null && L.goal.num !== undefined && L.goal.num !== '' ? ` <span class="gx-num">N°${esc(L.goal.num)}</span>` : ''}</div><div class="gx-score">${esc(abbr(ts[L.a]))} <b>${L.sa} – ${L.sb}</b> ${esc(abbr(ts[L.b]))}</div></div></div>`;
+      <div class="gx-team">${esc(t.nom)}${L.goal.num !== null && L.goal.num !== undefined && L.goal.num !== '' ? ` <span class="gx-num">N°${esc(L.goal.num)}${(n => n ? ' · ' + esc(n) : '')(playerName(get(), L.ville, side === 'a' ? L.a : L.b, L.goal.num))}</span>` : ''}</div><div class="gx-score">${esc(abbr(ts[L.a]))} <b>${L.sa} – ${L.sb}</b> ${esc(abbr(ts[L.b]))}</div></div></div>`;
     stage.appendChild(fx);
     setTimeout(() => fx.classList.add('out'), 4300);
     setTimeout(() => fx.remove(), 5000);
@@ -297,5 +324,5 @@
     });
   }
 
-  window.SC = { koConfig, KO, bracket, winner, scorers, upcoming, bindPanel, panelBracket, panelScorers, koRow, BALL, KEY, get, put, edit, watch, elapsed, mmss, table, last, items, marquee, boardHTML, bindBoard, bindTable, goalFX, bindGoals, reseaux, ICONS, VILLES, RETARD, sign };
+  window.SC = { roster, playerName, status, periode, PV, koConfig, KO, bracket, winner, scorers, upcoming, bindPanel, panelBracket, panelScorers, koRow, BALL, KEY, get, put, edit, watch, elapsed, mmss, table, last, items, marquee, boardHTML, bindBoard, bindTable, goalFX, bindGoals, reseaux, ICONS, VILLES, RETARD, sign };
 })();

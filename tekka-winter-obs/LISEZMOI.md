@@ -28,6 +28,15 @@ Tournoi :
 - Régie, buteurs : tape le numéro du maillot sur le pavé, puis BUT. Le numéro s'affiche dans l'animation et alimente les meilleurs buteurs.
 - Scène du match : le panneau de droite tourne toutes les 15 s entre classement, meilleurs buteurs et phase finale (`?t=15`).
 - Bandeau du bas : match en cours, prochains matchs, derniers résultats, réseaux.
+- Habillage du match (tout se pilote dans `regie.html`) :
+  - Avant-match : saisis les compositions (une ligne par joueur « numéro nom », les 5 premiers = titulaires), puis « Afficher la fiche d'avant-match » (35 s) : écussons, place au classement, bilan, compositions, buteurs.
+  - Pavé « N° du joueur » : sert pour les buts, les cartons et l'homme du match. Le nom du joueur (s'il est dans la compo) s'affiche aussi.
+  - Cartons : jaune / rouge par équipe. Rouge (ou 2e jaune du même numéro) = compteur « À 4 » de 2 min sous le tableau des scores, qui s'arrête tout seul après 2 min ou au premier but encaissé.
+  - Chrono : à afficher ou non ; compte à rebours selon la phase (poule 10 min, quarts/demies 2 × 10, finale 2 × 15), rouge à la dernière minute.
+  - Tirs au but en direct (phase finale) : Marqué / Raté tir par tir ; le vainqueur est trouvé tout seul (3 tirs chacun puis mort subite).
+  - Fin du match : écran de fin automatique (25 s) avec score, buteurs et place au classement (ou qualifié / champion en phase finale). Alertes automatiques « Qualifié pour les quarts » / « Éliminé » quand c'est mathématique.
+  - Homme du match (12 s), rappel des réseaux (12 s), « Cacher l'écran en cours ».
+  - Pronostic du chat Twitch : « Lancer le pronostic », les spectateurs tapent !1 ou !2, « Clore les votes ». Lecture du chat sans compte (chaîne prise dans `twitch` de config.js, ou `chaineTwitch`).
 - `classement.html` : classement plein écran en temps réel (victoire 3, nul 1, défaite 0, retard −2). Suit la ville choisie dans la régie (menu « Ville du tournoi »). `?ville=romilly` pour forcer une ville, `?alterner=1` pour alterner les deux villes.
 - Toutes les scènes de live : « EN DIRECT » est maintenant en bas à gauche, et le bandeau du bas fait défiler le match en cours + les derniers résultats + les réseaux de la Tekka avec leurs logos (liste `reseaux` dans `config.js`).
 - `bandeau.html` : petit encart transparent à laisser sur tous les lives, change d'équipe toutes les 12 s (`?t=12`, `?pos=bl|br|tl|tr`)

@@ -23,6 +23,10 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
 #wrap .ed b { text-align: center; font: 700 24px var(--head) }
 #wrap .ed button { font: 700 22px var(--ui); min-height: 40px }
 #wrap .ed small { margin: 0; color: #ffd76a }
+#wrap textarea.cmp { width: 100%; margin-top: 4px; padding: 8px; font: 15px var(--ui); background: #0b2148; color: #fff; border: 1px solid #38639a; resize: vertical }
+#wrap button.cy { background: #5a4a00; border-color: #ffd23f } #wrap button.cr2 { background: #6d0f1c; border-color: #ff2d43 }
+#wrap button.okb { background: #0f5a2e; border-color: #3ddc84 } #wrap button.kob2 { background: #6d0f1c; border-color: #ff2d43 }
+#wrap .sobox { padding: 8px; border: 1px solid #38639a; background: #0b2148 } #wrap .sobox b { display: block; margin-bottom: 6px; font: 700 18px var(--head) }
 #wrap .pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px }
 #wrap .pad button { min-height: 48px; font: 700 22px var(--head) }
 #wrap .numv { color: #ffd76a }
@@ -65,10 +69,14 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
   document.getElementById('wrap').appendChild(rg);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const ensure = s => { if (!s.live) s.live = { ville: s.ville || SC.VILLES[0], a: null, b: null, sa: 0, sb: 0, run: false, acc: 0, t0: null, phase: 'Poule', goal: null, goals: [], slot: null, tab: null }; if (!s.live.goals) s.live.goals = [] };
-  const fresh = { sa: 0, sb: 0, goal: null, goals: [], tab: null };
-  let armed = null, flash = '', flashT = 0, edT = null, num = '';
+  const fresh = { sa: 0, sb: 0, goal: null, goals: [], tab: null, cards: [], reds: [], card: null, so: null, per: 1, acc: 0, run: false, t0: null };
+  let armed = null, flash = '', flashT = 0, edT = null, num = '', mvpT = null; const draft = {};
   const say = m => { flash = m; clearTimeout(flashT); flashT = setTimeout(() => { flash = ''; render(SC.get()) }, 3500); render(SC.get()) };
   const twoStep = (btn, key, fn) => { if (!btn) return; btn.onclick = () => { if (armed === key) { armed = null; fn() } else { armed = key; render(SC.get()); setTimeout(() => { if (armed === key) { armed = null; render(SC.get()) } }, 4000) } } };
+  // tirs au but : 3 tentatives chacun puis mort subite ; renvoie le vainqueur dès qu'il est sûr
+  const soWinner = so => { const na = so.a.length, nb = so.b.length, ga = so.a.filter(Boolean).length, gb = so.b.filter(Boolean).length, N = 3;
+    if (na <= N && nb <= N) { if (ga > gb + (N - nb)) return 'a'; if (gb > ga + (N - na)) return 'b'; }
+    if (na === nb && na >= N && ga !== gb) return ga > gb ? 'a' : 'b'; return null };
   const act = {
     ville: v => SC.edit(s => { edT = null; s.ville = v; ensure(s); if (s.live.ville !== v) Object.assign(s.live, { ville: v, a: null, b: null, slot: null }, fresh) }),
     team: (k, v) => SC.edit(s => { ensure(s); s.live[k] = v === '' ? null : +v; Object.assign(s.live, fresh) }),
@@ -76,7 +84,7 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
     slot: id => SC.edit(s => { ensure(s); const m = SC.bracket(s.live.ville, s)[id]; if (!m || m.ta === null || m.tb === null) return; Object.assign(s.live, { a: m.ta, b: m.tb, phase: m.phase, slot: id }, fresh) }),
     tab: side => SC.edit(s => { ensure(s); s.live.tab = s.live.tab === side ? null : side }),
     phase: v => SC.edit(s => { ensure(s); s.live.phase = v; if (v === 'Poule') s.live.slot = null }),
-    goal: side => { const n = num; num = ''; SC.edit(s => { const L = s.live; if (!L || L.a === null || L.b === null) return; if (!L.goals) L.goals = []; L['s' + side]++; L.goals.push({ side, num: n || null }); L.goal = { side, num: n || null, ts: Date.now(), id: uid() } }) },
+    goal: side => { const n = num; num = ''; SC.edit(s => { const L = s.live; if (!L || L.a === null || L.b === null) return; if (!L.goals) L.goals = []; L['s' + side]++; L.goals.push({ side, num: n || null }); const rr = (L.reds || []).filter(r => r.side !== side && r.until > Date.now()).sort((x, y) => x.until - y.until)[0]; if (rr) L.reds = L.reds.filter(r => r !== rr); L.goal = { side, num: n || null, ts: Date.now(), id: uid() } }) },
     minus: side => SC.edit(s => { const L = s.live; if (!L || L['s' + side] <= 0) return; L['s' + side]--; const g = L.goals || [], k = g.map(x => x.side).lastIndexOf(side); if (k >= 0) g.splice(k, 1) }),
     clock: () => SC.edit(s => { ensure(s); const L = s.live; if (L.run) { L.acc = SC.elapsed(L); L.run = false; L.t0 = null } else { L.run = true; L.t0 = Date.now() } }),
     clock0: () => SC.edit(s => { ensure(s); Object.assign(s.live, { acc: 0, t0: s.live.run ? Date.now() : null }) }),
@@ -85,14 +93,35 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
         const ko = (L.phase || 'Poule') !== 'Poule';
         if (ko && L.sa === L.sb && !L.tab) { msg = 'Égalité en phase finale : choisis le vainqueur aux tirs au but avant d’enregistrer.'; return }
         if (!s.res[L.ville]) s.res[L.ville] = [];
+        const before = SC.status(L.ville, s), now = Date.now();
         s.res[L.ville].push({ a: L.a, b: L.b, sa: L.sa, sb: L.sb, phase: L.phase || 'Poule', slot: ko ? L.slot || null : null, tab: ko && L.sa === L.sb ? L.tab : null,
-          goals: (L.goals || []).map(g => ({ t: g.side === 'a' ? L.a : L.b, num: g.num })), ts: Date.now() });
+          goals: (L.goals || []).map(g => ({ t: g.side === 'a' ? L.a : L.b, num: g.num })), cards: (L.cards || []).map(c => ({ t: c.side === 'a' ? L.a : L.b, num: c.num, color: c.color })), so: L.so && L.so.on ? { a: L.so.a, b: L.so.b } : null, ts: now });
+        if (!ko) { const after = SC.status(L.ville, s); s.alerts = (s.alerts || []).filter(a => now - a.ts < 60000);
+          Object.entries(after).forEach(([i, st]) => { if (before[i] !== st) s.alerts.push({ id: uid(), ts: now, ville: L.ville, t: +i, type: st }) }) }
+        s.ov = { type: 'fin', id: uid(), ts: now, data: { ville: L.ville, ts: now } };
         const ts = teams(L.ville); msg = `Enregistré : ${ts[L.a].nom} ${L.sa} – ${L.sb} ${ts[L.b].nom}${ko && L.sa === L.sb ? ' (tirs au but : ' + ts[L.tab === 'a' ? L.a : L.b].nom + ')' : ''}`;
         Object.assign(L, { a: null, b: null, slot: null, run: false, acc: 0, t0: null }, fresh) });
       say(msg) },
     del: (v, ts) => { SC.edit(s => { s.res[v] = (s.res[v] || []).filter(r => r.ts !== ts) }); say('Résultat supprimé.') },
     retard: (v, i, d) => SC.edit(s => { const p = s.pen[v]; p[i] = Math.max(0, (p[i] || 0) + d); if (!p[i]) delete p[i] }),
     table: () => SC.edit(s => { s.table = s.table === false }),
+    card: (side, color) => { const n = num; num = ''; SC.edit(s => { const L = s.live; if (!L || L.a === null || L.b === null) return; L.cards = L.cards || []; L.reds = L.reds || []; const now = Date.now();
+      const second = color === 'jaune' && n && L.cards.some(c => c.side === side && c.num === n && c.color === 'jaune');
+      L.cards.push({ side, num: n || null, color }); if (second) L.cards.push({ side, num: n, color: 'rouge' });
+      const col = second ? 'rouge' : color; L.card = { side, num: n || null, color: col, ts: now, id: uid() };
+      if (col === 'rouge') L.reds.push({ side, until: now + 120000 }) }) },
+    unred: side => SC.edit(s => { const L = s.live; if (L) L.reds = (L.reds || []).filter(r => r.side !== side) }),
+    chrono: () => SC.edit(s => { s.chrono = !s.chrono }),
+    per: n => SC.edit(s => { ensure(s); Object.assign(s.live, { per: n, acc: 0, run: false, t0: null }) }),
+    so: () => SC.edit(s => { ensure(s); const L = s.live; L.so = L.so && L.so.on ? null : { on: true, a: [], b: [] }; if (!L.so) L.tab = null }),
+    shot: (side, ok) => SC.edit(s => { const L = s.live; if (!L || !L.so) return; L.so[side].push(ok ? 1 : 0); L.tab = soWinner(L.so) }),
+    shotUndo: side => SC.edit(s => { const L = s.live; if (!L || !L.so) return; L.so[side].pop(); L.tab = soWinner(L.so) }),
+    show: (type, data) => SC.edit(s => { s.ov = { type, id: uid(), ts: Date.now(), data: data || null } }),
+    hide: () => SC.edit(s => { s.ov = null }),
+    compo: (v, t, txt) => SC.edit(s => { s.compo = s.compo || {}; s.compo[v] = s.compo[v] || {}; s.compo[v][t] = txt }),
+    prono: () => SC.edit(s => { const L = s.live; if (!L || L.a === null || L.b === null) return; s.prono = { id: uid(), ville: L.ville, a: L.a, b: L.b, open: true, ts: Date.now() } }),
+    pronoEnd: () => SC.edit(s => { if (s.prono) Object.assign(s.prono, { open: false, closed: Date.now() }) }),
+    pronoHide: () => SC.edit(s => { s.prono = null }),
     adj: (v, i, k, d) => SC.edit(s => { if (!s.adj) s.adj = {}; if (!s.adj[v]) s.adj[v] = {}; const a = s.adj[v][i] || (s.adj[v][i] = {}); a[k] = (a[k] || 0) + d; if (!a[k]) delete a[k]; if (!Object.keys(a).length) delete s.adj[v][i] }),
     adj0: (v, i) => SC.edit(s => { if (s.adj && s.adj[v]) delete s.adj[v][i] }),
   };
@@ -118,11 +147,35 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
       <h4>SCORE</h4>
       <div class="row"><button class="big go" data-goal="a">BUT ${A ? esc(abbr(A)) : 'ÉQUIPE 1'}</button><div class="sc">${L.sa || 0} – ${L.sb || 0}</div><button class="big go" data-goal="b">BUT ${B ? esc(abbr(B)) : 'ÉQUIPE 2'}</button></div>
       <div class="row" style="margin-top:6px"><button data-minus="a">−1 ${A ? esc(abbr(A)) : ''}</button><span style="flex:1"></span><button data-minus="b">−1 ${B ? esc(abbr(B)) : ''}</button></div>
-      <h4>N° DU BUTEUR (FACULTATIF) : <span class="numv">${num ? 'N°' + esc(num) : '—'}</span></h4>
+      <h4>N° DU JOUEUR (BUT, CARTON, HOMME DU MATCH) : <span class="numv">${num ? 'N°' + esc(num) : '—'}</span></h4>
       <div class="pad">${['1','2','3','4','5','6','7','8','9','0'].map(d => `<button data-num="${d}">${d}</button>`).join('')}<button data-num="x">Effacer</button></div>
       <small>Tape le numéro du maillot, puis clique sur BUT. Le numéro s’affiche dans l’animation et compte pour les meilleurs buteurs.</small>
       ${(L.goals || []).length ? `<div class="list"><div><span>Buts du match : ${(L.goals || []).map(g => `${esc(abbr(g.side === 'a' ? A : B))}${g.num ? ' n°' + esc(g.num) : ''}`).join(' · ')}</span></div></div>` : ''}
+      <h4>CARTONS <small style="display:inline;margin:0">(tape d’abord le numéro du joueur sur le pavé)</small></h4>
+      <div class="two"><div class="row"><button class="cy" data-card="a,jaune">Jaune ${A ? esc(abbr(A)) : ''}</button><button class="cr2" data-card="a,rouge">Rouge ${A ? esc(abbr(A)) : ''}</button></div>
+      <div class="row" style="justify-content:flex-end"><button class="cy" data-card="b,jaune">Jaune ${B ? esc(abbr(B)) : ''}</button><button class="cr2" data-card="b,rouge">Rouge ${B ? esc(abbr(B)) : ''}</button></div></div>
+      ${(L.reds || []).some(r => r.until > Date.now()) ? `<div class="row" style="margin-top:6px">${['a', 'b'].filter(k => (L.reds || []).some(r => r.side === k && r.until > Date.now())).map(k => `<button data-unred="${k}">Fin de l’infériorité ${esc(abbr(k === 'a' ? A : B))}</button>`).join('')}</div><small>L’infériorité s’arrête toute seule après 2 min ou quand l’équipe à 4 encaisse un but.</small>` : ''}
+      ${(L.cards || []).length ? `<div class="list"><div><span>Cartons : ${(L.cards || []).map(c => `${c.color === 'rouge' ? '🟥' : '🟨'} ${esc(abbr(c.side === 'a' ? A : B))}${c.num ? ' n°' + esc(c.num) : ''}`).join(' · ')}</span></div></div>` : ''}
+      <h4>CHRONO</h4>
+      <div class="row"><button class="${s.chrono ? 'on' : ''}" id="rch">${s.chrono ? 'Chrono affiché' : 'Chrono caché'}</button><button class="go" id="rc">${L.run ? 'Pause' : 'Lancer'}</button><button id="rc0">Remettre à 0</button>
+      ${SC.periode(L.phase).n > 1 ? [1, 2].map(n => `<button class="${(L.per || 1) === n ? 'on' : ''}" data-per="${n}">Période ${n}</button>`).join('') : ''}</div>
+      <small>Compte à rebours : ${SC.periode(L.phase).n > 1 ? SC.periode(L.phase).n + ' × ' : ''}${SC.periode(L.phase).min} min (${esc(L.phase || 'Poule')}). Clignote en rouge à la dernière minute.</small>
+      ${(L.phase || 'Poule') !== 'Poule' && A && B ? `<h4>TIRS AU BUT EN DIRECT</h4><div class="row"><button class="${L.so && L.so.on ? 'on' : ''}" id="rso">${L.so && L.so.on ? 'Tirs au but affichés (cliquer pour arrêter)' : 'Lancer les tirs au but'}</button></div>
+        ${L.so && L.so.on ? `<div class="two" style="margin-top:6px">${['a', 'b'].map(k => `<div class="sobox"><b>${esc(abbr(k === 'a' ? A : B))} · ${L.so[k].filter(Boolean).length}/${L.so[k].length}</b><div class="row"><button class="okb" data-shot="${k},1">Marqué</button><button class="kob2" data-shot="${k},0">Raté</button><button data-undo="${k}">↶</button></div></div>`).join('')}</div>${L.tab ? `<small>Vainqueur aux tirs au but : <b>${esc((L.tab === 'a' ? A : B).nom)}</b></small>` : ''}` : ''}` : ''}
       ${(L.phase || 'Poule') !== 'Poule' && A && B && L.sa === L.sb ? `<h4>ÉGALITÉ : VAINQUEUR AUX TIRS AU BUT</h4><div class="two"><button class="${L.tab === 'a' ? 'on' : ''}" data-tab="a">${esc(A.nom)}</button><button class="${L.tab === 'b' ? 'on' : ''}" data-tab="b">${esc(B.nom)}</button></div>` : ''}
+      <h4>AVANT-MATCH · COMPOSITIONS</h4>
+      ${A && B ? `<small>Un joueur par ligne : numéro puis nom (ex. « 10 Karim »). Les 5 premiers = titulaires, les suivants = remplaçants. Gardé pour toute la journée.</small>
+        <div class="two">${[A, B].map(t => `<div><b>${esc(t.nom)}</b><textarea class="cmp" data-cmp="${t.i}" rows="8" placeholder="1 Gardien&#10;10 ...">${esc(draft[v + '-' + t.i] !== undefined ? draft[v + '-' + t.i] : (((s.compo || {})[v] || {})[t.i] || ''))}</textarea></div>`).join('')}</div>
+        <div class="row" style="margin-top:6px"><button id="rcs">Enregistrer les compositions</button><button class="go" data-show="fiche">Afficher la fiche d’avant-match</button></div>` : '<small>Choisis d’abord les deux équipes.</small>'}
+      <h4>ÉCRANS DU MATCH</h4>
+      <div class="row">${(s.res[v] || [])[(s.res[v] || []).length - 1] ? `<button data-fin="1">Revoir l’écran de fin</button>` : ''}<button data-show="reseaux">Rappel des réseaux</button><button class="red" id="rhide">Cacher l’écran en cours</button></div>
+      <small>Avant-match : 35 s · fin de match : 25 s (s’affiche tout seul après « Fin du match ») · homme du match et réseaux : 12 s.</small>
+      <h4>HOMME DU MATCH</h4>
+      ${(() => { const lr = (s.res[v] || [])[(s.res[v] || []).length - 1], cand = A && B ? [A, B] : lr ? [ts[lr.a], ts[lr.b]] : [];
+        return cand.length ? `<div class="row">${cand.map(t => `<button class="${mvpT === t.i ? 'on' : ''}" data-mvpt="${t.i}">${esc(t.nom)}</button>`).join('')}<button class="go" id="rmvp">Afficher${num ? ' le n°' + esc(num) : ''}</button></div><small>Choisis l’équipe, tape le numéro sur le pavé, puis « Afficher ».</small>` : '<small>Disponible dès qu’un match est choisi ou terminé.</small>' })()}
+      <h4>PRONOSTIC DU CHAT TWITCH</h4>
+      <div class="row"><button class="go" id="rpr"${A && B ? '' : ' disabled'}>Lancer le pronostic${A && B ? ' ' + esc(abbr(A)) + ' / ' + esc(abbr(B)) : ''}</button><button id="rpe"${s.prono && s.prono.open ? '' : ' disabled'}>Clore les votes</button><button id="rph"${s.prono ? '' : ' disabled'}>Cacher</button></div>
+      <small>Les spectateurs tapent !1 ou !2 dans le chat (un vote par personne). Les votes sont comptés sur la scène du match, en direct.</small>
       <h4>CLASSEMENT SUR LE LIVE</h4><div class="row"><button id="rt">${s.table === false ? 'Afficher' : 'Cacher'} le classement</button></div>
       <h4>FIN DU MATCH</h4><div class="row"><button class="go${armed === 'end' ? ' arm' : ''}" id="re">${armed === 'end' ? `Clique encore pour enregistrer ${A && B ? esc(abbr(A)) + ' ' + (L.sa || 0) + ' – ' + (L.sb || 0) + ' ' + esc(abbr(B)) : ''}` : 'Fin du match : enregistrer le résultat'}</button></div>
       <small>Le résultat part dans le classement. Seuls les matchs de poule comptent dans le classement.</small>
@@ -153,6 +206,21 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
     rg.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => act.goal(b.dataset.goal));
     rg.querySelectorAll('[data-minus]').forEach(b => b.onclick = () => act.minus(b.dataset.minus));
     rg.querySelector('#rt').onclick = act.table;
+    rg.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { const [k, c] = b.dataset.card.split(','); act.card(k, c) });
+    rg.querySelectorAll('[data-unred]').forEach(b => b.onclick = () => act.unred(b.dataset.unred));
+    const on = (id, f) => { const e = rg.querySelector('#' + id); if (e) e.onclick = f };
+    on('rch', act.chrono); on('rc', act.clock); on('rc0', act.clock0); on('rso', act.so); on('rhide', act.hide);
+    rg.querySelectorAll('[data-per]').forEach(b => b.onclick = () => act.per(+b.dataset.per));
+    rg.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { const [k, o] = b.dataset.shot.split(','); act.shot(k, o === '1') });
+    rg.querySelectorAll('[data-undo]').forEach(b => b.onclick = () => act.shotUndo(b.dataset.undo));
+    rg.querySelectorAll('[data-cmp]').forEach(t => t.oninput = () => { draft[v + '-' + t.dataset.cmp] = t.value });
+    const saveCmp = () => rg.querySelectorAll('[data-cmp]').forEach(t => { act.compo(v, +t.dataset.cmp, t.value); delete draft[v + '-' + t.dataset.cmp] });
+    on('rcs', () => { saveCmp(); say('Compositions enregistrées.') });
+    rg.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { if (b.dataset.show === 'fiche') saveCmp(); act.show(b.dataset.show, { ville: v }) });
+    rg.querySelectorAll('[data-fin]').forEach(b => b.onclick = () => { const lr = (s.res[v] || [])[(s.res[v] || []).length - 1]; if (lr) act.show('fin', { ville: v, ts: lr.ts }) });
+    rg.querySelectorAll('[data-mvpt]').forEach(b => b.onclick = () => { mvpT = +b.dataset.mvpt; render(SC.get()) });
+    on('rmvp', () => { if (mvpT === null) { say('Choisis d’abord l’équipe de l’homme du match.'); return } const n = num; num = ''; act.show('mvp', { ville: v, t: mvpT, num: n || null }) });
+    on('rpr', act.prono); on('rpe', act.pronoEnd); on('rph', act.pronoHide);
     twoStep(rg.querySelector('#re'), 'end', act.end);
     rg.querySelectorAll('[data-pen]').forEach(b => twoStep(b, 'pen' + b.dataset.pen, () => { act.retard(v, +b.dataset.pen, 1); say(`${ts[+b.dataset.pen].nom} : ${SC.RETARD} pts pour retard.`) }));
     rg.querySelectorAll('[data-unpen]').forEach(b => b.onclick = () => act.retard(v, +b.dataset.unpen, -1));
