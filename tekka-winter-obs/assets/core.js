@@ -71,7 +71,17 @@
   // ---------- shared state (localStorage, shared by every browser source in OBS)
   const KEY = 'tekkaWinter.v2-23';
   const blank = () => ({ romilly: { matches: [], current: null, msg: null }, troyes: { matches: [], current: null, msg: null }, ville: 'romilly', t: 0 });
-  function load() { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}) } catch { return blank() } }
+  // matchs officiels écrits dans config.js (villes.<ville>.matchs) : ils remplacent le tirage de cette ville
+  function official(st) {
+    Object.keys(T.villes).forEach(v => {
+      const list = T.villes[v].matchs; if (!list || !list.length) return;
+      const ts = teams(v), idx = n => ts.findIndex(t => t.nom.toLowerCase() === String(n).toLowerCase());
+      const m = list.map(([a, b]) => [idx(a), idx(b)]).filter(([a, b]) => a >= 0 && b >= 0 && a !== b);
+      st[v] = Object.assign({ matches: [], current: null, msg: null }, st[v] || {}, { matches: m, current: null });
+    });
+    return st;
+  }
+  function load() { try { return official(Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {})) } catch { return official(blank()) } }
   function save(s) { s.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { } }
   function watch(cb) {
     let last = null;
