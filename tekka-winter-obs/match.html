@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="fr" class="live-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tekka · Match en direct</title>
-<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css">
+<link rel="stylesheet" href="assets/core.css"><link rel="stylesheet" href="assets/winter.css"><link rel="stylesheet" href="assets/score.css"><link rel="stylesheet" href="assets/broadcast.css">
 <script src="assets/frost.js"></script></head>
 <body>
 <div class="stage" id="st"></div>
-<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script><script src="assets/score.js"></script><script src="assets/events.js"></script>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/live.js"></script><script src="assets/score.js"></script><script src="assets/events.js"></script><script src="assets/broadcast.js"></script>
 <script>
 {
   const { T, Q, esc, teams, abbr } = TK;
@@ -20,6 +20,7 @@
   SC.marquee(document.getElementById('tk'));
   SC.bindGoals(st);
   SCE.bindEvents(st);
+  SCB.bind(st);
 
   // La régie est dans regie.html (source à part, jamais visible sur le live).
   // Raccourcis invisibles quand même dispo ici via Interagir : 1 = but équipe 1, 2 = but équipe 2, C = classement.

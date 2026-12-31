@@ -55,7 +55,7 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
 <div class="top"><img src="assets/logo_winter.png" alt="Tekka Winter"><h1>Régie des matchs</h1><p>Cette page ne doit jamais être visible sur le live : mets-la dans une scène à part. Tout ce que tu fais ici s’affiche tout seul sur « Match en direct », le classement et la phase finale.</p></div>
 <div class="grid"><div id="wrap"></div>
 <div class="pv"><h4>APERÇU DE CE QUE VOIENT LES SPECTATEURS</h4><div class="box" id="box"><iframe src="match.html" title="Aperçu du match en direct"></iframe></div><small>Le fond vert remplace la caméra du terrain.</small></div></div>
-<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/score.js"></script>
+<script src="config.js"></script><script src="assets/core.js"></script><script src="assets/score.js"></script><script src="assets/broadcast.js"></script>
 <script>
 {
   const { T, Q, esc, teams, abbr } = TK;
@@ -135,6 +135,9 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
       <div class="city">${SC.VILLES.map(x => `<button class="${x === v ? 'on' : ''}" data-ville="${x}">${esc(T.villes[x].nom)}<small>${esc(T.villes[x].poule)}</small></button>`).join('')}</div>
       <small>Change la ville du match, du classement et du tableau des scores en même temps.</small>
       ${flash ? `<div class="flash">${esc(flash)}</div>` : ''}
+      <h4>STYLE D’HABILLAGE DU MATCH</h4>
+      <div class="pk ph">${[['poster', 'Poster'], ['ecussons', 'Grands écussons'], ['ligne', 'Ligne'], ['givre', 'Givre (ancien)']].map(([k, l]) => `<button class="${SCB.lookOf(s) === k ? 'on' : ''}" data-look="${k}">${l}</button>`).join('')}</div>
+      <small>Poster : écussons en biais et couleurs des clubs · Grands écussons : écussons entiers · Ligne : fin et sombre · Givre : l’habillage Tekka Winter d’avant.</small>
       <h4>PHASE</h4>
       <div class="pk ph">${PHASES.map(p => `<button class="${p === (L.phase || 'Poule') ? 'on' : ''}" data-phase="${p}">${p}</button>`).join('')}</div>
       ${(() => { const br = SC.bracket(v, s); const b = id => { const m = br[id], A2 = ts[m.ta], B2 = ts[m.tb], done = !!m.r;
@@ -196,6 +199,7 @@ body { margin: 0; padding: 20px; font: 15px var(--ui); color: #f5fbff }
       <h4>RÉSULTATS ENREGISTRÉS · ${esc(T.villes[v].nom)}</h4>
       <div class="list">${s.res[v].slice().reverse().map(r => `<div><span>${esc(ts[r.a].nom)} <b>${r.sa} – ${r.sb}</b> ${esc(ts[r.b].nom)} <small style="display:inline">${esc(r.phase || 'Poule')}${r.tab ? ' · tab ' + esc(ts[r.tab === 'a' ? r.a : r.b].nom) : ''}${(r.goals || []).some(g => g.num) ? ' · buts : ' + r.goals.filter(g => g.num).map(g => esc(abbr(ts[g.t])) + ' n°' + esc(g.num)).join(', ') : ''}</small></span><button class="${armed === 'del' + r.ts ? 'red' : ''}" data-del="${r.ts}">${armed === 'del' + r.ts ? 'Confirmer' : 'Supprimer'}</button></div>`).join('') || '<small>Aucun match terminé pour l’instant.</small>'}</div>
       <small>Raccourcis clavier sur cette page : 1 = but équipe 1, 2 = but équipe 2, C = afficher/cacher le classement.</small>`;
+    rg.querySelectorAll('[data-look]').forEach(x => x.onclick = () => SC.edit(st => { st.look = x.dataset.look }));
     rg.querySelectorAll('[data-ville]').forEach(b => b.onclick = () => act.ville(b.dataset.ville));
     rg.querySelectorAll('[data-phase]').forEach(b => b.onclick = () => act.phase(b.dataset.phase));
     rg.querySelectorAll('[data-team]').forEach(b => b.onclick = () => { const [k, i] = b.dataset.team.split(','); act.team(k, i) });

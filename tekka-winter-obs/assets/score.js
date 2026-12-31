@@ -320,7 +320,7 @@
       if (seen === null) { seen = g.id; if (Date.now() - g.ts > 4000) return }
       else if (g.id === seen) return;
       seen = g.id;
-      if (Date.now() - g.ts < 8000) goalFX(stage, L);
+      if (Date.now() - g.ts < 8000 && !stage.classList.contains('hf')) goalFX(stage, L);
     });
   }
 

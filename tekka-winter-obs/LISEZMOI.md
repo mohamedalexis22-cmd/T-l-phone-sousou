@@ -28,6 +28,7 @@ Tournoi :
 - Régie, buteurs : tape le numéro du maillot sur le pavé, puis BUT. Le numéro s'affiche dans l'animation et alimente les meilleurs buteurs.
 - Scène du match : le panneau de droite tourne toutes les 15 s entre classement, meilleurs buteurs et phase finale (`?t=15`).
 - Bandeau du bas : match en cours, prochains matchs, derniers résultats, réseaux.
+- Style d'habillage du match (régie > « Style d'habillage du match ») : **Poster** (écussons en biais et couleurs des clubs, par défaut), **Grands écussons**, **Ligne** (fin et sombre), ou **Givre** (l'habillage Tekka Winter d'avant). Inspiré des habillages « télé » du skin FM Heffem : tableau des scores qui affiche « BUT ! » à la place du nom, classement en direct avec la ligne de l'équipe qui joue mise en avant, meilleurs buteurs avec « +1 », bandeau de but (« 2e but du tournoi »), bandeau de carton, tirs au but. Le panneau de droite passe tout seul aux buteurs après un but. Couleurs des équipes : `assets/broadcast.js` (CLUB).
 - Habillage du match (tout se pilote dans `regie.html`) :
   - Avant-match : saisis les compositions (une ligne par joueur « numéro nom », les 5 premiers = titulaires), puis « Afficher la fiche d'avant-match » (35 s) : écussons, place au classement, bilan, compositions, buteurs.
   - Pavé « N° du joueur » : sert pour les buts, les cartons et l'homme du match. Le nom du joueur (s'il est dans la compo) s'affiche aussi.
