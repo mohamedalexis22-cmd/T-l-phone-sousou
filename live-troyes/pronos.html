@@ -33,6 +33,25 @@ aside{grid-row:1/3;background:linear-gradient(180deg,rgba(5,16,42,.96),rgba(3,10
 .rl{display:grid;grid-template-columns:140px 1fr 30px;white-space:nowrap;align-items:center;gap:8px;height:22px;font:600 13px var(--ui);color:#c2d6ec}
 .rl .bar{height:8px;background:#0f1828;border-radius:2px;overflow:hidden}.rl .bar i{display:block;height:100%;border-radius:2px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
 .rl span:last-child{font:700 16px var(--hd);text-align:right;color:#fff}
+.chat{padding:4px 20px 8px}
+.chat .st{display:flex;align-items:center;gap:8px;margin:6px 0;font:600 13px var(--ui);color:#c2d6ec}
+.chat .st i{width:9px;height:9px;border-radius:50%;background:#56657e}.chat .st i.on{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.chat input{width:100%;height:34px;padding:0 10px;font:700 15px var(--ui);color:#fff;background:#0d1522;border:1px solid var(--line);border-radius:3px}
+.chat .tg2{width:100%;height:38px;margin-top:8px;font:700 14px var(--ui);color:#fff;background:#22324c;border:1px solid #2e4262;border-radius:3px;cursor:pointer}
+.chat .tg2.on{background:#9146ff;border-color:#9146ff}
+.chat .rs{width:100%;height:30px;margin-top:6px;font:600 12px var(--ui);color:#9cc4e6;background:none;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.chat .rs.arm{color:#fff;background:#a3112e;border-color:#e3263c}
+.chat small{display:block;margin-top:6px;font:600 11px/1.4 var(--ui);color:#7f9bbd}
+.vote{display:flex;align-items:center;gap:14px;height:38px;margin-top:10px;padding:0 14px;background:linear-gradient(90deg,rgba(145,70,255,.45),rgba(145,70,255,.1));border:1px solid rgba(145,70,255,.7);border-radius:3px;font:600 15px var(--ui);color:#efe6ff;animation:pg .45s both}
+.vote b{font:700 18px var(--hd);letter-spacing:1px;color:#fff;text-transform:uppercase}
+.vote code{padding:1px 7px;background:#9146ff;border-radius:2px;font:700 14px var(--ui);color:#fff}
+.vote .sp2{flex:1}
+.pr.ch .o{cursor:default;font-size:10px;color:#cdb8ff;background:#160f2a;border-color:#3a2a63}
+.pr.ch .o.on{background:#9146ff;border-color:#9146ff;color:#fff}
+.f.foc{border-color:#9146ff!important;box-shadow:0 0 0 1px #9146ff,0 0 18px rgba(145,70,255,.5)}
+.f.vt .t{cursor:pointer}
+.ans.chat{border-left-color:#9146ff}
+.ans .pct{margin-left:auto;text-align:right;font:700 30px var(--hd);color:#fff}.ans .pct small{display:block;font:600 11px var(--ui);color:#cdb8ff}
 .side-foot{padding:14px 20px;border-top:1px solid var(--line);font:600 13px var(--ui);color:#6d82a1}
 /* ---------- barre du haut */
 .topbar{display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(90deg,rgba(16,90,180,.85),rgba(8,44,110,.8) 60%,rgba(5,24,62,.8));border-bottom:1px solid var(--line)}
@@ -164,6 +183,7 @@ main{position:relative;overflow:hidden;padding:0 26px 20px}
       <button class="mi" data-tab="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Nos pronos</button>
       <h6>Pronostiqueurs</h6>
       <div id="hosts"></div>
+      <div class="chat" id="chatbox"></div>
     </div>
     <div class="side-foot" id="foot"></div>
   </aside>
@@ -195,25 +215,38 @@ main{position:relative;overflow:hidden;padding:0 26px 20px}
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || 'null') || {}) } catch (e) {}
   if (!Array.isArray(S.hosts) || !S.hosts.length) S.hosts = [{ id: 'a', nom: 'Tekka' }];
   delete S.na; delete S.nb;
-  const COLS = ['#5fc4ff', '#9b6bff', '#3ddc84', '#ff9f43'];
+  const COLS = ['#5fc4ff', '#ff7a9c', '#3ddc84', '#ff9f43'];
+  const CHAT = '#9146ff';
+  if (!S.chat) S.chat = { on: false, chan: 'teekkaa_', m: {}, c: {} };
+  const norm = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const H = () => S.hosts, col = h => COLS[S.hosts.indexOf(h) % COLS.length];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} };
   const $ = id => document.getElementById(id);
-  let flipNow = null, animate = true;
+  let flipNow = null, animate = true, ws = null, armReset = false, chanT = 0, drawT = 0;
   const delay = i => animate ? `animation-delay:${(i * .05).toFixed(2)}s` : 'animation:none;opacity:1';
 
+  // ---------- votes du chat : majorité par match / catégorie
+  function tally(obj) { const c = {}; Object.values(obj || {}).forEach(v => { c[v] = (c[v] || 0) + 1 }); const tot = Object.values(c).reduce((a, b) => a + b, 0);
+    const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return { c, tot, top: top ? top[0] : null, pct: top ? Math.round(top[1] * 100 / tot) : 0 } }
+  const chatM = i => tally(S.chat.m[i]), chatC = k => tally(S.chat.c[k]);
+  const voters = () => { const u = new Set(); Object.values(S.chat.m).forEach(o => Object.keys(o).forEach(x => u.add(x))); Object.values(S.chat.c).forEach(o => Object.keys(o).forEach(x => u.add(x))); return u.size };
+  const hasChat = () => voters() > 0;
   function stats() {
     let same = 0, diff = 0, full = 0; const cnt = Object.fromEntries(H().map(h => [h.id, { 1: 0, N: 0, 2: 0 }]));
     MATCHS.forEach((_, i) => { const p = S.m[i] || {}, v = H().map(h => p[h.id]); H().forEach(h => { if (p[h.id]) cnt[h.id][p[h.id]]++ });
       if (v.every(Boolean)) { full++; if (H().length > 1) v.every(x => x === v[0]) ? same++ : diff++ } });
-    return { same, diff, full, cnt };
+    let cagree = 0, cdis = 0; MATCHS.forEach((_, i) => { const p = (S.m[i] || {})[H()[0].id], t = chatM(i).top; if (p && t) p === t ? cagree++ : cdis++ });
+    return { same, diff, full, cnt, cagree, cdis };
   }
   const hidden = () => S.live && !S.rm.all;
   function hero(st) {
     const q = hidden(), hs = H(), one = hs.length === 1, h0 = hs[0], c0 = st.cnt[h0.id];
-    const right = one ? `<div class="hn r"><div><b>Troyes</b><small>Samedi 2 janvier · 24 matchs</small></div><img src="assets/logo_winter.png" alt=""></div>`
+    const vsChat = one && hasChat();
+    const right = vsChat ? `<div class="hn r"><div><b style="color:#d9c4ff">Le chat</b><small>${voters()} votant${voters() > 1 ? 's' : ''} · Twitch</small></div><img src="assets/logo_winter.png" alt=""></div>`
+      : one ? `<div class="hn r"><div><b>Troyes</b><small>Samedi 2 janvier · 24 matchs</small></div><img src="assets/logo_winter.png" alt=""></div>`
       : `<div class="hn r"><div><b>${esc(hs[1].nom)}${hs.length > 2 ? ` <span style="font-size:.45em">+${hs.length - 2}</span>` : ''}</b><small>Pronostiqueur</small></div><img src="assets/logo_winter.png" alt=""></div>`;
     const center = S.tab === 'cats' ? `<div class="k">${one ? 'Mes pronos' : 'Nos pronos'} · 8 catégories</div><div class="s">${one ? 'PRONOS' : 'VS'}</div>`
+      : vsChat ? `<div class="k">D’accord avec le chat · Pas d’accord</div><div class="s">${q ? '? <i>–</i> ?' : `${st.cagree}<i>–</i>${st.cdis}`}</div>`
       : one ? `<div class="k">Pronos des 24 matchs</div><div class="s">${q ? '?' : `${c0[1]}<i>·</i>${c0.N}<i>·</i>${c0[2]}`}</div><div class="m" style="margin-top:2px"><span>Victoires à gauche · nuls · victoires à droite</span></div>`
       : `<div class="k">D’accord · Pas d’accord</div><div class="s">${q ? '? <i>–</i> ?' : `${st.same}<i>–</i>${st.diff}`}</div>`;
     return `<div class="hero"><div class="hn"><img src="assets/logo_winter.png" alt=""><div><b>${esc(h0.nom)}</b><small>Pronostiqueur</small></div></div>
@@ -225,17 +258,19 @@ main{position:relative;overflow:hidden;padding:0 26px 20px}
     const card = (i) => { const [x, y] = MATCHS[i], p = S.m[i] || {}, show = vis(i), A = T(x), B = T(y);
       const row = h => `<div class="pr" style="--c:${col(h)}">${lab.map(l => `<button class="o${p[h.id] === l && show ? ' on' : ''}${show ? '' : ' q'}" data-m="${i}|${h.id}|${l}" aria-label="${esc(h.nom)} ${l}">${l}</button>`).join('')}</div>`;
       const v = H().map(h => p[h.id]), dis = H().length > 1 && v.every(Boolean) && !v.every(x => x === v[0]);
-      return `<div class="f${show && dis ? ' dis' : ''}${S.live ? ' can' : ''}" data-rev="${i}">${WATCH.includes(x + '|' + y) ? '<span class="w" title="À surveiller"></span>' : ''}<span class="n">${i + 1}</span>
-        <span class="t">${img(A)}${esc(A.ab)}</span><span class="vs">vs</span><span class="t r">${esc(B.ab)}${img(B)}</span><div class="pk">${H().map(row).join('')}</div></div>` };
+      const ct = chatM(i), chRow = S.chat.on || ct.tot ? `<div class="pr ch" title="Le chat : ${ct.tot} vote(s)">${lab.map(l => `<span class="o${ct.top === l ? ' on' : ''}" style="display:grid;place-items:center">${ct.tot ? Math.round((ct.c[l] || 0) * 100 / ct.tot) + '%' : l}</span>`).join('')}</div>` : '';
+      return `<div class="f${show && dis ? ' dis' : ''}${S.live ? ' can' : ''}${S.chat.on ? ' vt' : ''}${S.chat.on && S.focus === i ? ' foc' : ''}" data-rev="${i}">${WATCH.includes(x + '|' + y) ? '<span class="w" title="À surveiller"></span>' : ''}<span class="n">${i + 1}</span>
+        <span class="t">${img(A)}${esc(A.ab)}</span><span class="vs">vs</span><span class="t r">${esc(B.ab)}${img(B)}</span><div class="pk">${H().map(row).join('')}${chRow}</div></div>` };
     const half = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], half2 = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
     const rep = h => `<div class="rp"><b style="color:${col(h)}">${esc(h.nom)}</b>${[['1', 'Victoire gauche'], ['N', 'Match nul'], ['2', 'Victoire droite']].map(([l, t]) => { const n = st.cnt[h.id][l];
       return `<div class="rl"><span>${t} (${l})</span><span class="bar"><i style="width:${hidden() ? 0 : n * 100 / 24}%;background:${col(h)}"></i></span><span>${hidden() ? '?' : n}</span></div>` }).join('')}</div>`;
     return `${hero(st)}<div class="cols" style="grid-template-columns:1fr 360px">
       <div class="panel" style="${delay(0)}"><div class="ph"><h3>Journée · samedi 2 janvier</h3><small>${S.live ? 'Clique sur le numéro d’un match pour le révéler' : 'Préparation : ne pas montrer l’écran'}</small></div>
         <div class="fx">${half.concat(half2).map(card).join('')}</div>
-        <div class="legend">${H().map(h => `<span><i style="background:${col(h)}"></i>${esc(h.nom)}</span>`).join('')}<span><i style="background:var(--loss)"></i>Match à surveiller</span>${H().length > 1 ? '<span><i style="background:#ffd23f"></i>Pas d’accord</span>' : ''}<span>1 = victoire à gauche · N = nul · 2 = victoire à droite</span></div></div>
+        <div class="legend">${H().map(h => `<span><i style="background:${col(h)}"></i>${esc(h.nom)}</span>`).join('')}${S.chat.on || hasChat() ? `<span><i style="background:${CHAT}"></i>Le chat (% des votes)</span>` : ''}<span><i style="background:var(--loss)"></i>Match à surveiller</span>${H().length > 1 ? '<span><i style="background:#ffd23f"></i>Pas d’accord</span>' : ''}<span>1 = victoire à gauche · N = nul · 2 = victoire à droite</span></div></div>
       <div class="panel" style="${delay(1)}"><div class="ph"><h3>Répartition</h3><span class="chev">▾</span></div>
-        <div>${H().map(rep).join('')}${H().length > 1 ? `<div class="rl" style="margin-top:6px"><span>Même prono</span><span class="bar"><i style="width:${hidden() ? 0 : st.same * 100 / 24}%;background:#3ddc84"></i></span><span>${hidden() ? '?' : st.same}</span></div>` : ''}</div>
+        <div>${H().map(rep).join('')}${hasChat() ? `<div class="rp"><b style="color:#c49bff">Le chat · ${voters()} votants</b>${[['1', 'Victoire gauche'], ['N', 'Match nul'], ['2', 'Victoire droite']].map(([l, t]) => { const n = MATCHS.filter((_, i) => chatM(i).top === l).length;
+          return `<div class="rl"><span>${t} (${l})</span><span class="bar"><i style="width:${n * 100 / 24}%;background:${CHAT}"></i></span><span>${n}</span></div>` }).join('')}</div>` : ''}${H().length > 1 ? `<div class="rl" style="margin-top:6px"><span>Même prono</span><span class="bar"><i style="width:${hidden() ? 0 : st.same * 100 / 24}%;background:#3ddc84"></i></span><span>${hidden() ? '?' : st.same}</span></div>` : ''}</div>
         ${S.live ? `<button class="cont" id="revall" style="margin-top:18px;width:100%;justify-content:center">${S.rm.all ? 'Tout masquer' : 'Tout révéler'}</button>` : ''}</div></div>`;
   }
   function ansHTML(c, h, hp) {
@@ -249,12 +284,34 @@ main{position:relative;overflow:hidden;padding:0 26px 20px}
     const all = H().map(x => String((S.c[c[0]] || {})[x.id] ?? '').toLowerCase()), same = !hid && H().length > 1 && all[0] !== '' && all.every(x => x === all[0]);
     return `<div class="ans${hid ? ' hid' : ''}${same ? ' same' : ''}${flipNow === c[0] ? ' flip' : ''}" style="border-left-color:${cl};height:${hp}px" ${c[3] !== 'text' && !S.live ? `data-pick="${c[0]}|${k}"` : ''}>${inner}</div>`;
   }
+  function chatAns(c, hp) {
+    const t = chatC(c[0]), cmd = '!' + ({ decoit: 'decevante' }[c[0]] || c[0]);
+    let inner = `<div><div class="who" style="color:#c49bff">Le chat</div><div class="v" style="color:var(--dim);font-size:20px">Tape <span style="color:#fff">${cmd}</span> ${c[3] === 'team' ? 'BRA' : c[3] === 'match' ? '15' : 'nom'}</div></div>`;
+    if (t.top !== null) {
+      if (c[3] === 'team') { const tm = T(t.top); inner = `${img(tm)}<div><div class="who" style="color:#c49bff">Le chat</div><div class="v">${esc(tm.nom)}</div></div><span class="pct">${t.pct}%<small>${t.tot} vote${t.tot > 1 ? 's' : ''}</small></span>` }
+      else if (c[3] === 'match') { const [x, y] = MATCHS[+t.top]; inner = `<div class="mi2">${img(T(x))}${img(T(y))}</div><div><div class="who" style="color:#c49bff">Le chat</div><div class="v" style="font-size:22px">${esc(x)} – ${esc(y)}</div></div><span class="pct">${t.pct}%<small>${t.tot} vote${t.tot > 1 ? 's' : ''}</small></span>` }
+      else inner = `<div><div class="who" style="color:#c49bff">Le chat</div><div class="v">${esc(t.top)}</div></div><span class="pct">${t.pct}%<small>${t.tot} vote${t.tot > 1 ? 's' : ''}</small></span>`;
+    }
+    return `<div class="ans chat" style="height:${hp}px">${inner}</div>`;
+  }
   function pageCats() {
-    const st = stats(), n = H().length, hp = n === 1 ? 210 : Math.min(96, Math.floor(300 / n) - 10);
+    const st = stats(), withChat = S.chat.on || hasChat(), n = H().length + (withChat ? 1 : 0), hp = n === 1 ? 210 : Math.min(96, Math.floor(300 / n) - 10);
     return `${hero(st)}<div class="cg" style="margin-top:16px">${CATS.map((c, i) => `<div class="cat" style="${delay(i)}"><div class="h"><div><b>${c[1]}</b><small>${c[2]}</small></div>
-      ${S.live ? `<button class="rv${S.rc[c[0]] || S.rc.all ? ' done' : ''}" data-rc="${c[0]}">${S.rc[c[0]] || S.rc.all ? 'Révélé' : 'Révéler'}</button>` : ''}</div>${H().map(h => ansHTML(c, h, hp)).join('')}</div>`).join('')}</div>
+      ${S.live ? `<button class="rv${S.rc[c[0]] || S.rc.all ? ' done' : ''}" data-rc="${c[0]}">${S.rc[c[0]] || S.rc.all ? 'Révélé' : 'Révéler'}</button>` : ''}</div>${H().map(h => ansHTML(c, h, hp)).join('')}${withChat ? chatAns(c, hp) : ''}</div>`).join('')}</div>
       <div class="tip">${S.live ? `${H().length > 1 ? '« Révéler » montre toutes les réponses d’une catégorie.' : '« Révéler » montre la réponse d’une catégorie.'} ${S.rc.all ? '' : '<b>Astuce :</b> gardez « Notre champion » pour la fin.'}` : 'Préparation : clique sur une case pour choisir, ou tape le nom du meilleur joueur. Ne montrez pas cet écran avant de passer « En direct ».'}
       ${S.live ? `<button class="btn" id="rcall" style="margin-left:12px">${S.rc.all ? 'Tout masquer' : 'Tout révéler'}</button>` : ''}</div>`;
+  }
+  function voteStrip() {
+    if (S.tab === 'cats') return `<div class="vote"><b>Vote dans le chat</b><span><code>!champion BRA</code> <code>!surprise CAN</code> <code>!flop FRA</code> <code>!joueur Nom</code> <code>!match 15</code></span><span class="sp2"></span><span>${voters()} votants</span></div>`;
+    const f = S.focus !== null && S.focus !== undefined && MATCHS[S.focus] ? S.focus : null;
+    return `<div class="vote"><b>Vote dans le chat</b>${f !== null ? `<span>Match n°${f + 1} · ${esc(T(MATCHS[f][0]).ab)} – ${esc(T(MATCHS[f][1]).ab)} : <code>!1</code> <code>!N</code> <code>!2</code></span>` : ''}<span>Tous les matchs : <code>!numéro 1/N/2</code> ex. <code>!15 2</code></span><span class="sp2"></span><span>${voters()} votants</span></div>`;
+  }
+  function chatPanel() {
+    return `<h6 style="padding:14px 0 6px">Chat Twitch</h6><div class="st"><i class="${ws && ws.readyState === 1 ? 'on' : ''}"></i>${S.chat.on ? (ws && ws.readyState === 1 ? 'Connecté au chat' : 'Connexion…') : 'Votes fermés'} · ${voters()} votants</div>
+      <input data-chan value="${esc(S.chat.chan)}" aria-label="Chaîne Twitch" placeholder="nom de la chaîne">
+      <button class="tg2${S.chat.on ? ' on' : ''}" id="chon">${S.chat.on ? '● Votes du chat ouverts' : 'Ouvrir les votes du chat'}</button>
+      <button class="rs${armReset ? ' arm' : ''}" id="chrs">${armReset ? 'Clique encore pour tout effacer' : 'Effacer les votes du chat'}</button>
+      <small>Un vote par personne et par question (le dernier compte). Clique sur les équipes d’un match pour le mettre en avant : le chat vote alors avec !1, !N ou !2.</small>`;
   }
   function draw(anim) {
     animate = !!anim;
@@ -265,9 +322,10 @@ main{position:relative;overflow:hidden;padding:0 26px 20px}
     if (!document.activeElement || !document.activeElement.dataset || document.activeElement.dataset.host === undefined)
       $('hosts').innerHTML = H().map((h, i) => `<div class="host"><i style="background:${col(h)}"></i><input data-host="${h.id}" value="${esc(h.nom)}" aria-label="Pronostiqueur ${i + 1}">${i ? `<button class="x" data-del="${h.id}" aria-label="Retirer ${esc(h.nom)}">×</button>` : ''}</div>`).join('')
         + (H().length < 4 ? '<button class="add" id="addh">+ Ajouter un pronostiqueur</button>' : '');
+    if (!document.activeElement || !document.activeElement.hasAttribute || !document.activeElement.hasAttribute('data-chan')) $('chatbox').innerHTML = chatPanel();
     const st = stats();
     $('main').innerHTML = `${anim ? '<div class="load"></div>' : ''}<div class="tabs"><button class="tab${S.tab === 'matchs' ? ' on' : ''}" data-tab="matchs">Les 24 matchs<span class="cnt">${st.full}/24</span></button><button class="tab${S.tab === 'cats' ? ' on' : ''}" data-tab="cats">Nos pronos<span class="cnt">8</span></button></div>
-      <div class="${anim ? 'page' : ''}">${S.tab === 'cats' ? pageCats() : pageMatchs()}</div>`;
+      ${S.chat.on ? voteStrip() : ''}<div class="${anim ? 'page' : ''}">${S.tab === 'cats' ? pageCats() : pageMatchs()}</div>`;
     flipNow = null;
     if (location.hash.slice(1) !== S.tab) history.replaceState(null, '', '#' + S.tab);
   }
@@ -290,6 +348,9 @@ main{position:relative;overflow:hidden;padding:0 26px 20px}
     const t = e.target.closest('[data-tab]'); if (t) { if (S.tab !== t.dataset.tab) { S.tab = t.dataset.tab; save(); draw(true) } return }
     if (e.target.closest('#addh')) { const id = 'abcdefgh'.split('').find(x => !H().some(h => h.id === x)); S.hosts.push({ id, nom: 'Pronostiqueur ' + (S.hosts.length + 1) }); save(); return draw() }
     const dh = e.target.closest('[data-del]'); if (dh) { const id = dh.dataset.del; S.hosts = S.hosts.filter(h => h.id !== id); Object.values(S.m).forEach(p => delete p[id]); Object.values(S.c).forEach(p => delete p[id]); save(); return draw() }
+    if (e.target.closest('#chon')) { S.chat.on = !S.chat.on; save(); if (S.chat.on) connect(); return draw() }
+    if (e.target.closest('#chrs')) { if (armReset) { S.chat.m = {}; S.chat.c = {}; armReset = false; save() } else { armReset = true; setTimeout(() => { armReset = false; draw() }, 4000) } return draw() }
+    const ft = e.target.closest('.f.vt .t'); if (ft) { const i = +ft.closest('[data-rev]').dataset.rev; S.focus = S.focus === i ? null : i; save(); return draw() }
     if (e.target.closest('#mode')) { S.live = !S.live; if (!S.live) { S.rm = {}; S.rc = {} } save(); return draw(true) }
     if (e.target.closest('#revall')) { S.rm = S.rm.all ? {} : { all: 1 }; save(); return draw() }
     if (e.target.closest('#rcall')) { S.rc = S.rc.all ? {} : { all: 1 }; save(); return draw() }
@@ -300,6 +361,7 @@ main{position:relative;overflow:hidden;padding:0 26px 20px}
     const p = e.target.closest('[data-pick]'); if (p) { const [c, k] = p.dataset.pick.split('|'); openPick(c, k) }
   });
   document.addEventListener('input', e => {
+    if (e.target.hasAttribute && e.target.hasAttribute('data-chan')) { S.chat.chan = e.target.value.trim().replace(/^.*twitch\.tv\//, '').replace(/^#/, '').toLowerCase(); save(); clearTimeout(chanT); chanT = setTimeout(reconnect, 1200); return }
     if (e.target.dataset.host) { const h = H().find(x => x.id === e.target.dataset.host); if (h) { h.nom = e.target.value; save() } return }
     const d = e.target.dataset.txt; if (d) { const [c, k] = d.split('|'); S.c[c] = S.c[c] || {}; S.c[c][k] = e.target.value; save() }
   });
@@ -309,6 +371,34 @@ main{position:relative;overflow:hidden;padding:0 26px 20px}
   addEventListener('hashchange', () => { const x = location.hash.slice(1); if ((x === 'matchs' || x === 'cats') && x !== S.tab) { S.tab = x; draw(true) } });
   const st = $('st'), fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); st.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})` };
   addEventListener('resize', fit); fit(); draw(true);
+  // ---------- lecture du chat Twitch (anonyme, lecture seule)
+  const later = () => { clearTimeout(drawT); drawT = setTimeout(() => { save(); draw() }, 400) };
+  function connect() {
+    if (ws || !S.chat.on || !S.chat.chan) return;
+    try { ws = new WebSocket('wss://irc-ws.chat.twitch.tv:443') } catch (e) { ws = null; return }
+    const chan = S.chat.chan;
+    ws.onopen = () => { ws.send('PASS SCHMOOPIIE'); ws.send('NICK justinfan' + Math.floor(1000 + Math.random() * 80000)); ws.send('JOIN #' + chan); draw() };
+    ws.onmessage = ev => String(ev.data).split('\r\n').forEach(l => {
+      if (l.startsWith('PING')) { ws.send('PONG :tmi.twitch.tv'); return }
+      const m = l.match(/^:([^!]+)![^ ]+ PRIVMSG #[^ ]+ :(.*)$/); if (m) vote(m[1].toLowerCase(), m[2]);
+    });
+    ws.onclose = () => { ws = null; draw(); setTimeout(connect, 4000) };
+    ws.onerror = () => {};
+  }
+  function reconnect() { if (ws) { const w = ws; ws = null; w.onclose = null; try { w.close() } catch (e) {} } connect(); draw() }
+  const team = x => { const n = norm(x); if (!n) return null; return (TEAMS.find(t => norm(t.ab) === n) || TEAMS.find(t => norm(t.nom) === n) || TEAMS.find(t => norm(t.nom).startsWith(n) && n.length >= 3) || {}).nom || null };
+  const CMD = { surprise: 'surprise', flop: 'flop', decevante: 'decoit', decevant: 'decoit', deception: 'decoit', nulle: 'nulle', lanterne: 'nulle', nuls: 'nuls', nul: 'nuls', champion: 'champion', joueur: 'joueur', match: 'match' };
+  function vote(user, msg) {
+    if (!S.chat.on) return; const t = msg.trim(); if (!t.startsWith('!')) return;
+    const tk = t.slice(1).split(/\s+/), c0 = norm(tk[0]), pick = x => ({ '1': '1', n: 'N', x: 'N', '2': '2' })[norm(x || '')];
+    if (/^\d{1,2}$/.test(c0) && tk.length >= 2 && pick(tk[1])) { const i = +c0 - 1; if (MATCHS[i]) { (S.chat.m[i] = S.chat.m[i] || {})[user] = pick(tk[1]); later() } return }
+    if (tk.length === 1 && pick(c0) && S.focus !== null && S.focus !== undefined && MATCHS[S.focus]) { (S.chat.m[S.focus] = S.chat.m[S.focus] || {})[user] = pick(c0); later(); return }
+    const k = CMD[c0]; if (!k || tk.length < 2) return; const rest = tk.slice(1).join(' ');
+    const cat = CATS.find(x => x[0] === k); let v = null;
+    if (cat[3] === 'team') v = team(rest); else if (cat[3] === 'match') { const n = parseInt(rest, 10); if (MATCHS[n - 1]) v = String(n - 1) } else v = rest.slice(0, 30).replace(/\b\w/g, ch => ch.toUpperCase());
+    if (v !== null) { (S.chat.c[k] = S.chat.c[k] || {})[user] = v; later() }
+  }
+  if (S.chat.on) connect();
   // neige légère Tekka Winter
   const cx = $('snow').getContext('2d'), fl = Array.from({ length: 110 }, () => ({ x: Math.random() * 1920, y: Math.random() * 1080, r: .5 + Math.random() * 1.9, v: .25 + Math.random() * .7, d: Math.random() * 6 }));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
