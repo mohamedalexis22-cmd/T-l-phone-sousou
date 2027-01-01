@@ -18,7 +18,11 @@
   form label { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
   form input[type=text], form input[type=tel] { font-size: 17px; padding: 12px; }
   .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); }
-  .consent input { margin-top: 3px; width: 18px; height: 18px; }
+  .consent input { margin-top: 3px; width: 20px; height: 20px; flex: none; }
+  .consent b { color: var(--text); }
+  .cbox { display: grid; gap: 11px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: rgba(255,255,255,.02); }
+  .cbh { font-size: 13px; font-weight: 700; color: var(--ice); }
+  .consent.all { border-top: 1px dashed var(--line); padding-top: 9px; }
   form button { font-size: 17px; padding: 14px; }
   .hp { position: absolute; left: -9999px; }
   .ticket { border-radius: 22px; padding: 22px; background: #0a0e15; border: 1.5px solid rgba(124,200,255,.5); position: relative; overflow: hidden; }
@@ -53,9 +57,23 @@
         <label>Nom<input type="text" name="last" required maxlength="40" autocomplete="family-name"></label>
         <label>Téléphone (facultatif)<input type="tel" name="phone" maxlength="20" autocomplete="tel"></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
-        <label class="consent"><input type="checkbox" name="consent" required>
-          <span>J’ai lu et j’accepte le <a href="/reglement" target="_blank">règlement du tournoi et les conditions d’accès</a>
-          (exclusion possible du gymnase en cas de problème) et la <a href="/confidentialite" target="_blank">politique de confidentialité</a>.</span></label>
+        <div class="cbox">
+          <div class="cbh">Pour obtenir ton billet, coche les 5 cases :</div>
+          <label class="consent"><input type="checkbox" data-c="reglement" required>
+            <span>J’ai lu et j’accepte le <a href="/reglement" target="_blank">règlement du tournoi et les conditions d’accès</a>.</span></label>
+          <label class="consent"><input type="checkbox" data-c="sanctions" required>
+            <span>Je comprends que l’organisation peut, selon son appréciation, <b>me refuser l’accès ou m’exclure du gymnase</b> si la situation
+            l’exige, faire appel aux <b>forces de l’ordre</b> en cas de problème, et <b>arrêter le tournoi</b> si la sécurité n’est plus assurée
+            (<a href="/reglement#a5" target="_blank">article 5</a>).</span></label>
+          <label class="consent"><input type="checkbox" data-c="image" required>
+            <span>Je suis informé(e) que le tournoi est <b>filmé, photographié et diffusé</b> (Twitch, réseaux sociaux) et que je peux apparaître
+            sur les images (<a href="/reglement#a8" target="_blank">article 8</a>).</span></label>
+          <label class="consent"><input type="checkbox" data-c="donnees" required>
+            <span>J’accepte que mes données soient utilisées pour le contrôle de l’entrée et la sécurité, selon la
+            <a href="/confidentialite" target="_blank">politique de confidentialité</a>.</span></label>
+          <label class="consent"><input type="checkbox" data-c="age" required>
+            <span>J’ai <b>18 ans ou plus</b>, ou je suis mineur(e) avec l’accord de mon représentant légal (moins de 14 ans : accompagné d’un adulte).</span></label>
+        </div>
         <button class="primary">Obtenir mon billet gratuit</button>
         <div class="err" id="err"></div>
         <div class="rgpd">Un billet par personne. Entrée gratuite, dans la limite des places disponibles.
@@ -97,7 +115,7 @@
     $('#state').className = 'state' + (d.inside ? ' in' : '');
     $('#state').textContent = d.banned ? '⛔ Billet désactivé par l’organisation' : d.inside ? `✅ Entré à ${d.last_in} — bon match !` : '🎟 Billet valide — pas encore entré';
     if (d.banned) $('#state').style.cssText = 'color:var(--red);border-color:var(--red)';
-    $('#consent').innerHTML = d.consent ? `✔︎ <a href="/reglement" target="_blank">Règlement</a> (v${d.consent.version}) accepté le ${d.consent.at}` : '';
+    $('#consent').innerHTML = d.consent ? `✔︎ <a href="/reglement" target="_blank">Règlement</a> (v${d.consent.version}) et conditions acceptés le ${d.consent.at}${d.consent.boxes ? ' · ' + d.consent.boxes + ' cases' : ''}` : '';
     show('#ticketBox');
   }
 
@@ -124,7 +142,8 @@
     try {
       const res = await fetch('/api/spectator/register', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ first: f.first.value, last: f.last.value, phone: f.phone.value, consent: f.consent.checked, website: f.website.value }),
+        body: JSON.stringify({ first: f.first.value, last: f.last.value, phone: f.phone.value, website: f.website.value,
+          consents: Object.fromEntries([...f.querySelectorAll('[data-c]')].map((c) => [c.dataset.c, c.checked])) }),
       });
       const d = await res.json();
       if (!res.ok) throw new Error(d.error || 'Erreur');

@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS spectators (
   last_out    INTEGER,
   consent_at       INTEGER,     -- preuve d'acceptation du règlement
   consent_version  TEXT,
+  consents         TEXT,        -- détail des 5 cases cochées (JSON)
   banned           INTEGER NOT NULL DEFAULT 0,   -- exclu par l'organisation
   ban_reason       TEXT
 );

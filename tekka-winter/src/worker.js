@@ -343,7 +343,10 @@ async function api(request, env, url) {
     const last = String(body.last || '').trim().slice(0, 40);
     const phone = String(body.phone || '').replace(/[^\d+ ]/g, '').trim().slice(0, 20);
     if (!first || !last) return bad('Prénom et nom obligatoires');
-    if (!body.consent) return bad('Merci d’accepter l’utilisation de tes données pour l’entrée');
+    // 5 acceptations séparées, toutes obligatoires
+    const c = body.consents || {};
+    const missing = CONSENTS.filter((k) => c[k.key] !== true);
+    if (missing.length) return bad('Merci de cocher : ' + missing.map((k) => k.short).join(', '));
     const max = Number(st.spect_max || 0);
     const n = (await env.DB.prepare('SELECT count(*) n FROM spectators').first()).n;
     if (max > 0 && n >= max) return bad('Complet : plus de billets disponibles');
@@ -353,8 +356,8 @@ async function api(request, env, url) {
     }
     const token = randomToken();
     // preuve d'acceptation du règlement : date/heure + version
-    const r = await env.DB.prepare('INSERT INTO spectators(token,code,first,last,phone,created_at,consent_at,consent_version) VALUES(?,?,?,?,?,?,?,?)')
-      .bind(token, token, first, last, phone, now, now, legalInfo(st).version).run();
+    const r = await env.DB.prepare('INSERT INTO spectators(token,code,first,last,phone,created_at,consent_at,consent_version,consents) VALUES(?,?,?,?,?,?,?,?,?)')
+      .bind(token, token, first, last, phone, now, now, legalInfo(st).version, JSON.stringify(Object.fromEntries(CONSENTS.map((k) => [k.key, 'coché'])))).run();
     const id = r.meta.last_row_id;
     await env.DB.prepare('UPDATE spectators SET code=? WHERE id=?').bind('S-' + String(id).padStart(4, '0'), id).run();
     return json({ token });
@@ -366,7 +369,7 @@ async function api(request, env, url) {
     const st = await getSettings(env);
     return json({ first: sp.first, last: sp.last, code: sp.code, qr: 'SP:' + sp.token, inside: !!sp.inside, banned: !!sp.banned,
       last_in: sp.last_in ? fmtTime(sp.last_in, tz) : null,
-      consent: sp.consent_at ? { at: fmtDay(sp.consent_at, tz) + ' ' + fmtTime(sp.consent_at, tz), version: sp.consent_version } : null, event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' });
+      consent: sp.consent_at ? { at: fmtDay(sp.consent_at, tz) + ' ' + fmtTime(sp.consent_at, tz), version: sp.consent_version, boxes: consentSummary(sp) } : null, event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' });
   }
 
   const role = await readSession(env, request);
@@ -431,8 +434,8 @@ async function api(request, env, url) {
     const n = (await env.DB.prepare('SELECT count(*) n FROM spectators').first()).n;
     if (max > 0 && n >= max) return bad('Complet : plus de places');
     const token = randomToken();
-    const r = await env.DB.prepare('INSERT INTO spectators(token,code,first,last,phone,created_at,consent_at,consent_version) VALUES(?,?,?,?,?,?,?,?)')
-      .bind(token, token, first, last, '', now, now, legalInfo(st).version + ' (sur place, accord oral)').run();
+    const r = await env.DB.prepare('INSERT INTO spectators(token,code,first,last,phone,created_at,consent_at,consent_version,consents) VALUES(?,?,?,?,?,?,?,?,?)')
+      .bind(token, token, first, last, '', now, now, legalInfo(st).version + ' (sur place, accord oral)', JSON.stringify(Object.fromEntries(CONSENTS.map((k) => [k.key, 'oral'])))).run();
     const id = r.meta.last_row_id;
     await env.DB.prepare('UPDATE spectators SET code=? WHERE id=?').bind('S-' + String(id).padStart(4, '0'), id).run();
     const sp = await env.DB.prepare('SELECT * FROM spectators WHERE id=?').bind(id).first();
@@ -627,7 +630,7 @@ async function api(request, env, url) {
       settings: { open: st.spect_open !== '0', max: Number(st.spect_max || 0), event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier', ...legalInfo(st) },
       stats: { total: results.length, entered: results.filter((x) => x.entries > 0).length, inside: results.filter((x) => x.inside).length },
       list: results.map((x) => ({ id: x.id, code: x.code, first: x.first, last: x.last, phone: x.phone, inside: !!x.inside, entries: x.entries, banned: !!x.banned, ban_reason: x.ban_reason || '',
-        created: fmtTime(x.created_at, tz), consent: x.consent_at ? fmtDay(x.consent_at, tz) + ' ' + fmtTime(x.consent_at, tz) + ' · v' + x.consent_version : null, last_in: x.last_in ? fmtTime(x.last_in, tz) : null, last_out: x.last_out ? fmtTime(x.last_out, tz) : null })),
+        created: fmtTime(x.created_at, tz), consent: x.consent_at ? fmtDay(x.consent_at, tz) + ' ' + fmtTime(x.consent_at, tz) + ' · v' + x.consent_version + (consentSummary(x) ? ' · ' + consentSummary(x) + ' cases' : '') : null, last_in: x.last_in ? fmtTime(x.last_in, tz) : null, last_out: x.last_out ? fmtTime(x.last_out, tz) : null })),
     });
   }
   if (path === '/api/spectators/settings' && method === 'POST') {
@@ -649,9 +652,9 @@ async function api(request, env, url) {
   }
   if (path === '/api/spectators/export' && method === 'GET') {
     const { results } = await env.DB.prepare('SELECT * FROM spectators ORDER BY last, first').all();
-    const lines = ['billet;prénom;nom;téléphone;inscrit;règlement accepté le;version du règlement;entré;dernière entrée;dernière sortie;présent'];
+    const lines = ['billet;prénom;nom;téléphone;inscrit;accepté le;version du règlement;' + CONSENTS.map((k) => 'accepte : ' + k.short).join(';') + ';entré;dernière entrée;dernière sortie;présent;exclu'];
     for (const x of results)
-      lines.push([x.code, x.first, x.last, x.phone, fmtTime(x.created_at, tz), x.consent_at ? fmtDay(x.consent_at, tz) + ' ' + fmtTime(x.consent_at, tz) : '', x.consent_version || '', x.entries ? 'oui' : 'non', x.last_in ? fmtTime(x.last_in, tz) : '', x.last_out ? fmtTime(x.last_out, tz) : '', x.inside ? 'oui' : 'non']
+      lines.push([x.code, x.first, x.last, x.phone, fmtTime(x.created_at, tz), x.consent_at ? fmtDay(x.consent_at, tz) + ' ' + fmtTime(x.consent_at, tz) : '', x.consent_version || '', ...CONSENTS.map((k) => { try { return JSON.parse(x.consents || '{}')[k.key] || ''; } catch { return ''; } }), x.entries ? 'oui' : 'non', x.last_in ? fmtTime(x.last_in, tz) : '', x.last_out ? fmtTime(x.last_out, tz) : '', x.inside ? 'oui' : 'non', x.banned ? 'oui' + (x.ban_reason ? ' (' + x.ban_reason + ')' : '') : 'non']
         .map((c) => String(c ?? '').replace(/;/g, ',')).join(';'));
     return new Response('\ufeff' + lines.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="tekka-winter-spectateurs.csv"' } });
   }
@@ -706,6 +709,22 @@ async function spMove(env, sp, dir, now, tz, how = '') {
   await log('green', 'SP_OUT', 'Sortie public' + tag);
   return { color: 'green', label: 'SORTIE NOTÉE', detail: 'À tout à l’heure !', player: who };
 }
+
+// Les 5 acceptations demandées à l'inscription (chacune enregistrée)
+const CONSENTS = [
+  { key: 'reglement', short: 'règlement' },
+  { key: 'sanctions', short: 'refus d’accès / exclusion' },
+  { key: 'image', short: 'droit à l’image' },
+  { key: 'donnees', short: 'données personnelles' },
+  { key: 'age', short: 'âge / autorisation parentale' },
+];
+const consentSummary = (x) => {
+  try {
+    const c = JSON.parse(x.consents || '{}');
+    const n = CONSENTS.filter((k) => c[k.key]).length;
+    return n ? `${n}/${CONSENTS.length} ${Object.values(c)[0] === 'oral' ? '(oral)' : ''}`.trim() : '';
+  } catch { return ''; }
+};
 
 // Infos légales de l'organisateur (modifiables dans l'admin)
 function legalInfo(st) {
