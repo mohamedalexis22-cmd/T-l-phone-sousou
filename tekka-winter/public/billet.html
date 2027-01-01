@@ -95,7 +95,8 @@
     $('#code').textContent = $('#code2').textContent = d.code;
     const q = qrcode(0, 'M'); q.addData(d.qr); q.make(); $('#qr').src = q.createDataURL(8, 2);
     $('#state').className = 'state' + (d.inside ? ' in' : '');
-    $('#state').textContent = d.inside ? `✅ Entré à ${d.last_in} — bon match !` : '🎟 Billet valide — pas encore entré';
+    $('#state').textContent = d.banned ? '⛔ Billet désactivé par l’organisation' : d.inside ? `✅ Entré à ${d.last_in} — bon match !` : '🎟 Billet valide — pas encore entré';
+    if (d.banned) $('#state').style.cssText = 'color:var(--red);border-color:var(--red)';
     $('#consent').innerHTML = d.consent ? `✔︎ <a href="/reglement" target="_blank">Règlement</a> (v${d.consent.version}) accepté le ${d.consent.at}` : '';
     show('#ticketBox');
   }

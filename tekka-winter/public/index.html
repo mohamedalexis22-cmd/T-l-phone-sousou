@@ -161,6 +161,11 @@
     <div class="tile"><div class="n" id="spTotal">–</div><div class="l">billets</div></div>
     <div class="tile"><div class="n" id="spEntered">–</div><div class="l">déjà entrés</div></div>
     <div class="tile g"><div class="n" id="spInside">–</div><div class="l">présents maintenant</div></div>
+    <div class="tile"><div class="n" id="spBanned" style="color:var(--red)">–</div><div class="l">exclus</div></div>
+  </div>
+  <div class="sp-live">
+    <div><h3>Flux par quart d’heure <small class="muted">🟦 entrées · 🟧 sorties</small></h3><div class="flow" id="spFlow"></div></div>
+    <div><h3>Derniers mouvements</h3><ul class="feed" id="spFeed"></ul></div>
   </div>
   <div class="sp-links">
     <div><b>Lien d’inscription à partager :</b> <a id="spLink" target="_blank"></a> <button type="button" id="spCopy">Copier</button></div>
@@ -182,8 +187,9 @@
     <div class="muted small">Chaque billet enregistre la date, l’heure et la version du règlement accepté (colonne « Règlement » et export).</div></div>
   </details>
   <div class="sp-bar"><input type="search" id="spQ" placeholder="Rechercher un spectateur, S-0042…">
+    <select id="spF"><option value="">Tous</option><option value="in">Présents</option><option value="wait">Pas encore venus</option><option value="out">Sortis</option><option value="ban">Exclus</option></select>
     <button type="button" id="spExport">Exporter</button><button type="button" id="spPurge" class="red">Tout supprimer (après l’événement)</button></div>
-  <div class="tableWrap sp-table"><table><thead><tr><th>Billet</th><th>Spectateur</th><th>Téléphone</th><th>Règlement</th><th>Statut</th><th></th></tr></thead><tbody id="spRows"></tbody></table></div>
+  <div class="tableWrap sp-table"><table><thead><tr><th>Billet</th><th>Spectateur</th><th>Téléphone</th><th>Règlement</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="spRows"></tbody></table></div>
   <div class="row"><button class="primary" id="spClose">Fermer</button></div>
 </dialog>
 

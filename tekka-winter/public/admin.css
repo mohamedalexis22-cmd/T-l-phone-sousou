@@ -75,3 +75,17 @@ dialog.wide { width: min(920px, 96vw); }
 .sp-legal { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
 .sp-legal summary { cursor: pointer; font-weight: 700; }
 .sp-legal .sp-set { margin: 10px 0; }
+
+.sp-tiles { grid-template-columns: repeat(4, 1fr); }
+.sp-live { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin-bottom: 12px; }
+.sp-live h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.flow { display: flex; align-items: flex-end; gap: 4px; height: 120px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; overflow-x: auto; }
+.flow .bk { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 30px; font-size: 10px; color: var(--muted); }
+.flow .bars { display: flex; gap: 2px; align-items: flex-end; height: 86px; }
+.flow .bars i { width: 11px; border-radius: 3px 3px 0 0; background: var(--ice); display: block; min-height: 1px; }
+.flow .bars i.o { background: #f08a24; }
+.feed { list-style: none; margin: 0; padding: 0; max-height: 122px; overflow: auto; font-size: 12.5px; border: 1px solid var(--line); border-radius: 10px; }
+.feed li { padding: 4px 8px; border-bottom: 1px solid var(--line); } .feed li:last-child { border: 0; }
+.feed .t { color: var(--muted); font-family: ui-monospace, monospace; margin-right: 6px; }
+.feed .g { color: var(--green); } .feed .r { color: var(--red); } .feed .w { color: #f08a24; }
+tr.sp-ban td { opacity: .7; } tr.sp-ban b { text-decoration: line-through; color: var(--red); }

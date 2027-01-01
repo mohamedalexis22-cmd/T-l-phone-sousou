@@ -360,8 +360,16 @@ $('#bSync').onclick = async () => {
 // ---------- spectateurs ----------
 let spData = null;
 async function spRefresh() {
-  spData = await call('GET', '/api/spectators');
+  const [d, lv] = await Promise.all([call('GET', '/api/spectators'), call('GET', '/api/spect/live')]);
+  spData = d;
   const { stats, settings, list } = spData;
+  $('#spBanned').textContent = lv.stats.banned;
+  const mx = Math.max(1, ...lv.flow.map((b) => Math.max(b.in, b.out)));
+  $('#spFlow').innerHTML = lv.flow.length
+    ? lv.flow.map((b) => `<div class="bk" title="${b.time} : ${b.in} entrées, ${b.out} sorties"><span>${b.in || ''}</span><div class="bars"><i style="height:${(b.in / mx) * 86}px"></i><i class="o" style="height:${(b.out / mx) * 86}px"></i></div>${esc(b.time)}</div>`).join('')
+    : '<span class="muted small">Pas encore de passage.</span>';
+  const cls = { SP_IN: 'g', SP_OUT: 'w', SP_DEJA: 'w', SP_REFUS: 'r', SP_BAN: 'r', SP_UNBAN: 'g' };
+  $('#spFeed').innerHTML = lv.feed.map((f) => `<li><span class="t">${esc(f.time)}</span><span class="${cls[f.code] || ''}">${esc(f.detail)}</span> — ${esc((f.who || '').replace('👥 ', ''))}</li>`).join('') || '<li class="muted">Aucun mouvement.</li>';
   $('#spTotal').textContent = stats.total + (settings.max ? ' / ' + settings.max : '');
   $('#spEntered').textContent = stats.entered;
   $('#spInside').textContent = stats.inside;
@@ -371,13 +379,15 @@ async function spRefresh() {
   for (const [id, k] of [['#lgName', 'org_name'], ['#lgAddr', 'org_address'], ['#lgMail', 'org_email'], ['#lgVer', 'version']])
     if (document.activeElement !== $(id)) $(id).value = settings[k];
   const q = $('#spQ').value.trim().toLowerCase();
+  const f = $('#spF').value;
   $('#spRows').innerHTML = list
     .filter((x) => !q || `${x.first} ${x.last} ${x.code} ${x.phone}`.toLowerCase().includes(q))
-    .map((x) => `<tr><td class="code">${esc(x.code)}</td><td><b>${esc(x.first)} ${esc(x.last)}</b><div class="code">inscrit à ${esc(x.created)}</div></td>
+    .filter((x) => !f || (f === 'in' ? x.inside : f === 'wait' ? !x.entries && !x.banned : f === 'out' ? x.entries && !x.inside && !x.banned : x.banned))
+    .map((x) => `<tr class="${x.banned ? 'sp-ban' : ''}"><td class="code">${esc(x.code)}</td><td><b>${esc(x.first)} ${esc(x.last)}</b><div class="code">inscrit à ${esc(x.created)}</div></td>
       <td>${esc(x.phone) || '<span class="muted">—</span>'}</td>
       <td class="small">${x.consent ? '✔︎ ' + esc(x.consent) : '<span class="muted">—</span>'}</td>
-      <td>${x.inside ? `<span class="pill green"><span class="dot"></span>PRÉSENT · ${esc(x.last_in)}</span>` : x.entries ? `<span class="pill grey">SORTI · ${esc(x.last_out || '')}</span>` : '<span class="pill grey">pas encore venu</span>'}</td>
-      <td><div class="acts"><button data-spdel="${x.id}" title="Supprimer">🗑</button></div></td></tr>`)
+      <td>${x.banned ? `<span class="pill red" title="${esc(x.ban_reason)}">⛔ EXCLU${x.ban_reason ? ' · ' + esc(x.ban_reason) : ''}</span>` : x.inside ? `<span class="pill green"><span class="dot"></span>PRÉSENT · ${esc(x.last_in)}</span>` : x.entries ? `<span class="pill grey">SORTI · ${esc(x.last_out || '')}</span>` : '<span class="pill grey">pas encore venu</span>'}</td>
+      <td><div class="acts">${x.banned ? `<button data-spunban="${x.id}">Réintégrer</button>` : (x.inside ? `<button data-spout="${x.id}" title="Noter la sortie">⬆️</button>` : `<button data-spin="${x.id}" title="Noter l'entrée">⬇️</button>`) + `<button data-spban="${x.id}" title="Exclure">⛔</button>`}<button data-spdel="${x.id}" title="Supprimer">🗑</button></div></td></tr>`)
     .join('') || '<tr><td colspan="6" class="muted">Aucun spectateur inscrit pour l’instant.</td></tr>';
 }
 $('#spLink').textContent = $('#spLink').href = location.origin + '/billet';
@@ -386,15 +396,32 @@ $('#bSpect').onclick = async () => { await spRefresh(); $('#dSpect').showModal()
 $('#spClose').onclick = () => $('#dSpect').close();
 $('#spCopy').onclick = () => navigator.clipboard.writeText(location.origin + '/billet').then(() => toast('Lien copié'));
 $('#spQ').addEventListener('input', spRefresh);
+$('#spF').addEventListener('change', spRefresh);
 $('#spOpen').onchange = async (e) => { await call('POST', '/api/spectators/settings', { open: e.target.checked }); spRefresh(); };
 $('#spMax').onchange = async (e) => { await call('POST', '/api/spectators/settings', { max: e.target.value }); spRefresh(); };
 for (const [id, k] of [['#lgName', 'org_name'], ['#lgAddr', 'org_address'], ['#lgMail', 'org_email'], ['#lgVer', 'legal_version']])
   $(id).onchange = async (e) => { await call('POST', '/api/spectators/settings', { [k]: e.target.value }); toast('Enregistré'); spRefresh(); };
 $('#spEvent').onchange = async (e) => { await call('POST', '/api/spectators/settings', { event: e.target.value }); spRefresh(); };
 $('#spRows').addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-spdel]');
-  if (!b || !confirm('Supprimer ce billet ?')) return;
-  await call('DELETE', '/api/spectators/' + b.dataset.spdel);
+  const b = e.target.closest('button');
+  if (!b) return;
+  try {
+    if (b.dataset.spdel) {
+      if (!confirm('Supprimer ce billet ?')) return;
+      await call('DELETE', '/api/spectators/' + b.dataset.spdel);
+    } else if (b.dataset.spin || b.dataset.spout) {
+      const r = await call('POST', '/api/spect/move', { id: +(b.dataset.spin || b.dataset.spout), mode: b.dataset.spin ? 'in' : 'out' });
+      toast(r.label + (r.player ? ' — ' + r.player.name : ''));
+    } else if (b.dataset.spban) {
+      const reason = prompt('Exclure cette personne du gymnase ? Son billet sera refusé à l’entrée.\nMotif (facultatif) :', '');
+      if (reason === null) return;
+      await call('POST', '/api/spect/ban', { id: +b.dataset.spban, banned: true, reason });
+      toast('Personne exclue');
+    } else if (b.dataset.spunban) {
+      await call('POST', '/api/spect/ban', { id: +b.dataset.spunban, banned: false });
+      toast('Personne réintégrée');
+    }
+  } catch (err) { alert(err.message); }
   spRefresh();
 });
 $('#spExport').onclick = async () => {

@@ -39,6 +39,22 @@
   .dir button.on { background: var(--ice); color: #06101f; border-color: var(--ice); }
   .dir button.on.out { background: #f08a24; border-color: #f08a24; }
   .count { text-align: center; font-size: 13px; color: var(--muted); padding-bottom: 6px; }
+  .live { display: flex; align-items: center; gap: 12px; padding: 0 16px 10px; font-size: 14px; color: var(--muted); }
+  .live b { color: #fff; font-size: 18px; } .live span:first-child b { color: var(--green); }
+  .live button { margin-left: auto; font-weight: 800; }
+  #list { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; }
+  #list .hd { display: flex; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) 14px 10px; align-items: center; }
+  #list .hd input { flex: 1; font-size: 17px; padding: 11px; }
+  #list .tabs { display: flex; gap: 6px; padding: 0 14px 8px; overflow-x: auto; }
+  #list .tabs button { padding: 6px 12px; font-size: 14px; white-space: nowrap; }
+  #list .tabs button.on { background: var(--ice); color: #06101f; border-color: var(--ice); }
+  #list .rows { flex: 1; overflow: auto; padding: 0 14px 20px; }
+  .pr { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pr .nm { flex: 1; min-width: 0; } .pr .nm b { display: block; font-size: 16px; } .pr .nm small { color: var(--muted); }
+  .pr button { padding: 8px 10px; font-size: 14px; font-weight: 700; }
+  .pr.ban .nm b { color: var(--red); text-decoration: line-through; }
+  .walk { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; padding: 0 14px 10px; }
+  .walk input { font-size: 16px; padding: 10px; }
   #camErr { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--muted); }
 </style>
 </head>
@@ -59,6 +75,8 @@
     <div class="brand">TEKKA <span>WINTER</span> <small class="muted">· entrée public</small></div>
     <div><span id="clock" class="muted"></span> <button class="ghost" id="logout">⏻</button></div>
   </div>
+  <div class="live" id="live"><span>👥 <b id="lvIn">–</b> présents</span><span><b id="lvEnt">–</b> entrés</span><span><b id="lvTot">–</b> billets</span>
+    <button type="button" id="openList">📋 Liste</button></div>
   <div class="dir"><button type="button" id="dIn" class="on">⬇️ Entrée</button><button type="button" id="dOut" class="out">⬆️ Sortie</button></div>
   <div class="view">
     <video id="video" playsinline muted></video>
@@ -84,8 +102,17 @@
   <div class="tap">Touchez pour scanner le suivant</div>
 </div>
 
+<div id="list" class="hidden">
+  <div class="hd"><input type="search" id="lq" placeholder="🔎 Nom, prénom ou n° de billet"><button type="button" id="closeList">✕</button></div>
+  <div class="tabs"><button type="button" data-f="all" class="on">Tous</button><button type="button" data-f="in">Présents</button>
+    <button type="button" data-f="wait">Pas encore venus</button><button type="button" data-f="out">Sortis</button><button type="button" data-f="ban">Exclus</button></div>
+  <form class="walk" id="walk"><input name="first" placeholder="Prénom" required><input name="last" placeholder="Nom" required><button class="primary">+ Sur place</button></form>
+  <div class="rows" id="lrows"></div>
+</div>
+
 <canvas id="canvas" hidden></canvas>
 <script src="/vendor/jsQR.js"></script>
 <script src="/scan.js"></script>
+<script src="/entree.js"></script>
 </body>
 </html>

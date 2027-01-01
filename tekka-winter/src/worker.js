@@ -364,7 +364,7 @@ async function api(request, env, url) {
     const sp = await env.DB.prepare('SELECT * FROM spectators WHERE token=?').bind(m[1]).first();
     if (!sp) return bad('Billet introuvable', 404);
     const st = await getSettings(env);
-    return json({ first: sp.first, last: sp.last, code: sp.code, qr: 'SP:' + sp.token, inside: !!sp.inside,
+    return json({ first: sp.first, last: sp.last, code: sp.code, qr: 'SP:' + sp.token, inside: !!sp.inside, banned: !!sp.banned,
       last_in: sp.last_in ? fmtTime(sp.last_in, tz) : null,
       consent: sp.consent_at ? { at: fmtDay(sp.consent_at, tz) + ' ' + fmtTime(sp.consent_at, tz), version: sp.consent_version } : null, event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' });
   }
@@ -390,21 +390,68 @@ async function api(request, env, url) {
       if (player) return json({ color: 'warn', label: 'CARTE JOUEUR', detail: 'Ce n’est pas un billet spectateur — les joueurs passent par le vestiaire', player: { name: player.name, code: player.code, team_style: playerTeam(player.team) } });
       return json({ color: 'red', label: 'BILLET INCONNU', detail: 'QR non reconnu — billet faux ou supprimé' });
     }
-    const who = { name: sp.first + ' ' + sp.last, code: sp.code };
-    const label = '👥 ' + who.name;
-    if (dir === 'in') {
-      if (sp.inside) {
-        await log('red', 'SP_DEJA', 'Entrée public : déjà à l’intérieur', label);
-        return json({ color: 'warn', label: 'DÉJÀ ENTRÉ', detail: `Entré à ${fmtTime(sp.last_in, tz)} — pas ressorti`, player: who });
-      }
-      await env.DB.prepare('UPDATE spectators SET inside=1, last_in=?, entries=entries+1 WHERE id=?').bind(now, sp.id).run();
-      await log('green', 'SP_IN', 'Entrée public' + (sp.entries ? ' (retour)' : ''), label);
-      return json({ color: 'green', label: sp.entries ? 'BON RETOUR' : 'BIENVENUE', detail: 'Billet spectateur valide', player: who });
+    return json(await spMove(env, sp, dir, now, tz));
+  }
+
+  // ---- gestion de l'entrée (bénévoles + admin) ----
+  if (path === '/api/spect/live' && method === 'GET') {
+    const [{ results }, feed] = await Promise.all([
+      env.DB.prepare('SELECT * FROM spectators ORDER BY last, first').all(),
+      env.DB.prepare("SELECT ts, code, detail, raw FROM scans WHERE code LIKE 'SP_%' ORDER BY ts DESC LIMIT 40").all(),
+    ]);
+    // flux par quart d'heure (entrées / sorties) sur les dernières 12 h
+    const { results: moves } = await env.DB.prepare("SELECT ts, code FROM scans WHERE code IN ('SP_IN','SP_OUT') AND ts > ?").bind(now - 12 * 3600e3).all();
+    const buckets = new Map();
+    for (const mv of moves) {
+      const k = Math.floor(mv.ts / 900e3) * 900e3;
+      const b = buckets.get(k) || { t: k, in: 0, out: 0 };
+      mv.code === 'SP_IN' ? b.in++ : b.out++;
+      buckets.set(k, b);
     }
-    if (!sp.inside) return json({ color: 'warn', label: 'PAS ENTRÉ', detail: 'Ce spectateur n’est pas noté à l’intérieur', player: who });
-    await env.DB.prepare('UPDATE spectators SET inside=0, last_out=? WHERE id=?').bind(now, sp.id).run();
-    await log('green', 'SP_OUT', 'Sortie public', label);
-    return json({ color: 'green', label: 'SORTIE NOTÉE', detail: 'À tout à l’heure !', player: who });
+    return json({
+      stats: { total: results.length, entered: results.filter((x) => x.entries > 0).length, inside: results.filter((x) => x.inside).length, banned: results.filter((x) => x.banned).length },
+      list: results.map((x) => ({ id: x.id, code: x.code, first: x.first, last: x.last, inside: !!x.inside, entries: x.entries, banned: !!x.banned, ban_reason: x.ban_reason || '',
+        last_in: x.last_in ? fmtTime(x.last_in, tz) : null, last_out: x.last_out ? fmtTime(x.last_out, tz) : null })),
+      feed: feed.results.map((f) => ({ time: fmtTime(f.ts, tz), code: f.code, detail: f.detail, who: f.raw })),
+      flow: [...buckets.values()].sort((a, b) => a.t - b.t).map((b) => ({ time: fmtTime(b.t, tz), in: b.in, out: b.out })),
+    });
+  }
+  if (path === '/api/spect/move' && method === 'POST') {
+    const sp = await env.DB.prepare('SELECT * FROM spectators WHERE id=?').bind(Number(body.id)).first();
+    if (!sp) return bad('Spectateur introuvable', 404);
+    return json(await spMove(env, sp, body.mode === 'out' ? 'out' : 'in', now, tz, 'manuel'));
+  }
+  if (path === '/api/spect/walkin' && method === 'POST') {
+    // inscription sur place (sans téléphone) : accord oral au règlement, noté comme tel
+    const first = String(body.first || '').trim().slice(0, 40);
+    const last = String(body.last || '').trim().slice(0, 40);
+    if (!first || !last) return bad('Prénom et nom obligatoires');
+    const st = await getSettings(env);
+    const max = Number(st.spect_max || 0);
+    const n = (await env.DB.prepare('SELECT count(*) n FROM spectators').first()).n;
+    if (max > 0 && n >= max) return bad('Complet : plus de places');
+    const token = randomToken();
+    const r = await env.DB.prepare('INSERT INTO spectators(token,code,first,last,phone,created_at,consent_at,consent_version) VALUES(?,?,?,?,?,?,?,?)')
+      .bind(token, token, first, last, '', now, now, legalInfo(st).version + ' (sur place, accord oral)').run();
+    const id = r.meta.last_row_id;
+    await env.DB.prepare('UPDATE spectators SET code=? WHERE id=?').bind('S-' + String(id).padStart(4, '0'), id).run();
+    const sp = await env.DB.prepare('SELECT * FROM spectators WHERE id=?').bind(id).first();
+    return json(await spMove(env, sp, 'in', now, tz, 'sur place'));
+  }
+  if (path === '/api/spect/ban' && method === 'POST') {
+    const sp = await env.DB.prepare('SELECT * FROM spectators WHERE id=?').bind(Number(body.id)).first();
+    if (!sp) return bad('Spectateur introuvable', 404);
+    const reason = String(body.reason || '').trim().slice(0, 120);
+    if (body.banned) {
+      await env.DB.prepare('UPDATE spectators SET banned=1, ban_reason=?, inside=0, last_out=CASE WHEN inside=1 THEN ? ELSE last_out END WHERE id=?').bind(reason, now, sp.id).run();
+      await env.DB.prepare('INSERT INTO scans(player_id,ts,color,code,detail,raw) VALUES(?,?,?,?,?,?)')
+        .bind(null, now, 'red', 'SP_BAN', 'Exclu' + (reason ? ' : ' + reason : ''), '👥 ' + sp.first + ' ' + sp.last).run();
+    } else {
+      await env.DB.prepare('UPDATE spectators SET banned=0, ban_reason=NULL WHERE id=?').bind(sp.id).run();
+      await env.DB.prepare('INSERT INTO scans(player_id,ts,color,code,detail,raw) VALUES(?,?,?,?,?,?)')
+        .bind(null, now, 'green', 'SP_UNBAN', 'Réintégré', '👥 ' + sp.first + ' ' + sp.last).run();
+    }
+    return json({ ok: true });
   }
 
   // ---- stand crêpes / eau : 1 article gratuit par joueur ----
@@ -579,7 +626,7 @@ async function api(request, env, url) {
     return json({
       settings: { open: st.spect_open !== '0', max: Number(st.spect_max || 0), event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier', ...legalInfo(st) },
       stats: { total: results.length, entered: results.filter((x) => x.entries > 0).length, inside: results.filter((x) => x.inside).length },
-      list: results.map((x) => ({ id: x.id, code: x.code, first: x.first, last: x.last, phone: x.phone, inside: !!x.inside, entries: x.entries,
+      list: results.map((x) => ({ id: x.id, code: x.code, first: x.first, last: x.last, phone: x.phone, inside: !!x.inside, entries: x.entries, banned: !!x.banned, ban_reason: x.ban_reason || '',
         created: fmtTime(x.created_at, tz), consent: x.consent_at ? fmtDay(x.consent_at, tz) + ' ' + fmtTime(x.consent_at, tz) + ' · v' + x.consent_version : null, last_in: x.last_in ? fmtTime(x.last_in, tz) : null, last_out: x.last_out ? fmtTime(x.last_out, tz) : null })),
     });
   }
@@ -634,13 +681,39 @@ function checkSlot(start, end, tz) {
   return [s, e];
 }
 
+// Entrée / sortie d'un spectateur (scan ou manuel)
+async function spMove(env, sp, dir, now, tz, how = '') {
+  const who = { name: sp.first + ' ' + sp.last, code: sp.code };
+  const label = '👥 ' + who.name;
+  const tag = how ? ` (${how})` : '';
+  const log = (color, code, detail) =>
+    env.DB.prepare('INSERT INTO scans(player_id,ts,color,code,detail,raw) VALUES(?,?,?,?,?,?)').bind(null, now, color, code, detail, label).run();
+  if (sp.banned) {
+    await log('red', 'SP_REFUS', 'Entrée refusée : exclu' + (sp.ban_reason ? ' (' + sp.ban_reason + ')' : ''));
+    return { color: 'red', label: 'ACCÈS REFUSÉ', detail: 'Personne exclue' + (sp.ban_reason ? ' : ' + sp.ban_reason : '') + ' — ne pas laisser entrer', player: who };
+  }
+  if (dir === 'in') {
+    if (sp.inside) {
+      await log('red', 'SP_DEJA', 'Entrée public : déjà à l’intérieur' + tag);
+      return { color: 'warn', label: 'DÉJÀ ENTRÉ', detail: `Entré à ${fmtTime(sp.last_in, tz)} — pas ressorti`, player: who };
+    }
+    await env.DB.prepare('UPDATE spectators SET inside=1, last_in=?, entries=entries+1 WHERE id=?').bind(now, sp.id).run();
+    await log('green', 'SP_IN', 'Entrée public' + (sp.entries ? ' (retour)' : '') + tag);
+    return { color: 'green', label: sp.entries ? 'BON RETOUR' : 'BIENVENUE', detail: 'Billet spectateur valide', player: who };
+  }
+  if (!sp.inside) return { color: 'warn', label: 'PAS ENTRÉ', detail: 'Ce spectateur n’est pas noté à l’intérieur', player: who };
+  await env.DB.prepare('UPDATE spectators SET inside=0, last_out=? WHERE id=?').bind(now, sp.id).run();
+  await log('green', 'SP_OUT', 'Sortie public' + tag);
+  return { color: 'green', label: 'SORTIE NOTÉE', detail: 'À tout à l’heure !', player: who };
+}
+
 // Infos légales de l'organisateur (modifiables dans l'admin)
 function legalInfo(st) {
   return {
     org_name: st.org_name || 'Tekka Winter',
     org_address: st.org_address || '[adresse à compléter]',
     org_email: st.org_email || '[e-mail à compléter]',
-    version: st.legal_version || '1.0 du 1er janvier 2027',
+    version: st.legal_version || '1.1 du 1er janvier 2027',
     event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier',
   };
 }
