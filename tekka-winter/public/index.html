@@ -27,6 +27,7 @@
       <span class="muted small" id="clock"></span>
       <a href="/scan" target="_blank"><button>📷 Scanner</button></a>
       <a href="/snack" target="_blank"><button>🥞 Stand</button></a>
+      <button id="bSpect">👥 Spectateurs</button>
       <button class="ghost" id="logout">Déconnexion</button>
     </div>
   </header>
@@ -151,6 +152,29 @@
     <div id="syncInfo" class="muted small"></div>
     <div class="row"><button type="button" id="bSync">Synchroniser maintenant</button><button class="primary" value="ok">Fermer</button></div>
   </form>
+</dialog>
+
+<!-- Spectateurs -->
+<dialog id="dSpect" class="wide">
+  <h2>👥 Billetterie spectateurs</h2>
+  <div class="sp-tiles">
+    <div class="tile"><div class="n" id="spTotal">–</div><div class="l">billets</div></div>
+    <div class="tile"><div class="n" id="spEntered">–</div><div class="l">déjà entrés</div></div>
+    <div class="tile g"><div class="n" id="spInside">–</div><div class="l">présents maintenant</div></div>
+  </div>
+  <div class="sp-links">
+    <div><b>Lien d’inscription à partager :</b> <a id="spLink" target="_blank"></a> <button type="button" id="spCopy">Copier</button></div>
+    <div><b>Scanner de l’entrée :</b> <a href="/entree" target="_blank" id="spScan"></a> (même code que le vestiaire)</div>
+  </div>
+  <div class="sp-set">
+    <label class="check"><input type="checkbox" id="spOpen"> Inscriptions ouvertes</label>
+    <label>Nombre max de billets (0 = illimité) <input type="number" id="spMax" min="0" style="width:90px"></label>
+    <label>Événement <input id="spEvent" maxlength="80" style="width:280px"></label>
+  </div>
+  <div class="sp-bar"><input type="search" id="spQ" placeholder="Rechercher un spectateur, S-0042…">
+    <button type="button" id="spExport">Exporter</button><button type="button" id="spPurge" class="red">Tout supprimer (après l’événement)</button></div>
+  <div class="tableWrap sp-table"><table><thead><tr><th>Billet</th><th>Spectateur</th><th>Téléphone</th><th>Statut</th><th></th></tr></thead><tbody id="spRows"></tbody></table></div>
+  <div class="row"><button class="primary" id="spClose">Fermer</button></div>
 </dialog>
 
 <script src="/admin.js"></script>

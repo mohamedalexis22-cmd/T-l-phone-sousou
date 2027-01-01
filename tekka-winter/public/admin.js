@@ -357,6 +357,54 @@ $('#bSync').onclick = async () => {
   $('#bSync').disabled = false;
 };
 
+// ---------- spectateurs ----------
+let spData = null;
+async function spRefresh() {
+  spData = await call('GET', '/api/spectators');
+  const { stats, settings, list } = spData;
+  $('#spTotal').textContent = stats.total + (settings.max ? ' / ' + settings.max : '');
+  $('#spEntered').textContent = stats.entered;
+  $('#spInside').textContent = stats.inside;
+  if (document.activeElement !== $('#spMax')) $('#spMax').value = settings.max;
+  if (document.activeElement !== $('#spEvent')) $('#spEvent').value = settings.event;
+  $('#spOpen').checked = settings.open;
+  const q = $('#spQ').value.trim().toLowerCase();
+  $('#spRows').innerHTML = list
+    .filter((x) => !q || `${x.first} ${x.last} ${x.code} ${x.phone}`.toLowerCase().includes(q))
+    .map((x) => `<tr><td class="code">${esc(x.code)}</td><td><b>${esc(x.first)} ${esc(x.last)}</b><div class="code">inscrit à ${esc(x.created)}</div></td>
+      <td>${esc(x.phone) || '<span class="muted">—</span>'}</td>
+      <td>${x.inside ? `<span class="pill green"><span class="dot"></span>PRÉSENT · ${esc(x.last_in)}</span>` : x.entries ? `<span class="pill grey">SORTI · ${esc(x.last_out || '')}</span>` : '<span class="pill grey">pas encore venu</span>'}</td>
+      <td><div class="acts"><button data-spdel="${x.id}" title="Supprimer">🗑</button></div></td></tr>`)
+    .join('') || '<tr><td colspan="5" class="muted">Aucun spectateur inscrit pour l’instant.</td></tr>';
+}
+$('#spLink').textContent = $('#spLink').href = location.origin + '/billet';
+$('#spScan').textContent = location.origin + '/entree';
+$('#bSpect').onclick = async () => { await spRefresh(); $('#dSpect').showModal(); };
+$('#spClose').onclick = () => $('#dSpect').close();
+$('#spCopy').onclick = () => navigator.clipboard.writeText(location.origin + '/billet').then(() => toast('Lien copié'));
+$('#spQ').addEventListener('input', spRefresh);
+$('#spOpen').onchange = async (e) => { await call('POST', '/api/spectators/settings', { open: e.target.checked }); spRefresh(); };
+$('#spMax').onchange = async (e) => { await call('POST', '/api/spectators/settings', { max: e.target.value }); spRefresh(); };
+$('#spEvent').onchange = async (e) => { await call('POST', '/api/spectators/settings', { event: e.target.value }); spRefresh(); };
+$('#spRows').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-spdel]');
+  if (!b || !confirm('Supprimer ce billet ?')) return;
+  await call('DELETE', '/api/spectators/' + b.dataset.spdel);
+  spRefresh();
+});
+$('#spExport').onclick = async () => {
+  const res = await fetch('/api/spectators/export', { headers: { authorization: 'Bearer ' + token } });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await res.blob()), download: 'tekka-winter-spectateurs.csv' });
+  a.click();
+};
+$('#spPurge').onclick = async () => {
+  if (!confirm('Supprimer TOUS les spectateurs et leurs passages ? (à faire après l’événement, pour le RGPD)')) return;
+  await call('POST', '/api/spectators/purge');
+  toast('Spectateurs supprimés');
+  spRefresh();
+};
+setInterval(() => $('#dSpect').open && document.activeElement?.id !== 'spQ' && spRefresh().catch(() => {}), 10000);
+
 // ---------- démarrage ----------
 let timer;
 function start() {

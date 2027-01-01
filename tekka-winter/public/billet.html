@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<title>Billet spectateur — Tekka Winter</title>
+<link rel="stylesheet" href="/app.css">
+<style>
+  body { min-height: 100vh; background: radial-gradient(700px 400px at 90% -10%, rgba(124,200,255,.18), transparent 60%), #05070b;
+    display: flex; flex-direction: column; align-items: center; padding: calc(24px + env(safe-area-inset-top)) 16px 40px; gap: 16px; }
+  .box { width: min(400px, 100%); }
+  .brand { font-size: 15px; letter-spacing: .22em; color: var(--ice); font-weight: 900; text-align: center; }
+  h1 { font-size: 34px; line-height: 1; margin: 10px 0 4px; text-align: center; }
+  h1 span { color: var(--ice); }
+  .ev { text-align: center; color: var(--muted); font-weight: 600; margin-bottom: 18px; }
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 12px; }
+  form label { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+  form input[type=text], form input[type=tel] { font-size: 17px; padding: 12px; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); }
+  .consent input { margin-top: 3px; width: 18px; height: 18px; }
+  form button { font-size: 17px; padding: 14px; }
+  .hp { position: absolute; left: -9999px; }
+  .ticket { border-radius: 22px; padding: 22px; background: #0a0e15; border: 1.5px solid rgba(124,200,255,.5); position: relative; overflow: hidden; }
+  .ticket::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, #7cc8ff 50%, #ffffff 50%); }
+  .ticket::after { content: '❄'; position: absolute; right: -20px; top: 30px; font-size: 130px; color: rgba(124,200,255,.08); }
+  .tk-top { display: flex; justify-content: space-between; font-weight: 900; letter-spacing: .14em; font-size: 13px; color: var(--ice); margin-top: 6px; }
+  .tk-top small { color: #fff; letter-spacing: 0; font-family: ui-monospace, monospace; }
+  .lbl { font-size: 11px; letter-spacing: .12em; color: var(--ice); text-transform: uppercase; margin-top: 14px; }
+  .nm { font-size: 30px; font-weight: 900; line-height: 1.05; }
+  .qr { margin-top: 16px; background: #fff; border-radius: 14px; padding: 14px; display: grid; place-items: center; position: relative; z-index: 1; border: 4px solid var(--ice); }
+  .qr img { width: 100%; max-width: 250px; image-rendering: pixelated; }
+  .qr small { color: #333; font-family: ui-monospace, monospace; margin-top: 6px; font-size: 14px; }
+  .state { margin-top: 14px; padding: 10px 12px; border-radius: 12px; font-weight: 700; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  .state.in { border-color: var(--green); color: var(--green); background: rgba(31,191,107,.1); }
+  .tips { color: var(--muted); font-size: 14px; text-align: center; line-height: 1.5; }
+  .err { color: var(--red); min-height: 1.2em; font-size: 14px; }
+  .mine { text-align: center; }
+  .rgpd { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="brand">❄ TEKKA WINTER ❄</div>
+    <h1>BILLET <span>SPECTATEUR</span></h1>
+    <div class="ev" id="ev"></div>
+
+    <!-- inscription -->
+    <div id="formBox" class="hidden">
+      <p class="mine hidden" id="mine"><a href="#" id="mineLink">🎟 Voir le billet déjà créé sur ce téléphone</a></p>
+      <form id="f">
+        <label>Prénom<input type="text" name="first" required maxlength="40" autocomplete="given-name"></label>
+        <label>Nom<input type="text" name="last" required maxlength="40" autocomplete="family-name"></label>
+        <label>Téléphone (facultatif)<input type="tel" name="phone" maxlength="20" autocomplete="tel"></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+        <label class="consent"><input type="checkbox" name="consent" required>
+          <span>J’accepte que mon nom soit utilisé pour contrôler l’entrée du tournoi. Données supprimées après l’événement.</span></label>
+        <button class="primary">Obtenir mon billet gratuit</button>
+        <div class="err" id="err"></div>
+        <div class="rgpd">Un billet par personne. Entrée gratuite, dans la limite des places disponibles.</div>
+      </form>
+    </div>
+    <div id="closed" class="hidden tips">Les inscriptions sont fermées pour le moment.</div>
+
+    <!-- billet -->
+    <div id="ticketBox" class="hidden">
+      <div class="ticket">
+        <div class="tk-top"><span>ENTRÉE PUBLIC</span><small id="code"></small></div>
+        <div class="lbl">Spectateur</div>
+        <div class="nm" id="nm"></div>
+        <div class="qr"><img id="qr" alt="QR code du billet"><small id="code2"></small></div>
+        <div class="state" id="state"></div>
+      </div>
+      <p class="tips">📸 <b>Fais une capture d’écran</b> de ce billet.<br>Montre le QR code à l’entrée du gymnase.<br>
+        <a href="#" id="another">Inscrire une autre personne</a></p>
+    </div>
+  </div>
+
+<script src="/vendor/qrcode.js"></script>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const KEY = 'tw_billet';
+  const show = (id) => ['#formBox', '#ticketBox', '#closed'].forEach((x) => $(x).classList.toggle('hidden', x !== id));
+
+  async function loadTicket(tok) {
+    const res = await fetch('/api/spectator/' + tok, { cache: 'no-store' });
+    if (!res.ok) { localStorage.removeItem(KEY); return start(); }
+    const d = await res.json();
+    $('#ev').textContent = d.event;
+    $('#nm').textContent = d.first + ' ' + d.last;
+    $('#code').textContent = $('#code2').textContent = d.code;
+    const q = qrcode(0, 'M'); q.addData(d.qr); q.make(); $('#qr').src = q.createDataURL(8, 2);
+    $('#state').className = 'state' + (d.inside ? ' in' : '');
+    $('#state').textContent = d.inside ? `✅ Entré à ${d.last_in} — bon match !` : '🎟 Billet valide — pas encore entré';
+    show('#ticketBox');
+  }
+
+  async function start() {
+    const info = await (await fetch('/api/spectator-info', { cache: 'no-store' })).json();
+    $('#ev').textContent = info.event;
+    const mine = localStorage.getItem(KEY);
+    $('#mine').classList.toggle('hidden', !mine);
+    if (!info.open || info.full) {
+      $('#closed').textContent = info.full ? 'Complet : il n’y a plus de billets disponibles.' : 'Les inscriptions sont fermées pour le moment.';
+      return show(mine ? '#formBox' : '#closed');
+    }
+    show('#formBox');
+  }
+
+  $('#mineLink').onclick = (e) => { e.preventDefault(); location.href = '/t/' + localStorage.getItem(KEY); };
+  $('#another').onclick = (e) => { e.preventDefault(); location.href = '/billet'; };
+
+  $('#f').onsubmit = async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    $('#err').textContent = '';
+    f.querySelector('button').disabled = true;
+    try {
+      const res = await fetch('/api/spectator/register', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ first: f.first.value, last: f.last.value, phone: f.phone.value, consent: f.consent.checked, website: f.website.value }),
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || 'Erreur');
+      localStorage.setItem(KEY, d.token);
+      location.href = '/t/' + d.token;
+    } catch (err) {
+      $('#err').textContent = err.message;
+      f.querySelector('button').disabled = false;
+    }
+  };
+
+  const m = location.pathname.match(/^\/t\/([a-f0-9]{32})$/);
+  if (m) { loadTicket(m[1]); setInterval(() => loadTicket(m[1]), 30000); } else start();
+</script>
+</body>
+</html>

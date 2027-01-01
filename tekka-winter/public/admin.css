@@ -62,3 +62,12 @@ label.check input { margin-top: 4px; }
 }
 
 .tdot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+
+dialog.wide { width: min(920px, 96vw); }
+.sp-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.sp-links { font-size: 14px; display: grid; gap: 6px; margin-bottom: 12px; }
+.sp-links button { padding: 3px 10px; font-size: 13px; }
+.sp-set { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 14px; margin-bottom: 12px; }
+.sp-set label { display: flex; gap: 8px; align-items: center; color: var(--text); }
+.sp-bar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; } .sp-bar input { flex: 1; }
+.sp-table { max-height: 45vh; }

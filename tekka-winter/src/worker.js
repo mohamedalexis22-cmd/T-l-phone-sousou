@@ -322,8 +322,82 @@ async function api(request, env, url) {
     });
   }
 
+  // ---- billetterie spectateurs (public) ----
+  if (path === '/api/spectator-info' && method === 'GET') {
+    const st = await getSettings(env);
+    const n = (await env.DB.prepare('SELECT count(*) n FROM spectators').first()).n;
+    const max = Number(st.spect_max || 0);
+    return json({ open: st.spect_open !== '0', full: max > 0 && n >= max, event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' });
+  }
+  if (path === '/api/spectator/register' && method === 'POST') {
+    if (body.website) return json({ token: '0'.repeat(32) }); // pot de miel anti-robots
+    const st = await getSettings(env);
+    if (st.spect_open === '0') return bad('Les inscriptions sont fermées');
+    const first = String(body.first || '').trim().slice(0, 40);
+    const last = String(body.last || '').trim().slice(0, 40);
+    const phone = String(body.phone || '').replace(/[^\d+ ]/g, '').trim().slice(0, 20);
+    if (!first || !last) return bad('Prénom et nom obligatoires');
+    if (!body.consent) return bad('Merci d’accepter l’utilisation de tes données pour l’entrée');
+    const max = Number(st.spect_max || 0);
+    const n = (await env.DB.prepare('SELECT count(*) n FROM spectators').first()).n;
+    if (max > 0 && n >= max) return bad('Complet : plus de billets disponibles');
+    if (phone) {
+      const same = (await env.DB.prepare('SELECT count(*) n FROM spectators WHERE phone=?').bind(phone).first()).n;
+      if (same >= 6) return bad('Trop de billets avec ce numéro');
+    }
+    const token = randomToken();
+    const r = await env.DB.prepare('INSERT INTO spectators(token,code,first,last,phone,created_at) VALUES(?,?,?,?,?,?)')
+      .bind(token, token, first, last, phone, now).run();
+    const id = r.meta.last_row_id;
+    await env.DB.prepare('UPDATE spectators SET code=? WHERE id=?').bind('S-' + String(id).padStart(4, '0'), id).run();
+    return json({ token });
+  }
+  m = path.match(/^\/api\/spectator\/([a-f0-9]{32})$/);
+  if (m && method === 'GET') {
+    const sp = await env.DB.prepare('SELECT * FROM spectators WHERE token=?').bind(m[1]).first();
+    if (!sp) return bad('Billet introuvable', 404);
+    const st = await getSettings(env);
+    return json({ first: sp.first, last: sp.last, code: sp.code, qr: 'SP:' + sp.token, inside: !!sp.inside,
+      last_in: sp.last_in ? fmtTime(sp.last_in, tz) : null, event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' });
+  }
+
   const role = await readSession(env, request);
   if (!role) return bad('Non connecté', 401);
+
+  // ---- scanner entrée public ----
+  if (path === '/api/spectator/scan' && method === 'POST') {
+    const raw = String(body.value || '').trim().slice(0, 200);
+    const dir = body.mode === 'out' ? 'out' : 'in';
+    let sp;
+    const t = raw.match(/^SP:([a-f0-9]{32})$/i);
+    if (t) sp = await env.DB.prepare('SELECT * FROM spectators WHERE token=?').bind(t[1].toLowerCase()).first();
+    else {
+      const c = raw.toUpperCase().replace(/\s/g, '').match(/^S-?(\d{1,5})$/);
+      if (c) sp = await env.DB.prepare('SELECT * FROM spectators WHERE code=?').bind('S-' + c[1].padStart(4, '0')).first();
+    }
+    const log = (color, code, detail, who) =>
+      env.DB.prepare('INSERT INTO scans(player_id,ts,color,code,detail,raw) VALUES(?,?,?,?,?,?)').bind(null, now, color, code, detail, who).run();
+    if (!sp) {
+      const player = raw.startsWith('TW:') || /^TW-?\d+$/i.test(raw) ? await findPlayer(env, raw) : null;
+      if (player) return json({ color: 'warn', label: 'CARTE JOUEUR', detail: 'Ce n’est pas un billet spectateur — les joueurs passent par le vestiaire', player: { name: player.name, code: player.code, team_style: playerTeam(player.team) } });
+      return json({ color: 'red', label: 'BILLET INCONNU', detail: 'QR non reconnu — billet faux ou supprimé' });
+    }
+    const who = { name: sp.first + ' ' + sp.last, code: sp.code };
+    const label = '👥 ' + who.name;
+    if (dir === 'in') {
+      if (sp.inside) {
+        await log('red', 'SP_DEJA', 'Entrée public : déjà à l’intérieur', label);
+        return json({ color: 'warn', label: 'DÉJÀ ENTRÉ', detail: `Entré à ${fmtTime(sp.last_in, tz)} — pas ressorti`, player: who });
+      }
+      await env.DB.prepare('UPDATE spectators SET inside=1, last_in=?, entries=entries+1 WHERE id=?').bind(now, sp.id).run();
+      await log('green', 'SP_IN', 'Entrée public' + (sp.entries ? ' (retour)' : ''), label);
+      return json({ color: 'green', label: sp.entries ? 'BON RETOUR' : 'BIENVENUE', detail: 'Billet spectateur valide', player: who });
+    }
+    if (!sp.inside) return json({ color: 'warn', label: 'PAS ENTRÉ', detail: 'Ce spectateur n’est pas noté à l’intérieur', player: who });
+    await env.DB.prepare('UPDATE spectators SET inside=0, last_out=? WHERE id=?').bind(now, sp.id).run();
+    await log('green', 'SP_OUT', 'Sortie public', label);
+    return json({ color: 'green', label: 'SORTIE NOTÉE', detail: 'À tout à l’heure !', player: who });
+  }
 
   // ---- stand crêpes / eau : 1 article gratuit par joueur ----
   if (path === '/api/snack' && method === 'POST') {
@@ -492,6 +566,39 @@ async function api(request, env, url) {
 
   if (path === '/api/sync' && method === 'POST') return json(await syncWallet(env));
 
+  if (path === '/api/spectators' && method === 'GET') {
+    const [{ results }, st] = await Promise.all([env.DB.prepare('SELECT * FROM spectators ORDER BY created_at DESC').all(), getSettings(env)]);
+    return json({
+      settings: { open: st.spect_open !== '0', max: Number(st.spect_max || 0), event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' },
+      stats: { total: results.length, entered: results.filter((x) => x.entries > 0).length, inside: results.filter((x) => x.inside).length },
+      list: results.map((x) => ({ id: x.id, code: x.code, first: x.first, last: x.last, phone: x.phone, inside: !!x.inside, entries: x.entries,
+        created: fmtTime(x.created_at, tz), last_in: x.last_in ? fmtTime(x.last_in, tz) : null, last_out: x.last_out ? fmtTime(x.last_out, tz) : null })),
+    });
+  }
+  if (path === '/api/spectators/settings' && method === 'POST') {
+    if ('open' in body) await setSetting(env, 'spect_open', body.open ? '1' : '0');
+    if ('max' in body) await setSetting(env, 'spect_max', String(Math.max(0, Math.round(Number(body.max) || 0))));
+    if (typeof body.event === 'string' && body.event.trim()) await setSetting(env, 'spect_event', body.event.trim().slice(0, 80));
+    return json({ ok: true });
+  }
+  m = path.match(/^\/api\/spectators\/(\d+)$/);
+  if (m && method === 'DELETE') {
+    await env.DB.prepare('DELETE FROM spectators WHERE id=?').bind(+m[1]).run();
+    return json({ ok: true });
+  }
+  if (path === '/api/spectators/purge' && method === 'POST') {
+    await env.DB.batch([env.DB.prepare('DELETE FROM spectators'), env.DB.prepare("DELETE FROM scans WHERE code LIKE 'SP_%'")]);
+    return json({ ok: true });
+  }
+  if (path === '/api/spectators/export' && method === 'GET') {
+    const { results } = await env.DB.prepare('SELECT * FROM spectators ORDER BY last, first').all();
+    const lines = ['billet;prénom;nom;téléphone;inscrit;entré;dernière entrée;dernière sortie;présent'];
+    for (const x of results)
+      lines.push([x.code, x.first, x.last, x.phone, fmtTime(x.created_at, tz), x.entries ? 'oui' : 'non', x.last_in ? fmtTime(x.last_in, tz) : '', x.last_out ? fmtTime(x.last_out, tz) : '', x.inside ? 'oui' : 'non']
+        .map((c) => String(c ?? '').replace(/;/g, ',')).join(';'));
+    return new Response('\ufeff' + lines.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="tekka-winter-spectateurs.csv"' } });
+  }
+
   if (path === '/api/export' && method === 'GET') {
     const players = await loadPlayers(env);
     const lines = ['code;nom;équipe;téléphone;statut;créneaux;lien carte wallet;carte en direct'];
@@ -548,6 +655,7 @@ export default {
     }
     let path = url.pathname;
     if (/^\/c\/[a-f0-9]{32}$/.test(path)) path = '/card.html';
+    else if (/^\/t\/[a-f0-9]{32}$/.test(path)) path = '/billet.html';
     else if (path === '/' || path === '/admin') path = '/index.html';
     else if (!path.includes('.')) path += '.html';
     const file = ASSETS[path];

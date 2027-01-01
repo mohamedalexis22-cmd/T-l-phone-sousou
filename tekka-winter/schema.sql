@@ -52,3 +52,18 @@ CREATE TABLE IF NOT EXISTS snacks (
   item       TEXT NOT NULL,   -- crepe | eau
   ts         INTEGER NOT NULL
 );
+
+-- Billetterie spectateurs (gratuite)
+CREATE TABLE IF NOT EXISTS spectators (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  token       TEXT UNIQUE NOT NULL,
+  code        TEXT UNIQUE NOT NULL,   -- S-0042
+  first       TEXT NOT NULL,
+  last        TEXT NOT NULL,
+  phone       TEXT NOT NULL DEFAULT '',
+  created_at  INTEGER NOT NULL,
+  inside      INTEGER NOT NULL DEFAULT 0,
+  entries     INTEGER NOT NULL DEFAULT 0,
+  last_in     INTEGER,
+  last_out    INTEGER
+);

@@ -3,6 +3,18 @@ const $ = (s) => document.querySelector(s);
 const KEY = 'tw_scan';
 // vestiaire (scan.html) ou stand crêpes / eau (snack.html)
 const MODE = document.body.dataset.mode || 'vestiaire';
+// entrée public : sens Entrée / Sortie
+let DIR = 'in';
+if (MODE === 'entree') {
+  const setDir = (d) => {
+    DIR = d;
+    $('#dIn').classList.toggle('on', d === 'in');
+    $('#dOut').classList.toggle('on', d === 'out');
+    lastValue = '';
+  };
+  $('#dIn').onclick = () => setDir('in');
+  $('#dOut').onclick = () => setDir('out');
+}
 let token = localStorage.getItem(KEY);
 let stream = null;
 let busy = false;
@@ -72,13 +84,13 @@ function beep(ok) {
 function show(r) {
   const el = $('#result');
   el.className = r.color;
-  $('#rIcon').textContent = r.color === 'choice' ? '🎁' : r.color === 'green' ? '✅' : '⛔';
+  $('#rIcon').textContent = r.color === 'choice' ? '🎁' : r.color === 'warn' ? '⚠️' : r.color === 'green' ? (MODE === 'entree' && DIR === 'out' ? '👋' : '✅') : '⛔';
   $('#rChoice')?.classList.toggle('hidden', r.color !== 'choice');
   $('#rLabel').textContent = r.label;
   $('#rWho').textContent = r.player ? `${r.player.name}` : '';
   const ts = r.player?.team_style;
   $('#rTeam').innerHTML = '';
-  $('#rTeam').classList.toggle('hidden', !r.player);
+  $('#rTeam').classList.toggle('hidden', !r.player?.team_style);
   if (ts) {
     $('#rTeam').style.setProperty('--c1', ts.colors[0]);
     $('#rTeam').style.setProperty('--c2', ts.colors[1]);
@@ -136,7 +148,8 @@ async function check(value) {
   lastValue = value;
   lastAt = now;
   try {
-    if (MODE === 'snack') {
+    if (MODE === 'entree') show(await call('POST', '/api/spectator/scan', { value, mode: DIR }));
+    else if (MODE === 'snack') {
       pending = value;
       show(await call('POST', '/api/snack', { value }));
     } else show(await call('POST', '/api/scan', { value }));
