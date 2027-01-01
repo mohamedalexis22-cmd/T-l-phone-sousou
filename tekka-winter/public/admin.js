@@ -368,14 +368,17 @@ async function spRefresh() {
   if (document.activeElement !== $('#spMax')) $('#spMax').value = settings.max;
   if (document.activeElement !== $('#spEvent')) $('#spEvent').value = settings.event;
   $('#spOpen').checked = settings.open;
+  for (const [id, k] of [['#lgName', 'org_name'], ['#lgAddr', 'org_address'], ['#lgMail', 'org_email'], ['#lgVer', 'version']])
+    if (document.activeElement !== $(id)) $(id).value = settings[k];
   const q = $('#spQ').value.trim().toLowerCase();
   $('#spRows').innerHTML = list
     .filter((x) => !q || `${x.first} ${x.last} ${x.code} ${x.phone}`.toLowerCase().includes(q))
     .map((x) => `<tr><td class="code">${esc(x.code)}</td><td><b>${esc(x.first)} ${esc(x.last)}</b><div class="code">inscrit à ${esc(x.created)}</div></td>
       <td>${esc(x.phone) || '<span class="muted">—</span>'}</td>
+      <td class="small">${x.consent ? '✔︎ ' + esc(x.consent) : '<span class="muted">—</span>'}</td>
       <td>${x.inside ? `<span class="pill green"><span class="dot"></span>PRÉSENT · ${esc(x.last_in)}</span>` : x.entries ? `<span class="pill grey">SORTI · ${esc(x.last_out || '')}</span>` : '<span class="pill grey">pas encore venu</span>'}</td>
       <td><div class="acts"><button data-spdel="${x.id}" title="Supprimer">🗑</button></div></td></tr>`)
-    .join('') || '<tr><td colspan="5" class="muted">Aucun spectateur inscrit pour l’instant.</td></tr>';
+    .join('') || '<tr><td colspan="6" class="muted">Aucun spectateur inscrit pour l’instant.</td></tr>';
 }
 $('#spLink').textContent = $('#spLink').href = location.origin + '/billet';
 $('#spScan').textContent = location.origin + '/entree';
@@ -385,6 +388,8 @@ $('#spCopy').onclick = () => navigator.clipboard.writeText(location.origin + '/b
 $('#spQ').addEventListener('input', spRefresh);
 $('#spOpen').onchange = async (e) => { await call('POST', '/api/spectators/settings', { open: e.target.checked }); spRefresh(); };
 $('#spMax').onchange = async (e) => { await call('POST', '/api/spectators/settings', { max: e.target.value }); spRefresh(); };
+for (const [id, k] of [['#lgName', 'org_name'], ['#lgAddr', 'org_address'], ['#lgMail', 'org_email'], ['#lgVer', 'legal_version']])
+  $(id).onchange = async (e) => { await call('POST', '/api/spectators/settings', { [k]: e.target.value }); toast('Enregistré'); spRefresh(); };
 $('#spEvent').onchange = async (e) => { await call('POST', '/api/spectators/settings', { event: e.target.value }); spRefresh(); };
 $('#spRows').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-spdel]');

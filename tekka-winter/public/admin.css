@@ -71,3 +71,7 @@ dialog.wide { width: min(920px, 96vw); }
 .sp-set label { display: flex; gap: 8px; align-items: center; color: var(--text); }
 .sp-bar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; } .sp-bar input { flex: 1; }
 .sp-table { max-height: 45vh; }
+
+.sp-legal { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.sp-legal summary { cursor: pointer; font-weight: 700; }
+.sp-legal .sp-set { margin: 10px 0; }

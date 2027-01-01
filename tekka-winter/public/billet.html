@@ -54,10 +54,12 @@
         <label>Téléphone (facultatif)<input type="tel" name="phone" maxlength="20" autocomplete="tel"></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
         <label class="consent"><input type="checkbox" name="consent" required>
-          <span>J’accepte que mon nom soit utilisé pour contrôler l’entrée du tournoi. Données supprimées après l’événement.</span></label>
+          <span>J’ai lu et j’accepte le <a href="/reglement" target="_blank">règlement du tournoi et les conditions d’accès</a>
+          (exclusion possible du gymnase en cas de problème) et la <a href="/confidentialite" target="_blank">politique de confidentialité</a>.</span></label>
         <button class="primary">Obtenir mon billet gratuit</button>
         <div class="err" id="err"></div>
-        <div class="rgpd">Un billet par personne. Entrée gratuite, dans la limite des places disponibles.</div>
+        <div class="rgpd">Un billet par personne. Entrée gratuite, dans la limite des places disponibles.
+          Ton nom sert uniquement au contrôle de l’entrée et à la sécurité ; il est supprimé après l’événement.</div>
       </form>
     </div>
     <div id="closed" class="hidden tips">Les inscriptions sont fermées pour le moment.</div>
@@ -70,10 +72,12 @@
         <div class="nm" id="nm"></div>
         <div class="qr"><img id="qr" alt="QR code du billet"><small id="code2"></small></div>
         <div class="state" id="state"></div>
+        <div class="rgpd" id="consent" style="margin-top:10px"></div>
       </div>
       <p class="tips">📸 <b>Fais une capture d’écran</b> de ce billet.<br>Montre le QR code à l’entrée du gymnase.<br>
         <a href="#" id="another">Inscrire une autre personne</a></p>
     </div>
+    <p class="tips" style="margin-top:20px;font-size:12px"><a href="/reglement">Règlement du tournoi</a> · <a href="/confidentialite">Confidentialité</a></p>
   </div>
 
 <script src="/vendor/qrcode.js"></script>
@@ -92,6 +96,7 @@
     const q = qrcode(0, 'M'); q.addData(d.qr); q.make(); $('#qr').src = q.createDataURL(8, 2);
     $('#state').className = 'state' + (d.inside ? ' in' : '');
     $('#state').textContent = d.inside ? `✅ Entré à ${d.last_in} — bon match !` : '🎟 Billet valide — pas encore entré';
+    $('#consent').innerHTML = d.consent ? `✔︎ <a href="/reglement" target="_blank">Règlement</a> (v${d.consent.version}) accepté le ${d.consent.at}` : '';
     show('#ticketBox');
   }
 

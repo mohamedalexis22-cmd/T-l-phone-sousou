@@ -171,9 +171,19 @@
     <label>Nombre max de billets (0 = illimité) <input type="number" id="spMax" min="0" style="width:90px"></label>
     <label>Événement <input id="spEvent" maxlength="80" style="width:280px"></label>
   </div>
+  <details class="sp-legal"><summary>⚖️ Juridique : organisateur, règlement, confidentialité</summary>
+    <div class="sp-set">
+      <label>Organisateur <input id="lgName" maxlength="120" style="width:220px" placeholder="ex. Association Tekka"></label>
+      <label>Adresse <input id="lgAddr" maxlength="120" style="width:260px"></label>
+      <label>E-mail de contact <input id="lgMail" maxlength="120" style="width:220px"></label>
+      <label>Version du règlement <input id="lgVer" maxlength="120" style="width:200px"></label>
+    </div>
+    <div class="sp-links"><div><a href="/reglement" target="_blank">📄 Voir le règlement du tournoi</a> · <a href="/confidentialite" target="_blank">🔒 Voir la politique de confidentialité</a></div>
+    <div class="muted small">Chaque billet enregistre la date, l’heure et la version du règlement accepté (colonne « Règlement » et export).</div></div>
+  </details>
   <div class="sp-bar"><input type="search" id="spQ" placeholder="Rechercher un spectateur, S-0042…">
     <button type="button" id="spExport">Exporter</button><button type="button" id="spPurge" class="red">Tout supprimer (après l’événement)</button></div>
-  <div class="tableWrap sp-table"><table><thead><tr><th>Billet</th><th>Spectateur</th><th>Téléphone</th><th>Statut</th><th></th></tr></thead><tbody id="spRows"></tbody></table></div>
+  <div class="tableWrap sp-table"><table><thead><tr><th>Billet</th><th>Spectateur</th><th>Téléphone</th><th>Règlement</th><th>Statut</th><th></th></tr></thead><tbody id="spRows"></tbody></table></div>
   <div class="row"><button class="primary" id="spClose">Fermer</button></div>
 </dialog>
 

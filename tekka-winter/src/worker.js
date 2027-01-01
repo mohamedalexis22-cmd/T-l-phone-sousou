@@ -1,7 +1,7 @@
 // Tekka Winter — cartes d'accès vestiaire
 // Worker Cloudflare : API admin + scanner + carte joueur + synchro Apple Wallet (WalletWallet)
 
-import { computeState, fmtSlot, fmtTime, zonedToUtc } from './time.js';
+import { computeState, fmtDay, fmtSlot, fmtTime, zonedToUtc } from './time.js';
 import ASSETS from './assets.gen.js';
 import { playerTeam } from './teams.js';
 
@@ -322,6 +322,12 @@ async function api(request, env, url) {
     });
   }
 
+  // ---- mentions légales (public) ----
+  if (path === '/api/legal-info' && method === 'GET') {
+    const st = await getSettings(env);
+    return json(legalInfo(st));
+  }
+
   // ---- billetterie spectateurs (public) ----
   if (path === '/api/spectator-info' && method === 'GET') {
     const st = await getSettings(env);
@@ -346,8 +352,9 @@ async function api(request, env, url) {
       if (same >= 6) return bad('Trop de billets avec ce numéro');
     }
     const token = randomToken();
-    const r = await env.DB.prepare('INSERT INTO spectators(token,code,first,last,phone,created_at) VALUES(?,?,?,?,?,?)')
-      .bind(token, token, first, last, phone, now).run();
+    // preuve d'acceptation du règlement : date/heure + version
+    const r = await env.DB.prepare('INSERT INTO spectators(token,code,first,last,phone,created_at,consent_at,consent_version) VALUES(?,?,?,?,?,?,?,?)')
+      .bind(token, token, first, last, phone, now, now, legalInfo(st).version).run();
     const id = r.meta.last_row_id;
     await env.DB.prepare('UPDATE spectators SET code=? WHERE id=?').bind('S-' + String(id).padStart(4, '0'), id).run();
     return json({ token });
@@ -358,7 +365,8 @@ async function api(request, env, url) {
     if (!sp) return bad('Billet introuvable', 404);
     const st = await getSettings(env);
     return json({ first: sp.first, last: sp.last, code: sp.code, qr: 'SP:' + sp.token, inside: !!sp.inside,
-      last_in: sp.last_in ? fmtTime(sp.last_in, tz) : null, event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' });
+      last_in: sp.last_in ? fmtTime(sp.last_in, tz) : null,
+      consent: sp.consent_at ? { at: fmtDay(sp.consent_at, tz) + ' ' + fmtTime(sp.consent_at, tz), version: sp.consent_version } : null, event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' });
   }
 
   const role = await readSession(env, request);
@@ -569,16 +577,18 @@ async function api(request, env, url) {
   if (path === '/api/spectators' && method === 'GET') {
     const [{ results }, st] = await Promise.all([env.DB.prepare('SELECT * FROM spectators ORDER BY created_at DESC').all(), getSettings(env)]);
     return json({
-      settings: { open: st.spect_open !== '0', max: Number(st.spect_max || 0), event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier' },
+      settings: { open: st.spect_open !== '0', max: Number(st.spect_max || 0), event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier', ...legalInfo(st) },
       stats: { total: results.length, entered: results.filter((x) => x.entries > 0).length, inside: results.filter((x) => x.inside).length },
       list: results.map((x) => ({ id: x.id, code: x.code, first: x.first, last: x.last, phone: x.phone, inside: !!x.inside, entries: x.entries,
-        created: fmtTime(x.created_at, tz), last_in: x.last_in ? fmtTime(x.last_in, tz) : null, last_out: x.last_out ? fmtTime(x.last_out, tz) : null })),
+        created: fmtTime(x.created_at, tz), consent: x.consent_at ? fmtDay(x.consent_at, tz) + ' ' + fmtTime(x.consent_at, tz) + ' · v' + x.consent_version : null, last_in: x.last_in ? fmtTime(x.last_in, tz) : null, last_out: x.last_out ? fmtTime(x.last_out, tz) : null })),
     });
   }
   if (path === '/api/spectators/settings' && method === 'POST') {
     if ('open' in body) await setSetting(env, 'spect_open', body.open ? '1' : '0');
     if ('max' in body) await setSetting(env, 'spect_max', String(Math.max(0, Math.round(Number(body.max) || 0))));
     if (typeof body.event === 'string' && body.event.trim()) await setSetting(env, 'spect_event', body.event.trim().slice(0, 80));
+    for (const k of ['org_name', 'org_address', 'org_email', 'legal_version'])
+      if (typeof body[k] === 'string' && body[k].trim()) await setSetting(env, k, body[k].trim().slice(0, 120));
     return json({ ok: true });
   }
   m = path.match(/^\/api\/spectators\/(\d+)$/);
@@ -592,9 +602,9 @@ async function api(request, env, url) {
   }
   if (path === '/api/spectators/export' && method === 'GET') {
     const { results } = await env.DB.prepare('SELECT * FROM spectators ORDER BY last, first').all();
-    const lines = ['billet;prénom;nom;téléphone;inscrit;entré;dernière entrée;dernière sortie;présent'];
+    const lines = ['billet;prénom;nom;téléphone;inscrit;règlement accepté le;version du règlement;entré;dernière entrée;dernière sortie;présent'];
     for (const x of results)
-      lines.push([x.code, x.first, x.last, x.phone, fmtTime(x.created_at, tz), x.entries ? 'oui' : 'non', x.last_in ? fmtTime(x.last_in, tz) : '', x.last_out ? fmtTime(x.last_out, tz) : '', x.inside ? 'oui' : 'non']
+      lines.push([x.code, x.first, x.last, x.phone, fmtTime(x.created_at, tz), x.consent_at ? fmtDay(x.consent_at, tz) + ' ' + fmtTime(x.consent_at, tz) : '', x.consent_version || '', x.entries ? 'oui' : 'non', x.last_in ? fmtTime(x.last_in, tz) : '', x.last_out ? fmtTime(x.last_out, tz) : '', x.inside ? 'oui' : 'non']
         .map((c) => String(c ?? '').replace(/;/g, ',')).join(';'));
     return new Response('\ufeff' + lines.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="tekka-winter-spectateurs.csv"' } });
   }
@@ -622,6 +632,17 @@ function checkSlot(start, end, tz) {
   if (!Number.isFinite(s) || !Number.isFinite(e)) throw new Error('date invalide (format : 2027-01-10 17:00)');
   if (e <= s) throw new Error('la fin doit être après le début');
   return [s, e];
+}
+
+// Infos légales de l'organisateur (modifiables dans l'admin)
+function legalInfo(st) {
+  return {
+    org_name: st.org_name || 'Tekka Winter',
+    org_address: st.org_address || '[adresse à compléter]',
+    org_email: st.org_email || '[e-mail à compléter]',
+    version: st.legal_version || '1.0 du 1er janvier 2027',
+    event: st.spect_event || 'Tekka Winter · Troyes · 2 & 3 janvier',
+  };
 }
 
 // QR (TW:<token>), token seul ou numéro de carte (TW-042 / 42)
