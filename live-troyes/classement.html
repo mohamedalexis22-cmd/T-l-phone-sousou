@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classement Troyes en direct</title>
+<meta name="claude:search" content="Classement en direct de la poule de Troyes d'un tournoi de futsal : 12 équipes, points, victoires, nuls, défaites, buts et différence, forme récente et ligne des 8 qualifiés. On saisit les scores des matchs et le classement se recalcule tout seul. Bleu nuit et givre, lisible sur téléphone.">
+<style>
+@font-face{font-family:'Tekka Display';src:url('assets/tekka-display.woff') format('woff');font-weight:400 900}
+@font-face{font-family:'Tekka Text';src:url('assets/tekka-text.woff') format('woff');font-weight:400 500}
+@font-face{font-family:'Tekka Text';src:url('assets/tekka-text-bold.woff') format('woff');font-weight:600 900}
+:root{color-scheme:dark;--ink:#f5fbff;--dim:#9cc4e6;--ice:#a7eaff;--panel:rgba(9,32,76,.88);--row:rgba(6,22,56,.92);--line:rgba(150,220,255,.22);--win:#2fb36b;--draw:#8a96a8;--loss:#e3263c;--hd:'Tekka Display','Arial Narrow',Arial,sans-serif;--ui:'Tekka Text','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{min-height:100vh;color:var(--ink);font:16px/1.45 var(--ui);overflow-x:clip;background:radial-gradient(ellipse 60% 50% at 95% 30%,rgba(0,148,255,.25),transparent 75%),radial-gradient(ellipse 100% 60% at 50% -10%,#1073c2,#071c4a 50%,#040b1f 90%) fixed #040b1f}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:1240px;margin:auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{height:54px}
+h1{font:700 clamp(32px,5vw,50px)/1.02 var(--hd);letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 24px rgba(90,200,255,.45)}
+h1 em{font-style:normal;color:var(--ice)}
+.live{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;background:var(--loss);border-radius:3px;font:700 14px var(--ui);letter-spacing:2px}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1.1s infinite}
+@keyframes bl{50%{opacity:.25}}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.kpi{padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ice);border-radius:4px}
+.kpi b{display:block;font:700 30px/1 var(--hd)}.kpi span{font:600 12px var(--ui);letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ice);border-radius:4px;padding:12px 14px;box-shadow:inset 0 0 30px rgba(28,114,237,.12),0 14px 34px rgba(0,0,0,.35)}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ph h2{font:700 24px var(--hd);letter-spacing:1px;text-transform:uppercase}
+.ph small{font:600 13px var(--ui);color:var(--dim)}
+table{width:100%;border-collapse:separate;border-spacing:0 3px}
+th{font:700 11px var(--ui);letter-spacing:1.5px;color:#7fa6cc;text-transform:uppercase;text-align:center;padding:0 4px 2px}
+th.l,td.l{text-align:left}
+td{padding:0 4px;height:44px;text-align:center;background:var(--row);font:600 16px var(--ui);font-variant-numeric:tabular-nums}
+td:first-child{border-radius:3px 0 0 3px}td:last-child{border-radius:0 3px 3px 0}
+tr.q td:first-child{box-shadow:inset 4px 0 0 var(--ice)}
+tr.up td{animation:fl .9s}
+@keyframes fl{0%{background:rgba(61,220,132,.35)}100%{background:var(--row)}}
+.rk{font:700 20px var(--hd);width:40px}
+tr.q .rk{color:var(--ice)}
+.mv{display:block;font-size:10px;line-height:1}.mv.u{color:#3ddc84}.mv.d{color:#ff5a6b}
+.tm{display:flex;align-items:center;gap:10px;font:700 19px var(--hd);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.tm img{width:30px;height:34px;object-fit:contain;flex:none}
+.pts{font:700 24px var(--hd);color:#fff;width:54px}
+td.pts{background:linear-gradient(180deg,rgba(167,234,255,.22),rgba(167,234,255,.08))}
+.frm{display:flex;gap:3px;justify-content:center}
+.frm i{display:grid;place-items:center;width:20px;height:20px;border-radius:2px;font:700 11px var(--ui);font-style:normal;color:#fff}
+.frm .V{background:var(--win)}.frm .N{background:var(--draw)}.frm .D{background:var(--loss)}
+.qline td{height:auto;padding:4px;background:none;font:700 11px var(--ui);letter-spacing:3px;color:var(--ice);text-transform:uppercase;border-top:1px dashed rgba(167,234,255,.55)}
+@media(max-width:640px){.hx{display:none}.tm{font-size:16px}.tm img{width:24px;height:28px}td{height:40px;font-size:14px}}
+.ms{display:grid;gap:4px}
+.m{display:grid;grid-template-columns:44px minmax(0,1fr) 112px minmax(0,1fr);align-items:center;gap:6px;padding:5px 8px;background:var(--row);border-radius:3px;border:1px solid transparent}
+.m.done{border-color:rgba(61,220,132,.25)}
+.m.x{border-color:rgba(255,210,63,.5)}
+.m .n{font:700 12px var(--ui);color:var(--dim)}
+.m .t{display:flex;align-items:center;gap:6px;font:700 16px var(--hd);text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.m .t.r{justify-content:flex-end;flex-direction:row-reverse;text-align:right}
+.m .t img{width:22px;height:25px;object-fit:contain;flex:none}
+.m .t.w{color:var(--ice)}
+.sc{display:flex;align-items:center;justify-content:center;gap:4px}
+.sc input{width:44px;height:36px;text-align:center;font:700 20px var(--hd);color:#fff;background:#0b1830;border:1px solid var(--line);border-radius:3px;-moz-appearance:textfield}
+.sc input::-webkit-inner-spin-button{-webkit-appearance:none}
+.sc input:focus{outline:2px solid var(--ice);outline-offset:1px}
+.sc span{color:var(--dim)}
+.tag{font:700 10px var(--ui);letter-spacing:1px;color:#ffd23f;text-transform:uppercase}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tb{min-height:40px;padding:6px 12px;font:700 14px var(--ui);color:#cfe0f3;background:#0f1f3f;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.tb.on{background:var(--ice);color:#031230;border-color:var(--ice)}
+.add{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:10px}
+.add select,.add button{min-height:44px;padding:0 10px;font:600 16px var(--ui);color:#fff;background:#0b1830;border:1px solid var(--line);border-radius:3px}
+.add button{font-weight:700;background:#1c3d78;cursor:pointer}
+.note{margin-top:10px;font:600 13px var(--ui);color:var(--dim)}
+.note b{color:#ffd23f}
+.foot{margin-top:14px;font:600 13px var(--ui);color:var(--dim)}
+.foot button{margin-left:8px;min-height:36px;padding:0 10px;font:600 13px var(--ui);color:#cfe0f3;background:none;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header><img src="assets/logo_winter.png" alt="Tekka Winter"><div><h1>Classement <em>Troyes</em></h1></div><span class="live"><i></i>EN DIRECT</span></header>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <section class="panel"><div class="ph"><h2>Poule unique</h2><small>Victoire 3 · nul 1 · défaite 0 · top 8 en quarts</small></div><div id="tbl"></div></section>
+    <section class="panel"><div class="ph"><h2>Matchs</h2><small>Tape les scores, le classement suit tout de suite</small></div>
+      <div class="tabs"><button class="tb" data-f="todo">À jouer</button><button class="tb" data-f="done">Joués</button><button class="tb" data-f="all">Tous</button></div>
+      <div class="ms" id="ms"></div>
+      <div class="add"><select id="xa" aria-label="Équipe 1"></select><select id="xb" aria-label="Équipe 2"></select><button id="xadd">+ Match</button></div>
+      <div class="note" id="note"></div>
+    </section>
+  </div>
+  <div class="foot">Les scores restent enregistrés dans ce navigateur. <button id="rst">Remettre les scores de la note</button></div>
+</main>
+<script>
+{
+  const TEAMS = [['Panama','PAN','pa'],['Norvège','NOR','no'],['Chine','CHN','cn'],['Brésil','BRA','br'],['Maroc','MAR','ma'],['Algérie','ALG','dz'],['Canada','CAN','ca'],['Suède','SUE','se'],['Corée du Sud','COR','kr'],['Portugal','POR','pt'],['France','FRA','fr'],['Tekka','TEK','tk']].map(([nom,ab,c])=>({nom,ab,img:`assets/crests/${c}.webp`}));
+  const T = n => TEAMS.find(t => t.nom === n);
+  const OFFICIEL = [['Portugal','France','12h30'],['Brésil','Algérie','12h45'],['Corée du Sud','Portugal','13h00'],['Algérie','France','13h15'],['Brésil','Portugal','13h30'],['Corée du Sud','France','13h45'],['Algérie','Canada','14h00'],['Portugal','Tekka','14h15'],['Brésil','France','14h30'],['Canada','Corée du Sud','14h45'],['Algérie','Tekka','15h00'],['Brésil','Suède','15h15'],['Chine','Corée du Sud','15h30'],['Norvège','Canada','15h45'],['Maroc','Tekka','16h00'],['Chine','Suède','16h15'],['Panama','Canada','16h30'],['Norvège','Tekka','16h45'],['Chine','Maroc','17h00'],['Panama','Suède','17h15'],['Norvège','Maroc','17h30'],['Panama','Chine','17h45'],['Norvège','Suède','18h00'],['Panama','Maroc','18h15']];
+  // scores de la note du 2 janvier (15 h 48), dans l'ordre où ils ont été joués (Suède – Tekka 3-0 retiré : pas au planning, à vérifier)
+  const NOTE = [['France','Portugal',5,1],['Algérie','Brésil',2,0],['Corée du Sud','Portugal',0,3],['Algérie','France',3,1],['Brésil','Portugal',3,0],['Corée du Sud','France',3,0],['Portugal','Tekka',1,1],['Canada','Algérie',0,2],['Brésil','France',1,0],['Corée du Sud','Canada',3,1],['Algérie','Tekka',2,4],['Corée du Sud','Chine',2,2]];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const img = t => `<img src="${t.img}" alt="">`;
+  const KEY = 'tekkaClassementTroyes2';
+  function fromNote() {
+    const ms = OFFICIEL.map(([a, b, h], i) => ({ id: 'o' + i, a, b, h, sa: null, sb: null, ord: null }));
+    NOTE.forEach(([x, y, sx, sy], k) => {
+      let m = ms.find(m => (m.a === x && m.b === y) || (m.a === y && m.b === x));
+      if (!m) { m = { id: 'x' + k, a: x, b: y, sa: null, sb: null, extra: true }; ms.push(m) }
+      if (m.a === x) { m.sa = sx; m.sb = sy } else { m.sa = sy; m.sb = sx }
+      m.ord = k;
+    });
+    return { ms, f: 'todo', prev: {} };
+  }
+  let S;
+  try { S = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) { S = null }
+  if (!S || !Array.isArray(S.ms)) S = fromNote();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} };
+  const played = m => Number.isInteger(m.sa) && Number.isInteger(m.sb);
+  let prevOrder = S.prev || {}, flash = new Set();
+
+  function standings() {
+    const R = Object.fromEntries(TEAMS.map(t => [t.nom, { t, J: 0, G: 0, N: 0, P: 0, BP: 0, BC: 0, form: [] }]));
+    S.ms.filter(played).sort((x, y) => (x.ord ?? 1e9) - (y.ord ?? 1e9)).forEach(m => {
+      const A = R[m.a], B = R[m.b]; if (!A || !B) return;
+      A.J++; B.J++; A.BP += m.sa; A.BC += m.sb; B.BP += m.sb; B.BC += m.sa;
+      if (m.sa > m.sb) { A.G++; B.P++; A.form.push('V'); B.form.push('D') } else if (m.sa < m.sb) { B.G++; A.P++; A.form.push('D'); B.form.push('V') } else { A.N++; B.N++; A.form.push('N'); B.form.push('N') }
+    });
+    const rows = Object.values(R); rows.forEach(r => { r.diff = r.BP - r.BC; r.pts = r.G * 3 + r.N });
+    rows.sort((a, b) => b.pts - a.pts || b.diff - a.diff || b.BP - a.BP || a.t.nom.localeCompare(b.t.nom, 'fr'));
+    return rows;
+  }
+  const sign = n => n > 0 ? '+' + n : String(n);
+  function drawTable() {
+    const rows = standings(), q = 8;
+    const order = Object.fromEntries(rows.map((r, i) => [r.t.nom, i]));
+    document.getElementById('tbl').innerHTML = `<table><thead><tr><th>#</th><th class="l">Équipe</th><th>J</th><th class="hx">G</th><th class="hx">N</th><th class="hx">P</th><th class="hx">BP</th><th class="hx">BC</th><th>Diff</th><th>Pts</th><th class="hx">Forme</th></tr></thead><tbody>`
+      + rows.map((r, i) => { const was = prevOrder[r.t.nom], mv = was === undefined || was === i ? '' : was > i ? '<span class="mv u">▲</span>' : '<span class="mv d">▼</span>';
+        return `${i === q ? '<tr class="qline"><td colspan="11">Qualifiés pour les quarts de finale</td></tr>' : ''}<tr class="${i < q ? 'q' : ''}${flash.has(r.t.nom) ? ' up' : ''}"><td class="rk">${i + 1}${mv}</td><td class="l"><span class="tm">${img(r.t)}${esc(r.t.nom)}</span></td><td>${r.J}</td><td class="hx">${r.G}</td><td class="hx">${r.N}</td><td class="hx">${r.P}</td><td class="hx">${r.BP}</td><td class="hx">${r.BC}</td><td>${sign(r.diff)}</td><td class="pts">${r.pts}</td><td class="hx"><span class="frm">${r.form.slice(-4).map(f => `<i class="${f}">${f}</i>`).join('')}</span></td></tr>` }).join('') + '</tbody></table>';
+    return { rows, order };
+  }
+  function drawMatches() {
+    document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === S.f));
+    const list = S.ms.map((m, i) => ({ m, i })).filter(({ m }) => S.f === 'all' || (S.f === 'done' ? played(m) : !played(m)));
+    document.getElementById('ms').innerHTML = list.map(({ m, i }) => { const A = T(m.a), B = T(m.b), p = played(m);
+      return `<div class="m${p ? ' done' : ''}${m.extra ? ' x' : ''}"><span class="n">${m.extra ? '<span class="tag">hors<br>prog.</span>' : `n°${i + 1}${m.h ? `<br><b style="color:#a7eaff">${esc(m.h)}</b>` : ''}`}</span>
+        <span class="t${p && m.sa > m.sb ? ' w' : ''}">${img(A)}${esc(A.ab)}</span>
+        <span class="sc"><input inputmode="numeric" maxlength="2" data-id="${m.id}" data-k="sa" value="${p || Number.isInteger(m.sa) ? m.sa : ''}" aria-label="Buts ${esc(A.nom)}"><span>–</span><input inputmode="numeric" maxlength="2" data-id="${m.id}" data-k="sb" value="${p || Number.isInteger(m.sb) ? m.sb : ''}" aria-label="Buts ${esc(B.nom)}"></span>
+        <span class="t r${p && m.sb > m.sa ? ' w' : ''}">${img(B)}${esc(B.ab)}</span></div>` }).join('') || '<div class="note">Rien ici pour l’instant.</div>';
+    const ex = S.ms.filter(m => m.extra);
+    document.getElementById('note').innerHTML = ex.length ? `<b>Hors programme :</b> ${ex.map(m => esc(m.a) + ' – ' + esc(m.b)).join(', ')} n’était pas dans les 24 matchs prévus, mais il compte dans le classement.` : '';
+  }
+  function drawKpis(rows) {
+    const done = S.ms.filter(played), goals = done.reduce((s, m) => s + m.sa + m.sb, 0);
+    const best = rows.slice().sort((a, b) => b.BP - a.BP)[0];
+    document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${done.length}/${S.ms.length}</b><span>Matchs joués</span></div><div class="kpi"><b>${goals}</b><span>Buts</span></div><div class="kpi"><b>${done.length ? (goals / done.length).toFixed(1).replace('.', ',') : '0'}</b><span>Buts par match</span></div><div class="kpi"><b>${esc(rows[0].t.nom)}</b><span>En tête</span></div>${best && best.BP ? `<div class="kpi"><b>${esc(best.t.nom)} · ${best.BP}</b><span>Meilleure attaque</span></div>` : ''}`;
+  }
+  function draw(keepInputs) {
+    const { rows, order } = drawTable();
+    if (!keepInputs) drawMatches();
+    drawKpis(rows);
+    S.prev = prevOrder; prevOrder = order; flash.clear(); save();
+  }
+  document.getElementById('ms').addEventListener('input', e => {
+    const el = e.target; if (!el.dataset.id) return;
+    el.value = el.value.replace(/\D/g, '').slice(0, 2);
+    const m = S.ms.find(x => x.id === el.dataset.id); if (!m) return;
+    const wasPlayed = played(m);
+    m[el.dataset.k] = el.value === '' ? null : +el.value;
+    if (played(m) && !wasPlayed) { m.ord = Math.max(-1, ...S.ms.map(x => x.ord ?? -1)) + 1; flash.add(m.a); flash.add(m.b) }
+    const row = el.closest('.m'); if (row) { const p = played(m); row.classList.toggle('done', p); const t = row.querySelectorAll('.t'); t[0].classList.toggle('w', p && m.sa > m.sb); t[1].classList.toggle('w', p && m.sb > m.sa) }
+    draw(true);
+  });
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-f]'); if (f) { S.f = f.dataset.f; draw() }
+  });
+  const sel = ['xa', 'xb'].map(id => document.getElementById(id));
+  sel.forEach((s, k) => s.innerHTML = TEAMS.map((t, i) => `<option${i === k ? ' selected' : ''}>${esc(t.nom)}</option>`).join(''));
+  document.getElementById('xadd').onclick = () => { const a = sel[0].value, b = sel[1].value; if (a === b) return; S.ms.push({ id: 'x' + Date.now(), a, b, sa: null, sb: null, extra: !OFFICIEL.some(([x, y]) => (x === a && y === b) || (x === b && y === a)) }); S.f = 'todo'; draw() };
+  const rst = document.getElementById('rst');
+  rst.onclick = () => { if (rst.dataset.arm) { S = fromNote(); prevOrder = {}; delete rst.dataset.arm; rst.textContent = 'Remettre les scores de la note'; draw() } else { rst.dataset.arm = 1; rst.textContent = 'Clique encore pour confirmer'; setTimeout(() => { delete rst.dataset.arm; rst.textContent = 'Remettre les scores de la note' }, 4000) } };
+  draw();
+  // neige légère
+  const cv = document.getElementById('snow'), cx = cv.getContext('2d'); let fl = [];
+  const sz = () => { cv.width = innerWidth; cv.height = innerHeight; fl = Array.from({ length: Math.round(innerWidth / 18) }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .5 + Math.random() * 1.7, v: .25 + Math.random() * .6, d: Math.random() * 6 })) };
+  addEventListener('resize', sz); sz();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function snow(t) { cx.clearRect(0, 0, cv.width, cv.height); fl.forEach(f => { if (!still) { f.y += f.v; f.x += Math.sin(t / 2200 + f.d) * .3; if (f.y > cv.height + 5) { f.y = -5; f.x = Math.random() * cv.width } } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fillStyle = 'rgba(210,240,255,.45)'; cx.fill() }); if (!still) requestAnimationFrame(snow) })(0);
+}
+</script>
+</body></html>

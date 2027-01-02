@@ -108,7 +108,8 @@
       return KO.map(k => br[k.id]).filter(m => !m.r && !m.live && m.ta !== null && m.tb !== null && !isLive(m.ta, m.tb)).map(m => ({ ville, a: m.ta, b: m.tb, lab: m.heure ? m.lab + ' · ' + m.heure : m.lab }));
     }
     const played = (a, b) => (s.res[ville] || []).some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
-    return ((TK.load()[ville] || {}).matches || []).filter(([a, b]) => ts[a] && ts[b] && !played(a, b) && !isLive(a, b)).slice(0, 6).map(([a, b]) => ({ ville, a, b, lab: 'Poule' }));
+    const hr = (a, b) => { const m = (T.villes[ville].matchs || []).find(([x, y]) => (x === ts[a].nom && y === ts[b].nom) || (x === ts[b].nom && y === ts[a].nom)); return m && m[2] ? 'Poule · ' + m[2] : 'Poule' };
+    return ((TK.load()[ville] || {}).matches || []).filter(([a, b]) => ts[a] && ts[b] && !played(a, b) && !isLive(a, b)).slice(0, 6).map(([a, b]) => ({ ville, a, b, lab: hr(a, b) }));
   }
 
   // ---------- compositions (saisies dans la régie : une ligne par joueur « numéro nom »)
